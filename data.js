@@ -1522,3 +1522,134 @@ window.FA.visuals.interfaces.find(x=>x[0]==='Kyla')[3]='Tilldelad reglering kan 
 window.FA.visuals.interfaces.find(x=>x[0]==='Värme och sanitet')[3]='VS-projekteringen anger hydraulik, hygien och skydd; styrningen kan ingå direkt i FA eller samordnas med separat reglerutrustning enligt projektets gränsdragning.';
 window.FA.visuals.interfaces.find(x=>x[0]==='Belysning')[3]='Belysningsprojekteringen anger ljus- och säkerhetsfunktioner; FA kan omfatta direkt styrning eller integration av separat belysningssystem.';
 window.FA.topics.find(t=>t.id==='bestallarkrav').verify+=' Definiera och verifiera tillgång till avtalade program, redigerbar dokumentation, licenser, reservdelar och återställningsmöjligheter där de behövs för förvaltning och ändringar.';
+
+// Fördjupning av livscykel och rådighet.
+Object.assign(window.FA.visuals.ownership, {
+  "openness": [
+    [
+      "Kommunikation",
+      "Utbyta information genom dokumenterade gränssnitt."
+    ],
+    [
+      "Information",
+      "Läsa, exportera och förstå data, historik och konfiguration."
+    ],
+    [
+      "Program",
+      "Förstå och ändra applikationslogik med avtalade rättigheter och verktyg."
+    ],
+    [
+      "Teknik",
+      "Ersätta komponenter och delsystem med bibehållen funktion."
+    ],
+    [
+      "Leverantörer",
+      "Anlita andra kompetenta aktörer för service och utveckling."
+    ]
+  ],
+  "cycles": [
+    [
+      "Stomme",
+      1
+    ],
+    [
+      "Värmeväxlare",
+      2
+    ],
+    [
+      "Fläktar",
+      2
+    ],
+    [
+      "Givare",
+      3
+    ],
+    [
+      "DUC / PLC",
+      3
+    ],
+    [
+      "BMS-plattform",
+      4
+    ],
+    [
+      "Programvara",
+      5
+    ]
+  ],
+  "cycleNote": "Illustrativa utbytes- och uppgraderingscykler, utan tidsskala eller rekommenderade intervall. Faktiska intervall beror på skick, belastning, support och behov.",
+  "change": {
+    "drivers": [
+      [
+        "Externa förändringar",
+        "Tillämpliga regelkrav, energikrav, cybersäkerhet och säkerhet."
+      ],
+      [
+        "Interna förändringar",
+        "Verksamhetsbehov, lokalanvändning, tekniska anvisningar och robusthetsmål."
+      ]
+    ],
+    "assessment": "Bedöm tillämplighet, funktion, risk och ändringsrätt.",
+    "options": [
+      "Ändra parametrar",
+      "Modifiera program",
+      "Byta delsystem"
+    ],
+    "result": "Verifiera funktion och säkerhet; uppdatera program, dokumentation och konfiguration."
+  },
+  "checks": [
+    [
+      "Program och rättigheter",
+      "Öppna redigerbart projekt, kontrollera avtalade ändrings- och nyttjanderätter."
+    ],
+    [
+      "Verktyg och återställning",
+      "Verifiera licenser, behörigheter och återläsning i lämplig testmiljö."
+    ],
+    [
+      "Leverantörsbyte",
+      "Gå igenom överlämningsunderlag med en annan behörig aktör; bedöm kompetens och tillgång till verktyg."
+    ],
+    [
+      "Reservdelar och migration",
+      "Granska kompatibilitet, supportperiod, ersättningsalternativ och planerat delutbyte."
+    ]
+  ],
+  "information": [
+    [
+      "Anläggning",
+      "Givare, ställdon, DUC/PLC, nätverk, BMS och programvara."
+    ],
+    [
+      "Anläggningsinformation",
+      "Driftkort, redigerbara projektfiler, elscheman, objektlistor, konfigurationer och versionshistorik."
+    ]
+  ],
+  "portfolio": [
+    [
+      "Investering",
+      "Livscykelkostnad inklusive migration och avbrott"
+    ],
+    [
+      "Lokal funktion",
+      "Samordnad funktion och gemensam informationsstruktur"
+    ],
+    [
+      "Produktverktyg",
+      "Kompetens, licenser och alternativa serviceaktörer"
+    ],
+    [
+      "Produktreservdelar",
+      "Reservdelsstrategi och kompatibilitet"
+    ],
+    [
+      "Produktsupport",
+      "Samordnad utbytes- och förvaltningsplan"
+    ]
+  ]
+});
+window.FA.visuals.life.find(x=>x[0]==='Förvaltning')[2]='Energiuppföljning, incidentrutiner, underhåll, återställningsprov och versionshantering av anläggningsinformation.';
+window.FA.visuals.life.find(x=>x[0]==='Ombyggnad')[2]='Före/efter-bedömning, plan för delutbyte, ansvar, verifiering och synkroniserad program- och dokumentationsversion.';
+window.FA.topics.find(t=>t.id==='bestallarkrav').verify+=' Prova avtalad rådighet praktiskt, exempelvis genom att öppna projektfiler och återläsa en säkerhetskopia i lämplig testmiljö.';
+window.FA.topics.find(t=>t.id==='lou').practice+=' Jämför också förvaltningsbehov för hela fastighetsbeståndet, inklusive kompetens, informationsförvaltning, reservdelar och framtida delutbyten.';
+window.FA.cases.push({"id":"radighet-aggregat","title":"Två ventilationsaggregat – samma funktion, olika rådighet","intro":"En fastighetsägare jämför två fiktiva aggregat med motsvarande projekterad funktion. A styrs av beställarens DUC/PLC med redigerbara projektfiler och avtalad ändringsrätt. B har separat fabriksstyrning med avtalat informationsgränssnitt och leverantörsservice. Båda kan vara lämpliga beroende på förvaltningsbehov.","steps":[["bestallarkrav","Jämför faktisk tillgång till program, information, verktyg och serviceaktörer."],["contract","Avtala leveranser, support, ändringsrätt och verifiering av återställning."],["cer","Bedöm lokal drift, reservdelar och tillgänglighet vid avbrott."],["cra","Bedöm produktens support och uppdateringar inom tillämpliga krav."],["maskinforordning","Bedöm säkerhet och ansvar när styrningen förändras."],["lou","Jämför livscykelkostnad och förvaltningsbehov på gemensamma grunder."]],"q":"Efter några år behöver regleringen anpassas och styrutrustningen ersättas. Vad avgör möjligheten?","answers":[["Att båda kommunicerar med BMS.","Informationsutbyte ger inte i sig tillgång till intern applikationslogik."],["Avtalade rättigheter, teknik, kompetens och verifierad säkerhet.","Rätt. Bedöm förändrings- och utbytesmöjlighet tillsammans med kostnad och verksamhetsrisk."],["Att direktstyrning alltid är bättre.","Inte generellt. Separat styrning kan ge ändamålsenlig produktservice och tydliga ansvarsgränser."]]});
