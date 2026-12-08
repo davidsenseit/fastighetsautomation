@@ -61,6 +61,8 @@ Modellen måste kunna läsa länken med tillgängliga verktyg. Om den saknar så
 
 Varje kravpost har ett stabilt ID och beskriver syfte, tillämplighet, adressat, typ, kravstatus, praktisk påverkan, alternativ, verifiering och källor. Samband refererar till krav-ID:n. Scenarier är fiktiva och visualiseringar anger möjliga beröringspunkter, inte formellt juridiskt ansvar.
 
+Innehållet bearbetas enligt den redaktionella principen i AGENTS.md: utgå från läsarens behov, integrera nya insikter i helheten och bevara nödvändiga sakliga nyanser.
+
 ## Utveckling och publicering
 
 Öppna index.html direkt eller servera katalogen statiskt. Ingen byggprocess, backend eller externa JavaScript-beroenden behövs för webbplatsen. Temaval sparas lokalt. GitHub Pages publicerar från main och rotkatalogen.

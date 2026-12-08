@@ -10,7 +10,7 @@ window.FA = {
     {id:'nis2',name:'NIS2 · Cybersäkerhetslagen',title:'Verksamhetens cybersäkerhet',type:'Lag och direktiv',area:'Cybersäkerhet',target:'Verksamheten',why:'Minska samhällskonsekvenser av cyberincidenter.',what:'Riskbaserad säkerhet, kontinuitet, leverantörskedja och incidentrapportering. Svensk cybersäkerhetslag (2025:1506) gäller från 15 januari 2026.',who:'Verksamhetsutövare inom lagens tillämpningsområde.',practice:'Fastighetsautomation måste ingå i verksamhetens riskarbete om den stöder berörda tjänster.',verify:'Inventering, riskhantering, incidentrutiner, övningar och leverantörsuppföljning.',links:['iec62443','iso27001','cra','cer'],source:'https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/cybersakerhetslag-20251506_sfs-2025-1506/'},
     {id:'iso27001',name:'ISO/IEC 27001',title:'Informationssäkerhetsledning',type:'Standard',area:'Cybersäkerhet',target:'Organisationen',why:'Skapa systematik och ansvar i informationssäkerhetsarbetet.',what:'Ledningssystem för riskhantering, styrning, uppföljning och förbättring.',who:'Organisationen inom definierat omfång.',practice:'Informationsklassning, riskägare, behörighetsrutiner och kontroll av leverantörer.',verify:'Dokumenterat ledningssystem, riskbehandling, kontroller och revision.',links:['nis2','iec62443','gdpr','ai'],source:'https://www.iso.org/standard/27001'},
     {id:'cra',name:'CRA',title:'Cybersäkerhet i digitala produkter',type:'EU-förordning',area:'Cybersäkerhet',target:'Produkten',why:'Förbättra digitala produkters säkerhet under livscykeln.',what:'Produktkrav, sårbarhetshantering, dokumentation och uppdateringar. Rapporteringskrav för berörda tillverkare från 11 september 2026; huvudsaklig tillämpning 11 december 2027.',who:'Berörda tillverkare, importörer, distributörer och andra aktörer; särskilda regler gäller öppen källkod.',practice:'Kravställ supportperiod, säkerhetsuppdateringar och information om sårbarheter för berörda produkter.',verify:'Kontrollera roll, omfattning, dokumentation och tillämplig överensstämmelsebedömning.',links:['iec62443','nis2','electric'],source:'https://eur-lex.europa.eu/eli/reg/2024/2847'},
-    {id:'ai',name:'AI Act',title:'Säker och ansvarsfull AI',type:'EU-förordning',area:'AI och data',target:'AI-funktionen',why:'Hantera AI-risker för hälsa, säkerhet och grundläggande rättigheter.',what:'Skyldigheter skiljer sig efter avsedd användning, riskklass och aktörsroll; FA är inte automatiskt högrisk-AI.',who:'Berörda leverantörer och användarorganisationer.',practice:'Separera analys och styrning, bedöm felkonsekvenser, inför mänsklig kontroll där relevant och begränsa automatiserade åtgärder.',verify:'Dokumentera klassificering, riskanalys, tester och tillämpliga krav. ISO/IEC 42001 och 23894 kan ge stöd.',links:['iec62443','iso27001','gdpr','cer'],source:'https://eur-lex.europa.eu/eli/reg/2024/1689'},
+    {id:'ai',name:'AI Act',title:'Säker och ansvarsfull AI',type:'EU-förordning',area:'AI och data',target:'AI-funktionen',why:'Hantera AI-risker för hälsa, säkerhet och grundläggande rättigheter.',what:'Skyldigheter skiljer sig efter avsedd användning, riskklass och aktörsroll.',who:'Berörda leverantörer och användarorganisationer.',practice:'Separera analys och styrning, bedöm felkonsekvenser, inför mänsklig kontroll där relevant och begränsa automatiserade åtgärder.',verify:'Dokumentera klassificering, riskanalys, tester och tillämpliga krav. ISO/IEC 42001 och 23894 kan ge stöd.',links:['iec62443','iso27001','gdpr','cer'],source:'https://eur-lex.europa.eu/eli/reg/2024/1689'},
     {id:'gdpr',name:'GDPR',title:'Personuppgiftsskydd',type:'EU-förordning',area:'AI och data',target:'Organisationen',why:'Skydda människor vid behandling av personuppgifter.',what:'Rättslig grund, ändamål, uppgiftsminimering, lagringstid och säkerhet.',who:'Personuppgiftsansvariga och biträden där personuppgifter behandlas.',practice:'Närvaro, passageloggar, konton och driftloggar kan innehålla personuppgifter. Samla inte in mer än nödvändigt.',verify:'Kartlägg behandling, åtkomst, ändamål, gallring och eventuell konsekvensbedömning.',links:['iso27001','ai','iec62443'],source:'https://eur-lex.europa.eu/eli/reg/2016/679'},
     {id:'afs',name:'AFS 2023:12 · Miljöbalken',title:'Luftkvalitet och termiskt klimat',type:'Lag och föreskrifter',area:'Byggnad',target:'Byggnaden',why:'Förebygga hälsoproblem och skapa en fungerande arbetsmiljö.',what:'Krav på ventilation och klimat i tillämpliga lokaler. Miljöbalken och allmänna råd kan aktualiseras vid hälsoskydd.',who:'Arbetsgivare och ansvariga verksamhetsutövare inom respektive regelverk.',practice:'Behovsstyrning får inte underskrida nödvändiga uteluftsflöden eller äventyra luftkvalitet och tryckförhållanden.',verify:'Mät flöden och klimat vid relevanta driftsituationer; följ upp klagomål.',links:['bfs','iso52120','epbd'],source:'https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-202312/'},
     {id:'brand',name:'LSO · Brandskyddsföreskrifter',title:'Brand- och personsäkerhet',type:'Lag och föreskrifter',area:'Byggnad',target:'Byggnaden',why:'Begränsa risken för brand och skador.',what:'Brandskyddsansvar och krav på projekterade byggnadsfunktioner.',who:'Ägare, nyttjanderättshavare och ansvariga i byggprojekt enligt relevant regelverk.',practice:'Brandfunktionsmatris avgör exempelvis spjäll, fläktdrift och återkoppling; normal energioptimering får inte åsidosätta skyddsfunktioner.',verify:'Samordnad brandfunktionsprovning, inklusive fel och återställning enligt projektering.',links:['bfs','electric','cer','contract'],source:'https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/'},
@@ -23,7 +23,7 @@ window.FA = {
     ['nis2','iso27001','organiserar','Ledningssystemet kan samla riskägare, policyer och uppföljning för att stödja lagkrav.'],
     ['cra','iec62443','kompletterar','Produktutveckling och komponentkrav i 62443 kan stödja CRA-arbetet; produktens rättsliga krav bedöms separat.'],
     ['epbd','iso52120','konkretiserar','EPBD beskriver vilka förmågor som eftersträvas. ISO 52120-1 hjälper beställaren välja och bedöma automationsfunktioner.'],
-    ['epbd','bacnet','möjliggör','Standardiserad kommunikation stödjer samverkan mellan fabrikat; EPBD föreskriver inte BACnet specifikt.'],
+    ['epbd','bacnet','möjliggör','BACnet är ett exempel på standardiserad kommunikation som kan stödja samverkan mellan tekniker och fabrikat.'],
     ['iso52120','iso50001','ger underlag','Verifierade energifunktioner och mätdata kan stödja energiledning och uppföljning.'],
     ['iso52120','afs','målkonflikt','Minskade luftflöden kan spara energi, men måste respektera byggnadens och verksamhetens luftkvalitetskrav.'],
     ['bacnet','iec62443','målkonflikt','Interoperabilitet kräver informationsutbyte; cybersäkerhet kräver att bara avsedda flöden tillåts.'],
@@ -44,7 +44,7 @@ const requirementDetails={
   "epbd": [
     "Direktiv – genomförs nationellt",
     "Svenska genomföranderegler avgör vilka byggnader och funktioner som omfattas.",
-    "Interoperabiliteten kan tillgodoses genom olika protokoll och informationsmodeller; BACnet är inte föreskrivet.",
+    "Interoperabiliteten kan tillgodoses genom olika kommunikationsprotokoll och informationsmodeller.",
     [
       "bacnet",
       "opcua",
@@ -77,7 +77,7 @@ const requirementDetails={
   "bacnet": [
     "Frivillig standard / avtalskrav",
     "När BACnet valts för integration eller avtalats; ny utgåva kräver inte automatiskt uppgradering.",
-    "OPC UA och MQTT med Sparkplug B kan utvärderas mot samma funktionskrav. Inte automatiskt likvärdiga.",
+    "OPC UA och MQTT med Sparkplug B kan utvärderas mot samma funktions- och kompatibilitetskrav.",
     [
       "opcua",
       "mqtt"
@@ -94,7 +94,7 @@ const requirementDetails={
   "nis2": [
     "Bindande när tillämpligt",
     "Cybersäkerhetslagen gäller berörda verksamhetsutövare; identifiera verksamhet och systemomfattning.",
-    "Lagkraven kan inte väljas bort; ISO 27001 och IEC 62443 är möjliga stöd, inte automatiska krav.",
+    "ISO 27001 och IEC 62443 kan användas som stöd för att uppfylla tillämpliga lagkrav.",
     [
       "iso27001",
       "iec62443"
@@ -111,7 +111,7 @@ const requirementDetails={
   "cra": [
     "Bindande när tillämpligt",
     "Produkt, ekonomisk aktör, tillhandahållande och respektive tillämpningsdatum avgör skyldigheter.",
-    "Välj lämpliga utvecklings- och verifieringsmetoder; lagkraven kan inte väljas bort.",
+    "Välj utvecklings- och verifieringsmetoder som täcker tillämpliga produktkrav.",
     [
       "iec62443"
     ]
@@ -125,7 +125,7 @@ const requirementDetails={
   "gdpr": [
     "Bindande när tillämpligt",
     "När personuppgifter behandlas och förordningens tillämpningsområde är uppfyllt.",
-    "Välj exempelvis dataminimering och lämpliga tekniska skydd; skyldigheterna kvarstår.",
+    "Anpassa datainsamling och tekniska skydd efter ändamål och tillämpliga skyldigheter.",
     [
       "iso27001"
     ]
@@ -185,7 +185,7 @@ window.FA.topics.push(...[
     ],
     "source": "https://reference.opcfoundation.org/",
     "status": "Frivillig standard / avtalskrav",
-    "applies": "När OPC UA väljs eller avtalas; inget generellt lagkrav.",
+    "applies": "När OPC UA väljs för systemkommunikation eller åberopas i avtal.",
     "alternatives": "BACnet eller MQTT med Sparkplug B, efter verifiering mot funktionskrav.",
     "alternativeIds": [
       "bacnet",
@@ -212,7 +212,7 @@ window.FA.topics.push(...[
     ],
     "source": "https://sparkplug.eclipse.org/specification/",
     "status": "Frivillig standard / avtalskrav",
-    "applies": "När MQTT och eventuell Sparkplug-profil väljs eller avtalas; inget generellt lagkrav.",
+    "applies": "När MQTT och eventuell Sparkplug-profil väljs för systemkommunikation eller åberopas i avtal.",
     "alternatives": "BACnet eller OPC UA kan vara alternativ för överordnad kommunikation.",
     "alternativeIds": [
       "bacnet",
@@ -303,7 +303,7 @@ window.FA.topics.push(...[
     "what": "I Sverige genomförs direktivet genom AFS 2023:4. Bilaga 1 avsnitt 1.2 behandlar styrsystemens säkerhet, exempelvis oväntad start och säkra stopp.",
     "who": "Tillverkare och andra berörda aktörer; den som färdigställer en delvis fullbordad maskin eller bygger en sammansatt maskin kan bli tillverkare.",
     "applies": "För berörda maskiner som släpps ut på marknaden eller tas i drift under det tillämpliga direktivregelverket före 20 januari 2027; även äldre regler och övergångsbestämmelser kan gälla.",
-    "alternatives": "Inget alternativ till bindande krav. Standarder kan stödja riskbedömning och verifiering.",
+    "alternatives": "Standarder kan stödja riskbedömning och verifiering av tillämpliga maskinkrav.",
     "practice": "Vid leverans av ett aggregat utan komplett styrning: klarlägg leveransgräns, risker, ansvar för säkerhetsfunktioner och vem som färdigställer maskinen. Ett gemensamt BMS innebär inte automatiskt en sammansatt maskin.",
     "verify": "Bedöm maskinens gräns, riskbedömning, teknisk dokumentation, försäkran och behov av CE-märkning. Validera säkerhetsfunktioner.",
     "links": [
@@ -354,7 +354,7 @@ window.FA.topics.push(...[
     "what": "Huvudsaklig tillämpning från 20 januari 2027. Bilaga III 1.1.9 och 1.2.1 behandlar bland annat skydd mot otillåten påverkan och säkra styrsystem. Artikel 3.16 definierar väsentlig ändring; artikel 18 reglerar tillverkaransvar vid sådan ändring.",
     "who": "Tillverkare och andra berörda ekonomiska aktörer samt den som genomför en väsentlig ändring enligt förordningen.",
     "applies": "Berörda maskiner och relaterade produkter enligt förordningen. Kontrollera datum för utsläppande på marknaden, idrifttagning och ändringar. Övergången medför inte automatisk ny CE-märkning av befintliga maskiner.",
-    "alternatives": "Lagkraven är inte valbara. ISO 12100, ISO 13849 och IEC 62061 kan stödja riskbedömning och säkerhetsfunktioner; IEC 62443 kan stödja cybersäkerhet.",
+    "alternatives": "ISO 12100, ISO 13849 och IEC 62061 kan stödja riskbedömning och säkerhetsfunktioner; IEC 62443 kan stödja cybersäkerhet.",
     "practice": "Vid DUC/PLC-byte eller AI-integration: utred om ändringen inte förutsetts av tillverkaren och skapar ny eller ökad risk som kräver nya skydd eller skyddsanordningar som innebär ändring av befintlig säkerhetsstyrning, eller ytterligare skydd för stabilitet eller mekanisk hållfasthet (artikel 3.16). Alla programändringar är inte väsentliga ändringar.",
     "verify": "Dokumentera före/efter, riskbedömning, tillämplighet och ansvar. Om artikel 18 gäller, följ relevant överensstämmelsebedömning för berörd maskin eller produkt. Validera ändrade säkerhetsfunktioner.",
     "links": [
@@ -539,7 +539,7 @@ window.FA.topics.push(...[
     "what": "Regler för säker användning av arbetsutrustning, inklusive riskbedömning.",
     "who": "Arbetsgivare och andra ansvariga enligt föreskrifterna.",
     "applies": "När arbetsutrustning används i verksamheten inom föreskrifternas omfattning.",
-    "alternatives": "Bindande krav kan inte väljas bort. Välj lämpliga riskreducerande åtgärder.",
+    "alternatives": "Välj riskreducerande åtgärder som uppfyller tillämpliga krav på säker användning.",
     "practice": "Vid styrbyte: bedöm säkert handhavande, service, drift, instruktioner och risker för återstart även när ny CE-märkning inte krävs.",
     "verify": "Dokumentera riskbedömning, instruktioner, kontroller och säker användning.",
     "links": [
@@ -569,7 +569,7 @@ window.FA.relations.push(...[
     "iso13849",
     "iec62061",
     "metodalternativ",
-    "Båda behandlar säkerhetsrelaterade styrsystem inom respektive omfattning. Valet och nivån ska motiveras utifrån riskerna, inte utifrån protokoll eller fabrikat."
+    "Båda behandlar säkerhetsrelaterade styrsystem inom respektive omfattning. Riskbedömningen ligger till grund för val av metod och erforderlig säkerhetsnivå."
   ],
   [
     "maskinforordning",
@@ -735,7 +735,7 @@ window.FA.visuals = {
         "opcua",
         "mqtt"
       ],
-      "Protokoll är alternativa teknikval, inte generella lagkrav."
+      "Val av protokoll och informationsmodell utgår från systemets funktions- och kompatibilitetskrav."
     ],
     [
       "brand",
@@ -793,7 +793,7 @@ window.FA.visuals = {
         "iec62443",
         "maskinforordning"
       ],
-      "Bedöm avsedd användning och faktisk säkerhetspåverkan. AI innebär inte automatiskt högrisk."
+      "Avsedd användning och faktisk säkerhetspåverkan ligger till grund för riskklassificeringen."
     ]
   ],
   "life": [
@@ -1113,7 +1113,7 @@ window.FA.topics.push({
   "who": "Verksamhetsansvariga, fastighetsägare, beställare, drift och IT/OT identifierar behov; projektörer och leverantörer omsätter relevanta krav i projektering och kontrakterad leverans.",
   "status": "Internt styrande / avtalskrav",
   "applies": "Interna styrdokument gäller enligt organisationens beslut och omfattning. För externa leverantörer blir beställarens egna krav bindande enligt upphandlings- och kontraktshandlingarna. De är inte generella lagkrav och ersätter inte tillämplig lagstiftning.",
-  "alternatives": "Utgå från verifierbara funktionsbehov och motivera detaljkrav. Vid offentlig upphandling behöver krav vara proportionerliga; när tekniska specifikationer hänvisar till standarder enligt LOU ska hänvisningen följas av ”eller likvärdigt”. Bedöm likvärdighet mot de faktiska kraven, inte enbart protokollets namn.",
+  "alternatives": "Utgå från verifierbara funktionsbehov och motivera detaljkrav. Vid offentlig upphandling behöver krav vara proportionerliga; när tekniska specifikationer hänvisar till standarder enligt LOU ska hänvisningen följas av ”eller likvärdigt”. Bedöm likvärdighet mot de faktiska funktions- och kompatibilitetskraven.",
   "practice": "En kommun kan behöva enhetlig larmhantering i skolor; en region kan behöva lokal reglering vid nätverksavbrott i kritiska lokaler. Beställaren kan precisera larm, historik, integration och överlämning i sina anvisningar. Behov och risk avgör omfattningen.",
   "verify": "Spåra varje krav till behov, risk eller styrdokument, ange ansvar och acceptanskriterier och verifiera genom dokumentgranskning, integrationstest, funktionsprov och överlämning.",
   "links": [
@@ -1158,7 +1158,7 @@ window.FA.relations.push(...[
     "bestallarkrav",
     "bacnet",
     "styr teknikval",
-    "Integrationens funktionsbehov, befintlig miljö och tillämpliga upphandlingsregler styr val av kommunikationslösning; en standard innebär inte automatisk likvärdighet."
+    "Integrationens funktionsbehov, befintlig miljö och tillämpliga upphandlingsregler styr val och bedömning av kommunikationslösning."
   ]
 ]);
 for (const id of ['contract','bfs','cer','iec62443','bacnet','opcua','mqtt']) window.FA.topics.find(t=>t.id===id).links.push('bestallarkrav');
@@ -1180,7 +1180,7 @@ window.FA.topics.push({
   "who": "Upphandlande myndigheter, exempelvis kommuner och regioner, inom lagens tillämpningsområde. Beställare, projektörer och upphandlare behöver samverka kring krav och utvärdering.",
   "status": "Bindande när tillämpligt",
   "applies": "Vid anskaffning som omfattas av LOU. Kontrollera upphandlingens art, värde och tillämpligt kapitel; LUF eller andra regler kan gälla i vissa verksamheter. De detaljerade reglerna i 9 kap. ska bedömas utifrån upphandlingens tillämpliga regelverk.",
-  "alternatives": "LOU föreskriver inte BACnet, OPC UA eller MQTT. Funktions- och prestandakrav kan kombineras med standardhänvisningar. Hänvisningar enligt 9 kap. 4 § ska medge likvärdighet. Fabrikatshänvisningar som gynnar eller missgynnar leverantörer är begränsade enligt 9 kap. 6 §. Alternativa lösningar måste faktiskt uppfylla kraven; alla protokoll är inte automatiskt likvärdiga.",
+  "alternatives": "Funktions- och prestandakrav kan kombineras med standardhänvisningar. Hänvisningar enligt 9 kap. 4 § ska medge likvärdighet. Fabrikatshänvisningar som gynnar eller missgynnar leverantörer är begränsade enligt 9 kap. 6 §. Bedöm alternativa lösningar utifrån hur de uppfyller kraven.",
   "practice": "Vid utökning av ett befintligt överordnat system: dokumentera nödvändig kompatibilitet, larm, historik, skrivfunktioner, informationssäkerhet, livscykelkostnad och förvaltningsbehov. Undersök alternativa lösningar och motivera eventuella begränsningar. Befintlig teknik innebär inte i sig att ett visst fabrikat får krävas.",
   "verify": "Dokumentera behov, marknadsanalys, proportionalitetsbedömning, tekniska specifikationer och hur likvärdighet och kravuppfyllelse ska visas. Bedöm anbud enligt angivna villkor och följ upp kontrakterade funktioner genom provning. Samråd med upphandlingskompetens i det enskilda fallet.",
   "links": [
@@ -1216,13 +1216,13 @@ window.FA.relations.push(...[
     "lou",
     "opcua",
     "prövar likvärdighet",
-    "OPC UA kan vara en alternativ lösning om den uppfyller angivna krav; standardens namn visar inte i sig likvärdighet."
+    "OPC UA kan utvärderas mot angivna krav på funktion, kompatibilitet och säkerhet."
   ],
   [
     "lou",
     "mqtt",
     "prövar likvärdighet",
-    "MQTT med lämpliga kompletterande funktioner kan utvärderas mot samma krav. Meddelandetransport ensam bevisar inte likvärdighet."
+    "MQTT med lämpliga kompletterande funktioner kan utvärderas mot angivna krav på datautbyte, larm, historik och styrning."
   ]
 ]);
 window.FA.cases.push({

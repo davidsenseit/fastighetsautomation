@@ -3,7 +3,7 @@
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 06 |
+| Revision | 07 |
 | Datum | 2026-12-08 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -211,7 +211,7 @@ Källor:
 | IEEE 802.1Q, IEEE 802.3 | VLAN och Ethernet. |
 | ISO/IEC 11801-serien, EN 50173/50174 | Generella kabelsystem och installation. |
 | ISO 19650-serien | Informationshantering med BIM. |
-| Brick Schema, Project Haystack | Semantiska metadata; öppna specifikationer, inte generella lagkrav. |
+| Brick Schema, Project Haystack | Öppna specifikationer för semantiska metadata. |
 
 ### 6.1 SS-EN ISO 16484-5:2026 – BACnet
 
@@ -219,7 +219,7 @@ Den svenska beteckningen är SS-EN ISO 16484-5:2026, Styr-, regler- och övervak
 
 För nya projekt rekommenderas 2026-utgåvan som referens, med uttryckligt definierad kompatibilitet mot befintlig anläggning. Krav på protokollrevision, produktprofil, stöd för objekt och tjänster samt BACnet/SC där relevant måste härledas från projektets system- och säkerhetskrav; standardhänvisningen ensam specificerar inte allt detta. Den nya utgåvan innebär inte automatiskt att befintliga installationer måste uppgraderas.
 
-Alla protokoll behöver inte användas. Beställaren väljer tillåtna protokoll och versioner samt krav på interoperabilitet. Exempel på kompletterande BACnet-krav är BTL-listning för avsedda produktprofiler, PICS, BIBB, objektlista, enheter, tillståndstexter, larm, COV, trendfunktioner och prioritetshantering. BTL-listning ersätter inte samordnad funktionsprovning.
+Beställaren definierar krav på interoperabilitet, protokoll och versioner i projektet. Exempel på kompletterande BACnet-krav är BTL-listning för avsedda produktprofiler, PICS, BIBB, objektlista, enheter, tillståndstexter, larm, COV, trendfunktioner och prioritetshantering. BTL-listning ersätter inte samordnad funktionsprovning.
 
 ```mermaid
 flowchart BT
@@ -233,7 +233,7 @@ flowchart BT
 
 ### 6.2 Kommunikationsalternativ mellan automationsnivå och överordnat system
 
-Interoperabilitet är ett funktionsbehov och, där EPBD:s bestämmelser är tillämpliga, ett regulatoriskt krav. Inget generellt lagkrav föreskriver BACnet, OPC UA eller MQTT. Val av protokoll kan bli ett avtalskrav. Likvärdighet bedöms mot faktiska funktionskrav och, vid offentlig upphandling, tillämpliga upphandlingsregler.
+Interoperabilitet är ett funktionsbehov och, där EPBD:s bestämmelser är tillämpliga, ett regulatoriskt krav. Kommunikationsprotokoll och informationsmodell väljs utifrån systemets krav och kan regleras i avtal. Likvärdighet bedöms mot faktiska funktionskrav och, vid offentlig upphandling, tillämpliga upphandlingsregler.
 
 ```mermaid
 flowchart TD
@@ -270,7 +270,7 @@ Anslutningsprinciperna kan kombineras. En Pt1000-givare behöver exempelvis inte
 | Tidkanaler | Schedule och Calendar | Scheduler (IEC 62541-24) | Kompletterande funktion |
 | Arkitektur | Objekt och tjänster | Klient/server och PubSub | Brokerbaserad PubSub |
 
-Stöd för funktioner måste verifieras i de valda produkterna. Sparkplug kompletterar MQTT med gemensamma meddelandestrukturer och sessionsstatus men utgör inte en komplett fastighetsmodell. Även andra protokoll kan användas direkt mot överordnade system. Jämförelsen är avgränsad till dessa tre, inte en rangordning.
+Verifiera funktionsstödet i de valda produkterna. Sparkplug kompletterar MQTT med gemensamma meddelandestrukturer och sessionsstatus; en fastighetsmodell kan behöva tillföras. Tabellen jämför tre exempel på kommunikationsalternativ.
 
 Källor: [OPC UA Alarms & Conditions](https://reference.opcfoundation.org/specs/OPC-10000-9/4), [IEC 62541-24](https://webstore.iec.ch/en/publication/81523), [OASIS MQTT 5.0](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html), [Sparkplug](https://sparkplug.eclipse.org/specification/), [Upphandlingsmyndigheten – standard och likvärdigt](https://www.upphandlingsmyndigheten.se/frageportalen/1498597/hanvisa-till-svensk-standard/).
 
@@ -353,7 +353,7 @@ Detta avsnitt tillämpas om systemet innehåller AI-funktioner.
 | ISO/IEC 23894 | AI-riskhantering. |
 | ISO/IEC 42005 | Bedömning av AI-systems påverkan. |
 
-Bedöm avsedd användning, aktörsroll och om AI påverkar säkerhetskritiska funktioner. Fastighetsautomation är inte automatiskt högrisk-AI. Om högriskkrav är tillämpliga behöver bland annat riskhantering, dokumentation, data, loggning, mänsklig kontroll, robusthet och cybersäkerhet hanteras.
+Bedöm avsedd användning, aktörsroll och om AI påverkar säkerhetskritiska funktioner. Om högriskkrav är tillämpliga behöver bland annat riskhantering, dokumentation, data, loggning, mänsklig kontroll, robusthet och cybersäkerhet hanteras.
 
 Rekommenderade beställarkrav: separera analys från exekvering, begränsa verktygsbehörigheter, validera resultat och källor, hantera manipulerade instruktioner, testa modellförändringar, spara beslutsunderlag i lämplig omfattning och säkerställ att kritisk styrning inte förutsätter AI-tjänstens tillgänglighet.
 
@@ -405,7 +405,7 @@ flowchart TD
     F --> G["Funktionsprov och överlämning"]
 ```
 
-Exempel: En fastighetsägare behöver enhetlig larmhantering i sitt bestånd. Kravställ vilka larm, prioriteringar, kvitteringar och återkopplingar som ska fungera och hur de provas. Utvärdera kommunikationsalternativen mot behovet och den befintliga miljön i stället för att betrakta ett protokoll som ett generellt lagkrav.
+Exempel: En fastighetsägare behöver enhetlig larmhantering i sitt bestånd. Kravställ vilka larm, prioriteringar, kvitteringar och återkopplingar som ska fungera och hur de provas. Utvärdera kommunikationsalternativen mot behovet och den befintliga miljön.
 
 ### 10.2 LOU – offentlig upphandling
 
@@ -418,9 +418,9 @@ LOU (2016:1145) reglerar anskaffningen, inte den tekniska konstruktionen av fast
 | 9 kap. 6 § | Fabrikats- och varumärkeshänvisningar som påverkar konkurrensen är begränsade; undantagen måste bedömas i det enskilda fallet. |
 | 9 kap. 7–8 §§ | Bedöm hur anbudsgivaren visar att de angivna kraven uppfylls, även med en alternativ standard eller likvärdig lösning där reglerna gäller. |
 
-Bestämmelsernas tillämplighet beror på upphandlingen. LOU kräver inte att alla protokoll accepteras. Nödvändig kompatibilitet med befintligt BMS kan motivera krav, men utred om funktionen kan uppnås utan fabrikatslåsning. Dokumentera behov, marknadsanalys, risker, kostnader och hur likvärdighet ska bedömas innan upphandlingen; skilj bevisning i anbud från kontraktets senare acceptansprov.
+Bestämmelsernas tillämplighet beror på upphandlingen. Nödvändig kompatibilitet med befintligt BMS kan motivera krav; utred hur funktionen kan uppnås med så få konkurrensbegränsningar som möjligt. Dokumentera behov, marknadsanalys, risker, kostnader och hur likvärdighet ska bedömas innan upphandlingen; skilj bevisning i anbud från kontraktets senare acceptansprov.
 
-**Exempel:** En kommun behöver integrera nya DUC/PLC med befintligt BMS. BACnet ger en möjlig lösning; OPC UA eller MQTT med kompletterande funktioner kan vara alternativ om de faktiskt tillgodoser larm, historik, manövrering, säkerhet och förvaltning. Inget av alternativen är automatiskt likvärdigt. Bedöm varje lösning mot tydligt angivna krav.
+**Exempel:** En kommun behöver integrera nya DUC/PLC med befintligt BMS. BACnet ger en möjlig lösning; OPC UA eller MQTT med kompletterande funktioner kan vara alternativ om de faktiskt tillgodoser larm, historik, manövrering, säkerhet och förvaltning. Bedöm likvärdighet för varje lösning mot tydligt angivna krav.
 
 ## 11. Verifiering och överlämning
 
@@ -491,7 +491,7 @@ flowchart TD
     D --> G["Avvikelsedetektering"]
 ```
 
-Mätfel, kommunikationsbortfall eller felaktiga styrbeslut kan påverka olika funktioner. Verifiering ska utgå från verklig konstruktion, avsedda skydd och projektspecifika krav. Kravkartan visar möjliga stödjande standarder och teknikval; ingen sådan relation innebär i sig att en viss standard är obligatorisk.
+Mätfel, kommunikationsbortfall eller felaktiga styrbeslut kan påverka olika funktioner. Verifiering ska utgå från verklig konstruktion, avsedda skydd och projektspecifika krav. Kravkartan visar standarder och teknikval som kan stödja kravuppfyllelse.
 
 ## 12. Källor och vidare kontroll
 
@@ -530,3 +530,4 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 | 04 | 2026-12-08 | Visualiseringar av kravperspektiv, livscykel, ansvar och funktionsberoenden. |
 | 05 | 2026-12-08 | Målgrupp, avgränsning av byggregler, verksamhets- och beställarkrav samt LOU förtydligade. |
 | 06 | 2026-12-08 | Det pedagogiska syftet och avgränsningen förtydligade. |
+| 07 | 2026-12-08 | Redaktionell bearbetning för koncentrerad och neutral vägledning. |
