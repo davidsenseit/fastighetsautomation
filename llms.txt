@@ -23,3 +23,5 @@ Använd texterna som orienteringsunderlag. Hänvisa till relevant krav-ID och or
 
 - [Webbplats](https://davidsenseit.github.io/fastighetsautomation/): interaktiva visualiseringar och fördjupningar.
 - [Repository](https://github.com/davidsenseit/fastighetsautomation): källkod, granskning och versionshistorik.
+
+Livscykelperspektiv: visualiseringar och scenarier om öppenhet, successiv modernisering, förändringsförmåga, verifierbar rådighet, informationsförvaltning och fastighetsbestånd finns i knowledge.json och llms-full.txt.
