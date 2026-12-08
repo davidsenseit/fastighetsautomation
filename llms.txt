@@ -2,6 +2,8 @@
 
 > Svenskspråkig, leverantörsneutral kunskapsplattform om krav, standarder, systemarkitektur och teknikval inom fastighetsautomation i Sverige och EU, främst för offentliga fastighetsägare och deras samarbetspartner. Behandlar relevanta delar av regelverken, inte hela författningsmassan.
 
+En första orientering i kravbilden – inte en färdig kravspecifikation eller ett heltäckande regelbibliotek. Målet är att förstå vilka krav som behöver uppfyllas, vilka standarder och metoder som kan ge stöd, vilka krav som behöver formuleras i den egna verksamheten och vilka tekniska lösningar som är möjliga. Kunskapen ska stödja välgrundade beslut, inte föreskriva en viss teknisk lösning.
+
 Materialet är en AI-genererad pedagogisk tolkning. Det kan innehålla fel eller förenklingar och ersätter inte originalkällor, sakkunniga bedömningar eller projektspecifika krav. Kontrollera alltid rättslig tillämplighet, datum och standardutgåva. Skilj på lagkrav, frivilliga standarder, interna verksamhets- och beställarkrav, avtalskrav och teknikval.
 
 ## Läsordning

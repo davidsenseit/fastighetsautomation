@@ -2,11 +2,13 @@
 
 Leverantörsneutral, svenskspråkig kunskapsplattform för att förstå lagar, regelverk, standarder, teknikval och deras samverkan inom fastighetsautomation i Sverige och EU. Plattformen riktar sig främst till offentliga fastighetsägare, exempelvis kommuner och regioner, samt deras samarbetspartner. Biblioteket behandlar relevanta delar av regelverken, inte hela författningsmassan.
 
+Målet är att förstå vilka krav som behöver uppfyllas, vilka standarder och metoder som kan ge stöd, vilka krav som behöver formuleras i den egna verksamheten och vilka tekniska lösningar som är möjliga. Kunskapen ska stödja välgrundade beslut, inte föreskriva en viss teknisk lösning. Plattformen är en första orientering, inte en färdig kravspecifikation.
+
 [Öppna webbplatsen](https://davidsenseit.github.io/fastighetsautomation/)
 
 ## Kunskapsplattformen
 
-- Översikt: tekniska nivåer och skillnaden mellan lagkrav, standarder, avtalskrav och teknikval.
+- Översikt: syfte, fyra vägledande frågor, tekniska nivåer och skillnaden mellan lagkrav, standarder, avtalskrav och teknikval.
 - Regelverk och standarder: sökbart bibliotek inklusive LOU och verksamhets- och beställarkrav, med kravstatus, tillämplighet, praktisk innebörd, alternativ, ansvar, verifiering och källor.
 - System och teknik: interaktiv systemarkitektur, valbara kravperspektiv, lokal och distribuerad I/O, fältkommunikation och jämförelse mellan BACnet, OPC UA och MQTT/Sparkplug B.
 - Samband och tillämpning: kravkarta, enskilda samband, livscykel, ansvarsfördelning, funktionella beroenden och praktiska scenarier.
