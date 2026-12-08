@@ -9,7 +9,7 @@ Projektet är en leverantörsneutral pedagogisk kunskapsplattform om fastighetsa
 - Skilj uttryckligen mellan bindande lagkrav, direktiv, standarder, avtalskrav och teknikval.
 - Kontrollera originalkällor, aktuella utgåvor, övergångsregler och tillämplighet. Påstå inte att en viss standard är obligatorisk utan stöd.
 - Beskriv ansvar utifrån faktisk aktörsroll, lag och kontrakt. Visualiseringar och scenarier är pedagogiska exempel.
-- Behåll leverantörsneutralitet, AI-friskrivning, tema och befintliga direktlänkar om inte uppdraget anger annat.
+- Behåll leverantörsneutralitet, AI-friskrivning och befintliga direktlänkar om inte uppdraget anger annat.
 - Kopiera inte licensierade standardtexter. Sammanfatta och länka till officiella källor.
 
 ## Systemgräns och urval
@@ -31,6 +31,15 @@ Projektet är en leverantörsneutral pedagogisk kunskapsplattform om fastighetsa
 - Förklara hellre vad som avgör tillämplighet, teknikval och verifiering än vad som inte krävs. Bevara uttryckliga rättsliga eller tekniska begränsningar när de behövs för korrekt förståelse, kravstatus, säkerhet eller en relevant jämförelse. Behåll AI-friskrivningen och tydliga avgränsningar.
 - Granska berörda kravposter, samband, scenarier, visualiseringar och referenstext tillsammans så att uppdateringen känns som en naturlig del av helheten.
 
+## Design och navigation
+
+- Behåll det fasta mörka temat och befintlig visuell identitet. Inför inte en temaväljare utan uttryckligt beslut.
+- Använd huvudnavigationen för byte av kunskapsområde och den gemensamma detaljpanelen (detail-panel.js) vid fördjupning i kravposter från webbplatsens olika vyer. Korta förklaringar kan visas direkt i sitt sammanhang; behåll befintlig informationsruta för protokollval.
+- Bevara den underliggande vyn, inklusive sökning, filter, valda perspektiv, scenarioresultat och scrollposition när detaljpanelen öppnas och stängs. Relaterade kravposter öppnas i samma panel; panelens tillbaka-knapp och webbläsarens bakåt- och framåtnavigering ska fungera.
+- Bevara stabila direktlänkar (`#krav/<id>`) till helsidor. Panelens helsideslänk öppnas i en ny flik. Panel och helsida använder samma renderingsfunktion och kunskapsdata.
+- Säkerställ responsivitet, tangentbordsnavigation, tydlig stängning, återställt fokus, tillgänglighetsanpassad modalitet och respekt för reducerad rörelse. På små skärmar visas panelen i helbredd. Visa kompletterande information när den tillför värde i den valda vyn.
+- Håll presentationslogik åtskild från kunskapsinnehåll och exporter.
+
 ## Källor och exporter
 
 - data.js är huvudkälla för webbplatsens kunskapsdata. app.js innehåller bland annat fältanslutningar. referens.md är fördjupande referensunderlag.
@@ -47,4 +56,4 @@ Projektet är en leverantörsneutral pedagogisk kunskapsplattform om fastighetsa
 
 ## Kontroll
 
-Kontrollera syntax, referensintegritet och berörda funktioner. Beskriv testbegränsningar i pull request. Ändring av juridiska eller säkerhetsrelaterade uppgifter ska ha spårbara källor.
+Kontrollera syntax, referensintegritet och berörda funktioner. Kör `node --test scripts/test-detail-panel.cjs` vid ändringar som berör navigation och detaljpanel; GitHub Actions kör testet på varje PR och push till main. Kontrollera även faktiskt webbläsarbeteende på desktop och mobil vid berörda gränssnittsändringar; isolerade funktionstester ersätter inte den kontrollen. Beskriv testbegränsningar i pull request. Ändring av juridiska eller säkerhetsrelaterade uppgifter ska ha spårbara källor.
