@@ -569,7 +569,7 @@ Från verksamhetsbehov till verifierbara leveranskrav
 - Vad: Verksamhetskrav beskriver vilken funktion som behövs, exempelvis driftsäkerhet, inomhusmiljö och kontinuitet i skolor, vårdlokaler eller andra offentliga byggnader. Beställarkrav preciserar leverans och förvaltning, exempelvis tekniska anvisningar, märkning, integration, larm, trendloggning, behörigheter och dokumentation.
 - Vem: Verksamhetsansvariga, fastighetsägare, beställare, drift och IT/OT identifierar behov; projektörer och leverantörer omsätter relevanta krav i projektering och kontrakterad leverans.
 - Praktisk innebörd: En kommun kan behöva enhetlig larmhantering i skolor; en region kan behöva lokal reglering vid nätverksavbrott i kritiska lokaler. Beställaren kan precisera larm, historik, integration och överlämning i sina anvisningar. Behov och risk avgör omfattningen.
-- Verifiering: Spåra varje krav till behov, risk eller styrdokument, ange ansvar och acceptanskriterier och verifiera genom dokumentgranskning, integrationstest, funktionsprov och överlämning.
+- Verifiering: Spåra varje krav till behov, risk eller styrdokument, ange ansvar och acceptanskriterier och verifiera genom dokumentgranskning, integrationstest, funktionsprov och överlämning. Definiera och verifiera tillgång till avtalade program, redigerbar dokumentation, licenser, reservdelar och återställningsmöjligheter där de behövs för förvaltning och ändringar.
 - Alternativ: Utgå från verifierbara funktionsbehov och motivera detaljkrav. Vid offentlig upphandling behöver krav vara proportionerliga; när tekniska specifikationer hänvisar till standarder enligt LOU ska hänvisningen följas av ”eller likvärdigt”. Bedöm likvärdighet mot de faktiska funktions- och kompatibilitetskraven.
 - Relaterade krav: AB 04 · ABT 06 · AMA (contract); PBL · PBF · BFS (bfs); EPBD (epbd); CER · ISO 22301 (cer); IEC 62443 (iec62443); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt); LOU – Offentlig upphandling (lou)
 - Alternativa eller kompletterande metoder: Inga angivna
@@ -915,7 +915,7 @@ Exempel på projektspecifika krav; omfattningen styrs av behov, risker och kontr
 
 - FA-funktion: Reglering av luftflöde, tryck, temperatur och återvinning.
 - Gränssnitt: Börvärden och driftkommandon där funktionerna ingår i FA; mätvärden, driftstatus och fel.
-- Systemgräns och ansvar: Ventilationsprojekteringen anger funktion och flöden; FA omsätter och verifierar tilldelade styrfunktioner.
+- Systemgräns och ansvar: Ventilationsprojekteringen anger funktion och flöden. Styrningen kan byggas direkt i FA:s DUC/PLC eller integreras från separat styrsystem. Ansvar, säkerhetsfunktioner och ändringsrätt fastställs i projektet.
 - Verifiering: Prova reglering, mätvärden, driftlägen och avvikande förhållanden mot projekterade värden.
 - Kravkällor: AFS 2023:12 · Miljöbalken (afs); PBL · PBF · BFS (bfs); SS-EN ISO 52120-1 (iso52120); EPBD (epbd)
 
@@ -923,7 +923,7 @@ Exempel på projektspecifika krav; omfattningen styrs av behov, risker och kontr
 
 - FA-funktion: Värmereglering, tappvarmvatten och VVC där övervakning eller reglering ingår.
 - Gränssnitt: Temperaturer, flöden, ventillägen, pumpstatus och larm.
-- Systemgräns och ansvar: VS-projekteringen anger hydraulik, hygien och skydd; FA hanterar tilldelad reglering och övervakning.
+- Systemgräns och ansvar: VS-projekteringen anger hydraulik, hygien och skydd; styrningen kan ingå direkt i FA eller samordnas med separat reglerutrustning enligt projektets gränsdragning.
 - Verifiering: Prova temperaturhållning, pump- och ventilfunktion samt larm mot projekterade gränser.
 - Kravkällor: PBL · PBF · BFS (bfs); SS-EN ISO 52120-1 (iso52120); ISO 50001 (iso50001); Verksamhets- och beställarkrav (bestallarkrav)
 
@@ -931,7 +931,7 @@ Exempel på projektspecifika krav; omfattningen styrs av behov, risker och kontr
 
 - FA-funktion: Samordning av kylproduktion, distribution och behovsstyrning.
 - Gränssnitt: Börvärden, driftfrigivning och kapacitetsbehov enligt avtalat gränssnitt; mätvärden, driftstatus och larm.
-- Systemgräns och ansvar: Kylutrustningens interna skydd och reglering hör till dess systemgräns; FA samordnar tilldelade funktioner.
+- Systemgräns och ansvar: Tilldelad reglering kan byggas i FA eller integreras från utrustning med egen styrning. Utrustningens skydd, ansvar och tillåtna ändringar bedöms utifrån systemgräns, risk och avtal.
 - Verifiering: Prova kylbehov, gränssnitt, driftlägen och avbrott enligt funktionsbeskrivningen.
 - Kravkällor: PBL · PBF · BFS (bfs); SS-EN ISO 52120-1 (iso52120); Maskinförordningen (EU) 2023/1230 (maskinforordning); AB 04 · ABT 06 · AMA (contract)
 
@@ -947,7 +947,7 @@ Exempel på projektspecifika krav; omfattningen styrs av behov, risker och kontr
 
 - FA-funktion: Samordning av närvaro-, dagsljus- och tidstyrning där det ingår i FA.
 - Gränssnitt: Närvaro, ljusnivå, driftstatus och styrkommandon enligt gränssnittet.
-- Systemgräns och ansvar: Belysningsprojekteringen anger ljus- och säkerhetsfunktioner; FA integrerar avsedda funktioner.
+- Systemgräns och ansvar: Belysningsprojekteringen anger ljus- och säkerhetsfunktioner; FA kan omfatta direkt styrning eller integration av separat belysningssystem.
 - Verifiering: Prova styrning, återkoppling och samverkan med övriga funktioner.
 - Kravkällor: EPBD (epbd); SS-EN ISO 52120-1 (iso52120); AFS 2023:12 · Miljöbalken (afs); Elsäkerhet · EMC · LVD (electric)
 
@@ -974,6 +974,49 @@ Exempel på projektspecifika krav; omfattningen styrs av behov, risker och kontr
 - Systemgräns och ansvar: Samordna informationssäkerhet, nätverksansvar och FA:s styrfunktioner; fördela ansvar efter systemgräns och avtal.
 - Verifiering: Prova kommunikation, behörigheter, nätbortfall och återställning enligt riskbedömning.
 - Kravkällor: IEC 62443 (iec62443); NIS2 · Cybersäkerhetslagen (nis2); ISO/IEC 27001 (iso27001); AB 04 · ABT 06 · AMA (contract)
+
+## Livscykel och teknisk rådighet
+
+Fastighetsautomation kan omfatta direkt styrning och reglering av tekniska installationer, integration av system med egen styrutrustning eller en kombination. Systemgräns och rådighet bestäms av funktion, risk, tillämpliga krav och avtal.
+Interoperabilitet möjliggör informationsutbyte. Teknisk rådighet beskriver beställarens faktiska och avtalade möjlighet att förvalta, ändra och ersätta systemets delar under livslängden. Ägande, nyttjanderätt, åtkomst och teknisk ändringsmöjlighet behöver bedömas var för sig.
+
+### Direkt integrerad automation
+
+BMS – övervakning och samordning ↔ DUC / PLC – tilldelad applikationslogik ↔ Lokal eller distribuerad I/O – givare och ställdon
+Exempel: ett ventilationsaggregats styrning byggs i beställarens automationsmiljö. Rådighet förutsätter avtalade rättigheter, redigerbara program, dokumentation, verktyg och kompetens.
+
+### Integration av system med egen styrning
+
+BMS – övervakning och samordning ↔ Avtalat informationsgränssnitt ↔ Separat styrsystem – egen applikationslogik och I/O
+Exempel: ett aggregat levereras med fabriksstyrning. Omfattningen av tillgång till program, dokumentation och ändringsrätt avgörs av produkt och avtal.
+
+- Program och dokumentation: Redigerbara projektfiler, versionshistorik, funktionsbeskrivningar och rätt att använda och ändra dem; avtalad tillgång även vid leverantörsbyte.
+- Verktyg och licenser: Tillgång till programmeringsmiljö, nödvändiga licenser, behörigheter, kompatibla versioner och fungerande återställning.
+- Modularitet och utbytbarhet: Definierade signal- och kommunikationsgränssnitt, reservdelar, ersättningsprodukter och möjlighet att byta delsystem utan onödigt utbyte av fungerande delar.
+- Robusthet och kontinuitet: Riskbaserad lokal drift, avbrottstolerans, reservdelshållning, backup och återställningsprov; planera även för bortfall av leverantör eller support.
+- Förändringsbarhet: Bedöm nya externa regelkrav och interna verksamhetsbehov; dokumentera, riskbedöm, prova och versionshantera ändringar inklusive säkerhetsfunktioner.
+- Livscykelkostnad: Jämför investering, energi, licenser, service, reservdelar, migration, avbrott och avveckling över samma analysperiod.
+
+### Ventilationsaggregat med olika livslängder
+
+Stomme, värmeväxlare, fläktar, givare, DUC/PLC och digitala plattformar kan behöva underhållas eller bytas vid olika tidpunkter. Fysisk livslängd, reservdelstillgång och supportperiod är skilda förutsättningar.
+- Utgångsläge: Mekanik, fältutrustning och styrsystem fungerar.
+- Ändrade krav: Anpassa exempelvis reglering, larm eller energiuppföljning där ändringsrätt, teknik och säkerhet medger det.
+- Styrsystem når slutet av stödperioden: Bedöm reservdelar, kompatibilitet, säkerhetsuppdateringar och migration.
+- Planerat delutbyte: Behåll fungerande delar där det är lämpligt; ersätt styrutrustning och verifiera systemets funktion, risker och dokumentation.
+Illustrativ livscykel, inte angivna tekniska livslängder. Utbyte av styrning kan påverka maskinens säkerhet och ansvar; bedöm varje ändring.
+
+Kravkällor: Verksamhets- och beställarkrav (bestallarkrav); AB 04 · ABT 06 · AMA (contract); LOU – Offentlig upphandling (lou); CER · ISO 22301 (cer); CRA (cra); IEC 62443 (iec62443); Maskinförordningen (EU) 2023/1230 (maskinforordning)
+
+- ISO 55000/55001:2024: Tillgångsförvaltning: balansera funktion, risk, kostnad och värde under livscykeln. — https://www.iso.org/standard/83054.html
+- ISO 15686-serien: Planering av byggnaders och delsystems livslängd, inklusive underhåll och utbyte. Kontrollera aktuell utgåva. — https://www.iso.org/standard/45798.html
+- ISO 15686-5:2017: Livscykelkostnader och jämförelse av alternativ. — https://www.iso.org/standard/61148.html
+- IEC 62402:2019: Hantering av obsolescens, till exempel komponenter eller teknik som inte längre tillhandahålls, och planering av åtgärder. — https://webstore.iec.ch/en/publication/59531
+- ISO 20887:2020: Utformning för demontering och anpassningsbarhet, relevant för utbytbara delar i byggnadssystem. — https://www.iso.org/standard/69370.html
+- CRA (EU) 2024/2847: Stödperiod och sårbarhetshantering för produkter med digitala element inom förordningens omfattning. Kontrollera tillämpningsdatum. — https://eur-lex.europa.eu/eli/reg/2024/2847/oj?locale=sv
+- Upphandlingsmyndigheten – LCC: Stöd för livscykelkostnader i offentlig upphandling. — https://www.upphandlingsmyndigheten.se/om-hallbar-upphandling/ekonomiskt-hallbar-upphandling/lcc-for-langsiktigt-hallbara-inkop/arbeta-strategiskt-med-lcc/
+
+Standarderna är stöd för kravställning och förvaltning. Avtalade rättigheter och tekniska förutsättningar avgör rådighet; inget av alternativen är generellt att föredra.
 
 ## Livscykel
 
@@ -1501,6 +1544,8 @@ Källor: [OPC UA Alarms & Conditions](https://reference.opcfoundation.org/specs/
 
 ### 6.3 Gränssnitt mot andra teknikdiscipliner
 
+Fastighetsautomation kan omfatta direkt styrning och reglering av tekniska installationer, integration av system med egen styrutrustning eller en kombination. Systemgräns och rådighet bestäms av funktion, risk, tillämpliga krav och avtal.
+
 | Teknikdisciplin | Exempel på FA-funktion och samverkan | Verifiering |
 | --- | --- | --- |
 | Ventilation | Reglering av luftflöde, tryck, temperatur och återvinning. Börvärden och driftkommandon där funktionerna ingår i FA; mätvärden, driftstatus och fel. | Prova reglering, mätvärden, driftlägen och avvikande förhållanden mot projekterade värden. |
@@ -1513,6 +1558,44 @@ Källor: [OPC UA Alarms & Conditions](https://reference.opcfoundation.org/specs/
 | IT och OT | Kommunikation, tillgänglighet och säker integration. Nätverksanslutning, behörigheter, loggning, tidsynkronisering och status enligt avtalade gränssnitt. | Prova kommunikation, behörigheter, nätbortfall och återställning enligt riskbedömning. |
 
 Gränsdragningen fastställs i projekteringen och kontraktet. Respektive teknikdisciplin ansvarar för sin tilldelade konstruktion och sina skydd; FA:s funktioner och gränssnitt provas tillsammans med berörda system.
+
+### 6.4 Livscykel och teknisk rådighet
+
+Interoperabilitet möjliggör informationsutbyte. Teknisk rådighet beskriver beställarens faktiska och avtalade möjlighet att förvalta, ändra och ersätta systemets delar under livslängden. Ägande, nyttjanderätt, åtkomst och teknisk ändringsmöjlighet behöver bedömas var för sig.
+
+```mermaid
+flowchart TD
+    A["Direkt integrerad FA"] --> B["DUC/PLC: applikationslogik"]
+    B --> C["Lokal eller distribuerad I/O"]
+    D["Integration av separat system"] --> E["Avtalat gränssnitt"]
+    E --> F["Eget styrsystem och I/O"]
+```
+
+- **Direkt integrerad automation:** Exempel: ett ventilationsaggregats styrning byggs i beställarens automationsmiljö. Rådighet förutsätter avtalade rättigheter, redigerbara program, dokumentation, verktyg och kompetens.
+- **Integration av system med egen styrning:** Exempel: ett aggregat levereras med fabriksstyrning. Omfattningen av tillgång till program, dokumentation och ändringsrätt avgörs av produkt och avtal.
+
+Stomme, värmeväxlare, fläktar, givare, DUC/PLC och digitala plattformar kan behöva underhållas eller bytas vid olika tidpunkter. Fysisk livslängd, reservdelstillgång och supportperiod är skilda förutsättningar. Exempelvis kan ett styrsystem ersättas medan fungerande mekaniska delar behålls, om det är lämpligt enligt projektering, riskbedömning och tillämpliga krav. Säkerhetsfunktioner, ändringsansvar och dokumentation behöver verifieras vid förändring.
+
+| Kravområde | Praktisk innebörd |
+| --- | --- |
+| Program och dokumentation | Redigerbara projektfiler, versionshistorik, funktionsbeskrivningar och rätt att använda och ändra dem; avtalad tillgång även vid leverantörsbyte. |
+| Verktyg och licenser | Tillgång till programmeringsmiljö, nödvändiga licenser, behörigheter, kompatibla versioner och fungerande återställning. |
+| Modularitet och utbytbarhet | Definierade signal- och kommunikationsgränssnitt, reservdelar, ersättningsprodukter och möjlighet att byta delsystem utan onödigt utbyte av fungerande delar. |
+| Robusthet och kontinuitet | Riskbaserad lokal drift, avbrottstolerans, reservdelshållning, backup och återställningsprov; planera även för bortfall av leverantör eller support. |
+| Förändringsbarhet | Bedöm nya externa regelkrav och interna verksamhetsbehov; dokumentera, riskbedöm, prova och versionshantera ändringar inklusive säkerhetsfunktioner. |
+| Livscykelkostnad | Jämför investering, energi, licenser, service, reservdelar, migration, avbrott och avveckling över samma analysperiod. |
+
+Stödjande referenser (tillämpning och utgåva bedöms i projektet):
+
+- [ISO 55000/55001:2024](https://www.iso.org/standard/83054.html): Tillgångsförvaltning: balansera funktion, risk, kostnad och värde under livscykeln.
+- [ISO 15686-serien](https://www.iso.org/standard/45798.html): Planering av byggnaders och delsystems livslängd, inklusive underhåll och utbyte. Kontrollera aktuell utgåva.
+- [ISO 15686-5:2017](https://www.iso.org/standard/61148.html): Livscykelkostnader och jämförelse av alternativ.
+- [IEC 62402:2019](https://webstore.iec.ch/en/publication/59531): Hantering av obsolescens, till exempel komponenter eller teknik som inte längre tillhandahålls, och planering av åtgärder.
+- [ISO 20887:2020](https://www.iso.org/standard/69370.html): Utformning för demontering och anpassningsbarhet, relevant för utbytbara delar i byggnadssystem.
+- [CRA (EU) 2024/2847](https://eur-lex.europa.eu/eli/reg/2024/2847/oj?locale=sv): Stödperiod och sårbarhetshantering för produkter med digitala element inom förordningens omfattning. Kontrollera tillämpningsdatum.
+- [Upphandlingsmyndigheten – LCC](https://www.upphandlingsmyndigheten.se/om-hallbar-upphandling/ekonomiskt-hallbar-upphandling/lcc-for-langsiktigt-hallbara-inkop/arbeta-strategiskt-med-lcc/): Stöd för livscykelkostnader i offentlig upphandling.
+
+Standarderna är stöd för kravställning och förvaltning. Avtalade rättigheter och tekniska förutsättningar avgör rådighet; inget av alternativen är generellt att föredra.
 
 ## 7. Informationssäkerhet och OT-cybersäkerhet
 
@@ -1776,4 +1859,4 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 | 05 | 2026-12-08 | Målgrupp, avgränsning av byggregler, verksamhets- och beställarkrav samt LOU förtydligade. |
 | 06 | 2026-12-08 | Det pedagogiska syftet och avgränsningen förtydligade. |
 | 07 | 2026-12-08 | Redaktionell bearbetning för koncentrerad och neutral vägledning. |
-| 08 | 2026-12-08 | Systemgränser och gränssnitt mot angränsande teknikdiscipliner. |
+| 08 | 2026-12-08 | Systemgränser, gränssnitt, livscykel och teknisk rådighet. |
