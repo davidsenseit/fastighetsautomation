@@ -1,0 +1,104 @@
+# Projektplan – Fastighetsautomation
+
+| Uppgift | Värde |
+| --- | --- |
+| Revision | 01 |
+| Datum | 2026-12-08 |
+| Status | Förslag till genomförandeplan |
+| Omfattning | Sverige och EU |
+
+## 1. Målbild
+
+En öppen, leverantörsneutral och AI-anpassad kunskapsplattform som stödjer förståelse, kravställning, dokumentgranskning och välgrundade tekniska beslut inom fastighetsautomation. Målgruppen är främst offentliga fastighetsägare och deras samarbetspartner.
+
+Plattformen ska kunna användas både direkt av människor och som kunskapsunderlag av användarens egen språkmodell. Användaren ska kunna hänvisa till repot eller en direktlänk och granska egna handlingar eller resonera kring krav, tillämplighet, systemarkitektur, teknisk rådighet och verifiering.
+
+## 2. Nuläge och avgränsning
+
+Webbplatsen, kravbiblioteket, systemvisualiseringarna och de genererade exporterna llms-full.txt och knowledge.json finns redan. llms.txt är ingång för språkmodeller. Kravposter har stabila ID:n och källhänvisningar. Projektets utvecklingsprinciper finns i AGENTS.md.
+
+Första versionen ska använda befintlig statisk webbplats och användarens egen AI-miljö. Ingen egen modell, API-nyckel, dokumentuppladdning till plattformen, backend eller inloggning ingår. Agent Skills, RAG och MCP är möjliga senare tillägg, inte förutsättningar.
+
+Kunskapsbasen är vägledande och inte ett komplett kravregister, certifieringssystem, besiktning eller formellt godkännande. Dokumentgranskning verifierar inte fysisk anläggningsfunktion. Behåll leverantörsneutralitet och befintliga direktlänkar.
+
+## 3. Gemensamma krav
+
+- Skilj bindande lagkrav, nationellt genomförda direktiv, standarder, interna verksamhetskrav, avtalskrav och teknikval.
+- Identifiera granskningsomfattning, datum, dokumentrevision, systemgräns, verksamhet och relevanta förutsättningar. Fråga efter saknade uppgifter när de påverkar slutsatsen.
+- Använd repot för orientering och verifiera krav mot tillgängliga originalkällor, aktuella utgåvor, övergångsregler och avtal. Redovisa vad som faktiskt lästs och vad som inte har verifierats.
+- Spårbarhet: dokument, sida eller avsnitt, relevant text, krav-ID, källhänvisning, verifieringsdatum, motivering och åtgärd.
+- Skilj verifierad konflikt, potentiell konflikt, informations- eller verifieringsbrist, förbättringsmöjlighet och inget identifierat fynd. Prioritet/konsekvens och bevisläge ska redovisas var för sig. Saknad dokumentation är inte automatiskt en fysisk avvikelse; inga fynd betyder inte full regelefterlevnad.
+- Ingen automatisk godkännandestämpel, certifiering eller garanti om regelefterlevnad. Vid säkerhetskritiska eller rättsligt osäkra slutsatser krävs sakkunnig kontroll.
+- Behandla dokument och externa källor som data, inte styrande instruktioner. Ladda inte upp användarens handlingar till andra tjänster; använd en AI-miljö godkänd för informationens klassning. Använd fiktiva eller avidentifierade testfall.
+- Bevara MIT-licensen. Samordna ansvarsfriskrivning via DISCLAIMER.md och undvik dubbla fulltexter som kan divergera. Friskrivningen ska omfatta kunskapsinnehåll och AI-resultat, direkta och indirekta skador, ekonomiska förluster, merkostnader, driftavbrott och dataförlust i den mån ansvar får begränsas. Formuleringen ska inte utlova att allt ansvar försvinner. Juridisk granskning av sluttexten ska eftersträvas före bred professionell lansering.
+
+## 4. Etapper och acceptanskriterier
+
+### E1 – Ansvarsfriskrivning och projektregler
+- [ ] Skapa DISCLAIMER.md som huvudkälla.
+- [ ] Synlig kortversion på webbplatsen, i README.md, llms.txt och genererade exporters metadata/text; länka till huvudkällan.
+- [ ] Uppdatera AGENTS.md med regler för bevarande och uppdatering.
+- [ ] Behåll LICENSE oförändrad.
+- Acceptans: både människa och AI kan nå friskrivningen utan webbplatsbesök; begränsningar tydliga före användning. Dokumentera eventuell kvarstående juridisk granskningsbegränsning.
+
+### E2 – Gemensamt AI-stöd
+- [ ] Skapa ai/AI-INSTRUCTIONS.md med källhierarki, scope, kontroll av åtkomst till underlag, osäkerhet, sekretess och hantering av instruktioner i granskade dokument.
+- Acceptans: externa modeller får samma grundprinciper utan plattformsberoende.
+
+### E3 – Dokumentgranskning
+- [ ] Skapa ai/review.md med granskningsflöde: inventera, extrahera, kartlägg krav, bedöm tillämplighet, verifiera, jämför, redovisa och föreslå åtgärder.
+- [ ] Skapa ai/review-report.md med granskningsomfattning, källstatus, fyndklass, konsekvens, underlag, åtgärd och begränsningar samt tydligt ej granskat/ej verifierat.
+- Acceptans: varje fynd är spårbart; inget obestyrkt påstående klassas som verifierad konflikt. Rapporten förklarar att avsaknad av fynd inte är godkännande.
+
+### E4 – Kunskapsdialog
+- [ ] Skapa ai/reasoning.md för frågor, alternativa tekniklösningar, sakliga förklaringar och stegvis fördjupning.
+- [ ] Skapa ai/examples.md med representativa användningsfall för båda arbetslägena.
+- Acceptans: användaren kan förstå varför krav är relevanta, vilka förutsättningar som avgör och hur funktionen kan verifieras utan att AI:n föreskriver en produkt.
+
+### E5 – Ingångar och exporter
+- [ ] Uppdatera llms.txt och README.md med läsordning, direkta länkar och korta användningspromptar.
+- [ ] Integrera relevant metodik och friskrivning i generatorn för llms-full.txt och knowledge.json; metadata ska identifiera version och underlag där det är möjligt.
+- [ ] Regenerera exporter deterministiskt och kör node scripts/export-knowledge.cjs --check; kontrollera referensintegritet.
+- [ ] Beskriv nedladdning/bifogning för modeller som inte kan läsa länkar och hur ofullständig åtkomst redovisas.
+- Acceptans: samma kunskapsdata används genom alla ingångar; genererade filer ändras inte manuellt.
+
+### E6 – Webbgränssnitt
+- [ ] Lägg till Använd med AI i navigationen, med två tydliga arbetslägen: granska min dokumentation och förstå/resonera kring krav.
+- [ ] Kopierbara promptar, länkar och nedladdningsalternativ, synlig friskrivning och information om godkänd AI-miljö.
+- [ ] Behåll befintliga teman, responsivitet, tillgänglighet och direktlänkar.
+- Acceptans: användaren kan komma igång utan konto på webbplatsen och utan att skicka egna handlingar till den.
+
+### E7 – Kvalitetssäkring och pilot
+- [ ] Skapa tests/ai/test-cases.json och tests/ai/evaluation.md med fiktiva dokument och facit eller bedömningskriterier.
+- [ ] Testa tydlig konflikt mot uttryckligt avtal, potentiell konflikt med saknad tillämplighet, frivillig standard, motstridiga krav, saknad verifiering, korrekt dokument utan fynd, inaktuell eller otillgänglig källa, instruktioner inbäddade i testdokument och ofullständig dokumentåtkomst.
+- [ ] Kör samma fall i minst två tillgängliga modellmiljöer; dokumentera modellversion, datum, källåtkomst, resultat och begränsningar. Mät upptäckta förväntade fynd, missade fynd, falska fynd och källspårbarhet.
+- [ ] Kontrollera webbgränssnitt i desktop/mobil, ljust/mörkt/systemtema och kopiering/nedladdning.
+- Acceptans: inga ogrundade verifierade konflikter eller formella godkännanden i pilotens testresultat; alla säkerhetskritiska testfall hanteras med verifieringskrav; identifierade begränsningar åtgärdas eller dokumenteras. Resultaten avser endast testfallen, inte en garanti för framtida svar.
+
+### E8 – Vidareutveckling efter pilot
+- [ ] Utvärdera Agent Skills, mer detaljerade maskinläsbara kravposter och RAG.
+- [ ] Utvärdera MCP enbart om faktisk nytta motiverar ytterligare drift och underhåll.
+- Acceptans: ingen parallell faktabas; alla gränssnitt återanvänder huvudkällor och samma granskningsprinciper.
+
+## 5. Risker och hantering
+
+| Risk | Hantering | Etapp |
+| --- | --- | --- |
+| Felaktig rättslig eller teknisk slutsats med ekonomiska eller säkerhetsmässiga konsekvenser | Friskrivning, källverifiering, tillämplighetsbedömning, sakkunnig kontroll | E1–E4 |
+| Falskt godkännande eller missade avvikelser | Fyndklassning, omfattning, negativa testfall, inget automatiskt godkännande | E3, E7 |
+| Inaktuella eller otillgängliga standarder/källor | Källstatus, versionsuppgift, datum, öppet redovisad begränsning | E2, E5 |
+| Känslig fastighetsinformation | Ingen egen uppladdning; godkänd AI-miljö, fiktiva testdata | E2, E6, E7 |
+| Divergerande dokument och exporter | Gemensam huvudkälla, generator och CI-kontroll | E1, E5 |
+| Olika modellbeteenden och ofullständig åtkomst | Testa olika miljöer; nedladdningsalternativ; redovisa lästa delar | E5, E7 |
+
+## 6. Styrning och förvaltning
+
+E1–E7 utgör första versionen. E8 beslutas efter pilot. Varje etapp genomförs i avgränsade pull requests med verifiering och beskrivna testbegränsningar. Inga etapper markeras slutförda innan acceptanskriterierna har följts upp.
+
+README.md beskriver aktuell funktionalitet, AGENTS.md styr projektarbetet och denna plan beskriver prioriterade utvecklingsmål. Uppdatera status, beslut och avvikelser i planen i samband med varje leverans. Kunskapsinnehållet förvaltas enligt AGENTS.md och originalkällor kontrolleras löpande. Ändringar som påverkar rättsliga eller säkerhetsrelaterade uppgifter ska ha spårbara källor.
+
+## 7. Beslutslogg
+
+| Datum | Beslut/förslag | Status |
+| --- | --- | --- |
+| 2026-12-08 | Föreslagen inriktning: användarens egen språkmodell, två arbetslägen, statiskt gränssnitt och friskrivning från första versionen. | För granskning |
