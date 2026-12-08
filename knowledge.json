@@ -140,7 +140,8 @@
         "iso52120",
         "epbd",
         "contract",
-        "bestallarkrav"
+        "bestallarkrav",
+        "lou"
       ],
       "source": "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/",
       "status": "Frivillig standard / avtalskrav",
@@ -437,7 +438,8 @@
         "iec62443",
         "brand",
         "electric",
-        "bestallarkrav"
+        "bestallarkrav",
+        "lou"
       ],
       "source": "https://www.svenskbyggtjanst.se/",
       "status": "Avtalskrav när åberopat",
@@ -463,7 +465,8 @@
         "mqtt",
         "epbd",
         "iec62443",
-        "bestallarkrav"
+        "bestallarkrav",
+        "lou"
       ],
       "source": "https://reference.opcfoundation.org/",
       "status": "Frivillig standard / avtalskrav",
@@ -492,7 +495,8 @@
         "opcua",
         "epbd",
         "iec62443",
-        "bestallarkrav"
+        "bestallarkrav",
+        "lou"
       ],
       "source": "https://sparkplug.eclipse.org/specification/",
       "status": "Frivillig standard / avtalskrav",
@@ -796,11 +800,38 @@
         "iec62443",
         "bacnet",
         "opcua",
-        "mqtt"
+        "mqtt",
+        "lou"
       ],
       "alternativeIds": [],
       "source": "https://www.upphandlingsmyndigheten.se/inkopsprocessen/genomfor-upphandlingen/krav-pa-foremalet-for-upphandlingen",
       "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/bestallarkrav"
+    },
+    {
+      "id": "lou",
+      "name": "LOU – Offentlig upphandling",
+      "title": "Kravställning, konkurrens och likvärdighet",
+      "type": "Lag",
+      "area": "Genomförande",
+      "target": "Upphandlande organisation",
+      "why": "Säkerställa att offentliga inköp genomförs på sakliga, öppna och konkurrensneutrala villkor.",
+      "what": "Lag (2016:1145) om offentlig upphandling reglerar hur anskaffning genomförs, inte hur ett automationssystem ska konstrueras. I 4 kap. 1 § anges principerna om likabehandling, icke-diskriminering, öppenhet, proportionalitet och ömsesidigt erkännande. I 9 kap. 3–8 §§ finns regler om funktions- och prestandakrav, standardhänvisningar, begränsningar för fabrikatshänvisningar och likvärdiga lösningar.",
+      "who": "Upphandlande myndigheter, exempelvis kommuner och regioner, inom lagens tillämpningsområde. Beställare, projektörer och upphandlare behöver samverka kring krav och utvärdering.",
+      "status": "Bindande när tillämpligt",
+      "applies": "Vid anskaffning som omfattas av LOU. Kontrollera upphandlingens art, värde och tillämpligt kapitel; LUF eller andra regler kan gälla i vissa verksamheter. De detaljerade reglerna i 9 kap. ska bedömas utifrån upphandlingens tillämpliga regelverk.",
+      "alternatives": "LOU föreskriver inte BACnet, OPC UA eller MQTT. Funktions- och prestandakrav kan kombineras med standardhänvisningar. Hänvisningar enligt 9 kap. 4 § ska medge likvärdighet. Fabrikatshänvisningar som gynnar eller missgynnar leverantörer är begränsade enligt 9 kap. 6 §. Alternativa lösningar måste faktiskt uppfylla kraven; alla protokoll är inte automatiskt likvärdiga.",
+      "practice": "Vid utökning av ett befintligt överordnat system: dokumentera nödvändig kompatibilitet, larm, historik, skrivfunktioner, informationssäkerhet, livscykelkostnad och förvaltningsbehov. Undersök alternativa lösningar och motivera eventuella begränsningar. Befintlig teknik innebär inte i sig att ett visst fabrikat får krävas.",
+      "verify": "Dokumentera behov, marknadsanalys, proportionalitetsbedömning, tekniska specifikationer och hur likvärdighet och kravuppfyllelse ska visas. Bedöm anbud enligt angivna villkor och följ upp kontrakterade funktioner genom provning. Samråd med upphandlingskompetens i det enskilda fallet.",
+      "links": [
+        "bestallarkrav",
+        "contract",
+        "bacnet",
+        "opcua",
+        "mqtt"
+      ],
+      "alternativeIds": [],
+      "source": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-20161145-om-offentlig-upphandling_sfs-2016-1145/",
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/lou"
     }
   ],
   "relations": [
@@ -983,6 +1014,36 @@
       "to": "bacnet",
       "kind": "styr teknikval",
       "description": "Integrationens funktionsbehov, befintlig miljö och tillämpliga upphandlingsregler styr val av kommunikationslösning; en standard innebär inte automatisk likvärdighet."
+    },
+    {
+      "from": "lou",
+      "to": "bestallarkrav",
+      "kind": "reglerar kravställning",
+      "description": "Verksamhetsbehov och tekniska anvisningar omsätts i proportionerliga, tydliga och sakligt motiverade upphandlingskrav."
+    },
+    {
+      "from": "lou",
+      "to": "contract",
+      "kind": "reglerar anskaffning",
+      "description": "LOU styr upphandlingen; entreprenadavtalet reglerar den avtalade leveransen. Krav och verifiering behöver framgå av upphandlings- och kontraktshandlingarna."
+    },
+    {
+      "from": "lou",
+      "to": "bacnet",
+      "kind": "prövar teknikval",
+      "description": "En hänvisning till BACnet-standard enligt 9 kap. 4 § måste medge likvärdighet. Bedöm kompatibilitet och funktion i den aktuella miljön."
+    },
+    {
+      "from": "lou",
+      "to": "opcua",
+      "kind": "prövar likvärdighet",
+      "description": "OPC UA kan vara en alternativ lösning om den uppfyller angivna krav; standardens namn visar inte i sig likvärdighet."
+    },
+    {
+      "from": "lou",
+      "to": "mqtt",
+      "kind": "prövar likvärdighet",
+      "description": "MQTT med lämpliga kompletterande funktioner kan utvärderas mot samma krav. Meddelandetransport ensam bevisar inte likvärdighet."
     }
   ],
   "cases": [
@@ -1209,6 +1270,52 @@
         {
           "text": "Att samtliga nya komponenter är CE-märkta.",
           "feedback": "Det räcker inte. Komponenternas CE-märkning fastställer inte säkerheten för hela maskinen efter ändringen."
+        }
+      ]
+    },
+    {
+      "id": "offentlig-upphandling",
+      "title": "Upphandling till befintligt överordnat system",
+      "intro": "En kommun ska ansluta nya DUC/PLC till sitt befintliga BMS. Det stöder BACnet. Beställaren vill behålla enhetlig larmhantering, historik, lokal drift och säker åtkomst utan onödig leverantörsinlåsning.",
+      "steps": [
+        {
+          "topicId": "bestallarkrav",
+          "description": "Identifiera funktioner, befintliga gränssnitt, risker och förvaltningsbehov."
+        },
+        {
+          "topicId": "lou",
+          "description": "Undersök marknaden och bedöm varför eventuella protokoll- eller kompatibilitetskrav behövs och är proportionerliga."
+        },
+        {
+          "topicId": "bacnet",
+          "description": "Bedöm direkt integration, objekt, larm, trender och skrivfunktioner."
+        },
+        {
+          "topicId": "opcua",
+          "description": "Undersök om alternativ integration kan uppfylla kraven, inklusive eventuella gateways och informationsmodeller."
+        },
+        {
+          "topicId": "mqtt",
+          "description": "Bedöm kompletterande funktioner, driftsäkerhet, säkerhet och kostnader för en brokerbaserad lösning."
+        },
+        {
+          "topicId": "contract",
+          "description": "Ange i upphandlingsdokumenten hur krav och likvärdighet ska visas och hur leveransen senare ska provas."
+        }
+      ],
+      "question": "Hur bör beställaren hantera kompatibilitetskravet?",
+      "answers": [
+        {
+          "text": "Kräva samma fabrikat enbart för att det redan används.",
+          "feedback": "Inte tillräckligt. Utred objektiva behov och om kompatibilitet kan uppnås utan sådan begränsning."
+        },
+        {
+          "text": "Acceptera alla standardiserade protokoll utan ytterligare bedömning.",
+          "feedback": "Inte tillräckligt. De är inte automatiskt likvärdiga vad gäller funktion, integration, säkerhet eller kostnad."
+        },
+        {
+          "text": "Motivera och beskriva kompatibilitet och funktion, samt bedöma likvärdighet enligt tillämpliga regler.",
+          "feedback": "Rätt. Kraven ska vara tydliga och proportionerliga; alternativ behöver bedömas mot kraven. En befintlig miljö kan motivera kompatibilitetskrav, men inte automatiskt ett visst fabrikat."
         }
       ]
     }
@@ -1464,7 +1571,8 @@
           "epbd",
           "nis2",
           "iso12100",
-          "bestallarkrav"
+          "bestallarkrav",
+          "lou"
         ]
       },
       {
@@ -1477,7 +1585,8 @@
           "opcua",
           "iec62443",
           "iso13849",
-          "bestallarkrav"
+          "bestallarkrav",
+          "lou"
         ]
       },
       {
@@ -1488,7 +1597,8 @@
           "contract",
           "cra",
           "iec62443",
-          "bestallarkrav"
+          "bestallarkrav",
+          "lou"
         ]
       },
       {
@@ -1559,7 +1669,8 @@
           "epbd",
           "nis2",
           "cer",
-          "bestallarkrav"
+          "bestallarkrav",
+          "lou"
         ]
       },
       {
@@ -1572,7 +1683,8 @@
           "iso52120",
           "iso12100",
           "iec62443",
-          "bestallarkrav"
+          "bestallarkrav",
+          "lou"
         ]
       },
       {
@@ -1708,7 +1820,8 @@
         "requirementIds": [
           "bestallarkrav",
           "contract",
-          "bfs"
+          "bfs",
+          "lou"
         ],
         "methodIds": [
           "iso52120",
