@@ -25,6 +25,9 @@ const raw = 'https://raw.githubusercontent.com/davidsenseit/fastighetsautomation
 const metadata = {
   schemaVersion: 1, title: 'Kravbilden inom fastighetsautomation',
   language: 'sv', scope: 'Sverige och EU',
+  purpose: 'Ett leverantörsneutralt kunskapsstöd för att förstå vad som påverkar fastighetsautomation, hur olika krav samverkar och vilka tekniska vägval som finns.',
+  audience: 'Främst offentliga fastighetsägare och deras samarbetspartner.',
+  limitation: 'En första orientering i kravbilden – inte en färdig kravspecifikation eller ett heltäckande regelbibliotek.',
   project, site, sourceFiles: ['data.js', 'app.js', 'referens.md'],
   status: 'AI-genererat pedagogiskt underlag, inte juridisk rådgivning eller bindande kravspecifikation.',
   guidance: 'Kontrollera tillämplighet, datum, aktuella utgåvor och originalkällor. Standarder och teknikval är inte generella lagkrav. Relationer, exempel och roller är illustrativa.'
@@ -47,7 +50,7 @@ const json = {
 const names = refs => refs.map(id => topic(id).name + ' ('+id+')').join('; ');
 const out = [
   '# '+metadata.title,
-  '', '> '+metadata.status, '> '+metadata.guidance, '',
+  '', metadata.purpose, metadata.audience, metadata.limitation, '', '> '+metadata.status, '> '+metadata.guidance, '',
   'Projekt: '+project, 'Webbplats: '+site, 'Maskinläsbart innehåll: '+raw+'knowledge.json', '',
   'Denna fil genereras från webbplatsens data och referensunderlag. Använd den som orientering, inte som ersättning för författningar eller standardtexter.',
   '', '## Kravbibliotek', ''
