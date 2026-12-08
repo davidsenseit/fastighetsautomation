@@ -1,0 +1,93 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const path=require('node:path');
+const source=fs.readFileSync(path.join(__dirname,'../detail-panel.js'),'utf8');
+
+function harness(initialHash='#bibliotek',supported=true){
+ const events=()=>({handlers:{},addEventListener(type,fn){(this.handlers[type]??=[]).push(fn)},emit(type,event={}){for(const fn of this.handlers[type]||[])fn(event)}});
+ const node=()=>Object.assign(events(),{isConnected:true,focus(){this.focused=true},setAttribute(k,v){this[k]=v}});
+ const main=node(),panel=node(),content=node(),back=node(),full=node(),close=node(),title=node();
+ const elements={'requirement-panel':panel,'panel-content':content,'panel-back':back,'panel-full':full,'panel-close':close};
+ const document=Object.assign(events(),{body:{style:{overflow:'auto'}},getElementById:id=>elements[id]});
+ const window=Object.assign(events(),{scrollX:0,scrollY:350,scrollTo(x,y){this.scrollX=x;this.scrollY=y}}),location={hash:initialHash};
+ const entries=[{hash:initialHash,state:null}];let index=0;
+ const history={
+  get state(){return entries[index].state},
+  pushState(state,_,hash){entries.splice(index+1);entries.push({hash,state});index++;location.hash=hash},
+  go(delta){const prev=location.hash;const next=index+delta;if(!entries[next])return;index=next;location.hash=entries[index].hash;window.emit('popstate');if(prev!==location.hash)window.emit('hashchange')}
+ };
+ panel.open=false;
+ if(supported)panel.showModal=()=>{panel.open=true};
+ panel.close=()=>{panel.open=false};
+ panel.getBoundingClientRect=()=>({left:400,right:1000,top:0,bottom:700});
+ content.querySelector=()=>title;
+ content.scrollTop=0;
+ main.contains=a=>a.region==='main';panel.contains=a=>a.region==='panel';
+ const routes=[],details=[];
+ const options={main,renderPage:hash=>routes.push(hash),renderDetail:id=>{details.push(id);return '<h1>'+id+'</h1>'},hasTopic:id=>['nis2','iec62443','cra'].includes(id),onNavigate(){}};
+ vm.runInNewContext(source+'\ninitRequirementPanel(options)',{document,window,location,history,options});
+ const anchor=(id,region='main',target='')=>Object.assign(node(),{region,target,hasAttribute:()=>false,getAttribute:()=>id,closest(){return this}});
+ const click=(a,extra={})=>{const e={target:a,button:0,defaultPrevented:false,preventDefault(){this.defaultPrevented=true},...extra};document.emit('click',e);return e};
+ const navigate=hash=>{history.pushState(null,'',hash);window.emit('hashchange')};
+ return {document,window,location,history,panel,content,back,full,close,title,main,routes,details,anchor,click,navigate};
+}
+test('opens a requirement from any page without re-rendering the underlying view',()=>{
+ const h=harness('#arkitektur'),a=h.anchor('#krav/nis2');
+ assert(h.click(a).defaultPrevented);
+ assert(h.panel.open);
+ assert.deepEqual(h.routes,['#arkitektur']);
+ assert.equal(h.location.hash,'#krav/nis2');
+ assert(h.back.hidden);assert(h.title.focused);
+ assert.equal(h.document.body.style.overflow,'hidden');
+ h.window.scrollY=99;
+ h.close.emit('click');
+ assert.equal(h.window.scrollY,350);
+ assert(!h.panel.open);assert(a.focused);
+ assert.deepEqual(h.routes,['#arkitektur']);
+ assert.equal(h.document.body.style.overflow,'auto');
+});
+test('nested links, panel back, browser back/forward and close preserve the base',()=>{
+ const h=harness('#bibliotek/Automation'),a=h.anchor('#krav/nis2');
+ h.click(a);h.content.scrollTop=312;h.content.emit('scroll');
+ h.click(h.anchor('#krav/iec62443','panel'));
+ assert(!h.back.hidden);assert.equal(h.content.scrollTop,0);
+ h.click(h.anchor('#krav/cra','panel'));
+ h.back.emit('click');assert.equal(h.location.hash,'#krav/iec62443');
+ h.history.go(-1);assert.equal(h.location.hash,'#krav/nis2');assert.equal(h.content.scrollTop,312);
+ h.history.go(1);assert.equal(h.location.hash,'#krav/iec62443');
+ h.close.emit('click');assert.equal(h.location.hash,'#bibliotek/Automation');assert(!h.panel.open);
+ assert.deepEqual(h.routes,['#bibliotek/Automation']);assert(a.focused);
+ h.history.go(1);assert(h.panel.open);assert.equal(h.location.hash,'#krav/nis2');
+ h.history.go(-1);assert(!h.panel.open);
+ assert.deepEqual(h.routes,['#bibliotek/Automation']);
+});
+test('escape and backdrop close the entire chain',()=>{
+ const h=harness('#exempel/styrbyte');
+ h.click(h.anchor('#krav/nis2'));h.click(h.anchor('#krav/cra','panel'));
+ const event={preventDefault(){this.prevented=true}};
+ h.panel.emit('cancel',event);assert(event.prevented);assert(!h.panel.open);
+ h.click(h.anchor('#krav/nis2'));h.click(h.anchor('#krav/cra','panel'));
+ const outside={target:h.panel,clientX:10,clientY:30};
+ h.panel.emit('pointerdown',outside);h.panel.emit('click',outside);
+ assert(!h.panel.open);assert.equal(h.location.hash,'#exempel/styrbyte');
+});
+test('direct links, modified clicks and new-tab full page links retain normal link behavior',()=>{
+ const h=harness('#krav/nis2');
+ assert(!h.panel.open);assert.deepEqual(h.routes,['#krav/nis2']);
+ assert(!h.click(h.anchor('#krav/cra'),{ctrlKey:true}).defaultPrevented);
+ assert(!h.click(h.anchor('#krav/cra'),{metaKey:true}).defaultPrevented);
+ assert(!h.click(h.anchor('#krav/cra','panel','_blank')).defaultPrevented);
+ assert(!h.click(h.anchor('#krav/unknown')).defaultPrevented);
+ h.click(h.anchor('#krav/cra'));assert(h.panel.open);
+ assert.equal(h.full.href,'#krav/cra');
+ h.navigate('#samband');assert(!h.panel.open);assert.deepEqual(h.routes,['#krav/nis2','#samband']);
+ h.history.go(-1);assert(h.panel.open);assert.deepEqual(h.routes,['#krav/nis2','#samband','#krav/nis2']);
+});
+test('fallback when native dialog is unavailable keeps ordinary navigation',()=>{
+ const h=harness('#bibliotek',false);
+ assert(!h.click(h.anchor('#krav/nis2')).defaultPrevented);
+ h.navigate('#krav/nis2');assert.deepEqual(h.routes,['#bibliotek','#krav/nis2']);
+});
