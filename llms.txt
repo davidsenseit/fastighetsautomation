@@ -1,0 +1,21 @@
+# Kravbilden inom fastighetsautomation
+
+> Svenskspråkig, leverantörsneutral kunskapsplattform om krav, standarder, systemarkitektur och teknikval inom fastighetsautomation i Sverige och EU.
+
+Materialet är en AI-genererad pedagogisk tolkning. Det kan innehålla fel eller förenklingar och ersätter inte originalkällor, sakkunniga bedömningar eller projektspecifika krav. Kontrollera alltid rättslig tillämplighet, datum och standardutgåva. Skilj på lagkrav, frivilliga standarder, avtalskrav och teknikval.
+
+## Läsordning
+
+- [Komplett kunskapsunderlag](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt): samtliga kravposter, samband, kommunikationsalternativ, scenarier, visualiseringar och Markdown-referens i en textfil. Rekommenderad ingång för språkmodeller.
+- [Strukturerade data](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/knowledge.json): samma webbplatsdata i JSON med stabila krav-ID:n, källor, roller, faser och relationer.
+- [Referensunderlag](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/referens.md): fördjupning med Markdown och Mermaid.
+- [README](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/README.md): omfattning, dokumentation, uppdatering och användning.
+
+## Användning
+
+Använd texterna som orienteringsunderlag. Hänvisa till relevant krav-ID och originalkälla, och skilj projektets pedagogiska förklaring från verifierade krav. Om aktuella källor saknas, ange att tillämpligheten inte är verifierad. Inga slutsatser om certifiering eller regelefterlevnad kan härledas enbart från detta material.
+
+## Optional
+
+- [Webbplats](https://davidsenseit.github.io/fastighetsautomation/): interaktiva visualiseringar och fördjupningar.
+- [Repository](https://github.com/davidsenseit/fastighetsautomation): källkod, granskning och versionshistorik.
