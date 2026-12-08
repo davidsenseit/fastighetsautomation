@@ -16,7 +16,7 @@ Leverantörsneutral, svenskspråkig kunskapsplattform för att förstå krav, de
 
 ## Innehåll
 
-Varje krav beskriver syfte, vad som regleras, ansvar, praktisk påverkan, relationer och verifieringsmetod. Källor är externa officiella referenser. Sammanfattningarna är vägledande, inte juridisk rådgivning eller återgivning av standardernas fulltext. Kontrollera aktuell regeltext, utgåva och tillämplighet före projektspecifik kravställning.
+Varje krav beskriver syfte, vad som regleras, ansvar, kravstatus, tillämplighet, alternativa metoder, praktisk påverkan, relationer och verifieringsmetod. Systemarkitekturen är interaktiv och teknikjämförelsen behandlar BACnet, OPC UA och MQTT/Sparkplug B. Källor är externa officiella referenser. Sammanfattningarna är vägledande, inte juridisk rådgivning eller återgivning av standardernas fulltext. Kontrollera aktuell regeltext, utgåva och tillämplighet före projektspecifik kravställning.
 
 ## Om innehållet och granskning
 
