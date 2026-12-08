@@ -6,11 +6,13 @@ Målet är att förstå vilka krav som behöver uppfyllas, vilka standarder och 
 
 [Öppna webbplatsen](https://davidsenseit.github.io/fastighetsautomation/)
 
+Plattformen behandlar krav som påverkar fastighetsautomationens funktion, konstruktion, integration, säkerhet och förvaltning. Angränsande tekniska system beskrivs genom relevanta gränssnitt, ansvar och funktionsberoenden.
+
 ## Kunskapsplattformen
 
 - Översikt: syfte, fyra vägledande frågor, tekniska nivåer och skillnaden mellan lagkrav, standarder, avtalskrav och teknikval.
 - Regelverk och standarder: sökbart bibliotek inklusive LOU och verksamhets- och beställarkrav, med kravstatus, tillämplighet, praktisk innebörd, alternativ, ansvar, verifiering och källor.
-- System och teknik: interaktiv systemarkitektur, valbara kravperspektiv, lokal och distribuerad I/O, fältkommunikation och jämförelse mellan BACnet, OPC UA och MQTT/Sparkplug B.
+- System och teknik: interaktiv systemarkitektur, valbara kravperspektiv, gränssnitt mot angränsande teknikdiscipliner, lokal och distribuerad I/O, fältkommunikation och jämförelse mellan BACnet, OPC UA och MQTT/Sparkplug B.
 - Samband och tillämpning: kravkarta, enskilda samband, livscykel, ansvarsfördelning, funktionella beroenden och praktiska scenarier.
 - Om projektet: AI-friskrivning och öppen granskning.
 
