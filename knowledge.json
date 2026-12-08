@@ -4,6 +4,9 @@
     "title": "Kravbilden inom fastighetsautomation",
     "language": "sv",
     "scope": "Sverige och EU",
+    "purpose": "Ett leverantörsneutralt kunskapsstöd för att förstå vad som påverkar fastighetsautomation, hur olika krav samverkar och vilka tekniska vägval som finns.",
+    "audience": "Främst offentliga fastighetsägare och deras samarbetspartner.",
+    "limitation": "En första orientering i kravbilden – inte en färdig kravspecifikation eller ett heltäckande regelbibliotek.",
     "project": "https://github.com/davidsenseit/fastighetsautomation",
     "site": "https://davidsenseit.github.io/fastighetsautomation/",
     "sourceFiles": [
