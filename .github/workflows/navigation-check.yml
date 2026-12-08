@@ -1,0 +1,26 @@
+name: Navigation regression checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-navigation:
+    name: Verify requirement panel navigation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check detail-panel.js
+      - name: Run navigation regression tests
+        run: node --test scripts/test-detail-panel.cjs

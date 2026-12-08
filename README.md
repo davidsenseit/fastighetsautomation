@@ -68,6 +68,8 @@ Modellen måste kunna läsa länken med tillgängliga verktyg. Om den saknar så
 | llms.txt | Index för språkmodeller. |
 | llms-full.txt | Genererad samlad lästext. |
 | knowledge.json | Genererad maskinläsbar export, schemaVersion 1. |
+| scripts/test-detail-panel.cjs | Isolerade regressionstester för kravpanel och navigation. |
+| .github/workflows/navigation-check.yml | Automatisk syntaxkontroll och navigationsregressionstest i GitHub Actions. |
 | scripts/export-knowledge.cjs | Deterministisk generator och kontroll av exportsynkronisering. |
 | .github/workflows/knowledge-sync.yml | Automatisk synkroniseringskontroll i GitHub Actions. |
 | AGENTS.md | Anvisningar för utveckling och AI-assisterad granskning. |
@@ -95,7 +97,7 @@ node scripts/export-knowledge.cjs
 node scripts/export-knowledge.cjs --check
 ```
 
-GitHub Actions kör synkroniseringskontrollen på varje pull request och push till main. En avvikelse gör kontrollen underkänd; regenerera exporterna och uppdatera PR:n. Versionshantera de genererade filerna i samma PR som källändringen. Ändra inte genererade filer för hand. Generatorn behöver Node.js, men inga externa beroenden.
+GitHub Actions kör synkroniseringskontrollen och separata navigationsregressionstester på varje pull request och push till main. Rätta navigationsregressioner före merge. Om synkroniseringskontrollen påvisar en avvikelse, regenerera exporterna och uppdatera PR:n. Versionshantera de genererade filerna i samma PR som källändringen. Ändra inte genererade filer för hand. Generatorn behöver Node.js, men inga externa beroenden.
 
 ## Om innehållet och granskning
 
