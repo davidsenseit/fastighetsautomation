@@ -1,8 +1,8 @@
 # Kravbilden inom fastighetsautomation
 
-> Svenskspråkig, leverantörsneutral kunskapsplattform om krav, standarder, systemarkitektur och teknikval inom fastighetsautomation i Sverige och EU.
+> Svenskspråkig, leverantörsneutral kunskapsplattform om krav, standarder, systemarkitektur och teknikval inom fastighetsautomation i Sverige och EU, främst för offentliga fastighetsägare och deras samarbetspartner. Behandlar relevanta delar av regelverken, inte hela författningsmassan.
 
-Materialet är en AI-genererad pedagogisk tolkning. Det kan innehålla fel eller förenklingar och ersätter inte originalkällor, sakkunniga bedömningar eller projektspecifika krav. Kontrollera alltid rättslig tillämplighet, datum och standardutgåva. Skilj på lagkrav, frivilliga standarder, avtalskrav och teknikval.
+Materialet är en AI-genererad pedagogisk tolkning. Det kan innehålla fel eller förenklingar och ersätter inte originalkällor, sakkunniga bedömningar eller projektspecifika krav. Kontrollera alltid rättslig tillämplighet, datum och standardutgåva. Skilj på lagkrav, frivilliga standarder, interna verksamhets- och beställarkrav, avtalskrav och teknikval.
 
 ## Läsordning
 

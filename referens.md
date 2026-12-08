@@ -3,7 +3,7 @@
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 04 |
+| Revision | 05 |
 | Datum | 2026-12-08 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -12,7 +12,7 @@
 
 Dokumentet beskriver de regelverk, standarder och avtalskrav som kan påverka projektering, installation, integration, driftsättning, förvaltning och avveckling av fastighetsautomation (FA). Det omfattar fältutrustning, DUC/PLC, nätverk, överordnade system (BMS), datahantering och eventuella AI-funktioner.
 
-Dokumentet är leverantörsneutralt och avsett som grund för projektspecifika krav. Det utgör inte en uttömmande juridisk bedömning, certifiering eller färdig kontraktshandling.
+Dokumentet är leverantörsneutralt och riktar sig främst till offentliga fastighetsägare, exempelvis kommuner och regioner, samt deras samarbetspartner. Endast kravområden som kan vara relevanta för fastighetsautomation behandlas; översikten är inte uttömmande. Det utgör inte en uttömmande juridisk bedömning, certifiering eller färdig kontraktshandling.
 
 ### 1.1 Kravens status
 
@@ -22,7 +22,7 @@ Dokumentet är leverantörsneutralt och avsett som grund för projektspecifika k
 | EU-direktiv | Genomförs normalt i nationell rätt; kontrollera svensk genomförandelagstiftning. |
 | Standard | Normalt frivillig; kan bli avtalskrav eller ge stöd för att visa överensstämmelse. |
 | Allmänt råd och branschregel | Vägledning; inte i sig likvärdig med lagkrav. |
-| Avtal och beställaranvisning | Bindande enligt kontraktet, utan att kunna sätta tvingande rätt ur spel. |
+| Verksamhets- och beställarkrav | Internt styrande enligt organisationens beslut; bindande för externa leverantörer enligt kontraktet. Kan inte sätta tvingande rätt ur spel. |
 
 Standarden ska anges med relevant utgåva i kontrakt och verifieringsplan. Att en produkt följer en standard innebär inte att hela installationen uppfyller den.
 
@@ -61,6 +61,8 @@ flowchart TD
 ## 3. Byggnad, energi och inomhusmiljö
 
 ### 3.1 Regelverk
+
+PBL är plan- och bygglagen, PBF är plan- och byggförordningen och BFS är Boverkets författningssamling. PBL anger övergripande krav, PBF preciserar dem och Boverkets föreskrifter ger detaljerade regler. BFS innehåller även allmänna råd, som är vägledning. Här behandlas inte hela författningsmassan, utan endast exempel på områden som kan beröra fastighetsautomation.
 
 | Referens | Tillämpning på FA |
 | --- | --- |
@@ -382,6 +384,41 @@ Kravställ ansvar för projektering, installation, programmering, kommunikation,
 
 Ange krav på leverantörsoberoende, livscykelkostnad, tillgång till källkod eller redigerbara projektfiler enligt avtal, licenser, utbildning, support, reservdelar, dataexport och dokumenterade gränssnitt. Leverantörsneutralitet innebär inte att samtliga tekniker måste tillåtas.
 
+### 10.1 Verksamhets- och beställarkrav
+
+Verksamhetskrav beskriver vad lokalerna behöver klara, exempelvis inomhusmiljö i skolor, kontinuerlig drift i kritiska vårdlokaler eller återställning efter avbrott. Beställarkrav omsätter behov och förvaltningsstrategi i exempelvis tekniska anvisningar, märkning, objektstruktur, integration, larm, historik, åtkomst och dokumentation.
+
+Interna anvisningar styr enligt organisationens beslut och blir externa leveranskrav enligt upphandlings- och kontraktshandlingarna. De utgör inte generella lagkrav. Vid offentlig upphandling behöver kraven vara proportionerliga. Vid hänvisning till standarder i tekniska specifikationer enligt LOU anges ”eller likvärdigt”; bedöm och verifiera likvärdighet mot de faktiska funktionskraven.
+
+```mermaid
+flowchart TD
+    A["Tillämpliga lagkrav"] --> D["Projektspecifika krav"]
+    B["Verksamhetsbehov och risker"] --> D
+    C["Beställarens anvisningar"] --> D
+    L["LOU – reglerar kravställning och anskaffning"] --> D
+    L --> E
+    D --> E["Upphandling och kontrakt"]
+    E --> F["Teknikval och projektering"]
+    F --> G["Funktionsprov och överlämning"]
+```
+
+Exempel: En fastighetsägare behöver enhetlig larmhantering i sitt bestånd. Kravställ vilka larm, prioriteringar, kvitteringar och återkopplingar som ska fungera och hur de provas. Utvärdera kommunikationsalternativen mot behovet och den befintliga miljön i stället för att betrakta ett protokoll som ett generellt lagkrav.
+
+### 10.2 LOU – offentlig upphandling
+
+LOU (2016:1145) reglerar anskaffningen, inte den tekniska konstruktionen av fastighetsautomation. Kontrollera tillämpligt upphandlingsregelverk, värde och förfarande; exempelvis kan LUF gälla inom försörjningssektorerna.
+
+| Bestämmelse i LOU | Praktisk betydelse |
+| --- | --- |
+| 4 kap. 1 § | Kraven behöver vara sakliga, tydliga och proportionerliga samt följa övriga upphandlingsprinciper. |
+| 9 kap. 3–5 §§ | Ange verifierbara funktions- och prestandakrav, standardhänvisningar eller en kombination. Vid hänvisning enligt 4 § ska likvärdighet medges. |
+| 9 kap. 6 § | Fabrikats- och varumärkeshänvisningar som påverkar konkurrensen är begränsade; undantagen måste bedömas i det enskilda fallet. |
+| 9 kap. 7–8 §§ | Bedöm hur anbudsgivaren visar att de angivna kraven uppfylls, även med en alternativ standard eller likvärdig lösning där reglerna gäller. |
+
+Bestämmelsernas tillämplighet beror på upphandlingen. LOU kräver inte att alla protokoll accepteras. Nödvändig kompatibilitet med befintligt BMS kan motivera krav, men utred om funktionen kan uppnås utan fabrikatslåsning. Dokumentera behov, marknadsanalys, risker, kostnader och hur likvärdighet ska bedömas innan upphandlingen; skilj bevisning i anbud från kontraktets senare acceptansprov.
+
+**Exempel:** En kommun behöver integrera nya DUC/PLC med befintligt BMS. BACnet ger en möjlig lösning; OPC UA eller MQTT med kompletterande funktioner kan vara alternativ om de faktiskt tillgodoser larm, historik, manövrering, säkerhet och förvaltning. Inget av alternativen är automatiskt likvärdigt. Bedöm varje lösning mot tydligt angivna krav.
+
 ## 11. Verifiering och överlämning
 
 ```mermaid
@@ -458,6 +495,10 @@ Mätfel, kommunikationsbortfall eller felaktiga styrbeslut kan påverka olika fu
 Följande offentliga källor har använts för översikten. Fulltext för standarder är ofta licensierad och har inte granskats i detalj. Övriga standardbeteckningar i dokumentet är en orienterande lista som ska utgåve- och tillämplighetskontrolleras före kontraktsanvändning.
 
 - [EPBD – direktiv (EU) 2024/1275, konsoliderad text](https://eur-lex.europa.eu/eli/dir/2024/1275)
+- [Boverket – byggregelsystemet och sambandet mellan PBL, PBF och föreskrifter](https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/byggregelsystemet/)
+- [LOU – lag (2016:1145)](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-20161145-om-offentlig-upphandling_sfs-2016-1145/)
+- [Upphandlingsmyndigheten – kompatibilitet med befintligt system](https://www.upphandlingsmyndigheten.se/frageportalen/1985446/generell-fraga/)
+- [Upphandlingsmyndigheten – krav på föremålet för upphandlingen](https://www.upphandlingsmyndigheten.se/inkopsprocessen/genomfor-upphandlingen/krav-pa-foremalet-for-upphandlingen)
 - [Boverket – nya byggregler](https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/nya-byggregler/)
 - [Boverket – energihushållning och övergångsbestämmelser](https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/energihushallning/)
 - [Arbetsmiljöverket – AFS 2023:12](https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-202312/)
@@ -484,3 +525,4 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 | 02 | 2026-12-08 | Kommunikation, kravstatus och alternativa tekniker förtydligade. |
 | 03 | 2026-12-08 | Maskinsäkerhet, produktansvar och samband med cybersäkerhet. |
 | 04 | 2026-12-08 | Visualiseringar av kravperspektiv, livscykel, ansvar och funktionsberoenden. |
+| 05 | 2026-12-08 | Målgrupp, avgränsning av byggregler, verksamhets- och beställarkrav samt LOU förtydligade. |

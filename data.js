@@ -2,7 +2,7 @@
 window.FA = {
   topics: [
     {id:'epbd',name:'EPBD',title:'Byggnaders energiprestanda',type:'Direktiv',area:'Energi',target:'Byggnaden',why:'Minska byggnaders energianvändning och utsläpp.',what:'Artikel 13 behandlar bland annat automationsfunktioner, energiuppföljning och interoperabilitet. För berörda lokalbyggnader anges effektgränser över 290 kW respektive över 70 kW med olika tidsfrister.',who:'Medlemsstater genomför direktivet; byggnadsägare och byggherrar omfattas av tillämpliga svenska regler.',practice:'Mät energianvändning, identifiera effektivitetsförluster och möjliggör anpassning. Nyttan beror på verklig funktion, inte enbart installerad utrustning.',verify:'Kontrollera svenska genomföranderegler, systemeffekt, byggnadstyp, undantag och provade funktioner.',links:['bfs','iso52120','iso50001','bacnet'],source:'https://eur-lex.europa.eu/eli/dir/2024/1275'},
-    {id:'bfs',name:'PBL · PBF · BFS',title:'Byggnadens tekniska egenskaper',type:'Lag och föreskrifter',area:'Byggnad',target:'Byggnaden',why:'Byggnader ska vara säkra, hälsosamma och funktionella.',what:'Plan- och byggregler anger krav som bland annat rör energi, ventilation, hygien och brandskydd. Val av föreskrifter påverkas av projektets tidpunkt och övergångsbestämmelser.',who:'Byggherre och andra ansvariga enligt tillämpligt regelverk.',practice:'Styrsystemet behöver bidra till att de projekterade funktionerna uppnås, exempelvis ventilationsflöden och branddrift.',verify:'Kontrollplan, projekterade funktioner, samordnad provning och relevanta mätningar.',links:['epbd','afs','brand','iso52120'],source:'https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/nya-byggregler/'},
+    {id:'bfs',name:'PBL · PBF · BFS',title:'Byggnadens tekniska egenskaper',type:'Lag och föreskrifter',area:'Byggnad',target:'Byggnaden',why:'Byggnader ska vara säkra, hälsosamma och funktionella.',what:'PBL (plan- och bygglagen) anger övergripande krav, PBF (plan- och byggförordningen) preciserar dem och Boverkets föreskrifter ger mer detaljerade regler. BFS är Boverkets författningssamling, som även innehåller allmänna råd. Här behandlas endast delar som kan beröra fastighetsautomation, exempelvis energi, ventilation, hygien och brandskydd. Allmänna råd är vägledning, inte bindande föreskrifter.',who:'Byggherre och andra ansvariga enligt tillämpligt regelverk.',practice:'Styrsystemet behöver bidra till att de projekterade funktionerna uppnås, exempelvis ventilationsflöden och branddrift.',verify:'Kontrollplan, projekterade funktioner, samordnad provning och relevanta mätningar.',links:['epbd','afs','brand','iso52120'],source:'https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/byggregelsystemet/'},
     {id:'iso52120',name:'SS-EN ISO 52120-1',title:'Automationens energifunktioner',type:'Standard',area:'Energi',target:'Automationssystemet',why:'Göra automationens bidrag till energiprestanda bedömbart.',what:'Struktur för automations- och förvaltningsfunktioner som påverkar byggnadens energiprestanda.',who:'Beställare, projektörer och förvaltare som använder standarden för kravställning.',practice:'Välj funktioner för behovsstyrning, återvinning, samordning och energiuppföljning utifrån byggnadens behov.',verify:'Jämför valda funktionsnivåer med projektering och verifiera dem i anläggningen.',links:['epbd','iso50001','bacnet','afs'],source:'https://www.iso.org/standard/65883.html'},
     {id:'iso50001',name:'ISO 50001',title:'Energiledningssystem',type:'Standard',area:'Energi',target:'Organisationen',why:'Göra energiprestanda till ett systematiskt förbättringsarbete.',what:'Ledning, mål, energibaslinjer, uppföljning och ständig förbättring.',who:'Organisationer som tillämpar standarden.',practice:'Automationssystemet levererar tillförlitliga energidata som underlag för beslut och uppföljning.',verify:'Kontrollera mätkvalitet, baslinjer, mål och dokumenterad uppföljning.',links:['epbd','iso52120'],source:'https://www.iso.org/'},
     {id:'bacnet',name:'SS-EN ISO 16484-5:2026',title:'BACnet – datakommunikation',type:'Standard',area:'Interoperabilitet',target:'Automationssystemet',why:'Möjliggöra standardiserat informationsutbyte mellan byggnadssystem.',what:'BACnet-protokollet definierar kommunikationstjänster och objektorienterad information. Utgåva 8 publicerades 2026 och ersätter 2022-utgåvan.',who:'Tillverkare, projektörer och integratörer när BACnet används eller kravställs.',practice:'Specificera objekt, tjänster, enheter, tillstånd, larm, trend, skrivprioritet och kompatibilitet. BTL-listning kan vara ett beställarkrav men ersätter inte integrationstest.',verify:'Granska PICS och produktprofil; prova avtalade läs-, skriv-, larm- och trendfunktioner.',links:['iec62443','iso52120','epbd','contract'],source:'https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/'},
@@ -1099,3 +1099,179 @@ window.FA.visuals = {
     ]
   ]
 };
+
+// Verksamhetsbehov och beställarens egna krav.
+window.FA.topics.push({
+  "id": "bestallarkrav",
+  "name": "Verksamhets- och beställarkrav",
+  "title": "Från verksamhetsbehov till verifierbara leveranskrav",
+  "type": "Organisations- och avtalskrav",
+  "area": "Genomförande",
+  "target": "Projektet",
+  "why": "Anpassa fastighetsautomation till verksamheten, fastighetsbeståndet och långsiktig förvaltning, utöver samhällets tillämpliga minimikrav.",
+  "what": "Verksamhetskrav beskriver vilken funktion som behövs, exempelvis driftsäkerhet, inomhusmiljö och kontinuitet i skolor, vårdlokaler eller andra offentliga byggnader. Beställarkrav preciserar leverans och förvaltning, exempelvis tekniska anvisningar, märkning, integration, larm, trendloggning, behörigheter och dokumentation.",
+  "who": "Verksamhetsansvariga, fastighetsägare, beställare, drift och IT/OT identifierar behov; projektörer och leverantörer omsätter relevanta krav i projektering och kontrakterad leverans.",
+  "status": "Internt styrande / avtalskrav",
+  "applies": "Interna styrdokument gäller enligt organisationens beslut och omfattning. För externa leverantörer blir beställarens egna krav bindande enligt upphandlings- och kontraktshandlingarna. De är inte generella lagkrav och ersätter inte tillämplig lagstiftning.",
+  "alternatives": "Utgå från verifierbara funktionsbehov och motivera detaljkrav. Vid offentlig upphandling behöver krav vara proportionerliga; när tekniska specifikationer hänvisar till standarder enligt LOU ska hänvisningen följas av ”eller likvärdigt”. Bedöm likvärdighet mot de faktiska kraven, inte enbart protokollets namn.",
+  "practice": "En kommun kan behöva enhetlig larmhantering i skolor; en region kan behöva lokal reglering vid nätverksavbrott i kritiska lokaler. Beställaren kan precisera larm, historik, integration och överlämning i sina anvisningar. Behov och risk avgör omfattningen.",
+  "verify": "Spåra varje krav till behov, risk eller styrdokument, ange ansvar och acceptanskriterier och verifiera genom dokumentgranskning, integrationstest, funktionsprov och överlämning.",
+  "links": [
+    "contract",
+    "bfs",
+    "epbd",
+    "cer",
+    "iec62443",
+    "bacnet",
+    "opcua",
+    "mqtt"
+  ],
+  "alternativeIds": [],
+  "source": "https://www.upphandlingsmyndigheten.se/inkopsprocessen/genomfor-upphandlingen/krav-pa-foremalet-for-upphandlingen"
+});
+window.FA.relations.push(...[
+  [
+    "bestallarkrav",
+    "contract",
+    "avtalas",
+    "Interna anvisningar behöver omsättas i tydliga kontraktskrav, ansvar och acceptanskriterier för den externa leveransen."
+  ],
+  [
+    "bestallarkrav",
+    "bfs",
+    "kompletterar",
+    "Beställaren kan precisera eller höja ambitionsnivån för byggnadens funktion, men inte ersätta tillämpliga bindande krav."
+  ],
+  [
+    "bestallarkrav",
+    "cer",
+    "konkretiserar",
+    "Verksamhetens kritikalitet och avbrottstolerans kan omsättas i krav på lokal drift, reservfunktioner och återställning."
+  ],
+  [
+    "bestallarkrav",
+    "iec62443",
+    "konkretiserar",
+    "Organisationens säkerhetskrav kan omsättas i riskbaserade zoner, åtkomstkontroll och verifiering."
+  ],
+  [
+    "bestallarkrav",
+    "bacnet",
+    "styr teknikval",
+    "Integrationens funktionsbehov, befintlig miljö och tillämpliga upphandlingsregler styr val av kommunikationslösning; en standard innebär inte automatisk likvärdighet."
+  ]
+]);
+for (const id of ['contract','bfs','cer','iec62443','bacnet','opcua','mqtt']) window.FA.topics.find(t=>t.id===id).links.push('bestallarkrav');
+window.FA.visuals.perspectives.push(["bestallare","Verksamhets- och beställarkrav",["Larmhantering, historik, integration och behörigheter.","Lokal drift, funktionskrav, programmering och återställning.","Märkning, mätkvalitet, komponentkrav och underhåll."],["bestallarkrav","contract"],"Exempel på projektspecifika krav; omfattningen styrs av behov, risker och kontrakt."]);
+window.FA.visuals.map.push(["Verksamhets- och beställarkrav",["bestallarkrav","contract","bfs"],["iso52120","bacnet","opcua","mqtt","iec62443"],"Verksamhetens behov och beställarens anvisningar omsätts i funktionskrav, teknikval och verifiering utan att åsidosätta tillämpliga lagkrav."]);
+for (const i of [0,1,2,4,5]) window.FA.visuals.life[i][3].push('bestallarkrav');
+for (const i of [0,1,3,4]) window.FA.visuals.roles[i][4].push('bestallarkrav');
+
+// Offentlig upphandling reglerar anskaffningen, inte systemets tekniska nivåer.
+window.FA.topics.push({
+  "id": "lou",
+  "name": "LOU – Offentlig upphandling",
+  "title": "Kravställning, konkurrens och likvärdighet",
+  "type": "Lag",
+  "area": "Genomförande",
+  "target": "Upphandlande organisation",
+  "why": "Säkerställa att offentliga inköp genomförs på sakliga, öppna och konkurrensneutrala villkor.",
+  "what": "Lag (2016:1145) om offentlig upphandling reglerar hur anskaffning genomförs, inte hur ett automationssystem ska konstrueras. I 4 kap. 1 § anges principerna om likabehandling, icke-diskriminering, öppenhet, proportionalitet och ömsesidigt erkännande. I 9 kap. 3–8 §§ finns regler om funktions- och prestandakrav, standardhänvisningar, begränsningar för fabrikatshänvisningar och likvärdiga lösningar.",
+  "who": "Upphandlande myndigheter, exempelvis kommuner och regioner, inom lagens tillämpningsområde. Beställare, projektörer och upphandlare behöver samverka kring krav och utvärdering.",
+  "status": "Bindande när tillämpligt",
+  "applies": "Vid anskaffning som omfattas av LOU. Kontrollera upphandlingens art, värde och tillämpligt kapitel; LUF eller andra regler kan gälla i vissa verksamheter. De detaljerade reglerna i 9 kap. ska bedömas utifrån upphandlingens tillämpliga regelverk.",
+  "alternatives": "LOU föreskriver inte BACnet, OPC UA eller MQTT. Funktions- och prestandakrav kan kombineras med standardhänvisningar. Hänvisningar enligt 9 kap. 4 § ska medge likvärdighet. Fabrikatshänvisningar som gynnar eller missgynnar leverantörer är begränsade enligt 9 kap. 6 §. Alternativa lösningar måste faktiskt uppfylla kraven; alla protokoll är inte automatiskt likvärdiga.",
+  "practice": "Vid utökning av ett befintligt överordnat system: dokumentera nödvändig kompatibilitet, larm, historik, skrivfunktioner, informationssäkerhet, livscykelkostnad och förvaltningsbehov. Undersök alternativa lösningar och motivera eventuella begränsningar. Befintlig teknik innebär inte i sig att ett visst fabrikat får krävas.",
+  "verify": "Dokumentera behov, marknadsanalys, proportionalitetsbedömning, tekniska specifikationer och hur likvärdighet och kravuppfyllelse ska visas. Bedöm anbud enligt angivna villkor och följ upp kontrakterade funktioner genom provning. Samråd med upphandlingskompetens i det enskilda fallet.",
+  "links": [
+    "bestallarkrav",
+    "contract",
+    "bacnet",
+    "opcua",
+    "mqtt"
+  ],
+  "alternativeIds": [],
+  "source": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-20161145-om-offentlig-upphandling_sfs-2016-1145/"
+});
+window.FA.relations.push(...[
+  [
+    "lou",
+    "bestallarkrav",
+    "reglerar kravställning",
+    "Verksamhetsbehov och tekniska anvisningar omsätts i proportionerliga, tydliga och sakligt motiverade upphandlingskrav."
+  ],
+  [
+    "lou",
+    "contract",
+    "reglerar anskaffning",
+    "LOU styr upphandlingen; entreprenadavtalet reglerar den avtalade leveransen. Krav och verifiering behöver framgå av upphandlings- och kontraktshandlingarna."
+  ],
+  [
+    "lou",
+    "bacnet",
+    "prövar teknikval",
+    "En hänvisning till BACnet-standard enligt 9 kap. 4 § måste medge likvärdighet. Bedöm kompatibilitet och funktion i den aktuella miljön."
+  ],
+  [
+    "lou",
+    "opcua",
+    "prövar likvärdighet",
+    "OPC UA kan vara en alternativ lösning om den uppfyller angivna krav; standardens namn visar inte i sig likvärdighet."
+  ],
+  [
+    "lou",
+    "mqtt",
+    "prövar likvärdighet",
+    "MQTT med lämpliga kompletterande funktioner kan utvärderas mot samma krav. Meddelandetransport ensam bevisar inte likvärdighet."
+  ]
+]);
+window.FA.cases.push({
+  "id": "offentlig-upphandling",
+  "title": "Upphandling till befintligt överordnat system",
+  "intro": "En kommun ska ansluta nya DUC/PLC till sitt befintliga BMS. Det stöder BACnet. Beställaren vill behålla enhetlig larmhantering, historik, lokal drift och säker åtkomst utan onödig leverantörsinlåsning.",
+  "steps": [
+    [
+      "bestallarkrav",
+      "Identifiera funktioner, befintliga gränssnitt, risker och förvaltningsbehov."
+    ],
+    [
+      "lou",
+      "Undersök marknaden och bedöm varför eventuella protokoll- eller kompatibilitetskrav behövs och är proportionerliga."
+    ],
+    [
+      "bacnet",
+      "Bedöm direkt integration, objekt, larm, trender och skrivfunktioner."
+    ],
+    [
+      "opcua",
+      "Undersök om alternativ integration kan uppfylla kraven, inklusive eventuella gateways och informationsmodeller."
+    ],
+    [
+      "mqtt",
+      "Bedöm kompletterande funktioner, driftsäkerhet, säkerhet och kostnader för en brokerbaserad lösning."
+    ],
+    [
+      "contract",
+      "Ange i upphandlingsdokumenten hur krav och likvärdighet ska visas och hur leveransen senare ska provas."
+    ]
+  ],
+  "q": "Hur bör beställaren hantera kompatibilitetskravet?",
+  "answers": [
+    [
+      "Kräva samma fabrikat enbart för att det redan används.",
+      "Inte tillräckligt. Utred objektiva behov och om kompatibilitet kan uppnås utan sådan begränsning."
+    ],
+    [
+      "Acceptera alla standardiserade protokoll utan ytterligare bedömning.",
+      "Inte tillräckligt. De är inte automatiskt likvärdiga vad gäller funktion, integration, säkerhet eller kostnad."
+    ],
+    [
+      "Motivera och beskriva kompatibilitet och funktion, samt bedöma likvärdighet enligt tillämpliga regler.",
+      "Rätt. Kraven ska vara tydliga och proportionerliga; alternativ behöver bedömas mot kraven. En befintlig miljö kan motivera kompatibilitetskrav, men inte automatiskt ett visst fabrikat."
+    ]
+  ]
+});
+for (const id of ['bestallarkrav','contract','bacnet','opcua','mqtt']) window.FA.topics.find(t=>t.id===id).links.push('lou');
+window.FA.visuals.map.find(x=>x[0]==='Verksamhets- och beställarkrav')[1].push('lou');
+for (const phase of ['Behovsanalys','Projektering','Upphandling']) window.FA.visuals.life.find(x=>x[0]===phase)[3].push('lou');
+for (const role of ['Fastighetsägare / beställare','Projektör']) window.FA.visuals.roles.find(x=>x[0]===role)[4].push('lou');
