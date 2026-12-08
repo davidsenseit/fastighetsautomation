@@ -2,7 +2,7 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 02 |
+| Revision | 03 |
 | Datum | 2026-12-08 |
 | Status | Förslag till genomförandeplan |
 | Omfattning | Sverige och EU |
@@ -18,6 +18,8 @@ Plattformen ska även fungera som ingång till en grundkurs i fastighetsautomati
 ## 2. Nuläge och avgränsning
 
 Webbplatsen, kravbiblioteket, systemvisualiseringarna och de genererade exporterna llms-full.txt och knowledge.json finns redan. llms.txt är ingång för språkmodeller. Kravposter har stabila ID:n och källhänvisningar. Projektets utvecklingsprinciper finns i AGENTS.md.
+
+Webbgränssnittet använder ett fast mörkt tema. Huvudnavigationen används för byte av kunskapsområde och en gemensam detaljpanel används för fördjupning i kravposter utan att nollställa utgångsvyn. Interna relaterade kravlänkar kan följas i panelen, medan befintliga direktlänkar och helsidor finns kvar. Navigationslogiken har isolerade automatiserade regressionstester; visuell och faktisk webbläsarverifiering återstår.
 
 Första versionen ska använda befintlig statisk webbplats och användarens egen AI-miljö. Ingen egen modell, API-nyckel, dokumentuppladdning till plattformen, backend eller inloggning ingår. Agent Skills, RAG och MCP är möjliga senare tillägg, inte förutsättningar.
 
@@ -67,15 +69,16 @@ Kunskapsbasen är vägledande och inte ett komplett kravregister, certifieringss
 ### E6 – Webbgränssnitt
 - [ ] Lägg till Använd med AI i navigationen, med två tydliga arbetslägen: granska min dokumentation och förstå/resonera kring krav.
 - [ ] Kopierbara promptar, länkar och nedladdningsalternativ, synlig friskrivning och information om godkänd AI-miljö.
-- [ ] Behåll befintliga teman, responsivitet, tillgänglighet och direktlänkar.
-- Acceptans: användaren kan komma igång utan konto på webbplatsen och utan att skicka egna handlingar till den.
+- [ ] Behåll fast mörkt tema, befintlig navigationsprincip, responsivitet, tillgänglighet och stabila direktlänkar enligt AGENTS.md.
+- Acceptans: användaren kan komma igång utan konto på webbplatsen och utan att skicka egna handlingar till den. Fördjupning i kravposter bevarar utgångsvyn, och direktlänkar till helsidor fungerar.
 
 ### E7 – Kvalitetssäkring och pilot
 - [ ] Skapa tests/ai/test-cases.json och tests/ai/evaluation.md med fiktiva dokument och facit eller bedömningskriterier.
 - [ ] Testa tydlig konflikt mot uttryckligt avtal, potentiell konflikt med saknad tillämplighet, frivillig standard, motstridiga krav, saknad verifiering, korrekt dokument utan fynd, inaktuell eller otillgänglig källa, instruktioner inbäddade i testdokument och ofullständig dokumentåtkomst.
 - [ ] Kör samma fall i minst två tillgängliga modellmiljöer; dokumentera modellversion, datum, källåtkomst, resultat och begränsningar. Mät upptäckta förväntade fynd, missade fynd, falska fynd och källspårbarhet.
-- [ ] Kontrollera webbgränssnitt i desktop/mobil, ljust/mörkt/systemtema och kopiering/nedladdning.
-- Acceptans: inga ogrundade verifierade konflikter eller formella godkännanden i pilotens testresultat; alla säkerhetskritiska testfall hanteras med verifieringskrav; identifierade begränsningar åtgärdas eller dokumenteras. Resultaten avser endast testfallen, inte en garanti för framtida svar.
+- [ ] Kontrollera webbgränssnitt på desktop och mobil i det fasta mörka temat, tillgänglighet och kopiering/nedladdning.
+- [ ] Verifiera detaljpanelens öppning, stängning, relaterade kravlänkar, bakåt/framåt, bibehållna filter, val och scrollposition, fokusåtergång och helsideslänkar. Kör navigationsregressionstester i GitHub Actions och komplettera med faktisk webbläsarverifiering.
+- Acceptans: inga ogrundade verifierade konflikter eller formella godkännanden i pilotens testresultat; alla säkerhetskritiska testfall hanteras med verifieringskrav; identifierade begränsningar åtgärdas eller dokumenteras. Resultaten avser endast testfallen, inte en garanti för framtida svar. Navigationskontroller ska vara godkända och webbläsarverifieringen dokumenterad.
 
 ### E8 – Vidareutveckling efter pilot
 - [ ] Utvärdera Agent Skills, mer detaljerade maskinläsbara kravposter och RAG.
@@ -136,3 +139,4 @@ README.md beskriver aktuell funktionalitet, AGENTS.md styr projektarbetet och de
 | --- | --- | --- |
 | 2026-12-08 | Föreslagen inriktning: användarens egen språkmodell, två arbetslägen, statiskt gränssnitt och friskrivning från första versionen. | För granskning |
 | 2026-12-08 | Utöka planeringen med en grundkurs för personer utan FA-förkunskaper. Föreslaget separat kursrepo och gemensam ingång via plattformen. | För granskning |
+| 2026-12-08 | Fast mörkt tema och gemensam kontextbevarande detaljpanel enligt AGENTS.md, med regressionstest i CI. | Beslutat och implementerat; webbläsarverifiering återstår. |
