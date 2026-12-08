@@ -62,6 +62,7 @@ Modellen måste kunna läsa länken med tillgängliga verktyg. Om den saknar så
 | style.css | Nordic Industrial, responsiv design och statusfärger. |
 | fonts.css / FONT-LICENSES.txt | Lokalt inbäddade typsnitt och licenser. |
 | app.js | Navigation, interaktioner, fältanslutningar och visualisering. |
+| detail-panel.js | Gemensam kravpanel, historik och återgång till utgångsvyn. |
 | data.js | Primär källa för kravposter, samband, protokoll, scenarier och visualiseringar. |
 | referens.md | Primärt fördjupande kunskapsunderlag med Mermaid. |
 | llms.txt | Index för språkmodeller. |
@@ -85,7 +86,7 @@ Innehållet bearbetas enligt den redaktionella principen i AGENTS.md: utgå frå
 
 ## Utveckling och publicering
 
-Öppna index.html direkt eller servera katalogen statiskt. Ingen byggprocess, backend eller externa JavaScript-beroenden behövs för webbplatsen. Webbplatsen använder ett fast mörkt tema. GitHub Pages publicerar från main och rotkatalogen.
+Öppna index.html direkt eller servera katalogen statiskt. Ingen byggprocess, backend eller externa JavaScript-beroenden behövs för webbplatsen. Webbplatsen använder ett fast mörkt tema. Interna kravlänkar öppnar en detaljpanel utan att nollställa den aktuella vyn. Befintliga direktlänkar (`#krav/<id>`) fungerar fortfarande som helsidor. Panelens helsideslänk öppnas i en ny flik så att utgångsvyn bevaras. Kör `node --test scripts/test-detail-panel.cjs` för att testa panelens navigationslogik. GitHub Pages publicerar från main och rotkatalogen.
 
 När kunskapsinnehållet ändras i data.js, app.js (fältanslutningar) eller referens.md:
 
