@@ -67,6 +67,10 @@ Varje kravpost har ett stabilt ID och beskriver syfte, tillämplighet, adressat,
 
 Innehållet bearbetas enligt den redaktionella principen i AGENTS.md: utgå från läsarens behov, integrera nya insikter i helheten och bevara nödvändiga sakliga nyanser.
 
+## Projektplan
+
+[Projektplan – AI-stöd och kvalitetssäkring](PROJECT_PLAN.md) beskriver föreslagna etapper, leveranser, risker och acceptanskriterier för fortsatt utveckling. Planerade funktioner ska inte betraktas som tillgängliga förrän de har implementerats och verifierats.
+
 ## Utveckling och publicering
 
 Öppna index.html direkt eller servera katalogen statiskt. Ingen byggprocess, backend eller externa JavaScript-beroenden behövs för webbplatsen. Temaval sparas lokalt. GitHub Pages publicerar från main och rotkatalogen.
