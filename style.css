@@ -152,3 +152,14 @@ main{overflow-wrap:anywhere}
   .arch-connections .arch-path button{padding:7px 3px}
   .arch-devices{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Illustrativa utbytescykler utan kvantitativ tidsskala. */
+.cycle-chart{display:grid;gap:.65rem;margin:1.2rem 0}
+.cycle-axis{display:flex;justify-content:space-between;margin-left: min(35%, 10rem);font-size:.8rem}
+.cycle-row{display:grid;grid-template-columns:minmax(7rem, 30%) minmax(0,1fr);gap:.7rem;align-items:center;font-size:.85rem}
+.cycle-track{display:flex;gap:4px;min-width:0}
+.cycle-track span{flex:1;min-width:0;height:1.25rem;border:1px solid currentColor;border-radius:3px;background:currentColor;opacity:.45}
+.cycle-track span:nth-child(even){opacity:.22}
+.portfolio-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.portfolio-grid>*{padding:.7rem;background:var(--paper);overflow-wrap:anywhere}
+@media(max-width:480px){.cycle-row{grid-template-columns:minmax(6rem,35%) minmax(0,1fr);gap:.4rem;font-size:.78rem}.portfolio-grid>*{padding:.5rem;font-size:.85rem}}
