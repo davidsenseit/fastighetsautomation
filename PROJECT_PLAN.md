@@ -94,6 +94,8 @@ Kunskapsbasen är vägledande och inte ett komplett kravregister, certifieringss
 - [ ] Pilottesta med personer utan FA-kunskap från minst två målgrupper; kontrollera förståelse, återkallning och överföring till nya fall. Dokumentera begränsningar.
 - Acceptans: deltagaren kan förklara FA:s syfte, följa en signal från givare till fysisk funktion och överordnat system, skilja styrning från reglering och övervakning, identifiera gränssnitt och samverkansbehov, resonera om krav och verifiering samt förklara betydelsen av livscykel och teknisk rådighet. Deltagaren kan genomföra kursen utan programmering, specialverktyg eller interaktiva widgets. Inget kursintyg ska framställas som yrkesbehörighet eller formell kompetensverifiering.
 
+**Verifiering av kursingången efter [PR #19](https://github.com/davidsenseit/fastighetsautomation/pull/19), 2026-12-08 (UTC):** Ett klick på Kopiera på [den publicerade kurssidan](https://davidsenseit.github.io/fastighetsautomation/#kurs) gav beskedet ”Kopierat!” i Chrome. En separat Chromium-körning med publicerade filer bekräftade att urklippet innehöll exakt kursinstruktion. Länken öppnade rätt `COURSE.md` och en isolerad textprovkörning började i K01. Kursstart i ChatGPT-appen och deltagarpiloten är inte testade.
+
 #### Föreslagen kursstruktur
 
 | Modul | Innehåll och exempel på lärandemål |
