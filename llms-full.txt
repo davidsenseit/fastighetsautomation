@@ -569,7 +569,7 @@ Från verksamhetsbehov till verifierbara leveranskrav
 - Vad: Verksamhetskrav beskriver vilken funktion som behövs, exempelvis driftsäkerhet, inomhusmiljö och kontinuitet i skolor, vårdlokaler eller andra offentliga byggnader. Beställarkrav preciserar leverans och förvaltning, exempelvis tekniska anvisningar, märkning, integration, larm, trendloggning, behörigheter och dokumentation.
 - Vem: Verksamhetsansvariga, fastighetsägare, beställare, drift och IT/OT identifierar behov; projektörer och leverantörer omsätter relevanta krav i projektering och kontrakterad leverans.
 - Praktisk innebörd: En kommun kan behöva enhetlig larmhantering i skolor; en region kan behöva lokal reglering vid nätverksavbrott i kritiska lokaler. Beställaren kan precisera larm, historik, integration och överlämning i sina anvisningar. Behov och risk avgör omfattningen.
-- Verifiering: Spåra varje krav till behov, risk eller styrdokument, ange ansvar och acceptanskriterier och verifiera genom dokumentgranskning, integrationstest, funktionsprov och överlämning. Definiera och verifiera tillgång till avtalade program, redigerbar dokumentation, licenser, reservdelar och återställningsmöjligheter där de behövs för förvaltning och ändringar.
+- Verifiering: Spåra varje krav till behov, risk eller styrdokument, ange ansvar och acceptanskriterier och verifiera genom dokumentgranskning, integrationstest, funktionsprov och överlämning. Definiera och verifiera tillgång till avtalade program, redigerbar dokumentation, licenser, reservdelar och återställningsmöjligheter där de behövs för förvaltning och ändringar. Prova avtalad rådighet praktiskt, exempelvis genom att öppna projektfiler och återläsa en säkerhetskopia i lämplig testmiljö.
 - Alternativ: Utgå från verifierbara funktionsbehov och motivera detaljkrav. Vid offentlig upphandling behöver krav vara proportionerliga; när tekniska specifikationer hänvisar till standarder enligt LOU ska hänvisningen följas av ”eller likvärdigt”. Bedöm likvärdighet mot de faktiska funktions- och kompatibilitetskraven.
 - Relaterade krav: AB 04 · ABT 06 · AMA (contract); PBL · PBF · BFS (bfs); EPBD (epbd); CER · ISO 22301 (cer); IEC 62443 (iec62443); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt); LOU – Offentlig upphandling (lou)
 - Alternativa eller kompletterande metoder: Inga angivna
@@ -588,7 +588,7 @@ Kravställning, konkurrens och likvärdighet
 - Varför: Säkerställa att offentliga inköp genomförs på sakliga, öppna och konkurrensneutrala villkor.
 - Vad: Lag (2016:1145) om offentlig upphandling reglerar hur anskaffning genomförs, inte hur ett automationssystem ska konstrueras. I 4 kap. 1 § anges principerna om likabehandling, icke-diskriminering, öppenhet, proportionalitet och ömsesidigt erkännande. I 9 kap. 3–8 §§ finns regler om funktions- och prestandakrav, standardhänvisningar, begränsningar för fabrikatshänvisningar och likvärdiga lösningar.
 - Vem: Upphandlande myndigheter, exempelvis kommuner och regioner, inom lagens tillämpningsområde. Beställare, projektörer och upphandlare behöver samverka kring krav och utvärdering.
-- Praktisk innebörd: Vid utökning av ett befintligt överordnat system: dokumentera nödvändig kompatibilitet, larm, historik, skrivfunktioner, informationssäkerhet, livscykelkostnad och förvaltningsbehov. Undersök alternativa lösningar och motivera eventuella begränsningar. Befintlig teknik innebär inte i sig att ett visst fabrikat får krävas.
+- Praktisk innebörd: Vid utökning av ett befintligt överordnat system: dokumentera nödvändig kompatibilitet, larm, historik, skrivfunktioner, informationssäkerhet, livscykelkostnad och förvaltningsbehov. Undersök alternativa lösningar och motivera eventuella begränsningar. Befintlig teknik innebär inte i sig att ett visst fabrikat får krävas. Jämför också förvaltningsbehov för hela fastighetsbeståndet, inklusive kompetens, informationsförvaltning, reservdelar och framtida delutbyten.
 - Verifiering: Dokumentera behov, marknadsanalys, proportionalitetsbedömning, tekniska specifikationer och hur likvärdighet och kravuppfyllelse ska visas. Bedöm anbud enligt angivna villkor och följ upp kontrakterade funktioner genom provning. Samråd med upphandlingskompetens i det enskilda fallet.
 - Alternativ: Funktions- och prestandakrav kan kombineras med standardhänvisningar. Hänvisningar enligt 9 kap. 4 § ska medge likvärdighet. Fabrikatshänvisningar som gynnar eller missgynnar leverantörer är begränsade enligt 9 kap. 6 §. Bedöm alternativa lösningar utifrån hur de uppfyller kraven.
 - Relaterade krav: Verksamhets- och beställarkrav (bestallarkrav); AB 04 · ABT 06 · AMA (contract); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt)
@@ -827,6 +827,23 @@ En kommun ska ansluta nya DUC/PLC till sitt befintliga BMS. Det stöder BACnet. 
 - Acceptera alla standardiserade protokoll utan ytterligare bedömning. — Inte tillräckligt. De är inte automatiskt likvärdiga vad gäller funktion, integration, säkerhet eller kostnad.
 - Motivera och beskriva kompatibilitet och funktion, samt bedöma likvärdighet enligt tillämpliga regler. — Rätt. Kraven ska vara tydliga och proportionerliga; alternativ behöver bedömas mot kraven. En befintlig miljö kan motivera kompatibilitetskrav, men inte automatiskt ett visst fabrikat.
 
+### Två ventilationsaggregat – samma funktion, olika rådighet
+
+En fastighetsägare jämför två fiktiva aggregat med motsvarande projekterad funktion. A styrs av beställarens DUC/PLC med redigerbara projektfiler och avtalad ändringsrätt. B har separat fabriksstyrning med avtalat informationsgränssnitt och leverantörsservice. Båda kan vara lämpliga beroende på förvaltningsbehov.
+
+1. Verksamhets- och beställarkrav — Jämför faktisk tillgång till program, information, verktyg och serviceaktörer.
+2. AB 04 · ABT 06 · AMA — Avtala leveranser, support, ändringsrätt och verifiering av återställning.
+3. CER · ISO 22301 — Bedöm lokal drift, reservdelar och tillgänglighet vid avbrott.
+4. CRA — Bedöm produktens support och uppdateringar inom tillämpliga krav.
+5. Maskinförordningen (EU) 2023/1230 — Bedöm säkerhet och ansvar när styrningen förändras.
+6. LOU – Offentlig upphandling — Jämför livscykelkostnad och förvaltningsbehov på gemensamma grunder.
+
+**Fråga:** Efter några år behöver regleringen anpassas och styrutrustningen ersättas. Vad avgör möjligheten?
+
+- Att båda kommunicerar med BMS. — Informationsutbyte ger inte i sig tillgång till intern applikationslogik.
+- Avtalade rättigheter, teknik, kompetens och verifierad säkerhet. — Rätt. Bedöm förändrings- och utbytesmöjlighet tillsammans med kostnad och verksamhetsrisk.
+- Att direktstyrning alltid är bättre. — Inte generellt. Separat styrning kan ge ändamålsenlig produktservice och tydliga ansvarsgränser.
+
 ## Systemperspektiv
 
 ### Systemarkitektur
@@ -1006,6 +1023,53 @@ Stomme, värmeväxlare, fläktar, givare, DUC/PLC och digitala plattformar kan b
 - Planerat delutbyte: Behåll fungerande delar där det är lämpligt; ersätt styrutrustning och verifiera systemets funktion, risker och dokumentation.
 Illustrativ livscykel, inte angivna tekniska livslängder. Utbyte av styrning kan påverka maskinens säkerhet och ansvar; bedöm varje ändring.
 
+### Fem dimensioner av öppenhet
+
+- Kommunikation: Utbyta information genom dokumenterade gränssnitt.
+- Information: Läsa, exportera och förstå data, historik och konfiguration.
+- Program: Förstå och ändra applikationslogik med avtalade rättigheter och verktyg.
+- Teknik: Ersätta komponenter och delsystem med bibehållen funktion.
+- Leverantörer: Anlita andra kompetenta aktörer för service och utveckling.
+
+### Illustrativa utbytescykler
+
+Illustrativa utbytes- och uppgraderingscykler, utan tidsskala eller rekommenderade intervall. Faktiska intervall beror på skick, belastning, support och behov.
+- Stomme: 1 illustrativa perioder
+- Värmeväxlare: 2 illustrativa perioder
+- Fläktar: 2 illustrativa perioder
+- Givare: 3 illustrativa perioder
+- DUC / PLC: 3 illustrativa perioder
+- BMS-plattform: 4 illustrativa perioder
+- Programvara: 5 illustrativa perioder
+
+### Från förändrade krav till anpassning
+
+- Externa förändringar: Tillämpliga regelkrav, energikrav, cybersäkerhet och säkerhet.
+- Interna förändringar: Verksamhetsbehov, lokalanvändning, tekniska anvisningar och robusthetsmål.
+Bedöm tillämplighet, funktion, risk och ändringsrätt.
+Ändra parametrar / Modifiera program / Byta delsystem
+Verifiera funktion och säkerhet; uppdatera program, dokumentation och konfiguration.
+
+### Verifierbar teknisk rådighet
+
+- Program och rättigheter: Öppna redigerbart projekt, kontrollera avtalade ändrings- och nyttjanderätter.
+- Verktyg och återställning: Verifiera licenser, behörigheter och återläsning i lämplig testmiljö.
+- Leverantörsbyte: Gå igenom överlämningsunderlag med en annan behörig aktör; bedöm kompetens och tillgång till verktyg.
+- Reservdelar och migration: Granska kompatibilitet, supportperiod, ersättningsalternativ och planerat delutbyte.
+
+### Informationsförvaltning
+
+- Anläggning: Givare, ställdon, DUC/PLC, nätverk, BMS och programvara.
+- Anläggningsinformation: Driftkort, redigerbara projektfiler, elscheman, objektlistor, konfigurationer och versionshistorik.
+
+### Fastighetsbestånd
+
+- Investering → Livscykelkostnad inklusive migration och avbrott
+- Lokal funktion → Samordnad funktion och gemensam informationsstruktur
+- Produktverktyg → Kompetens, licenser och alternativa serviceaktörer
+- Produktreservdelar → Reservdelsstrategi och kompatibilitet
+- Produktsupport → Samordnad utbytes- och förvaltningsplan
+
 Kravkällor: Verksamhets- och beställarkrav (bestallarkrav); AB 04 · ABT 06 · AMA (contract); LOU – Offentlig upphandling (lou); CER · ISO 22301 (cer); CRA (cra); IEC 62443 (iec62443); Maskinförordningen (EU) 2023/1230 (maskinforordning)
 
 - ISO 55000/55001:2024: Tillgångsförvaltning: balansera funktion, risk, kostnad och värde under livscykeln. — https://www.iso.org/standard/83054.html
@@ -1064,7 +1128,7 @@ Kravkällor: AB 04 · ABT 06 · AMA (contract); LSO · Brandskyddsföreskrifter 
 
 Hur upprätthålls funktion och säkerhet?
 
-Underlag: Energiuppföljning, incidentrutiner, underhåll och återställningsprov.
+Underlag: Energiuppföljning, incidentrutiner, underhåll, återställningsprov och versionshantering av anläggningsinformation.
 
 Kravkällor: ISO 50001 (iso50001); AFS 2023:11 (afs311); NIS2 · Cybersäkerhetslagen (nis2); CER · ISO 22301 (cer); Verksamhets- och beställarkrav (bestallarkrav)
 
@@ -1072,7 +1136,7 @@ Kravkällor: ISO 50001 (iso50001); AFS 2023:11 (afs311); NIS2 · Cybersäkerhets
 
 Vad förändras och vilka risker tillkommer?
 
-Underlag: Före/efter-bedömning, ansvar, verifiering och uppdaterad dokumentation.
+Underlag: Före/efter-bedömning, plan för delutbyte, ansvar, verifiering och synkroniserad program- och dokumentationsversion.
 
 Kravkällor: Maskinförordningen (EU) 2023/1230 (maskinforordning); SS-EN ISO 12100 (iso12100); IEC 62443 (iec62443); AB 04 · ABT 06 · AMA (contract)
 
@@ -1816,6 +1880,27 @@ flowchart TD
 
 Mätfel, kommunikationsbortfall eller felaktiga styrbeslut kan påverka olika funktioner. Verifiering ska utgå från verklig konstruktion, avsedda skydd och projektspecifika krav. Kravkartan visar standarder och teknikval som kan stödja kravuppfyllelse.
 
+### 11.3 Teknisk rådighet och successiv modernisering
+
+Kommunikationsmässig, informationsmässig, programmässig och teknisk öppenhet samt leverantörsoberoende bedöms var för sig. En fungerande integration visar inte ensam att beställaren kan ändra applikationsprogram eller ersätta interna komponenter. Avtalade rättigheter, kompetens och verktyg behöver motsvara förvaltningsbehovet.
+
+Stomme, mekanik, fältutrustning, styrsystem och programvara kan ha olika underhålls-, utbytes- och stödperioder. Planera successiva delutbyten och behåll fungerande delar där det är lämpligt; jämför kostnad, resursanvändning, avbrottsrisk och funktion. ISO 55000/55001, ISO 15686-serien, IEC 62402 och ISO 20887 ger stöd för tillgångsförvaltning, livslängdsplanering, obsolescenshantering och anpassningsbarhet.
+
+```mermaid
+flowchart TD
+    A["Externa krav"] --> C["Förändrade funktionsbehov"]
+    B["Interna krav"] --> C
+    C --> D["Bedöm funktion, risk och ändringsrätt"]
+    D --> E["Parameterändring"]
+    D --> F["Programändring"]
+    D --> G["Delutbyte"]
+    E --> H["Verifiera funktion och uppdatera information"]
+    F --> H
+    G --> H
+```
+
+Verifiera avtalad rådighet vid överlämning: redigerbara filer och rättigheter, verktyg och licenser, återställning i lämplig testmiljö, ersättningsalternativ och möjlighet till leverantörsbyte. Förvalta program, konfiguration, driftkort, elscheman och objektlistor synkroniserat med anläggningen. Bedöm även hela fastighetsbeståndets behov av kompetens, informationsstruktur, reservdelsstrategi och samordnade utbyten.
+
 ## 12. Källor och vidare kontroll
 
 Följande offentliga källor har använts för översikten. Fulltext för standarder är ofta licensierad och har inte granskats i detalj. Övriga standardbeteckningar i dokumentet är en orienterande lista som ska utgåve- och tillämplighetskontrolleras före kontraktsanvändning.
@@ -1860,3 +1945,4 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 | 06 | 2026-12-08 | Det pedagogiska syftet och avgränsningen förtydligade. |
 | 07 | 2026-12-08 | Redaktionell bearbetning för koncentrerad och neutral vägledning. |
 | 08 | 2026-12-08 | Systemgränser, gränssnitt, livscykel och teknisk rådighet. |
+| 09 | 2026-12-08 | Öppenhet, förändringsförmåga, verifierbar rådighet och beståndsperspektiv. |
