@@ -3,7 +3,7 @@
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 03 |
+| Revision | 04 |
 | Datum | 2026-12-08 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -423,6 +423,36 @@ Nedanstående är exempel på beställarkrav, inte ordagranna standardkrav. Stat
 
 För varje skarpt krav registreras exakt källhänvisning, utgåva, tillämplighet, ansvarig part, acceptanskriterium, bevis och verifieringsstatus.
 
+### 11.2 Pedagogiska visualiseringar
+
+Webbplattformen kompletterar referensunderlaget med valbara perspektiv på systemarkitekturen (maskinsäkerhet, cybersäkerhet, energi, interoperabilitet, brandskydd, inomhusmiljö, kontinuitet och AI). Grundvyn beskriver tekniska nivåer; perspektiven visar beröringspunkter, inte en juridisk tillämplighetsbedömning.
+
+```mermaid
+flowchart LR
+    A["Behovsanalys"] --> B["Projektering"]
+    B --> C["Upphandling"]
+    C --> D["Installation"]
+    D --> E["Driftsättning"]
+    E --> F["Förvaltning"]
+    F --> G["Ombyggnad"]
+    G --> F
+    F --> H["Avveckling"]
+```
+
+Krav kan beröra flera faser. Ansvar och samverkan ska bedömas utifrån lag, faktisk aktörsroll, entreprenadform och avtal.
+
+```mermaid
+flowchart TD
+    A["Temperaturgivare"] --> B["Mätvärde"]
+    B --> C["Lokal reglering"]
+    B --> D["Övervakning och historik"]
+    C --> E["Ventil eller fläkt"]
+    E --> F["Klimat och energianvändning"]
+    D --> G["Avvikelsedetektering"]
+```
+
+Mätfel, kommunikationsbortfall eller felaktiga styrbeslut kan påverka olika funktioner. Verifiering ska utgå från verklig konstruktion, avsedda skydd och projektspecifika krav. Kravkartan visar möjliga stödjande standarder och teknikval; ingen sådan relation innebär i sig att en viss standard är obligatorisk.
+
 ## 12. Källor och vidare kontroll
 
 Följande offentliga källor har använts för översikten. Fulltext för standarder är ofta licensierad och har inte granskats i detalj. Övriga standardbeteckningar i dokumentet är en orienterande lista som ska utgåve- och tillämplighetskontrolleras före kontraktsanvändning.
@@ -453,3 +483,4 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 | 01 | 2026-12-08 | Första leverantörsneutrala översikt över generella kravområden. |
 | 02 | 2026-12-08 | Kommunikation, kravstatus och alternativa tekniker förtydligade. |
 | 03 | 2026-12-08 | Maskinsäkerhet, produktansvar och samband med cybersäkerhet. |
+| 04 | 2026-12-08 | Visualiseringar av kravperspektiv, livscykel, ansvar och funktionsberoenden. |
