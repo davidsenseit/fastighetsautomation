@@ -3,7 +3,7 @@
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 02 |
+| Revision | 03 |
 | Datum | 2026-12-08 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -144,6 +144,47 @@ Exempel på verifiering: spjällposition, återkoppling, aggregatstopp, fläktar
 | RoHS 2011/65/EU, WEEE 2012/19/EU | Materialbegränsningar och avfallshantering, för berörda produktkategorier. |
 
 Avgör vem som är tillverkare, installatör respektive integratör och om ändringar påverkar produktens överensstämmelse. CE-märkning är inte ett allmänt bevis på hela anläggningens säkerhet. Kontrollera eventuella krav på försäkran om överensstämmelse och teknisk dokumentation.
+
+
+### 5.1 Maskinsäkerhet och produktansvar
+
+Maskinreglerna avser maskinens säkerhet. De kan beröra både fältutrustning (exempelvis aggregat, pumpar och fläktar), styrsystem och överordnad kommunikation när denna påverkar säkerhetsfunktioner. Anslutning till samma BMS innebär inte automatiskt att en sammansatt maskin uppstår.
+
+| Regelverk | Status och tillämpning |
+| --- | --- |
+| Maskindirektivet 2006/42/EG / AFS 2023:4 | Bindande inom tillämpningsområdet före övergången 20 januari 2027. |
+| Maskinförordningen (EU) 2023/1230 | Huvudsaklig tillämpning från 20 januari 2027. Kontrollera övergångsbestämmelser och datum. |
+| AFS 2023:11 | Säker användning av arbetsutrustning; arbetsgivaransvar som skiljer sig från tillverkaransvar. |
+| SS-EN ISO 12100 | Frivillig standard för riskbedömning och riskreducering, om inte åberopad. |
+| SS-EN ISO 13849-1 och -2 | Konstruktion och validering av säkerhetsrelaterade styrsystem, inklusive Performance Level (PL). |
+| IEC 62061 | Alternativ eller kompletterande metod för funktionell säkerhet inom sitt tillämpningsområde, inklusive SIL. |
+| SS-EN 60204-1 | Maskiners elektriska utrustning. |
+| SS-EN ISO 14118 | Förhindrande av oväntad start. |
+
+Val av standard styrs av riskbedömning, tillämpningsområde, aktuella utgåvor och kontrakt. Harmoniserade standarder kan ge presumtion om överensstämmelse endast i den omfattning de täcker tillämpliga krav och är offentliggjorda för rätt regelverk. Standardhänvisning eller CE-märkning av enskilda komponenter garanterar inte att hela maskinen uppfyller kraven.
+
+```mermaid
+flowchart TD
+    A["Identifiera maskin och systemgräns"] --> B["Bedöm tillämpligt regelverk och ansvar"]
+    B --> C["Riskbedömning: före och efter ändring"]
+    C --> D{"Uppfylls kriterier för väsentlig ändring enligt artikel 3.16?"}
+    D -->|Ja, när förordningen gäller| E["Tillverkaransvar enligt artikel 18"]
+    D -->|Nej| F["Fortsatt ansvar för säker användning och ändring"]
+    E --> G["Verifiera och validera säkerhetsfunktioner"]
+    F --> G
+```
+
+Flödet är en pedagogisk förenkling för ändringar där maskinförordningen är tillämplig. Vid en förändring som inte förutsetts av tillverkaren måste de exakta kriterierna i artikel 3.16 bedömas, inklusive nya eller ökade risker som kräver tillkommande skydd med ändring av befintligt säkerhetsstyrsystem, eller extra skyddsåtgärder för stabilitet eller mekanisk hållfasthet. Ett styrbyte, en digital ändring eller ett nytt BMS innebär inte automatiskt en väsentlig ändring. Utred ansvar, risker och verifiering även när artikel 18 inte är tillämplig. 
+
+Maskinförordningens bilaga III 1.1.9 och 1.2.1 behandlar skydd mot otillåten påverkan och säkra styrsystem. IEC 62443 kan stödja hantering av digitala hot; CRA reglerar berörda digitala produkter och NIS2 verksamhetens cybersäkerhet. Dessa ersätter inte maskinens säkerhetsbedömning.
+
+Källor:
+- [Arbetsmiljöverket – AFS 2023:4](https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/)
+- [Arbetsmiljöverket – den nya maskinförordningen](https://www.av.se/arbetsmiljoarbete-och-inspektioner/inspektioner-utredningar-och-kontroller/produktregler-och-marknadskontroll/produktregler/krav-pa-maskiner/den-nya-maskinforordningen/)
+- [EUR-Lex – maskinförordningen](https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX%3A02023R1230-20260727)
+- [Arbetsmiljöverket – sammansatta maskiner](https://www.av.se/arbetsmiljoarbete-och-inspektioner/inspektioner-utredningar-och-kontroller/produktregler-och-marknadskontroll/produktregler/krav-pa-maskiner/sakra-sammansatta-maskiner-och-ce-markning/)
+- [AFS 2023:11](https://www.av.se/afs-202311/)
+- [ISO 12100](https://committee.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/05/15/51528.html), [ISO 13849-1](https://www.iso.org/standard/73481.html), [ISO 13849-2](https://www.iso.org/standard/53640.html), [IEC 62061](https://webstore.iec.ch/en/publication/112847), [IEC 60204-1](https://webstore.iec.ch/en/publication/71256), [ISO 14118](https://www.iso.org/standard/66460.html).
 
 ## 6. Systemdesign, kommunikation och informationsmodeller
 
@@ -411,3 +452,4 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 | --- | --- | --- |
 | 01 | 2026-12-08 | Första leverantörsneutrala översikt över generella kravområden. |
 | 02 | 2026-12-08 | Kommunikation, kravstatus och alternativa tekniker förtydligade. |
+| 03 | 2026-12-08 | Maskinsäkerhet, produktansvar och samband med cybersäkerhet. |
