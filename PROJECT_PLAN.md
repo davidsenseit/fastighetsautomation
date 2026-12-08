@@ -13,7 +13,7 @@ En öppen, leverantörsneutral och AI-anpassad kunskapsplattform som stödjer f�
 
 Plattformen ska kunna användas både direkt av människor och som kunskapsunderlag av användarens egen språkmodell. Användaren ska kunna hänvisa till repot eller en direktlänk och granska egna handlingar eller resonera kring krav, tillämplighet, systemarkitektur, teknisk rådighet och verifiering.
 
-Plattformen ska även fungera som ingång till en grundkurs i fastighetsautomation för personer utan tidigare kunskap inom FA, inklusive VVS- och EL-projektörer, projektledare, chefer inom beställarorganisationer, förvaltare och andra samverkande roller.
+Plattformen ska även fungera som ingång till en grundkurs i fastighetsautomation för personer utan tidigare kunskap inom FA, inklusive VS- och EL-projektörer, projektledare, chefer inom beställarorganisationer, förvaltare och andra samverkande roller.
 
 ## 2. Nuläge och avgränsning
 
