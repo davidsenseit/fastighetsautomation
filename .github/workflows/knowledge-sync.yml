@@ -1,0 +1,22 @@
+name: Knowledge export sync
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-knowledge:
+    name: Verify LLM knowledge exports
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check knowledge exports
+        run: node scripts/export-knowledge.cjs --check
