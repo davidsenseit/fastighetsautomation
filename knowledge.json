@@ -1,0 +1,1680 @@
+{
+  "metadata": {
+    "schemaVersion": 1,
+    "title": "Kravbilden inom fastighetsautomation",
+    "language": "sv",
+    "scope": "Sverige och EU",
+    "project": "https://github.com/davidsenseit/fastighetsautomation",
+    "site": "https://davidsenseit.github.io/fastighetsautomation/",
+    "sourceFiles": [
+      "data.js",
+      "app.js",
+      "referens.md"
+    ],
+    "status": "AI-genererat pedagogiskt underlag, inte juridisk rådgivning eller bindande kravspecifikation.",
+    "guidance": "Kontrollera tillämplighet, datum, aktuella utgåvor och originalkällor. Standarder och teknikval är inte generella lagkrav. Relationer, exempel och roller är illustrativa."
+  },
+  "topics": [
+    {
+      "id": "epbd",
+      "name": "EPBD",
+      "title": "Byggnaders energiprestanda",
+      "type": "Direktiv",
+      "area": "Energi",
+      "target": "Byggnaden",
+      "why": "Minska byggnaders energianvändning och utsläpp.",
+      "what": "Artikel 13 behandlar bland annat automationsfunktioner, energiuppföljning och interoperabilitet. För berörda lokalbyggnader anges effektgränser över 290 kW respektive över 70 kW med olika tidsfrister.",
+      "who": "Medlemsstater genomför direktivet; byggnadsägare och byggherrar omfattas av tillämpliga svenska regler.",
+      "practice": "Mät energianvändning, identifiera effektivitetsförluster och möjliggör anpassning. Nyttan beror på verklig funktion, inte enbart installerad utrustning.",
+      "verify": "Kontrollera svenska genomföranderegler, systemeffekt, byggnadstyp, undantag och provade funktioner.",
+      "links": [
+        "bfs",
+        "iso52120",
+        "iso50001",
+        "bacnet"
+      ],
+      "source": "https://eur-lex.europa.eu/eli/dir/2024/1275",
+      "status": "Direktiv – genomförs nationellt",
+      "applies": "Svenska genomföranderegler avgör vilka byggnader och funktioner som omfattas.",
+      "alternatives": "Interoperabiliteten kan tillgodoses genom olika protokoll och informationsmodeller; BACnet är inte föreskrivet.",
+      "alternativeIds": [
+        "bacnet",
+        "opcua",
+        "mqtt",
+        "iso52120"
+      ],
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/epbd"
+    },
+    {
+      "id": "bfs",
+      "name": "PBL · PBF · BFS",
+      "title": "Byggnadens tekniska egenskaper",
+      "type": "Lag och föreskrifter",
+      "area": "Byggnad",
+      "target": "Byggnaden",
+      "why": "Byggnader ska vara säkra, hälsosamma och funktionella.",
+      "what": "Plan- och byggregler anger krav som bland annat rör energi, ventilation, hygien och brandskydd. Val av föreskrifter påverkas av projektets tidpunkt och övergångsbestämmelser.",
+      "who": "Byggherre och andra ansvariga enligt tillämpligt regelverk.",
+      "practice": "Styrsystemet behöver bidra till att de projekterade funktionerna uppnås, exempelvis ventilationsflöden och branddrift.",
+      "verify": "Kontrollplan, projekterade funktioner, samordnad provning och relevanta mätningar.",
+      "links": [
+        "epbd",
+        "afs",
+        "brand",
+        "iso52120"
+      ],
+      "source": "https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/nya-byggregler/",
+      "status": "Bindande när tillämpligt",
+      "applies": "Byggnadstyp, åtgärd och övergångsregler avgör vilka svenska föreskrifter gäller.",
+      "alternatives": "Tekniska lösningar kan variera om egenskapskraven uppfylls.",
+      "alternativeIds": [],
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/bfs"
+    },
+    {
+      "id": "iso52120",
+      "name": "SS-EN ISO 52120-1",
+      "title": "Automationens energifunktioner",
+      "type": "Standard",
+      "area": "Energi",
+      "target": "Automationssystemet",
+      "why": "Göra automationens bidrag till energiprestanda bedömbart.",
+      "what": "Struktur för automations- och förvaltningsfunktioner som påverkar byggnadens energiprestanda.",
+      "who": "Beställare, projektörer och förvaltare som använder standarden för kravställning.",
+      "practice": "Välj funktioner för behovsstyrning, återvinning, samordning och energiuppföljning utifrån byggnadens behov.",
+      "verify": "Jämför valda funktionsnivåer med projektering och verifiera dem i anläggningen.",
+      "links": [
+        "epbd",
+        "iso50001",
+        "bacnet",
+        "afs"
+      ],
+      "source": "https://www.iso.org/standard/65883.html",
+      "status": "Frivillig standard / avtalskrav",
+      "applies": "När standarden åberopas i avtal eller används som metod för energifunktioner.",
+      "alternatives": "Andra verifierade metoder kan användas om tillämpliga krav och avtal medger det.",
+      "alternativeIds": [
+        "iso50001"
+      ],
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/iso52120"
+    },
+    {
+      "id": "iso50001",
+      "name": "ISO 50001",
+      "title": "Energiledningssystem",
+      "type": "Standard",
+      "area": "Energi",
+      "target": "Organisationen",
+      "why": "Göra energiprestanda till ett systematiskt förbättringsarbete.",
+      "what": "Ledning, mål, energibaslinjer, uppföljning och ständig förbättring.",
+      "who": "Organisationer som tillämpar standarden.",
+      "practice": "Automationssystemet levererar tillförlitliga energidata som underlag för beslut och uppföljning.",
+      "verify": "Kontrollera mätkvalitet, baslinjer, mål och dokumenterad uppföljning.",
+      "links": [
+        "epbd",
+        "iso52120"
+      ],
+      "source": "https://www.iso.org/",
+      "status": "Frivillig standard / avtalskrav",
+      "applies": "När den valts eller åberopats; särskilda energiledningskrav kan gälla vissa verksamheter.",
+      "alternatives": "Alternativa ledningsmetoder måste bedömas mot tillämpliga krav.",
+      "alternativeIds": [
+        "iso52120"
+      ],
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/iso50001"
+    },
+    {
+      "id": "bacnet",
+      "name": "SS-EN ISO 16484-5:2026",
+      "title": "BACnet – datakommunikation",
+      "type": "Standard",
+      "area": "Interoperabilitet",
+      "target": "Automationssystemet",
+      "why": "Möjliggöra standardiserat informationsutbyte mellan byggnadssystem.",
+      "what": "BACnet-protokollet definierar kommunikationstjänster och objektorienterad information. Utgåva 8 publicerades 2026 och ersätter 2022-utgåvan.",
+      "who": "Tillverkare, projektörer och integratörer när BACnet används eller kravställs.",
+      "practice": "Specificera objekt, tjänster, enheter, tillstånd, larm, trend, skrivprioritet och kompatibilitet. BTL-listning kan vara ett beställarkrav men ersätter inte integrationstest.",
+      "verify": "Granska PICS och produktprofil; prova avtalade läs-, skriv-, larm- och trendfunktioner.",
+      "links": [
+        "iec62443",
+        "iso52120",
+        "epbd",
+        "contract"
+      ],
+      "source": "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/",
+      "status": "Frivillig standard / avtalskrav",
+      "applies": "När BACnet valts för integration eller avtalats; ny utgåva kräver inte automatiskt uppgradering.",
+      "alternatives": "OPC UA och MQTT med Sparkplug B kan utvärderas mot samma funktionskrav. Inte automatiskt likvärdiga.",
+      "alternativeIds": [
+        "opcua",
+        "mqtt"
+      ],
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/bacnet"
+    },
+    {
+      "id": "iec62443",
+      "name": "IEC 62443",
+      "title": "Industriell cybersäkerhet",
+      "type": "Standardserie",
+      "area": "Cybersäkerhet",
+      "target": "Automationssystemet",
+      "why": "Skydda styrsystem utan att förlora deras tillgänglighet och förutsägbarhet.",
+      "what": "Säkerhetsprogram, riskanalys, zoner, kommunikationsvägar, system- och komponentkrav samt utvecklingslivscykel.",
+      "who": "Anläggningsägare, tjänsteleverantörer, integratörer och produktutvecklare enligt respektive del.",
+      "practice": "Separera nät, begränsa trafik och rättigheter, skydda loggar, testa återställning. Säkerhetsnivå härleds ur riskanalysen.",
+      "verify": "Granska riskbedömning (3-2), prova systemkrav (3-3) och bedöm komponenter och utvecklingsprocess (4-2/4-1).",
+      "links": [
+        "nis2",
+        "iso27001",
+        "cra",
+        "bacnet",
+        "cer",
+        "maskinforordning"
+      ],
+      "source": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards",
+      "status": "Frivillig standard / avtalskrav",
+      "applies": "När åberopad eller vald som riskbaserad metod för OT; tillämplig lagstiftning gäller oberoende av standardval.",
+      "alternatives": "Andra riskbaserade säkerhetsmetoder kan ge stöd; verifiera att samtliga krav täcks.",
+      "alternativeIds": [
+        "iso27001"
+      ],
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443"
+    },
+    {
+      "id": "nis2",
+      "name": "NIS2 · Cybersäkerhetslagen",
+      "title": "Verksamhetens cybersäkerhet",
+      "type": "Lag och direktiv",
+      "area": "Cybersäkerhet",
+      "target": "Verksamheten",
+      "why": "Minska samhällskonsekvenser av cyberincidenter.",
+      "what": "Riskbaserad säkerhet, kontinuitet, leverantörskedja och incidentrapportering. Svensk cybersäkerhetslag (2025:1506) gäller från 15 januari 2026.",
+      "who": "Verksamhetsutövare inom lagens tillämpningsområde.",
+      "practice": "Fastighetsautomation måste ingå i verksamhetens riskarbete om den stöder berörda tjänster.",
+      "verify": "Inventering, riskhantering, incidentrutiner, övningar och leverantörsuppföljning.",
+      "links": [
+        "iec62443",
+        "iso27001",
+        "cra",
+        "cer",
+        "maskinforordning"
+      ],
+      "source": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/cybersakerhetslag-20251506_sfs-2025-1506/",
+      "status": "Bindande när tillämpligt",
+      "applies": "Cybersäkerhetslagen gäller berörda verksamhetsutövare; identifiera verksamhet och systemomfattning.",
+      "alternatives": "Lagkraven kan inte väljas bort; ISO 27001 och IEC 62443 är möjliga stöd, inte automatiska krav.",
+      "alternativeIds": [
+        "iso27001",
+        "iec62443"
+      ],
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/nis2"
+    },
+    {
+      "id": "iso27001",
+      "name": "ISO/IEC 27001",
+      "title": "Informationssäkerhetsledning",
+      "type": "Standard",
+      "area": "Cybersäkerhet",
+      "target": "Organisationen",
+      "why": "Skapa systematik och ansvar i informationssäkerhetsarbetet.",
+      "what": "Ledningssystem för riskhantering, styrning, uppföljning och förbättring.",
+      "who": "Organisationen inom definierat omfång.",
+      "practice": "Informationsklassning, riskägare, behörighetsrutiner och kontroll av leverantörer.",
+      "verify": "Dokumenterat ledningssystem, riskbehandling, kontroller och revision.",
+      "links": [
+        "nis2",
+        "iec62443",
+        "gdpr",
+        "ai"
+      ],
+      "source": "https://www.iso.org/standard/27001",
+      "status": "Frivillig standard / avtalskrav",
+      "applies": "När organisationen valt eller avtalat standarden; certifiering är inte ett generellt NIS2-krav.",
+      "alternatives": "Andra dokumenterade ledningsmetoder kan stödja laguppfyllelse.",
+      "alternativeIds": [
+        "iec62443"
+      ],
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/iso27001"
+    },
+    {
+      "id": "cra",
+      "name": "CRA",
+      "title": "Cybersäkerhet i digitala produkter",
+      "type": "EU-förordning",
+      "area": "Cybersäkerhet",
+      "target": "Produkten",
+      "why": "Förbättra digitala produkters säkerhet under livscykeln.",
+      "what": "Produktkrav, sårbarhetshantering, dokumentation och uppdateringar. Rapporteringskrav för berörda tillverkare från 11 september 2026; huvudsaklig tillämpning 11 december 2027.",
+      "who": "Berörda tillverkare, importörer, distributörer och andra aktörer; särskilda regler gäller öppen källkod.",
+      "practice": "Kravställ supportperiod, säkerhetsuppdateringar och information om sårbarheter för berörda produkter.",
+      "verify": "Kontrollera roll, omfattning, dokumentation och tillämplig överensstämmelsebedömning.",
+      "links": [
+        "iec62443",
+        "nis2",
+        "electric",
+        "maskinforordning"
+      ],
+      "source": "https://eur-lex.europa.eu/eli/reg/2024/2847",
+      "status": "Bindande när tillämpligt",
+      "applies": "Produkt, ekonomisk aktör, tillhandahållande och respektive tillämpningsdatum avgör skyldigheter.",
+      "alternatives": "Välj lämpliga utvecklings- och verifieringsmetoder; lagkraven kan inte väljas bort.",
+      "alternativeIds": [
+        "iec62443"
+      ],
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/cra"
+    },
+    {
+      "id": "ai",
+      "name": "AI Act",
+      "title": "Säker och ansvarsfull AI",
+      "type": "EU-förordning",
+      "area": "AI och data",
+      "target": "AI-funktionen",
+      "why": "Hantera AI-risker för hälsa, säkerhet och grundläggande rättigheter.",
+      "what": "Skyldigheter skiljer sig efter avsedd användning, riskklass och aktörsroll; FA är inte automatiskt högrisk-AI.",
+      "who": "Berörda leverantörer och användarorganisationer.",
+      "practice": "Separera analys och styrning, bedöm felkonsekvenser, inför mänsklig kontroll där relevant och begränsa automatiserade åtgärder.",
+      "verify": "Dokumentera klassificering, riskanalys, tester och tillämpliga krav. ISO/IEC 42001 och 23894 kan ge stöd.",
+      "links": [
+        "iec62443",
+        "iso27001",
+        "gdpr",
+        "cer",
+        "maskinforordning"
+      ],
+      "source": "https://eur-lex.europa.eu/eli/reg/2024/1689",
+      "status": "Bindande när tillämpligt",
+      "applies": "Avsedd AI-användning, riskklass, aktör och tillämpningsdatum avgör kraven.",
+      "alternatives": "ISO 42001 och ISO 23894 kan stödja styrning och riskhantering; de ersätter inte förordningen.",
+      "alternativeIds": [],
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/ai"
+    },
+    {
+      "id": "gdpr",
+      "name": "GDPR",
+      "title": "Personuppgiftsskydd",
+      "type": "EU-förordning",
+      "area": "AI och data",
+      "target": "Organisationen",
+      "why": "Skydda människor vid behandling av personuppgifter.",
+      "what": "Rättslig grund, ändamål, uppgiftsminimering, lagringstid och säkerhet.",
+      "who": "Personuppgiftsansvariga och biträden där personuppgifter behandlas.",
+      "practice": "Närvaro, passageloggar, konton och driftloggar kan innehålla personuppgifter. Samla inte in mer än nödvändigt.",
+      "verify": "Kartlägg behandling, åtkomst, ändamål, gallring och eventuell konsekvensbedömning.",
+      "links": [
+        "iso27001",
+        "ai",
+        "iec62443"
+      ],
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679",
+      "status": "Bindande när tillämpligt",
+      "applies": "När personuppgifter behandlas och förordningens tillämpningsområde är uppfyllt.",
+      "alternatives": "Välj exempelvis dataminimering och lämpliga tekniska skydd; skyldigheterna kvarstår.",
+      "alternativeIds": [
+        "iso27001"
+      ],
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/gdpr"
+    },
+    {
+      "id": "afs",
+      "name": "AFS 2023:12 · Miljöbalken",
+      "title": "Luftkvalitet och termiskt klimat",
+      "type": "Lag och föreskrifter",
+      "area": "Byggnad",
+      "target": "Byggnaden",
+      "why": "Förebygga hälsoproblem och skapa en fungerande arbetsmiljö.",
+      "what": "Krav på ventilation och klimat i tillämpliga lokaler. Miljöbalken och allmänna råd kan aktualiseras vid hälsoskydd.",
+      "who": "Arbetsgivare och ansvariga verksamhetsutövare inom respektive regelverk.",
+      "practice": "Behovsstyrning får inte underskrida nödvändiga uteluftsflöden eller äventyra luftkvalitet och tryckförhållanden.",
+      "verify": "Mät flöden och klimat vid relevanta driftsituationer; följ upp klagomål.",
+      "links": [
+        "bfs",
+        "iso52120",
+        "epbd"
+      ],
+      "source": "https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-202312/",
+      "status": "Bindande när tillämpligt",
+      "applies": "Arbetsplats, verksamhetsansvar och hälsoskyddsregler avgör kraven; allmänna råd är vägledning.",
+      "alternatives": "Olika ventilationslösningar kan användas om luftkvalitet och klimat uppfylls.",
+      "alternativeIds": [
+        "iso52120"
+      ],
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/afs"
+    },
+    {
+      "id": "brand",
+      "name": "LSO · Brandskyddsföreskrifter",
+      "title": "Brand- och personsäkerhet",
+      "type": "Lag och föreskrifter",
+      "area": "Byggnad",
+      "target": "Byggnaden",
+      "why": "Begränsa risken för brand och skador.",
+      "what": "Brandskyddsansvar och krav på projekterade byggnadsfunktioner.",
+      "who": "Ägare, nyttjanderättshavare och ansvariga i byggprojekt enligt relevant regelverk.",
+      "practice": "Brandfunktionsmatris avgör exempelvis spjäll, fläktdrift och återkoppling; normal energioptimering får inte åsidosätta skyddsfunktioner.",
+      "verify": "Samordnad brandfunktionsprovning, inklusive fel och återställning enligt projektering.",
+      "links": [
+        "bfs",
+        "electric",
+        "cer",
+        "contract"
+      ],
+      "source": "https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/",
+      "status": "Bindande när tillämpligt",
+      "applies": "Berörd byggnad, brandprojektering och ansvar enligt regelverken avgör vilka funktioner som krävs.",
+      "alternatives": "Val av brandskyddslösning styrs av verifierad projektering; säkerhetsfunktioner får inte väljas bort.",
+      "alternativeIds": [],
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/brand"
+    },
+    {
+      "id": "electric",
+      "name": "Elsäkerhet · EMC · LVD",
+      "title": "Elektrisk säkerhet och produktkrav",
+      "type": "Lag och direktiv",
+      "area": "Produkter",
+      "target": "Produkten",
+      "why": "Förebygga elrisker och elektromagnetiska störningar.",
+      "what": "Krav på installation och produkter inom respektive regelverks omfattning.",
+      "who": "Elinstallationsföretag, anläggningsinnehavare och berörda produktaktörer.",
+      "practice": "Korrekt dimensionering, apparatskåp, skydd, installation och kontroll. CE-märkning betyder inte att hela anläggningen är verifierad.",
+      "verify": "Kontroll före idrifttagning och relevant produktdokumentation.",
+      "links": [
+        "brand",
+        "cra",
+        "contract",
+        "iec60204",
+        "maskinforordning"
+      ],
+      "source": "https://www.elsakerhetsverket.se/yrkespersoner/",
+      "status": "Bindande när tillämpligt",
+      "applies": "Elinstallationsarbete, produktkategori och aktör avgör vilka regler gäller.",
+      "alternatives": "Olika komponenter och konstruktioner är möjliga om säkerhet och överensstämmelse visas.",
+      "alternativeIds": [],
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/electric"
+    },
+    {
+      "id": "cer",
+      "name": "CER · ISO 22301",
+      "title": "Motståndskraft och kontinuitet",
+      "type": "Direktiv och standard",
+      "area": "Kontinuitet",
+      "target": "Verksamheten",
+      "why": "Samhällsviktiga funktioner behöver tåla störningar.",
+      "what": "CER avser berörda kritiska verksamheter; ISO 22301 ger stöd för kontinuitetsledning.",
+      "who": "Berörda verksamheter respektive organisationer som tillämpar standarden.",
+      "practice": "Definiera reservdrift, lokal reglering, avbrottstolerans och prioriterade funktioner.",
+      "verify": "Kontrollerat bortfallsprov, återställningsövning och dokumenterade kontinuitetsmål.",
+      "links": [
+        "nis2",
+        "iec62443",
+        "brand",
+        "ai"
+      ],
+      "source": "https://eur-lex.europa.eu/eli/dir/2022/2557",
+      "status": "Direktiv + frivillig standard",
+      "applies": "CER genomförs nationellt och berör utsedda kritiska entiteter; ISO 22301 är frivillig om inte åberopad.",
+      "alternatives": "Olika kontinuitetsmetoder kan tillgodose avbrotts- och återställningsbehov.",
+      "alternativeIds": [],
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/cer"
+    },
+    {
+      "id": "contract",
+      "name": "AB 04 · ABT 06 · AMA",
+      "title": "Entreprenad och kravställning",
+      "type": "Avtal och branschregler",
+      "area": "Genomförande",
+      "target": "Projektet",
+      "why": "Göra ansvar, leverans och verifiering tydliga.",
+      "what": "Avtalade standardvillkor samt tekniska och administrativa beskrivningar.",
+      "who": "Avtalsparterna när reglerna har åberopats.",
+      "practice": "Fördela ansvar för projektering, programmering, systemintegration, provning och överlämning.",
+      "verify": "Kontrakt, gränsdragningslista, egenkontroller, samordnad provning och besiktning.",
+      "links": [
+        "bacnet",
+        "iec62443",
+        "brand",
+        "electric"
+      ],
+      "source": "https://www.svenskbyggtjanst.se/",
+      "status": "Avtalskrav när åberopat",
+      "applies": "AB 04, ABT 06 och AMA gäller enligt kontraktets hänvisningar och omfattning.",
+      "alternatives": "Entreprenadform och tekniska lösningar kan väljas innan avtal; bindande avtal kan inte ensidigt frångås.",
+      "alternativeIds": [],
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/contract"
+    },
+    {
+      "id": "opcua",
+      "name": "IEC 62541 – OPC UA",
+      "title": "Domänövergripande systemkommunikation",
+      "type": "Standardserie",
+      "area": "Interoperabilitet",
+      "target": "Automationssystemet",
+      "why": "Informationsutbyte mellan automation och överordnade system.",
+      "what": "Klient/server, PubSub, informationsmodellering, larm och historik enligt implementerade profiler.",
+      "who": "Beställare, tillverkare och integratörer som väljer OPC UA.",
+      "practice": "Definiera gemensam domänmodell, objekt, tjänster, säkerhetsinställningar och skrivbehörighet.",
+      "verify": "Prova gemensamma modeller, larm, kvittering, historik, certifikat och avbrottshantering.",
+      "links": [
+        "bacnet",
+        "mqtt",
+        "epbd",
+        "iec62443"
+      ],
+      "source": "https://reference.opcfoundation.org/",
+      "status": "Frivillig standard / avtalskrav",
+      "applies": "När OPC UA väljs eller avtalas; inget generellt lagkrav.",
+      "alternatives": "BACnet eller MQTT med Sparkplug B, efter verifiering mot funktionskrav.",
+      "alternativeIds": [
+        "bacnet",
+        "mqtt"
+      ],
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/opcua"
+    },
+    {
+      "id": "mqtt",
+      "name": "MQTT / Sparkplug B",
+      "title": "Brokerbaserad systemkommunikation",
+      "type": "Öppen specifikation / standard",
+      "area": "Interoperabilitet",
+      "target": "Automationssystemet",
+      "why": "Löst kopplat, händelsedrivet datautbyte mellan system.",
+      "what": "MQTT transporterar meddelanden; Sparkplug definierar topicstruktur, payload och sessionsstatus för SCADA/IIoT.",
+      "who": "Beställare och integratörer som väljer en brokerbaserad arkitektur.",
+      "practice": "Definiera datapunkter, semantik, rättigheter, kommandon, återkoppling och status. Larmkvittering, historik och tidkanaler behöver kompletterande funktioner.",
+      "verify": "Prova avtalade funktioner, leverans och dataålder, avbrott, återanslutning, behörigheter och kommandokvittens.",
+      "links": [
+        "bacnet",
+        "opcua",
+        "epbd",
+        "iec62443"
+      ],
+      "source": "https://sparkplug.eclipse.org/specification/",
+      "status": "Frivillig standard / avtalskrav",
+      "applies": "När MQTT och eventuell Sparkplug-profil väljs eller avtalas; inget generellt lagkrav.",
+      "alternatives": "BACnet eller OPC UA kan vara alternativ för överordnad kommunikation.",
+      "alternativeIds": [
+        "bacnet",
+        "opcua"
+      ],
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/mqtt"
+    },
+    {
+      "area": "Maskinsäkerhet",
+      "target": "Produkten",
+      "type": "Direktiv / svensk föreskrift",
+      "status": "Bindande när tillämpligt",
+      "id": "maskindirektiv",
+      "name": "Maskindirektivet (2006/42/EG)",
+      "title": "Maskinsäkerhet före övergången",
+      "why": "Förebygga risker för personer vid användning av maskiner.",
+      "what": "I Sverige genomförs direktivet genom AFS 2023:4. Bilaga 1 avsnitt 1.2 behandlar styrsystemens säkerhet, exempelvis oväntad start och säkra stopp.",
+      "who": "Tillverkare och andra berörda aktörer; den som färdigställer en delvis fullbordad maskin eller bygger en sammansatt maskin kan bli tillverkare.",
+      "applies": "För berörda maskiner som släpps ut på marknaden eller tas i drift under det tillämpliga direktivregelverket före 20 januari 2027; även äldre regler och övergångsbestämmelser kan gälla.",
+      "alternatives": "Inget alternativ till bindande krav. Standarder kan stödja riskbedömning och verifiering.",
+      "practice": "Vid leverans av ett aggregat utan komplett styrning: klarlägg leveransgräns, risker, ansvar för säkerhetsfunktioner och vem som färdigställer maskinen. Ett gemensamt BMS innebär inte automatiskt en sammansatt maskin.",
+      "verify": "Bedöm maskinens gräns, riskbedömning, teknisk dokumentation, försäkran och behov av CE-märkning. Validera säkerhetsfunktioner.",
+      "links": [
+        "maskinforordning",
+        "iso12100",
+        "iso13849",
+        "iec62061",
+        "iec60204",
+        "afs311"
+      ],
+      "alternativeIds": [
+        "iso12100",
+        "iso13849",
+        "iec62061"
+      ],
+      "source": "https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/",
+      "guide": {
+        "title": "Tre frågor före en maskinändring",
+        "steps": [
+          [
+            "1",
+            "Vilken maskin berörs?",
+            "Är det en komplett maskin, delvis fullbordad maskin eller sammansatt maskin? Gemensamt BMS räcker inte i sig."
+          ],
+          [
+            "2",
+            "Vilket regelverk och vilken roll?",
+            "Kontrollera tidpunkter och vem som färdigställer, ändrar eller använder maskinen."
+          ],
+          [
+            "3",
+            "Påverkas säkerheten?",
+            "Bedöm nya eller ökade risker, behov av skydd och kriterier för väsentlig ändring. Verifiera säkerhetsfunktioner innan drift."
+          ]
+        ],
+        "note": "En bedömning av ett verkligt projekt behöver göras utifrån originalkällor, risker och ansvar. Detta är en pedagogisk översikt."
+      },
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/maskindirektiv"
+    },
+    {
+      "area": "Maskinsäkerhet",
+      "target": "Produkten",
+      "type": "EU-förordning",
+      "status": "Bindande när tillämpligt",
+      "id": "maskinforordning",
+      "name": "Maskinförordningen (EU) 2023/1230",
+      "title": "Maskinsäkerhet, digital påverkan och produktansvar",
+      "why": "Skydda hälsa och säkerhet även när digital styrning påverkar maskinens funktion.",
+      "what": "Huvudsaklig tillämpning från 20 januari 2027. Bilaga III 1.1.9 och 1.2.1 behandlar bland annat skydd mot otillåten påverkan och säkra styrsystem. Artikel 3.16 definierar väsentlig ändring; artikel 18 reglerar tillverkaransvar vid sådan ändring.",
+      "who": "Tillverkare och andra berörda ekonomiska aktörer samt den som genomför en väsentlig ändring enligt förordningen.",
+      "applies": "Berörda maskiner och relaterade produkter enligt förordningen. Kontrollera datum för utsläppande på marknaden, idrifttagning och ändringar. Övergången medför inte automatisk ny CE-märkning av befintliga maskiner.",
+      "alternatives": "Lagkraven är inte valbara. ISO 12100, ISO 13849 och IEC 62061 kan stödja riskbedömning och säkerhetsfunktioner; IEC 62443 kan stödja cybersäkerhet.",
+      "practice": "Vid DUC/PLC-byte eller AI-integration: utred om ändringen inte förutsetts av tillverkaren och skapar ny eller ökad risk som kräver nya skydd eller skyddsanordningar som innebär ändring av befintlig säkerhetsstyrning, eller ytterligare skydd för stabilitet eller mekanisk hållfasthet (artikel 3.16). Alla programändringar är inte väsentliga ändringar.",
+      "verify": "Dokumentera före/efter, riskbedömning, tillämplighet och ansvar. Om artikel 18 gäller, följ relevant överensstämmelsebedömning för berörd maskin eller produkt. Validera ändrade säkerhetsfunktioner.",
+      "links": [
+        "maskindirektiv",
+        "iso12100",
+        "iso13849",
+        "iec62061",
+        "iec62443",
+        "cra",
+        "nis2",
+        "afs311",
+        "ai"
+      ],
+      "alternativeIds": [
+        "iso12100",
+        "iso13849",
+        "iec62061",
+        "iec62443"
+      ],
+      "source": "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX%3A02023R1230-20260727",
+      "guide": {
+        "title": "Tre frågor före en maskinändring",
+        "steps": [
+          [
+            "1",
+            "Vilken maskin berörs?",
+            "Är det en komplett maskin, delvis fullbordad maskin eller sammansatt maskin? Gemensamt BMS räcker inte i sig."
+          ],
+          [
+            "2",
+            "Vilket regelverk och vilken roll?",
+            "Kontrollera tidpunkter och vem som färdigställer, ändrar eller använder maskinen."
+          ],
+          [
+            "3",
+            "Påverkas säkerheten?",
+            "Bedöm nya eller ökade risker, behov av skydd och kriterier för väsentlig ändring. Verifiera säkerhetsfunktioner innan drift."
+          ]
+        ],
+        "note": "En bedömning av ett verkligt projekt behöver göras utifrån originalkällor, risker och ansvar. Detta är en pedagogisk översikt."
+      },
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/maskinforordning"
+    },
+    {
+      "area": "Maskinsäkerhet",
+      "target": "Produkten",
+      "type": "Standard",
+      "status": "Frivillig standard / avtalskrav",
+      "id": "iso12100",
+      "name": "SS-EN ISO 12100",
+      "title": "Riskbedömning och riskreducering",
+      "why": "Identifiera faror och minska risker under maskinens livscykel.",
+      "what": "Principer för maskinsäkerhet, riskbedömning och riskreducering.",
+      "who": "Tillverkare, projektörer och ansvariga vid maskinändring som väljer metoden.",
+      "practice": "Identifiera exempelvis farlig rörelse, oväntad start och risk vid service innan styrfunktioner väljs.",
+      "verify": "Dokumenterad riskbedömning, riskreducerande åtgärder och kvarstående risker.",
+      "applies": "När metoden valts för maskinsäkerhet eller åberopats.",
+      "alternatives": "Andra riskbedömningsmetoder kan vara lämpliga om tillämpliga krav uppfylls.",
+      "links": [
+        "maskindirektiv",
+        "maskinforordning",
+        "iso13849",
+        "iec62061"
+      ],
+      "alternativeIds": [
+        "iso13849",
+        "iec62061"
+      ],
+      "source": "https://committee.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/05/15/51528.html",
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/iso12100"
+    },
+    {
+      "area": "Maskinsäkerhet",
+      "target": "Produkten",
+      "type": "Standard",
+      "status": "Frivillig standard / avtalskrav",
+      "id": "iso13849",
+      "name": "SS-EN ISO 13849-1 och -2",
+      "title": "Säkerhetsrelaterade delar av styrsystem",
+      "why": "Säkerställa att säkerhetsfunktioner uppnår tillräcklig tillförlitlighet.",
+      "what": "Del 1 behandlar konstruktion och Performance Level (PL); del 2 behandlar validering.",
+      "who": "De som konstruerar eller integrerar säkerhetsrelaterade styrsystem.",
+      "practice": "Utgå från riskbedömda säkerhetsfunktioner, exempelvis skydd mot oväntad start. Vanlig driftreglering är inte automatiskt en säkerhetsfunktion.",
+      "verify": "Bestäm erforderlig nivå, dokumentera konstruktion och validera uppnådd funktion enligt relevant utgåva.",
+      "applies": "När säkerhetsrelaterade styrfunktioner behöver utformas och metoden valts.",
+      "alternatives": "IEC 62061 är en alternativ eller kompletterande metod inom sitt tillämpningsområde.",
+      "links": [
+        "iso12100",
+        "iec62061",
+        "maskinforordning",
+        "iso14118"
+      ],
+      "alternativeIds": [
+        "iso12100",
+        "iec62061"
+      ],
+      "source": "https://www.iso.org/standard/73481.html",
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/iso13849"
+    },
+    {
+      "area": "Maskinsäkerhet",
+      "target": "Produkten",
+      "type": "Standard",
+      "status": "Frivillig standard / avtalskrav",
+      "id": "iec62061",
+      "name": "IEC 62061",
+      "title": "Funktionell säkerhet i maskinstyrning",
+      "why": "Minska risker genom tillförlitliga säkerhetsrelaterade styrsystem.",
+      "what": "Konstruktion, integration och validering av säkerhetsrelaterade styrsystem med säkerhetsintegritetsnivå (SIL).",
+      "who": "Tillverkare och integratörer som väljer metoden.",
+      "practice": "Definiera säkerhetsfunktioner separat från normala driftfunktioner och fastställ erforderlig säkerhetsintegritet.",
+      "verify": "Verifiera och validera säkerhetsfunktioner och uppnådd integritet.",
+      "applies": "När riskbedömningen kräver säkerhetsrelaterad styrning och metoden valts.",
+      "alternatives": "ISO 13849 kan vara en alternativ eller kompletterande metod; välj efter tillämpning.",
+      "links": [
+        "iso13849",
+        "iso12100",
+        "maskinforordning"
+      ],
+      "alternativeIds": [
+        "iso13849",
+        "iso12100"
+      ],
+      "source": "https://webstore.iec.ch/en/publication/112847",
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/iec62061"
+    },
+    {
+      "area": "Maskinsäkerhet",
+      "target": "Produkten",
+      "type": "Standard",
+      "status": "Frivillig standard / avtalskrav",
+      "id": "iec60204",
+      "name": "SS-EN 60204-1",
+      "title": "Maskiners elektriska utrustning",
+      "why": "Minska elektriska risker och risker från maskinens elutrustning.",
+      "what": "Allmänna krav på elektrisk, elektronisk och programmerbar utrustning för maskiner.",
+      "who": "Tillverkare och integratörer av maskiners elektriska utrustning.",
+      "practice": "Avgränsa maskinens elutrustning från byggnadens elinstallation; hantera matning, skydd och styrkretsar enligt vald konstruktion.",
+      "verify": "Granska elscheman, dokumentation och genomför relevant elektrisk verifiering.",
+      "applies": "När maskinens elektriska utrustning omfattas och standarden åberopas eller används.",
+      "alternatives": "Byggnadens elinstallationsregler och maskinstandarder kan behöva tillämpas parallellt.",
+      "links": [
+        "electric",
+        "maskindirektiv",
+        "maskinforordning"
+      ],
+      "alternativeIds": [],
+      "source": "https://webstore.iec.ch/en/publication/71256",
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/iec60204"
+    },
+    {
+      "area": "Maskinsäkerhet",
+      "target": "Produkten",
+      "type": "Standard",
+      "status": "Frivillig standard / avtalskrav",
+      "id": "iso14118",
+      "name": "SS-EN ISO 14118",
+      "title": "Förhindrande av oväntad start",
+      "why": "Skydda personer som behöver arbeta i riskområden.",
+      "what": "Konstruktionsprinciper för skydd mot oväntad start från olika energikällor.",
+      "who": "Tillverkare och ansvariga för maskinkonstruktion.",
+      "practice": "Analysera återstart efter strömavbrott, fjärrstart och service. Ett stopp i BMS är inte i sig säker frånskiljning.",
+      "verify": "Validera riskreducerande åtgärder för service och återstart.",
+      "applies": "När risk för oväntad start finns och standarden valts som stöd.",
+      "alternatives": "Riskbedömningen avgör lämpliga lösningar. ISO 13849 eller IEC 62061 kan vara relevanta för säkerhetsfunktioner.",
+      "links": [
+        "iso12100",
+        "iso13849",
+        "iec62061",
+        "afs311"
+      ],
+      "alternativeIds": [
+        "iso12100",
+        "iso13849",
+        "iec62061"
+      ],
+      "source": "https://www.iso.org/standard/66460.html",
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/iso14118"
+    },
+    {
+      "area": "Maskinsäkerhet",
+      "target": "Verksamheten",
+      "type": "Myndighetsföreskrift",
+      "status": "Bindande när tillämpligt",
+      "id": "afs311",
+      "name": "AFS 2023:11",
+      "title": "Säker användning av arbetsutrustning",
+      "why": "Förebygga arbetsmiljörisker under användning och underhåll.",
+      "what": "Regler för säker användning av arbetsutrustning, inklusive riskbedömning.",
+      "who": "Arbetsgivare och andra ansvariga enligt föreskrifterna.",
+      "applies": "När arbetsutrustning används i verksamheten inom föreskrifternas omfattning.",
+      "alternatives": "Bindande krav kan inte väljas bort. Välj lämpliga riskreducerande åtgärder.",
+      "practice": "Vid styrbyte: bedöm säkert handhavande, service, drift, instruktioner och risker för återstart även när ny CE-märkning inte krävs.",
+      "verify": "Dokumentera riskbedömning, instruktioner, kontroller och säker användning.",
+      "links": [
+        "maskindirektiv",
+        "maskinforordning",
+        "iso12100",
+        "iso14118"
+      ],
+      "alternativeIds": [],
+      "source": "https://www.av.se/afs-202311/",
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/afs311"
+    }
+  ],
+  "relations": [
+    {
+      "from": "nis2",
+      "to": "iec62443",
+      "kind": "bidrar till",
+      "description": "IEC 62443 ger riskbaserade tekniska och organisatoriska OT-kontroller som kan stödja verksamhetens säkerhetsarbete. Det är inte en automatisk garanti för laguppfyllelse."
+    },
+    {
+      "from": "nis2",
+      "to": "iso27001",
+      "kind": "organiserar",
+      "description": "Ledningssystemet kan samla riskägare, policyer och uppföljning för att stödja lagkrav."
+    },
+    {
+      "from": "cra",
+      "to": "iec62443",
+      "kind": "kompletterar",
+      "description": "Produktutveckling och komponentkrav i 62443 kan stödja CRA-arbetet; produktens rättsliga krav bedöms separat."
+    },
+    {
+      "from": "epbd",
+      "to": "iso52120",
+      "kind": "konkretiserar",
+      "description": "EPBD beskriver vilka förmågor som eftersträvas. ISO 52120-1 hjälper beställaren välja och bedöma automationsfunktioner."
+    },
+    {
+      "from": "epbd",
+      "to": "bacnet",
+      "kind": "möjliggör",
+      "description": "Standardiserad kommunikation stödjer samverkan mellan fabrikat; EPBD föreskriver inte BACnet specifikt."
+    },
+    {
+      "from": "iso52120",
+      "to": "iso50001",
+      "kind": "ger underlag",
+      "description": "Verifierade energifunktioner och mätdata kan stödja energiledning och uppföljning."
+    },
+    {
+      "from": "iso52120",
+      "to": "afs",
+      "kind": "målkonflikt",
+      "description": "Minskade luftflöden kan spara energi, men måste respektera byggnadens och verksamhetens luftkvalitetskrav."
+    },
+    {
+      "from": "bacnet",
+      "to": "iec62443",
+      "kind": "målkonflikt",
+      "description": "Interoperabilitet kräver informationsutbyte; cybersäkerhet kräver att bara avsedda flöden tillåts."
+    },
+    {
+      "from": "ai",
+      "to": "cer",
+      "kind": "målkonflikt",
+      "description": "Optimering ska inte göra kritisk drift beroende av att en AI-tjänst fungerar."
+    },
+    {
+      "from": "bfs",
+      "to": "brand",
+      "kind": "samordnar",
+      "description": "Byggnadens brandskyddsprojektering bestämmer hur berörda automationsfunktioner agerar."
+    },
+    {
+      "from": "nis2",
+      "to": "cer",
+      "kind": "kompletterar",
+      "description": "Cyberrisker och andra störningar behöver hanteras samordnat där respektive regelverk gäller."
+    },
+    {
+      "from": "contract",
+      "to": "bacnet",
+      "kind": "verifierar",
+      "description": "Avtalet preciserar vilka BACnet-funktioner som ska levereras och provas."
+    },
+    {
+      "from": "epbd",
+      "to": "opcua",
+      "kind": "möjlig lösning",
+      "description": "OPC UA kan stödja interoperabilitet om gemensamma informationsmodeller och funktioner avtalas och provas."
+    },
+    {
+      "from": "epbd",
+      "to": "mqtt",
+      "kind": "möjlig lösning",
+      "description": "MQTT med Sparkplug och kompletterande applikationsfunktioner kan stödja interoperabilitet; transporten ensam räcker inte."
+    },
+    {
+      "from": "bacnet",
+      "to": "opcua",
+      "kind": "teknikalternativ",
+      "description": "Båda kan användas mot BMS. Jämför profiler, semantik och krav på larm, historik och styrning."
+    },
+    {
+      "from": "bacnet",
+      "to": "mqtt",
+      "kind": "teknikalternativ",
+      "description": "MQTT ger en brokerbaserad arkitektur; funktionslikvärdighet behöver verifieras."
+    },
+    {
+      "from": "maskindirektiv",
+      "to": "maskinforordning",
+      "kind": "regelverksövergång",
+      "description": "Den huvudsakliga tillämpningen av förordningen börjar 20 januari 2027. Bedöm datum och övergångsbestämmelser; befintlig maskin måste inte automatiskt CE-märkas om."
+    },
+    {
+      "from": "maskinforordning",
+      "to": "iso12100",
+      "kind": "riskbedömning",
+      "description": "Riskbedömning är central; ISO 12100 kan stödja metodiken."
+    },
+    {
+      "from": "iso13849",
+      "to": "iec62061",
+      "kind": "metodalternativ",
+      "description": "Båda behandlar säkerhetsrelaterade styrsystem inom respektive omfattning. Valet och nivån ska motiveras utifrån riskerna, inte utifrån protokoll eller fabrikat."
+    },
+    {
+      "from": "maskinforordning",
+      "to": "iec62443",
+      "kind": "samverkan",
+      "description": "Manipulation av säkerhetsrelevant styrning kan ge fysiska risker. IEC 62443 kan stödja cybersäkerhet men ersätter inte maskinsäkerhetskraven."
+    },
+    {
+      "from": "maskinforordning",
+      "to": "cra",
+      "kind": "samverkan",
+      "description": "Maskinreglerna och CRA har olika syften och tillämpningsområden. Kontrollera båda när en nätansluten produkt omfattas."
+    },
+    {
+      "from": "maskinforordning",
+      "to": "nis2",
+      "kind": "samverkan",
+      "description": "Maskinens säkerhet och verksamhetens cybersäkerhet är olika ansvar; de kan beröra samma styrsystem."
+    },
+    {
+      "from": "maskinforordning",
+      "to": "afs311",
+      "kind": "kompletterar",
+      "description": "Produktansvar skiljer sig från arbetsgivarens ansvar för säker användning. Även en befintlig maskin behöver användas säkert."
+    },
+    {
+      "from": "iec60204",
+      "to": "electric",
+      "kind": "gränsdragning",
+      "description": "Skilj maskinens elektriska utrustning från byggnadens installation och samordna kraven."
+    },
+    {
+      "from": "maskinforordning",
+      "to": "ai",
+      "kind": "samverkan",
+      "description": "AI-baserade ändringar i styrningen behöver bedömas utifrån faktisk säkerhetspåverkan och respektive regelverks tillämplighet."
+    }
+  ],
+  "cases": [
+    {
+      "id": null,
+      "title": "Nytt luftbehandlingsaggregat",
+      "intro": "Ett aggregat ansluts till ett befintligt BMS i en lokalbyggnad. Målet är energieffektiv ventilation utan att förlora kontroll över klimat och säkerhet.",
+      "steps": [
+        {
+          "topicId": "bfs",
+          "description": "Fastställ projekterade luftflöden och byggnadens funktionskrav."
+        },
+        {
+          "topicId": "afs",
+          "description": "Kontrollera arbetsmiljö och luftkvalitet vid olika belastningar."
+        },
+        {
+          "topicId": "epbd",
+          "description": "Bedöm om regler om BACS är tillämpliga på byggnaden."
+        },
+        {
+          "topicId": "iso52120",
+          "description": "Välj behovsstyrning, återvinning och energiuppföljning."
+        },
+        {
+          "topicId": "epbd",
+          "description": "Specificera funktionskrav på integration och jämför BACnet, OPC UA och MQTT/Sparkplug utifrån befintlig miljö."
+        },
+        {
+          "topicId": "iec62443",
+          "description": "Avgränsa nätverksåtkomst och skrivbehörigheter."
+        },
+        {
+          "topicId": "brand",
+          "description": "Prova brandfunktioner enligt brandfunktionsmatrisen."
+        },
+        {
+          "topicId": "contract",
+          "description": "Tilldela ansvar och dokumentera samordnat prov."
+        }
+      ],
+      "question": "En energibesparingsfunktion sänker flödet under den projekterade miniminivån. Hur bör du hantera det?",
+      "answers": [
+        {
+          "text": "Acceptera eftersom energimålet uppnås.",
+          "feedback": "Nej. Tillämpliga ventilations- och hälsokrav behöver fortfarande uppfyllas."
+        },
+        {
+          "text": "Begränsa funktionen och verifiera luftkvalitet och energiprestanda.",
+          "feedback": "Rätt. Optimera inom verifierade verksamhets- och säkerhetsgränser."
+        },
+        {
+          "text": "Avaktivera all automation permanent.",
+          "feedback": "Inte nödvändigt. Utforma och prova funktionen så att kraven uppfylls tillsammans."
+        }
+      ]
+    },
+    {
+      "id": null,
+      "title": "Fjärråtkomst för leverantör",
+      "intro": "En integratör behöver ändra ett styrprogram på distans, men anläggningen har kritiska funktioner.",
+      "steps": [
+        {
+          "topicId": "nis2",
+          "description": "Bedöm verksamhetsrisker och leverantörsansvar."
+        },
+        {
+          "topicId": "iso27001",
+          "description": "Fastställ behörighetsprocess och spårbarhet."
+        },
+        {
+          "topicId": "iec62443",
+          "description": "Begränsa anslutning till avsedda system och tider."
+        },
+        {
+          "topicId": "cer",
+          "description": "Säkerställ återställning och lokal drift vid fel."
+        },
+        {
+          "topicId": "contract",
+          "description": "Avtala ändringsrutin, ansvar och provning."
+        }
+      ],
+      "question": "Vilken åtkomst bör leverantören få?",
+      "answers": [
+        {
+          "text": "Permanent administratörsåtkomst till hela nätet.",
+          "feedback": "Nej. Det ökar angreppsytan utan att vara nödvändigt."
+        },
+        {
+          "text": "Avgränsad åtkomst för ett godkänt uppdrag, med loggning och återställning.",
+          "feedback": "Rätt. Det förenar servicebehov med riskbaserad åtkomst."
+        },
+        {
+          "text": "Ingen åtkomst i något läge.",
+          "feedback": "Inte alltid lämpligt. Risken ska hanteras utifrån det faktiska servicebehovet."
+        }
+      ]
+    },
+    {
+      "id": null,
+      "title": "AI-baserad energioptimering",
+      "intro": "En analysfunktion föreslår nya börvärden. Byggnaden måste fortsätta fungera när analysservern är otillgänglig.",
+      "steps": [
+        {
+          "topicId": "ai",
+          "description": "Definiera avsedd användning och bedöm riskklass."
+        },
+        {
+          "topicId": "iso52120",
+          "description": "Verifiera att energifunktionen är relevant."
+        },
+        {
+          "topicId": "afs",
+          "description": "Skydda klimat och luftkvalitet."
+        },
+        {
+          "topicId": "iec62443",
+          "description": "Avgränsa skrivåtkomst och lokala gränser."
+        },
+        {
+          "topicId": "cer",
+          "description": "Prova bortfall och återgång till normal reglering."
+        }
+      ],
+      "question": "Vad bör hända när analysservern försvinner?",
+      "answers": [
+        {
+          "text": "All lokal reglering stoppas.",
+          "feedback": "Nej. Det skapar ett onödigt beroende av analystjänsten."
+        },
+        {
+          "text": "Lokala styrsystem fortsätter enligt en verifierad reservstrategi.",
+          "feedback": "Rätt. Kritisk styrning ska fungera enligt definierade förutsättningar."
+        },
+        {
+          "text": "Senaste AI-värde ska alltid hållas obegränsat.",
+          "feedback": "Inte generellt. Värdets giltighet och reservstrategi måste bedömas."
+        }
+      ]
+    },
+    {
+      "id": null,
+      "title": "Val av överordnad kommunikation",
+      "intro": "En ny byggnad behöver integreras med ett överordnat system. Inget specifikt protokoll är ännu avtalat.",
+      "steps": [
+        {
+          "topicId": "epbd",
+          "description": "Bedöm tillämpliga krav på interoperabilitet."
+        },
+        {
+          "topicId": "bacnet",
+          "description": "Jämför fastighetsspecifika objekt och tjänster."
+        },
+        {
+          "topicId": "opcua",
+          "description": "Jämför informationsmodell och tjänsteprofiler."
+        },
+        {
+          "topicId": "mqtt",
+          "description": "Jämför brokerarkitektur och kompletterande funktioner."
+        },
+        {
+          "topicId": "contract",
+          "description": "Avtala funktioner och acceptanskriterier före val."
+        }
+      ],
+      "question": "Vad avgör om en teknik är lämplig?",
+      "answers": [
+        {
+          "text": "Att protokollet är en standard.",
+          "feedback": "En standard är inte tillräcklig i sig; funktioner och kompatibilitet behöver verifieras."
+        },
+        {
+          "text": "Att de avtalade och tillämpliga kraven kan verifieras i hela systemet.",
+          "feedback": "Rätt. Valet ska bygga på behov, risker, kompatibilitet och verifiering."
+        },
+        {
+          "text": "Att alla tre används samtidigt.",
+          "feedback": "Nej. Välj de tekniker som behövs; kombination är möjlig men inte ett krav."
+        }
+      ]
+    },
+    {
+      "id": "styrbyte",
+      "title": "Styrbyte i äldre ventilationsaggregat",
+      "intro": "Ett befintligt aggregat får ny DUC och BMS-anslutning. Projektet ska efter den 20 januari 2027 ändra styrningen; det är ännu inte känt om säkerhetsfunktionerna påverkas.",
+      "steps": [
+        {
+          "topicId": "maskinforordning",
+          "description": "Fastställ maskinens gräns, tidigare dokumentation och vilka regler som gäller för ändringen."
+        },
+        {
+          "topicId": "iso12100",
+          "description": "Jämför tidigare och planerad funktion; identifiera nya eller ökade risker."
+        },
+        {
+          "topicId": "iso13849",
+          "description": "Utred om skyddsfunktioner påverkas och hur de ska valideras; IEC 62061 kan vara relevant."
+        },
+        {
+          "topicId": "iec62443",
+          "description": "Bedöm risker från fjärråtkomst, skrivning och kommunikationsbortfall."
+        },
+        {
+          "topicId": "afs311",
+          "description": "Säkerställ säker drift, service och återstart även om ändringen inte medför nytt tillverkaransvar."
+        },
+        {
+          "topicId": "contract",
+          "description": "Samordna ansvar, dokumentation och riskbedömning före idrifttagning."
+        }
+      ],
+      "question": "Vad avgör om styrbytet medför nytt tillverkaransvar enligt maskinförordningen?",
+      "answers": [
+        {
+          "text": "Att DUC har bytts till ett annat fabrikat.",
+          "feedback": "Inte i sig. Det är ändringens art och säkerhetspåverkan enligt artikel 3.16 som ska bedömas."
+        },
+        {
+          "text": "En bedömning av ändringen mot kriterierna för väsentlig ändring.",
+          "feedback": "Rätt. Utred nya eller ökade risker och om ytterligare åtgärder av de slag som anges i artikel 3.16 krävs. Om artikel 18 är tillämplig kan ansvar som tillverkare uppstå."
+        },
+        {
+          "text": "Att samtliga nya komponenter är CE-märkta.",
+          "feedback": "Det räcker inte. Komponenternas CE-märkning fastställer inte säkerheten för hela maskinen efter ändringen."
+        }
+      ]
+    }
+  ],
+  "protocols": [
+    {
+      "id": "bacnet",
+      "name": "BACnet",
+      "standard": "SS-EN ISO 16484-5:2026",
+      "level": "Överordnad kommunikation och fält",
+      "strength": "Fastighetsspecifika objekt och tjänster.",
+      "limit": "Produktprofil och funktioner måste kontrolleras.",
+      "source": "https://www.iso.org/standard/92057.html"
+    },
+    {
+      "id": "opcua",
+      "name": "OPC UA",
+      "standard": "IEC 62541",
+      "level": "Överordnad kommunikation",
+      "strength": "Flexibel informationsmodell; larm och historik via profiler.",
+      "limit": "Gemensam fastighetsdomänmodell och funktioner behöver definieras.",
+      "source": "https://reference.opcfoundation.org/"
+    },
+    {
+      "id": "mqtt",
+      "name": "MQTT / Sparkplug B",
+      "standard": "OASIS MQTT; Eclipse Sparkplug",
+      "level": "Överordnad kommunikation och dataintegration",
+      "strength": "Brokerbaserad PubSub, Sparkplug ger gemensam meddelandestruktur och status.",
+      "limit": "Komplettera funktioner för larm, historik, tidkanaler och semantik.",
+      "source": "https://sparkplug.eclipse.org/specification/"
+    },
+    {
+      "id": "modbus",
+      "name": "Modbus",
+      "standard": "Modbus Application Protocol",
+      "level": "Fält och direkt integration",
+      "strength": "Enkelt registerbaserat datautbyte.",
+      "limit": "Registerbetydelse, larm och övriga funktioner behöver dokumenteras.",
+      "source": "https://www.modbus.org/modbus-specifications"
+    },
+    {
+      "id": "knx",
+      "name": "KNX",
+      "standard": "ISO/IEC 14543-3 / EN 50090",
+      "level": "Rumsautomation och fält",
+      "strength": "Standardiserade datapunkttyper.",
+      "limit": "Överordnade funktioner kan behöva kompletteras.",
+      "source": "https://www.knx.org/"
+    },
+    {
+      "id": "mbus",
+      "name": "M-Bus",
+      "standard": "EN 13757",
+      "level": "Mätinsamling",
+      "strength": "Specialiserat för mätare.",
+      "limit": "Inte ett generellt styr- och BMS-protokoll.",
+      "source": "https://www.sis.se/"
+    },
+    {
+      "id": "dali",
+      "name": "DALI",
+      "standard": "IEC 62386",
+      "level": "Belysningsstyrning",
+      "strength": "Specialiserade belysningsfunktioner.",
+      "limit": "Avgränsat till belysning.",
+      "source": "https://www.dali-alliance.org/"
+    }
+  ],
+  "fieldConnections": [
+    {
+      "id": "local",
+      "name": "Lokal I/O",
+      "summary": "Direkt signal",
+      "desc": "Givare och ställdon ansluts med elektriska signaler till in- och utgångar i eller intill DUC/PLC.",
+      "example": "Pt1000, 0–10 V, 4–20 mA samt digitala in- och utgångar.",
+      "note": "Signaltyp, kabel, mätområde och I/O-modul behöver passa utrustningen."
+    },
+    {
+      "id": "distributed",
+      "name": "Distribuerad I/O",
+      "summary": "I/O-buss eller nätverk",
+      "desc": "Fältutrustningen ansluts med elektriska signaler till separata I/O-moduler. Modulerna kommunicerar sedan med DUC/PLC via en I/O-buss eller ett nätverk.",
+      "example": "Pt1000 → RTD-ingång på distribuerad I/O → exempelvis PROFINET eller EtherCAT → PLC.",
+      "note": "Givaren behöver inte ha eget kommunikationsprotokoll. Verifiera kompatibilitet, signaltyp, fördröjning och hantering av kommunikationsbortfall."
+    },
+    {
+      "id": "field",
+      "name": "Fältkommunikation",
+      "summary": "Kommunicerande enheter",
+      "desc": "Fältutrustning med kommunikationsgränssnitt utbyter data direkt eller via en gateway med automationsnivån.",
+      "example": "En pump med Modbus, en rumsenhet med KNX eller en energimätare med M-Bus.",
+      "note": "Protokoll, datapunktstruktur och tillämpliga läs- och skrivfunktioner behöver verifieras."
+    }
+  ],
+  "visuals": {
+    "perspectives": [
+      {
+        "id": "system",
+        "title": "Systemarkitektur",
+        "levels": {
+          "supervisory": "",
+          "automation": "",
+          "field": ""
+        },
+        "topicIds": [],
+        "note": "Grundvy utan kravmarkeringar."
+      },
+      {
+        "id": "maskin",
+        "title": "Maskinsäkerhet",
+        "levels": {
+          "supervisory": "Styrkommandon och parameterändringar kan påverka säkerheten.",
+          "automation": "Riskbedömda säkerhetsfunktioner, förreglingar och skydd.",
+          "field": "Fysiska risker, skyddsanordningar och säkerhetskomponenter."
+        },
+        "topicIds": [
+          "maskindirektiv",
+          "maskinforordning",
+          "iso12100",
+          "iso13849",
+          "iec62061"
+        ],
+        "note": "Maskinens systemgräns och säkerhetspåverkan avgör vilka delar som omfattas."
+      },
+      {
+        "id": "cyber",
+        "title": "Cybersäkerhet",
+        "levels": {
+          "supervisory": "Åtkomstkontroll, loggning och behörigheter.",
+          "automation": "Segmentering, systemintegritet och styrbefogenheter.",
+          "field": "Komponentsäkerhet och skyddad kommunikation."
+        },
+        "topicIds": [
+          "nis2",
+          "cra",
+          "iec62443",
+          "iso27001"
+        ],
+        "note": "Verksamhets- och produktansvar bedöms separat."
+      },
+      {
+        "id": "energi",
+        "title": "Energiprestanda",
+        "levels": {
+          "supervisory": "Energiuppföljning och avvikelseanalys.",
+          "automation": "Optimering, återvinning och behovsstyrning.",
+          "field": "Mätning och energieffektiva komponenter."
+        },
+        "topicIds": [
+          "epbd",
+          "iso52120",
+          "iso50001"
+        ],
+        "note": "Energifunktioner behöver samordnas med klimat och säkerhet."
+      },
+      {
+        "id": "inter",
+        "title": "Interoperabilitet",
+        "levels": {
+          "supervisory": "Gemensam informationsstruktur och övervakning.",
+          "automation": "Standardiserade kommunikationsgränssnitt.",
+          "field": "Integrering av utrustning från olika fabrikat."
+        },
+        "topicIds": [
+          "epbd",
+          "bacnet",
+          "opcua",
+          "mqtt"
+        ],
+        "note": "Protokoll är alternativa teknikval, inte generella lagkrav."
+      },
+      {
+        "id": "brand",
+        "title": "Brandskydd",
+        "levels": {
+          "supervisory": "Övervakning och presentation av brandrelaterad status.",
+          "automation": "Samordning enligt projekterad brandfunktionsmatris.",
+          "field": "Berörda spjäll, fläktar och återkoppling."
+        },
+        "topicIds": [
+          "bfs",
+          "brand"
+        ],
+        "note": "Brandskyddsprojekteringen avgör vilka funktioner som krävs."
+      },
+      {
+        "id": "klimat",
+        "title": "Inomhusmiljö",
+        "levels": {
+          "supervisory": "Uppföljning av klimat och avvikelser.",
+          "automation": "Temperatur-, tryck- och flödesreglering.",
+          "field": "Givare, ventilation och fysisk miljö."
+        },
+        "topicIds": [
+          "bfs",
+          "afs"
+        ],
+        "note": "Verksamhetens behov och tillämpliga krav avgör gränsvärden."
+      },
+      {
+        "id": "kontinuitet",
+        "title": "Kontinuitet",
+        "levels": {
+          "supervisory": "Återställning och reservrutiner.",
+          "automation": "Lokal funktion vid server- och nätverksbortfall.",
+          "field": "Robust utrustning och relevanta reservfunktioner."
+        },
+        "topicIds": [
+          "cer",
+          "nis2",
+          "iec62443"
+        ],
+        "note": "Kritikalitet och konsekvens styr behovet av reservfunktioner."
+      },
+      {
+        "id": "ai",
+        "title": "Artificiell intelligens",
+        "levels": {
+          "supervisory": "Analys, rekommendationer och beslutsstöd.",
+          "automation": "Kontrollerad påverkan på reglering.",
+          "field": "Mätdata och fysisk konsekvens av AI-beslut."
+        },
+        "topicIds": [
+          "ai",
+          "iec62443",
+          "maskinforordning"
+        ],
+        "note": "Bedöm avsedd användning och faktisk säkerhetspåverkan. AI innebär inte automatiskt högrisk."
+      }
+    ],
+    "life": [
+      {
+        "phase": "Behovsanalys",
+        "question": "Vilka funktioner, risker och verksamhetsbehov ska styra projektet?",
+        "evidence": "Dokumentera systemgräns, kritikalitet och tillämplighet.",
+        "topicIds": [
+          "bfs",
+          "epbd",
+          "nis2",
+          "iso12100"
+        ]
+      },
+      {
+        "phase": "Projektering",
+        "question": "Hur uppfylls kraven i systemdesignen?",
+        "evidence": "Funktionsbeskrivning, riskbedömning, gränssnitt och verifieringsplan.",
+        "topicIds": [
+          "iso52120",
+          "bacnet",
+          "opcua",
+          "iec62443",
+          "iso13849"
+        ]
+      },
+      {
+        "phase": "Upphandling",
+        "question": "Vad ska avtalas och hur ska leveransen bedömas?",
+        "evidence": "Kravspecifikation, gränsdragning, acceptanskriterier.",
+        "topicIds": [
+          "contract",
+          "cra",
+          "iec62443"
+        ]
+      },
+      {
+        "phase": "Installation",
+        "question": "Hur genomförs installationen säkert?",
+        "evidence": "Egenkontroller, produktdokumentation och ändringshantering.",
+        "topicIds": [
+          "electric",
+          "iec60204",
+          "maskindirektiv",
+          "maskinforordning"
+        ]
+      },
+      {
+        "phase": "Driftsättning",
+        "question": "Är helheten verifierad före drift?",
+        "evidence": "Integrationsprov, funktionsprov och relevant säkerhetsvalidering.",
+        "topicIds": [
+          "contract",
+          "brand",
+          "iso13849",
+          "iec62061"
+        ]
+      },
+      {
+        "phase": "Förvaltning",
+        "question": "Hur upprätthålls funktion och säkerhet?",
+        "evidence": "Energiuppföljning, incidentrutiner, underhåll och återställningsprov.",
+        "topicIds": [
+          "iso50001",
+          "afs311",
+          "nis2",
+          "cer"
+        ]
+      },
+      {
+        "phase": "Ombyggnad",
+        "question": "Vad förändras och vilka risker tillkommer?",
+        "evidence": "Före/efter-bedömning, ansvar, verifiering och uppdaterad dokumentation.",
+        "topicIds": [
+          "maskinforordning",
+          "iso12100",
+          "iec62443",
+          "contract"
+        ]
+      },
+      {
+        "phase": "Avveckling",
+        "question": "Hur avslutas drift och informationshantering kontrollerat?",
+        "evidence": "Avvecklingsplan, behörighetsavslut, gallring och säker hantering.",
+        "topicIds": [
+          "gdpr",
+          "iso27001",
+          "electric"
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "Fastighetsägare / beställare",
+        "tasks": "Fastställer verksamhetsbehov, ambitionsnivå och avtalskrav.",
+        "collaborates": "Projektör, drift, säkerhetsfunktion och entreprenör.",
+        "evidence": "Kravspecifikation, gränsdragning och acceptanskriterier.",
+        "topicIds": [
+          "contract",
+          "epbd",
+          "nis2",
+          "cer"
+        ]
+      },
+      {
+        "role": "Projektör",
+        "tasks": "Översätter behov och risker till verifierbara tekniska lösningar.",
+        "collaborates": "Beställare, entreprenör, integratör och specialister.",
+        "evidence": "Systembeskrivning, driftkort, riskanalys och provningsplan.",
+        "topicIds": [
+          "bfs",
+          "iso52120",
+          "iso12100",
+          "iec62443"
+        ]
+      },
+      {
+        "role": "Entreprenör",
+        "tasks": "Utför och kontrollerar kontrakterad leverans; projekterar där det ingår.",
+        "collaborates": "Projektör, beställare och integratör.",
+        "evidence": "Egenkontroll, provningsresultat och relationshandlingar.",
+        "topicIds": [
+          "contract",
+          "electric",
+          "maskinforordning"
+        ]
+      },
+      {
+        "role": "Systemintegratör",
+        "tasks": "Samordnar integration, objekt, tjänster och avtalade funktioner.",
+        "collaborates": "Entreprenör, IT/OT och drift.",
+        "evidence": "Objektlista, gränssnitt, integrationstest och dokumenterade behörigheter.",
+        "topicIds": [
+          "bacnet",
+          "opcua",
+          "mqtt",
+          "iec62443"
+        ]
+      },
+      {
+        "role": "Drift och förvaltning",
+        "tasks": "Följer upp funktion, energi och risker under användning.",
+        "collaborates": "Beställare, leverantörer och säkerhetsfunktion.",
+        "evidence": "Driftinstruktioner, avvikelsehantering och återställningsplaner.",
+        "topicIds": [
+          "iso50001",
+          "afs311",
+          "cer"
+        ]
+      },
+      {
+        "role": "Produkttillverkare",
+        "tasks": "Ansvarar för produktens tillämpliga krav i sin roll.",
+        "collaborates": "Integratör och beställare.",
+        "evidence": "Produktuppgifter, instruktioner, relevant överensstämmelsedokumentation.",
+        "topicIds": [
+          "cra",
+          "maskindirektiv",
+          "maskinforordning"
+        ]
+      },
+      {
+        "role": "IT- och OT-säkerhetsfunktion",
+        "tasks": "Stödjer riskhantering, nätverksdesign och incidentberedskap.",
+        "collaborates": "Verksamhetsansvariga, drift och integratör.",
+        "evidence": "Säkerhetsarkitektur, åtkomstpolicy och verifiering.",
+        "topicIds": [
+          "nis2",
+          "iso27001",
+          "iec62443"
+        ]
+      }
+    ],
+    "map": [
+      {
+        "area": "Energi och klimat",
+        "requirementIds": [
+          "epbd",
+          "bfs",
+          "afs"
+        ],
+        "methodIds": [
+          "iso52120",
+          "iso50001"
+        ],
+        "note": "Energifunktioner ska samordnas med inomhusmiljön."
+      },
+      {
+        "area": "Maskin- och personsäkerhet",
+        "requirementIds": [
+          "maskindirektiv",
+          "maskinforordning",
+          "afs311",
+          "brand"
+        ],
+        "methodIds": [
+          "iso12100",
+          "iso13849",
+          "iec62061",
+          "iec60204",
+          "iso14118"
+        ],
+        "note": "Riskbedömning avgör behovet av säkerhetsfunktioner och verifiering."
+      },
+      {
+        "area": "Cybersäkerhet",
+        "requirementIds": [
+          "nis2",
+          "cra",
+          "gdpr"
+        ],
+        "methodIds": [
+          "iec62443",
+          "iso27001"
+        ],
+        "note": "Produkt, verksamhet och informationsbehandling har olika ansvar."
+      },
+      {
+        "area": "Interoperabilitet",
+        "requirementIds": [
+          "epbd"
+        ],
+        "methodIds": [
+          "bacnet",
+          "opcua",
+          "mqtt"
+        ],
+        "note": "Protokollen är möjliga teknikval; jämför funktionskrav."
+      },
+      {
+        "area": "AI och kontinuitet",
+        "requirementIds": [
+          "ai",
+          "cer",
+          "nis2"
+        ],
+        "methodIds": [
+          "iec62443",
+          "iso27001"
+        ],
+        "note": "Avsedd användning, säkerhetspåverkan och kontinuitetsbehov styr bedömningen."
+      }
+    ],
+    "dependencies": [
+      {
+        "scenario": "Normal funktion",
+        "chain": [
+          "Givare mäter temperatur",
+          "DUC tolkar mätvärdet",
+          "Reglering påverkar ventil eller fläkt",
+          "Klimat och energi påverkas"
+        ],
+        "note": "BMS kan visa mätvärden och trender; lokal styrning använder mätvärdet.",
+        "topicIds": [
+          "afs",
+          "iso52120"
+        ]
+      },
+      {
+        "scenario": "Mätfel",
+        "chain": [
+          "Givaren visar avvikande värde",
+          "Regleringen får missvisande underlag",
+          "Styrsignalen kan bli felaktig",
+          "Klimat och energi kan försämras"
+        ],
+        "note": "Verifiera mätkvalitet och projekterad hantering av ogiltiga värden.",
+        "topicIds": [
+          "afs",
+          "iso52120",
+          "iso12100"
+        ]
+      },
+      {
+        "scenario": "Kommunikationsbortfall",
+        "chain": [
+          "Mätdata eller status uteblir",
+          "BMS kan förlora aktuell information",
+          "Lokal reglering beror på systemdesign",
+          "Drift och uppföljning kan påverkas"
+        ],
+        "note": "Prova relevanta bortfallsfall och verifiera reservfunktion enligt projekterade krav.",
+        "topicIds": [
+          "cer",
+          "iec62443",
+          "contract"
+        ]
+      },
+      {
+        "scenario": "Felaktigt styrbeslut",
+        "chain": [
+          "Styrparameter eller kommando avviker",
+          "Reglering påverkas",
+          "Utrustningen kan hamna i fel driftläge",
+          "Klimat, energi eller säkerhet kan påverkas"
+        ],
+        "note": "Bedöm riskerna och verifiera behörigheter, lokala skydd och avsedda begränsningar.",
+        "topicIds": [
+          "iec62443",
+          "maskinforordning",
+          "ai"
+        ]
+      }
+    ]
+  }
+}
