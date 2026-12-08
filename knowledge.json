@@ -818,7 +818,7 @@
       "applies": "Interna styrdokument gäller enligt organisationens beslut och omfattning. För externa leverantörer blir beställarens egna krav bindande enligt upphandlings- och kontraktshandlingarna. De är inte generella lagkrav och ersätter inte tillämplig lagstiftning.",
       "alternatives": "Utgå från verifierbara funktionsbehov och motivera detaljkrav. Vid offentlig upphandling behöver krav vara proportionerliga; när tekniska specifikationer hänvisar till standarder enligt LOU ska hänvisningen följas av ”eller likvärdigt”. Bedöm likvärdighet mot de faktiska funktions- och kompatibilitetskraven.",
       "practice": "En kommun kan behöva enhetlig larmhantering i skolor; en region kan behöva lokal reglering vid nätverksavbrott i kritiska lokaler. Beställaren kan precisera larm, historik, integration och överlämning i sina anvisningar. Behov och risk avgör omfattningen.",
-      "verify": "Spåra varje krav till behov, risk eller styrdokument, ange ansvar och acceptanskriterier och verifiera genom dokumentgranskning, integrationstest, funktionsprov och överlämning. Definiera och verifiera tillgång till avtalade program, redigerbar dokumentation, licenser, reservdelar och återställningsmöjligheter där de behövs för förvaltning och ändringar.",
+      "verify": "Spåra varje krav till behov, risk eller styrdokument, ange ansvar och acceptanskriterier och verifiera genom dokumentgranskning, integrationstest, funktionsprov och överlämning. Definiera och verifiera tillgång till avtalade program, redigerbar dokumentation, licenser, reservdelar och återställningsmöjligheter där de behövs för förvaltning och ändringar. Prova avtalad rådighet praktiskt, exempelvis genom att öppna projektfiler och återläsa en säkerhetskopia i lämplig testmiljö.",
       "links": [
         "contract",
         "bfs",
@@ -847,7 +847,7 @@
       "status": "Bindande när tillämpligt",
       "applies": "Vid anskaffning som omfattas av LOU. Kontrollera upphandlingens art, värde och tillämpligt kapitel; LUF eller andra regler kan gälla i vissa verksamheter. De detaljerade reglerna i 9 kap. ska bedömas utifrån upphandlingens tillämpliga regelverk.",
       "alternatives": "Funktions- och prestandakrav kan kombineras med standardhänvisningar. Hänvisningar enligt 9 kap. 4 § ska medge likvärdighet. Fabrikatshänvisningar som gynnar eller missgynnar leverantörer är begränsade enligt 9 kap. 6 §. Bedöm alternativa lösningar utifrån hur de uppfyller kraven.",
-      "practice": "Vid utökning av ett befintligt överordnat system: dokumentera nödvändig kompatibilitet, larm, historik, skrivfunktioner, informationssäkerhet, livscykelkostnad och förvaltningsbehov. Undersök alternativa lösningar och motivera eventuella begränsningar. Befintlig teknik innebär inte i sig att ett visst fabrikat får krävas.",
+      "practice": "Vid utökning av ett befintligt överordnat system: dokumentera nödvändig kompatibilitet, larm, historik, skrivfunktioner, informationssäkerhet, livscykelkostnad och förvaltningsbehov. Undersök alternativa lösningar och motivera eventuella begränsningar. Befintlig teknik innebär inte i sig att ett visst fabrikat får krävas. Jämför också förvaltningsbehov för hela fastighetsbeståndet, inklusive kompetens, informationsförvaltning, reservdelar och framtida delutbyten.",
       "verify": "Dokumentera behov, marknadsanalys, proportionalitetsbedömning, tekniska specifikationer och hur likvärdighet och kravuppfyllelse ska visas. Bedöm anbud enligt angivna villkor och följ upp kontrakterade funktioner genom provning. Samråd med upphandlingskompetens i det enskilda fallet.",
       "links": [
         "bestallarkrav",
@@ -1351,6 +1351,52 @@
           "feedback": "Rätt. Kraven ska vara tydliga och proportionerliga; alternativ behöver bedömas mot kraven. En befintlig miljö kan motivera kompatibilitetskrav, men inte automatiskt ett visst fabrikat."
         }
       ]
+    },
+    {
+      "id": "radighet-aggregat",
+      "title": "Två ventilationsaggregat – samma funktion, olika rådighet",
+      "intro": "En fastighetsägare jämför två fiktiva aggregat med motsvarande projekterad funktion. A styrs av beställarens DUC/PLC med redigerbara projektfiler och avtalad ändringsrätt. B har separat fabriksstyrning med avtalat informationsgränssnitt och leverantörsservice. Båda kan vara lämpliga beroende på förvaltningsbehov.",
+      "steps": [
+        {
+          "topicId": "bestallarkrav",
+          "description": "Jämför faktisk tillgång till program, information, verktyg och serviceaktörer."
+        },
+        {
+          "topicId": "contract",
+          "description": "Avtala leveranser, support, ändringsrätt och verifiering av återställning."
+        },
+        {
+          "topicId": "cer",
+          "description": "Bedöm lokal drift, reservdelar och tillgänglighet vid avbrott."
+        },
+        {
+          "topicId": "cra",
+          "description": "Bedöm produktens support och uppdateringar inom tillämpliga krav."
+        },
+        {
+          "topicId": "maskinforordning",
+          "description": "Bedöm säkerhet och ansvar när styrningen förändras."
+        },
+        {
+          "topicId": "lou",
+          "description": "Jämför livscykelkostnad och förvaltningsbehov på gemensamma grunder."
+        }
+      ],
+      "question": "Efter några år behöver regleringen anpassas och styrutrustningen ersättas. Vad avgör möjligheten?",
+      "answers": [
+        {
+          "text": "Att båda kommunicerar med BMS.",
+          "feedback": "Informationsutbyte ger inte i sig tillgång till intern applikationslogik."
+        },
+        {
+          "text": "Avtalade rättigheter, teknik, kompetens och verifierad säkerhet.",
+          "feedback": "Rätt. Bedöm förändrings- och utbytesmöjlighet tillsammans med kostnad och verksamhetsrisk."
+        },
+        {
+          "text": "Att direktstyrning alltid är bättre.",
+          "feedback": "Inte generellt. Separat styrning kan ge ändamålsenlig produktservice och tydliga ansvarsgränser."
+        }
+      ]
     }
   ],
   "protocols": [
@@ -1661,7 +1707,7 @@
       {
         "phase": "Förvaltning",
         "question": "Hur upprätthålls funktion och säkerhet?",
-        "evidence": "Energiuppföljning, incidentrutiner, underhåll och återställningsprov.",
+        "evidence": "Energiuppföljning, incidentrutiner, underhåll, återställningsprov och versionshantering av anläggningsinformation.",
         "topicIds": [
           "iso50001",
           "afs311",
@@ -1673,7 +1719,7 @@
       {
         "phase": "Ombyggnad",
         "question": "Vad förändras och vilka risker tillkommer?",
-        "evidence": "Före/efter-bedömning, ansvar, verifiering och uppdaterad dokumentation.",
+        "evidence": "Före/efter-bedömning, plan för delutbyte, ansvar, verifiering och synkroniserad program- och dokumentationsversion.",
         "topicIds": [
           "maskinforordning",
           "iso12100",
@@ -1985,7 +2031,129 @@
         "iec62443",
         "maskinforordning"
       ],
-      "note": "Standarderna är stöd för kravställning och förvaltning. Avtalade rättigheter och tekniska förutsättningar avgör rådighet; inget av alternativen är generellt att föredra."
+      "note": "Standarderna är stöd för kravställning och förvaltning. Avtalade rättigheter och tekniska förutsättningar avgör rådighet; inget av alternativen är generellt att föredra.",
+      "openness": [
+        [
+          "Kommunikation",
+          "Utbyta information genom dokumenterade gränssnitt."
+        ],
+        [
+          "Information",
+          "Läsa, exportera och förstå data, historik och konfiguration."
+        ],
+        [
+          "Program",
+          "Förstå och ändra applikationslogik med avtalade rättigheter och verktyg."
+        ],
+        [
+          "Teknik",
+          "Ersätta komponenter och delsystem med bibehållen funktion."
+        ],
+        [
+          "Leverantörer",
+          "Anlita andra kompetenta aktörer för service och utveckling."
+        ]
+      ],
+      "cycles": [
+        [
+          "Stomme",
+          1
+        ],
+        [
+          "Värmeväxlare",
+          2
+        ],
+        [
+          "Fläktar",
+          2
+        ],
+        [
+          "Givare",
+          3
+        ],
+        [
+          "DUC / PLC",
+          3
+        ],
+        [
+          "BMS-plattform",
+          4
+        ],
+        [
+          "Programvara",
+          5
+        ]
+      ],
+      "cycleNote": "Illustrativa utbytes- och uppgraderingscykler, utan tidsskala eller rekommenderade intervall. Faktiska intervall beror på skick, belastning, support och behov.",
+      "change": {
+        "drivers": [
+          [
+            "Externa förändringar",
+            "Tillämpliga regelkrav, energikrav, cybersäkerhet och säkerhet."
+          ],
+          [
+            "Interna förändringar",
+            "Verksamhetsbehov, lokalanvändning, tekniska anvisningar och robusthetsmål."
+          ]
+        ],
+        "assessment": "Bedöm tillämplighet, funktion, risk och ändringsrätt.",
+        "options": [
+          "Ändra parametrar",
+          "Modifiera program",
+          "Byta delsystem"
+        ],
+        "result": "Verifiera funktion och säkerhet; uppdatera program, dokumentation och konfiguration."
+      },
+      "checks": [
+        [
+          "Program och rättigheter",
+          "Öppna redigerbart projekt, kontrollera avtalade ändrings- och nyttjanderätter."
+        ],
+        [
+          "Verktyg och återställning",
+          "Verifiera licenser, behörigheter och återläsning i lämplig testmiljö."
+        ],
+        [
+          "Leverantörsbyte",
+          "Gå igenom överlämningsunderlag med en annan behörig aktör; bedöm kompetens och tillgång till verktyg."
+        ],
+        [
+          "Reservdelar och migration",
+          "Granska kompatibilitet, supportperiod, ersättningsalternativ och planerat delutbyte."
+        ]
+      ],
+      "information": [
+        [
+          "Anläggning",
+          "Givare, ställdon, DUC/PLC, nätverk, BMS och programvara."
+        ],
+        [
+          "Anläggningsinformation",
+          "Driftkort, redigerbara projektfiler, elscheman, objektlistor, konfigurationer och versionshistorik."
+        ]
+      ],
+      "portfolio": [
+        [
+          "Investering",
+          "Livscykelkostnad inklusive migration och avbrott"
+        ],
+        [
+          "Lokal funktion",
+          "Samordnad funktion och gemensam informationsstruktur"
+        ],
+        [
+          "Produktverktyg",
+          "Kompetens, licenser och alternativa serviceaktörer"
+        ],
+        [
+          "Produktreservdelar",
+          "Reservdelsstrategi och kompatibilitet"
+        ],
+        [
+          "Produktsupport",
+          "Samordnad utbytes- och förvaltningsplan"
+        ]
+      ]
     },
     "interfaces": [
       {
