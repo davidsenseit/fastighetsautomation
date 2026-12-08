@@ -19,6 +19,8 @@ Projektet är en leverantörsneutral pedagogisk kunskapsplattform om fastighetsa
 - Tillämpa samma urvalsprincip på alla teknikdiscipliner. Anpassa detaljnivån efter relevans, risk och läsarens behov, inte efter mängden regelverk eller enskilda granskningskommentarer.
 - Skilj tilldelad FA-funktion från övriga systems egna funktioner, särskilt säkerhetsfunktioner. Utgå från projektspecifika gränssnitt och ansvar; generalisera inte en lokal systemlösning.
 
+- Avgränsa kunskapsplattformens innehåll utan att förutsätta en viss teknisk systemgräns. Fastighetsautomation kan omfatta direkt styrning och reglering av tekniska installationer, integration av system med egen styrutrustning eller en kombination. Systemgräns och rådighet bestäms av funktion, risk, tillämpliga krav och avtal. Skilj interoperabilitet från teknisk rådighet, och belys förändringsbarhet, utbytbarhet, robusthet och livscykelkostnad.
+
 ## Redaktionell princip
 
 - Utgå från läsarens kunskapsbehov och projektets syfte, inte från tidigare dialoger, granskningskommentarer eller enskilda frågor.
