@@ -2,7 +2,7 @@
 
 ## Syfte
 
-Projektet är en leverantörsneutral pedagogisk kunskapsplattform om fastighetsautomation i Sverige och EU, främst för offentliga fastighetsägare och deras samarbetspartner. Beskriv verksamhets- och beställarkrav generellt, utan att lyfta enskilda organisationers anvisningar som generella krav. Prioritera förståelse och verifierbara källor före tekniska rekommendationer.
+Projektet är en leverantörsneutral pedagogisk kunskapsplattform om fastighetsautomation i Sverige och EU, främst för offentliga fastighetsägare och deras samarbetspartner. Beskriv verksamhets- och beställarkrav generellt, utan att lyfta enskilda organisationers anvisningar som generella krav. Prioritera förståelse och verifierbara källor före tekniska rekommendationer. En första orientering i kravbilden – inte en färdig kravspecifikation eller ett heltäckande regelbibliotek. Målet är att stödja välgrundade val, inte föreskriva en viss teknik.
 
 ## Arbeta med innehåll
 
