@@ -59,6 +59,8 @@ Modellen måste kunna läsa länken med tillgängliga verktyg. Om den saknar så
 | .github/workflows/knowledge-sync.yml | Automatisk synkroniseringskontroll i GitHub Actions. |
 | AGENTS.md | Anvisningar för utveckling och AI-assisterad granskning. |
 
+Livscykel och rådighet omfattar fem dimensioner av öppenhet, illustrativa utbytescykler, förändrade krav, verifiering av rådighet, informationsförvaltning och fastighetsbeståndets behov. Scenariot om två ventilationsaggregat visar alternativa förvaltningsmodeller.
+
 ### Informationsmodell
 
 Varje kravpost har ett stabilt ID och beskriver syfte, tillämplighet, adressat, typ, kravstatus, praktisk påverkan, alternativ, verifiering och källor. Samband refererar till krav-ID:n. Scenarier är fiktiva och visualiseringar anger möjliga beröringspunkter, inte formellt juridiskt ansvar.
