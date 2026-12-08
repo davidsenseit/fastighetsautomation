@@ -1395,3 +1395,130 @@ window.FA.relations.push(['afs','brand','samverkar','Arbetsplatsens krav på utr
 const brandView=window.FA.visuals.perspectives.find(p=>p[0]==='brand');
 brandView[2]=['Presentation av tilldelade larm och status från angränsande system.','Projekterade styrsignaler, prioritering och återkoppling enligt brandfunktionsmatris.','Berörda aggregat, spjäll och signalgränssnitt.'];
 brandView[3].push('afs');brandView[4]='Brandlarm och sprinkler kan ha egna system. FA:s gränssnitt och säkerhetsfunktioner fastställs i brandskyddsprojekteringen.';
+
+// Livscykel och teknisk rådighet – teknikneutrala exempel.
+window.FA.visuals.ownership = {
+  "intro": "Fastighetsautomation kan omfatta direkt styrning och reglering av tekniska installationer, integration av system med egen styrutrustning eller en kombination. Systemgräns och rådighet bestäms av funktion, risk, tillämpliga krav och avtal.",
+  "distinction": "Interoperabilitet möjliggör informationsutbyte. Teknisk rådighet beskriver beställarens faktiska och avtalade möjlighet att förvalta, ändra och ersätta systemets delar under livslängden. Ägande, nyttjanderätt, åtkomst och teknisk ändringsmöjlighet behöver bedömas var för sig.",
+  "models": [
+    {
+      "title": "Direkt integrerad automation",
+      "layers": [
+        "BMS – övervakning och samordning",
+        "DUC / PLC – tilldelad applikationslogik",
+        "Lokal eller distribuerad I/O – givare och ställdon"
+      ],
+      "note": "Exempel: ett ventilationsaggregats styrning byggs i beställarens automationsmiljö. Rådighet förutsätter avtalade rättigheter, redigerbara program, dokumentation, verktyg och kompetens."
+    },
+    {
+      "title": "Integration av system med egen styrning",
+      "layers": [
+        "BMS – övervakning och samordning",
+        "Avtalat informationsgränssnitt",
+        "Separat styrsystem – egen applikationslogik och I/O"
+      ],
+      "note": "Exempel: ett aggregat levereras med fabriksstyrning. Omfattningen av tillgång till program, dokumentation och ändringsrätt avgörs av produkt och avtal."
+    }
+  ],
+  "dimensions": [
+    [
+      "Program och dokumentation",
+      "Redigerbara projektfiler, versionshistorik, funktionsbeskrivningar och rätt att använda och ändra dem; avtalad tillgång även vid leverantörsbyte."
+    ],
+    [
+      "Verktyg och licenser",
+      "Tillgång till programmeringsmiljö, nödvändiga licenser, behörigheter, kompatibla versioner och fungerande återställning."
+    ],
+    [
+      "Modularitet och utbytbarhet",
+      "Definierade signal- och kommunikationsgränssnitt, reservdelar, ersättningsprodukter och möjlighet att byta delsystem utan onödigt utbyte av fungerande delar."
+    ],
+    [
+      "Robusthet och kontinuitet",
+      "Riskbaserad lokal drift, avbrottstolerans, reservdelshållning, backup och återställningsprov; planera även för bortfall av leverantör eller support."
+    ],
+    [
+      "Förändringsbarhet",
+      "Bedöm nya externa regelkrav och interna verksamhetsbehov; dokumentera, riskbedöm, prova och versionshantera ändringar inklusive säkerhetsfunktioner."
+    ],
+    [
+      "Livscykelkostnad",
+      "Jämför investering, energi, licenser, service, reservdelar, migration, avbrott och avveckling över samma analysperiod."
+    ]
+  ],
+  "example": {
+    "title": "Ventilationsaggregat med olika livslängder",
+    "intro": "Stomme, värmeväxlare, fläktar, givare, DUC/PLC och digitala plattformar kan behöva underhållas eller bytas vid olika tidpunkter. Fysisk livslängd, reservdelstillgång och supportperiod är skilda förutsättningar.",
+    "steps": [
+      [
+        "Utgångsläge",
+        "Mekanik, fältutrustning och styrsystem fungerar."
+      ],
+      [
+        "Ändrade krav",
+        "Anpassa exempelvis reglering, larm eller energiuppföljning där ändringsrätt, teknik och säkerhet medger det."
+      ],
+      [
+        "Styrsystem når slutet av stödperioden",
+        "Bedöm reservdelar, kompatibilitet, säkerhetsuppdateringar och migration."
+      ],
+      [
+        "Planerat delutbyte",
+        "Behåll fungerande delar där det är lämpligt; ersätt styrutrustning och verifiera systemets funktion, risker och dokumentation."
+      ]
+    ],
+    "note": "Illustrativ livscykel, inte angivna tekniska livslängder. Utbyte av styrning kan påverka maskinens säkerhet och ansvar; bedöm varje ändring."
+  },
+  "sources": [
+    [
+      "ISO 55000/55001:2024",
+      "Tillgångsförvaltning: balansera funktion, risk, kostnad och värde under livscykeln.",
+      "https://www.iso.org/standard/83054.html"
+    ],
+    [
+      "ISO 15686-serien",
+      "Planering av byggnaders och delsystems livslängd, inklusive underhåll och utbyte. Kontrollera aktuell utgåva.",
+      "https://www.iso.org/standard/45798.html"
+    ],
+    [
+      "ISO 15686-5:2017",
+      "Livscykelkostnader och jämförelse av alternativ.",
+      "https://www.iso.org/standard/61148.html"
+    ],
+    [
+      "IEC 62402:2019",
+      "Hantering av obsolescens, till exempel komponenter eller teknik som inte längre tillhandahålls, och planering av åtgärder.",
+      "https://webstore.iec.ch/en/publication/59531"
+    ],
+    [
+      "ISO 20887:2020",
+      "Utformning för demontering och anpassningsbarhet, relevant för utbytbara delar i byggnadssystem.",
+      "https://www.iso.org/standard/69370.html"
+    ],
+    [
+      "CRA (EU) 2024/2847",
+      "Stödperiod och sårbarhetshantering för produkter med digitala element inom förordningens omfattning. Kontrollera tillämpningsdatum.",
+      "https://eur-lex.europa.eu/eli/reg/2024/2847/oj?locale=sv"
+    ],
+    [
+      "Upphandlingsmyndigheten – LCC",
+      "Stöd för livscykelkostnader i offentlig upphandling.",
+      "https://www.upphandlingsmyndigheten.se/om-hallbar-upphandling/ekonomiskt-hallbar-upphandling/lcc-for-langsiktigt-hallbara-inkop/arbeta-strategiskt-med-lcc/"
+    ]
+  ],
+  "topicIds": [
+    "bestallarkrav",
+    "contract",
+    "lou",
+    "cer",
+    "cra",
+    "iec62443",
+    "maskinforordning"
+  ],
+  "note": "Standarderna är stöd för kravställning och förvaltning. Avtalade rättigheter och tekniska förutsättningar avgör rådighet; inget av alternativen är generellt att föredra."
+};
+window.FA.visuals.interfaces.find(x=>x[0]==='Ventilation')[3]='Ventilationsprojekteringen anger funktion och flöden. Styrningen kan byggas direkt i FA:s DUC/PLC eller integreras från separat styrsystem. Ansvar, säkerhetsfunktioner och ändringsrätt fastställs i projektet.';
+window.FA.visuals.interfaces.find(x=>x[0]==='Kyla')[3]='Tilldelad reglering kan byggas i FA eller integreras från utrustning med egen styrning. Utrustningens skydd, ansvar och tillåtna ändringar bedöms utifrån systemgräns, risk och avtal.';
+window.FA.visuals.interfaces.find(x=>x[0]==='Värme och sanitet')[3]='VS-projekteringen anger hydraulik, hygien och skydd; styrningen kan ingå direkt i FA eller samordnas med separat reglerutrustning enligt projektets gränsdragning.';
+window.FA.visuals.interfaces.find(x=>x[0]==='Belysning')[3]='Belysningsprojekteringen anger ljus- och säkerhetsfunktioner; FA kan omfatta direkt styrning eller integration av separat belysningssystem.';
+window.FA.topics.find(t=>t.id==='bestallarkrav').verify+=' Definiera och verifiera tillgång till avtalade program, redigerbar dokumentation, licenser, reservdelar och återställningsmöjligheter där de behövs för förvaltning och ändringar.';
