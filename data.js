@@ -658,3 +658,444 @@ window.FA.cases.push({
 for (const [id,related] of Object.entries({electric:['iec60204','maskinforordning'],iec62443:['maskinforordning'],cra:['maskinforordning'],nis2:['maskinforordning'],ai:['maskinforordning']})) window.FA.topics.find(t=>t.id===id).links.push(...related);
 
 window.FA.topics.find(t=>t.id==='iso13849').links.push('iso14118');
+
+// Pedagogiska visualiseringar; länkar till befintliga kravposter.
+window.FA.visuals = {
+  "perspectives": [
+    [
+      "system",
+      "Systemarkitektur",
+      [
+        "",
+        "",
+        ""
+      ],
+      [],
+      "Grundvy utan kravmarkeringar."
+    ],
+    [
+      "maskin",
+      "Maskinsäkerhet",
+      [
+        "Styrkommandon och parameterändringar kan påverka säkerheten.",
+        "Riskbedömda säkerhetsfunktioner, förreglingar och skydd.",
+        "Fysiska risker, skyddsanordningar och säkerhetskomponenter."
+      ],
+      [
+        "maskindirektiv",
+        "maskinforordning",
+        "iso12100",
+        "iso13849",
+        "iec62061"
+      ],
+      "Maskinens systemgräns och säkerhetspåverkan avgör vilka delar som omfattas."
+    ],
+    [
+      "cyber",
+      "Cybersäkerhet",
+      [
+        "Åtkomstkontroll, loggning och behörigheter.",
+        "Segmentering, systemintegritet och styrbefogenheter.",
+        "Komponentsäkerhet och skyddad kommunikation."
+      ],
+      [
+        "nis2",
+        "cra",
+        "iec62443",
+        "iso27001"
+      ],
+      "Verksamhets- och produktansvar bedöms separat."
+    ],
+    [
+      "energi",
+      "Energiprestanda",
+      [
+        "Energiuppföljning och avvikelseanalys.",
+        "Optimering, återvinning och behovsstyrning.",
+        "Mätning och energieffektiva komponenter."
+      ],
+      [
+        "epbd",
+        "iso52120",
+        "iso50001"
+      ],
+      "Energifunktioner behöver samordnas med klimat och säkerhet."
+    ],
+    [
+      "inter",
+      "Interoperabilitet",
+      [
+        "Gemensam informationsstruktur och övervakning.",
+        "Standardiserade kommunikationsgränssnitt.",
+        "Integrering av utrustning från olika fabrikat."
+      ],
+      [
+        "epbd",
+        "bacnet",
+        "opcua",
+        "mqtt"
+      ],
+      "Protokoll är alternativa teknikval, inte generella lagkrav."
+    ],
+    [
+      "brand",
+      "Brandskydd",
+      [
+        "Övervakning och presentation av brandrelaterad status.",
+        "Samordning enligt projekterad brandfunktionsmatris.",
+        "Berörda spjäll, fläktar och återkoppling."
+      ],
+      [
+        "bfs",
+        "brand"
+      ],
+      "Brandskyddsprojekteringen avgör vilka funktioner som krävs."
+    ],
+    [
+      "klimat",
+      "Inomhusmiljö",
+      [
+        "Uppföljning av klimat och avvikelser.",
+        "Temperatur-, tryck- och flödesreglering.",
+        "Givare, ventilation och fysisk miljö."
+      ],
+      [
+        "bfs",
+        "afs"
+      ],
+      "Verksamhetens behov och tillämpliga krav avgör gränsvärden."
+    ],
+    [
+      "kontinuitet",
+      "Kontinuitet",
+      [
+        "Återställning och reservrutiner.",
+        "Lokal funktion vid server- och nätverksbortfall.",
+        "Robust utrustning och relevanta reservfunktioner."
+      ],
+      [
+        "cer",
+        "nis2",
+        "iec62443"
+      ],
+      "Kritikalitet och konsekvens styr behovet av reservfunktioner."
+    ],
+    [
+      "ai",
+      "Artificiell intelligens",
+      [
+        "Analys, rekommendationer och beslutsstöd.",
+        "Kontrollerad påverkan på reglering.",
+        "Mätdata och fysisk konsekvens av AI-beslut."
+      ],
+      [
+        "ai",
+        "iec62443",
+        "maskinforordning"
+      ],
+      "Bedöm avsedd användning och faktisk säkerhetspåverkan. AI innebär inte automatiskt högrisk."
+    ]
+  ],
+  "life": [
+    [
+      "Behovsanalys",
+      "Vilka funktioner, risker och verksamhetsbehov ska styra projektet?",
+      "Dokumentera systemgräns, kritikalitet och tillämplighet.",
+      [
+        "bfs",
+        "epbd",
+        "nis2",
+        "iso12100"
+      ]
+    ],
+    [
+      "Projektering",
+      "Hur uppfylls kraven i systemdesignen?",
+      "Funktionsbeskrivning, riskbedömning, gränssnitt och verifieringsplan.",
+      [
+        "iso52120",
+        "bacnet",
+        "opcua",
+        "iec62443",
+        "iso13849"
+      ]
+    ],
+    [
+      "Upphandling",
+      "Vad ska avtalas och hur ska leveransen bedömas?",
+      "Kravspecifikation, gränsdragning, acceptanskriterier.",
+      [
+        "contract",
+        "cra",
+        "iec62443"
+      ]
+    ],
+    [
+      "Installation",
+      "Hur genomförs installationen säkert?",
+      "Egenkontroller, produktdokumentation och ändringshantering.",
+      [
+        "electric",
+        "iec60204",
+        "maskindirektiv",
+        "maskinforordning"
+      ]
+    ],
+    [
+      "Driftsättning",
+      "Är helheten verifierad före drift?",
+      "Integrationsprov, funktionsprov och relevant säkerhetsvalidering.",
+      [
+        "contract",
+        "brand",
+        "iso13849",
+        "iec62061"
+      ]
+    ],
+    [
+      "Förvaltning",
+      "Hur upprätthålls funktion och säkerhet?",
+      "Energiuppföljning, incidentrutiner, underhåll och återställningsprov.",
+      [
+        "iso50001",
+        "afs311",
+        "nis2",
+        "cer"
+      ]
+    ],
+    [
+      "Ombyggnad",
+      "Vad förändras och vilka risker tillkommer?",
+      "Före/efter-bedömning, ansvar, verifiering och uppdaterad dokumentation.",
+      [
+        "maskinforordning",
+        "iso12100",
+        "iec62443",
+        "contract"
+      ]
+    ],
+    [
+      "Avveckling",
+      "Hur avslutas drift och informationshantering kontrollerat?",
+      "Avvecklingsplan, behörighetsavslut, gallring och säker hantering.",
+      [
+        "gdpr",
+        "iso27001",
+        "electric"
+      ]
+    ]
+  ],
+  "roles": [
+    [
+      "Fastighetsägare / beställare",
+      "Fastställer verksamhetsbehov, ambitionsnivå och avtalskrav.",
+      "Projektör, drift, säkerhetsfunktion och entreprenör.",
+      "Kravspecifikation, gränsdragning och acceptanskriterier.",
+      [
+        "contract",
+        "epbd",
+        "nis2",
+        "cer"
+      ]
+    ],
+    [
+      "Projektör",
+      "Översätter behov och risker till verifierbara tekniska lösningar.",
+      "Beställare, entreprenör, integratör och specialister.",
+      "Systembeskrivning, driftkort, riskanalys och provningsplan.",
+      [
+        "bfs",
+        "iso52120",
+        "iso12100",
+        "iec62443"
+      ]
+    ],
+    [
+      "Entreprenör",
+      "Utför och kontrollerar kontrakterad leverans; projekterar där det ingår.",
+      "Projektör, beställare och integratör.",
+      "Egenkontroll, provningsresultat och relationshandlingar.",
+      [
+        "contract",
+        "electric",
+        "maskinforordning"
+      ]
+    ],
+    [
+      "Systemintegratör",
+      "Samordnar integration, objekt, tjänster och avtalade funktioner.",
+      "Entreprenör, IT/OT och drift.",
+      "Objektlista, gränssnitt, integrationstest och dokumenterade behörigheter.",
+      [
+        "bacnet",
+        "opcua",
+        "mqtt",
+        "iec62443"
+      ]
+    ],
+    [
+      "Drift och förvaltning",
+      "Följer upp funktion, energi och risker under användning.",
+      "Beställare, leverantörer och säkerhetsfunktion.",
+      "Driftinstruktioner, avvikelsehantering och återställningsplaner.",
+      [
+        "iso50001",
+        "afs311",
+        "cer"
+      ]
+    ],
+    [
+      "Produkttillverkare",
+      "Ansvarar för produktens tillämpliga krav i sin roll.",
+      "Integratör och beställare.",
+      "Produktuppgifter, instruktioner, relevant överensstämmelsedokumentation.",
+      [
+        "cra",
+        "maskindirektiv",
+        "maskinforordning"
+      ]
+    ],
+    [
+      "IT- och OT-säkerhetsfunktion",
+      "Stödjer riskhantering, nätverksdesign och incidentberedskap.",
+      "Verksamhetsansvariga, drift och integratör.",
+      "Säkerhetsarkitektur, åtkomstpolicy och verifiering.",
+      [
+        "nis2",
+        "iso27001",
+        "iec62443"
+      ]
+    ]
+  ],
+  "map": [
+    [
+      "Energi och klimat",
+      [
+        "epbd",
+        "bfs",
+        "afs"
+      ],
+      [
+        "iso52120",
+        "iso50001"
+      ],
+      "Energifunktioner ska samordnas med inomhusmiljön."
+    ],
+    [
+      "Maskin- och personsäkerhet",
+      [
+        "maskindirektiv",
+        "maskinforordning",
+        "afs311",
+        "brand"
+      ],
+      [
+        "iso12100",
+        "iso13849",
+        "iec62061",
+        "iec60204",
+        "iso14118"
+      ],
+      "Riskbedömning avgör behovet av säkerhetsfunktioner och verifiering."
+    ],
+    [
+      "Cybersäkerhet",
+      [
+        "nis2",
+        "cra",
+        "gdpr"
+      ],
+      [
+        "iec62443",
+        "iso27001"
+      ],
+      "Produkt, verksamhet och informationsbehandling har olika ansvar."
+    ],
+    [
+      "Interoperabilitet",
+      [
+        "epbd"
+      ],
+      [
+        "bacnet",
+        "opcua",
+        "mqtt"
+      ],
+      "Protokollen är möjliga teknikval; jämför funktionskrav."
+    ],
+    [
+      "AI och kontinuitet",
+      [
+        "ai",
+        "cer",
+        "nis2"
+      ],
+      [
+        "iec62443",
+        "iso27001"
+      ],
+      "Avsedd användning, säkerhetspåverkan och kontinuitetsbehov styr bedömningen."
+    ]
+  ],
+  "dependencies": [
+    [
+      "Normal funktion",
+      [
+        "Givare mäter temperatur",
+        "DUC tolkar mätvärdet",
+        "Reglering påverkar ventil eller fläkt",
+        "Klimat och energi påverkas"
+      ],
+      "BMS kan visa mätvärden och trender; lokal styrning använder mätvärdet.",
+      [
+        "afs",
+        "iso52120"
+      ]
+    ],
+    [
+      "Mätfel",
+      [
+        "Givaren visar avvikande värde",
+        "Regleringen får missvisande underlag",
+        "Styrsignalen kan bli felaktig",
+        "Klimat och energi kan försämras"
+      ],
+      "Verifiera mätkvalitet och projekterad hantering av ogiltiga värden.",
+      [
+        "afs",
+        "iso52120",
+        "iso12100"
+      ]
+    ],
+    [
+      "Kommunikationsbortfall",
+      [
+        "Mätdata eller status uteblir",
+        "BMS kan förlora aktuell information",
+        "Lokal reglering beror på systemdesign",
+        "Drift och uppföljning kan påverkas"
+      ],
+      "Prova relevanta bortfallsfall och verifiera reservfunktion enligt projekterade krav.",
+      [
+        "cer",
+        "iec62443",
+        "contract"
+      ]
+    ],
+    [
+      "Felaktigt styrbeslut",
+      [
+        "Styrparameter eller kommando avviker",
+        "Reglering påverkas",
+        "Utrustningen kan hamna i fel driftläge",
+        "Klimat, energi eller säkerhet kan påverkas"
+      ],
+      "Bedöm riskerna och verifiera behörigheter, lokala skydd och avsedda begränsningar.",
+      [
+        "iec62443",
+        "maskinforordning",
+        "ai"
+      ]
+    ]
+  ]
+};
