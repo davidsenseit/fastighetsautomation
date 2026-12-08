@@ -179,3 +179,23 @@ header nav a[aria-current=page]{box-shadow:inset 0 -2px var(--nav-accent)}
 .course-prompt code{font-family:var(--mono-font,monospace);font-size:.9em}
 .course-copy-status{margin:0;padding:0 14px 12px;color:var(--muted);font-size:14px}
 .course-copy-status:empty{display:none}
+
+/* Context-preserving requirement detail drawer */
+.requirement-panel{position:fixed;inset:0 0 0 auto;margin:0;width:min(760px,100%);max-width:none;height:100%;height:100dvh;max-height:none;padding:0;border:0;border-left:1px solid var(--line);background:var(--bg);color:var(--ink);overflow:hidden;box-shadow:-12px 0 40px #0005}
+.requirement-panel:not([open]){display:none}
+.requirement-panel[open]{display:flex;flex-direction:column;animation:requirement-panel-in .2s ease-out}
+.requirement-panel::backdrop{background:#02061799}
+@keyframes requirement-panel-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.panel-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none;padding:10px 18px;background:var(--paper);border-bottom:1px solid var(--line)}
+.panel-toolbar button,.panel-toolbar a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;font-size:14px;font-weight:650;border-radius:7px}
+.panel-toolbar button{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.panel-toolbar button[hidden]{display:none}
+.panel-toolbar a{color:var(--accent)}
+#panel-close{margin-left:auto}
+.panel-content{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:24px 26px 42px;overflow-wrap:anywhere}
+.panel-content .detail{max-width:none}
+.panel-content h1{font-size:clamp(27px,4vw,40px)}
+.panel-content h2{font-size:21px}
+.panel-content .card{padding:18px}
+@media(max-width:720px){.requirement-panel{width:100%;border-left:0}.panel-toolbar{padding:8px 12px;gap:6px}.panel-content{padding:18px 14px 32px}.panel-toolbar button,.panel-toolbar a{font-size:13px;padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){.requirement-panel[open]{animation:none}}
