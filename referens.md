@@ -298,6 +298,8 @@ Källor: [OPC UA Alarms & Conditions](https://reference.opcfoundation.org/specs/
 
 ### 6.3 Gränssnitt mot andra teknikdiscipliner
 
+Fastighetsautomation kan omfatta direkt styrning och reglering av tekniska installationer, integration av system med egen styrutrustning eller en kombination. Systemgräns och rådighet bestäms av funktion, risk, tillämpliga krav och avtal.
+
 | Teknikdisciplin | Exempel på FA-funktion och samverkan | Verifiering |
 | --- | --- | --- |
 | Ventilation | Reglering av luftflöde, tryck, temperatur och återvinning. Börvärden och driftkommandon där funktionerna ingår i FA; mätvärden, driftstatus och fel. | Prova reglering, mätvärden, driftlägen och avvikande förhållanden mot projekterade värden. |
@@ -310,6 +312,44 @@ Källor: [OPC UA Alarms & Conditions](https://reference.opcfoundation.org/specs/
 | IT och OT | Kommunikation, tillgänglighet och säker integration. Nätverksanslutning, behörigheter, loggning, tidsynkronisering och status enligt avtalade gränssnitt. | Prova kommunikation, behörigheter, nätbortfall och återställning enligt riskbedömning. |
 
 Gränsdragningen fastställs i projekteringen och kontraktet. Respektive teknikdisciplin ansvarar för sin tilldelade konstruktion och sina skydd; FA:s funktioner och gränssnitt provas tillsammans med berörda system.
+
+### 6.4 Livscykel och teknisk rådighet
+
+Interoperabilitet möjliggör informationsutbyte. Teknisk rådighet beskriver beställarens faktiska och avtalade möjlighet att förvalta, ändra och ersätta systemets delar under livslängden. Ägande, nyttjanderätt, åtkomst och teknisk ändringsmöjlighet behöver bedömas var för sig.
+
+```mermaid
+flowchart TD
+    A["Direkt integrerad FA"] --> B["DUC/PLC: applikationslogik"]
+    B --> C["Lokal eller distribuerad I/O"]
+    D["Integration av separat system"] --> E["Avtalat gränssnitt"]
+    E --> F["Eget styrsystem och I/O"]
+```
+
+- **Direkt integrerad automation:** Exempel: ett ventilationsaggregats styrning byggs i beställarens automationsmiljö. Rådighet förutsätter avtalade rättigheter, redigerbara program, dokumentation, verktyg och kompetens.
+- **Integration av system med egen styrning:** Exempel: ett aggregat levereras med fabriksstyrning. Omfattningen av tillgång till program, dokumentation och ändringsrätt avgörs av produkt och avtal.
+
+Stomme, värmeväxlare, fläktar, givare, DUC/PLC och digitala plattformar kan behöva underhållas eller bytas vid olika tidpunkter. Fysisk livslängd, reservdelstillgång och supportperiod är skilda förutsättningar. Exempelvis kan ett styrsystem ersättas medan fungerande mekaniska delar behålls, om det är lämpligt enligt projektering, riskbedömning och tillämpliga krav. Säkerhetsfunktioner, ändringsansvar och dokumentation behöver verifieras vid förändring.
+
+| Kravområde | Praktisk innebörd |
+| --- | --- |
+| Program och dokumentation | Redigerbara projektfiler, versionshistorik, funktionsbeskrivningar och rätt att använda och ändra dem; avtalad tillgång även vid leverantörsbyte. |
+| Verktyg och licenser | Tillgång till programmeringsmiljö, nödvändiga licenser, behörigheter, kompatibla versioner och fungerande återställning. |
+| Modularitet och utbytbarhet | Definierade signal- och kommunikationsgränssnitt, reservdelar, ersättningsprodukter och möjlighet att byta delsystem utan onödigt utbyte av fungerande delar. |
+| Robusthet och kontinuitet | Riskbaserad lokal drift, avbrottstolerans, reservdelshållning, backup och återställningsprov; planera även för bortfall av leverantör eller support. |
+| Förändringsbarhet | Bedöm nya externa regelkrav och interna verksamhetsbehov; dokumentera, riskbedöm, prova och versionshantera ändringar inklusive säkerhetsfunktioner. |
+| Livscykelkostnad | Jämför investering, energi, licenser, service, reservdelar, migration, avbrott och avveckling över samma analysperiod. |
+
+Stödjande referenser (tillämpning och utgåva bedöms i projektet):
+
+- [ISO 55000/55001:2024](https://www.iso.org/standard/83054.html): Tillgångsförvaltning: balansera funktion, risk, kostnad och värde under livscykeln.
+- [ISO 15686-serien](https://www.iso.org/standard/45798.html): Planering av byggnaders och delsystems livslängd, inklusive underhåll och utbyte. Kontrollera aktuell utgåva.
+- [ISO 15686-5:2017](https://www.iso.org/standard/61148.html): Livscykelkostnader och jämförelse av alternativ.
+- [IEC 62402:2019](https://webstore.iec.ch/en/publication/59531): Hantering av obsolescens, till exempel komponenter eller teknik som inte längre tillhandahålls, och planering av åtgärder.
+- [ISO 20887:2020](https://www.iso.org/standard/69370.html): Utformning för demontering och anpassningsbarhet, relevant för utbytbara delar i byggnadssystem.
+- [CRA (EU) 2024/2847](https://eur-lex.europa.eu/eli/reg/2024/2847/oj?locale=sv): Stödperiod och sårbarhetshantering för produkter med digitala element inom förordningens omfattning. Kontrollera tillämpningsdatum.
+- [Upphandlingsmyndigheten – LCC](https://www.upphandlingsmyndigheten.se/om-hallbar-upphandling/ekonomiskt-hallbar-upphandling/lcc-for-langsiktigt-hallbara-inkop/arbeta-strategiskt-med-lcc/): Stöd för livscykelkostnader i offentlig upphandling.
+
+Standarderna är stöd för kravställning och förvaltning. Avtalade rättigheter och tekniska förutsättningar avgör rådighet; inget av alternativen är generellt att föredra.
 
 ## 7. Informationssäkerhet och OT-cybersäkerhet
 
@@ -573,4 +613,4 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 | 05 | 2026-12-08 | Målgrupp, avgränsning av byggregler, verksamhets- och beställarkrav samt LOU förtydligade. |
 | 06 | 2026-12-08 | Det pedagogiska syftet och avgränsningen förtydligade. |
 | 07 | 2026-12-08 | Redaktionell bearbetning för koncentrerad och neutral vägledning. |
-| 08 | 2026-12-08 | Systemgränser och gränssnitt mot angränsande teknikdiscipliner. |
+| 08 | 2026-12-08 | Systemgränser, gränssnitt, livscykel och teknisk rådighet. |
