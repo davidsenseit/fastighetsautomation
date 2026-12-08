@@ -3,16 +3,19 @@
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 05 |
+| Revision | 06 |
 | Datum | 2026-12-08 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
 
 ## 1. Syfte och omfattning
 
+Ett leverantörsneutralt kunskapsstöd för att förstå vad som påverkar fastighetsautomation, hur olika krav samverkar och vilka tekniska vägval som finns. Målet är att förstå vilka krav som behöver uppfyllas, vilka standarder och metoder som kan ge stöd, vilka krav som behöver formuleras i den egna verksamheten och vilka tekniska lösningar som är möjliga. Kunskapen ska stödja välgrundade beslut, inte föreskriva en viss teknisk lösning.
+
+
 Dokumentet beskriver de regelverk, standarder och avtalskrav som kan påverka projektering, installation, integration, driftsättning, förvaltning och avveckling av fastighetsautomation (FA). Det omfattar fältutrustning, DUC/PLC, nätverk, överordnade system (BMS), datahantering och eventuella AI-funktioner.
 
-Dokumentet är leverantörsneutralt och riktar sig främst till offentliga fastighetsägare, exempelvis kommuner och regioner, samt deras samarbetspartner. Endast kravområden som kan vara relevanta för fastighetsautomation behandlas; översikten är inte uttömmande. Det utgör inte en uttömmande juridisk bedömning, certifiering eller färdig kontraktshandling.
+Dokumentet är leverantörsneutralt och riktar sig främst till offentliga fastighetsägare, exempelvis kommuner och regioner, samt deras samarbetspartner. Endast kravområden som kan vara relevanta för fastighetsautomation behandlas; översikten är inte uttömmande. Det utgör inte en uttömmande juridisk bedömning, certifiering, färdig kravspecifikation eller kontraktshandling.
 
 ### 1.1 Kravens status
 
@@ -526,3 +529,4 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 | 03 | 2026-12-08 | Maskinsäkerhet, produktansvar och samband med cybersäkerhet. |
 | 04 | 2026-12-08 | Visualiseringar av kravperspektiv, livscykel, ansvar och funktionsberoenden. |
 | 05 | 2026-12-08 | Målgrupp, avgränsning av byggregler, verksamhets- och beställarkrav samt LOU förtydligade. |
+| 06 | 2026-12-08 | Det pedagogiska syftet och avgränsningen förtydligade. |
