@@ -288,3 +288,373 @@ window.FA.protocols=[
 window.FA.relations.push(['epbd','opcua','möjlig lösning','OPC UA kan stödja interoperabilitet om gemensamma informationsmodeller och funktioner avtalas och provas.'],['epbd','mqtt','möjlig lösning','MQTT med Sparkplug och kompletterande applikationsfunktioner kan stödja interoperabilitet; transporten ensam räcker inte.'],['bacnet','opcua','teknikalternativ','Båda kan användas mot BMS. Jämför profiler, semantik och krav på larm, historik och styrning.'],['bacnet','mqtt','teknikalternativ','MQTT ger en brokerbaserad arkitektur; funktionslikvärdighet behöver verifieras.']);
 window.FA.cases[0].steps[4]=['epbd','Specificera funktionskrav på integration och jämför BACnet, OPC UA och MQTT/Sparkplug utifrån befintlig miljö.'];
 window.FA.cases.push({"title":"Val av överordnad kommunikation","intro":"En ny byggnad behöver integreras med ett överordnat system. Inget specifikt protokoll är ännu avtalat.","steps":[["epbd","Bedöm tillämpliga krav på interoperabilitet."],["bacnet","Jämför fastighetsspecifika objekt och tjänster."],["opcua","Jämför informationsmodell och tjänsteprofiler."],["mqtt","Jämför brokerarkitektur och kompletterande funktioner."],["contract","Avtala funktioner och acceptanskriterier före val."]],"q":"Vad avgör om en teknik är lämplig?","answers":[["Att protokollet är en standard.","En standard är inte tillräcklig i sig; funktioner och kompatibilitet behöver verifieras."],["Att de avtalade och tillämpliga kraven kan verifieras i hela systemet.","Rätt. Valet ska bygga på behov, risker, kompatibilitet och verifiering."],["Att alla tre används samtidigt.","Nej. Välj de tekniker som behövs; kombination är möjlig men inte ett krav."]]});
+
+// Maskinsäkerhet och produktansvar — pedagogiska sammanfattningar.
+window.FA.topics.push(...[
+  {
+    "area": "Maskinsäkerhet",
+    "target": "Produkten",
+    "type": "Direktiv / svensk föreskrift",
+    "status": "Bindande när tillämpligt",
+    "id": "maskindirektiv",
+    "name": "Maskindirektivet (2006/42/EG)",
+    "title": "Maskinsäkerhet före övergången",
+    "why": "Förebygga risker för personer vid användning av maskiner.",
+    "what": "I Sverige genomförs direktivet genom AFS 2023:4. Bilaga 1 avsnitt 1.2 behandlar styrsystemens säkerhet, exempelvis oväntad start och säkra stopp.",
+    "who": "Tillverkare och andra berörda aktörer; den som färdigställer en delvis fullbordad maskin eller bygger en sammansatt maskin kan bli tillverkare.",
+    "applies": "För berörda maskiner som släpps ut på marknaden eller tas i drift under det tillämpliga direktivregelverket före 20 januari 2027; även äldre regler och övergångsbestämmelser kan gälla.",
+    "alternatives": "Inget alternativ till bindande krav. Standarder kan stödja riskbedömning och verifiering.",
+    "practice": "Vid leverans av ett aggregat utan komplett styrning: klarlägg leveransgräns, risker, ansvar för säkerhetsfunktioner och vem som färdigställer maskinen. Ett gemensamt BMS innebär inte automatiskt en sammansatt maskin.",
+    "verify": "Bedöm maskinens gräns, riskbedömning, teknisk dokumentation, försäkran och behov av CE-märkning. Validera säkerhetsfunktioner.",
+    "links": [
+      "maskinforordning",
+      "iso12100",
+      "iso13849",
+      "iec62061",
+      "iec60204",
+      "afs311"
+    ],
+    "alternativeIds": [
+      "iso12100",
+      "iso13849",
+      "iec62061"
+    ],
+    "source": "https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/",
+    "guide": {
+      "title": "Tre frågor före en maskinändring",
+      "steps": [
+        [
+          "1",
+          "Vilken maskin berörs?",
+          "Är det en komplett maskin, delvis fullbordad maskin eller sammansatt maskin? Gemensamt BMS räcker inte i sig."
+        ],
+        [
+          "2",
+          "Vilket regelverk och vilken roll?",
+          "Kontrollera tidpunkter och vem som färdigställer, ändrar eller använder maskinen."
+        ],
+        [
+          "3",
+          "Påverkas säkerheten?",
+          "Bedöm nya eller ökade risker, behov av skydd och kriterier för väsentlig ändring. Verifiera säkerhetsfunktioner innan drift."
+        ]
+      ],
+      "note": "En bedömning av ett verkligt projekt behöver göras utifrån originalkällor, risker och ansvar. Detta är en pedagogisk översikt."
+    }
+  },
+  {
+    "area": "Maskinsäkerhet",
+    "target": "Produkten",
+    "type": "EU-förordning",
+    "status": "Bindande när tillämpligt",
+    "id": "maskinforordning",
+    "name": "Maskinförordningen (EU) 2023/1230",
+    "title": "Maskinsäkerhet, digital påverkan och produktansvar",
+    "why": "Skydda hälsa och säkerhet även när digital styrning påverkar maskinens funktion.",
+    "what": "Huvudsaklig tillämpning från 20 januari 2027. Bilaga III 1.1.9 och 1.2.1 behandlar bland annat skydd mot otillåten påverkan och säkra styrsystem. Artikel 3.16 definierar väsentlig ändring; artikel 18 reglerar tillverkaransvar vid sådan ändring.",
+    "who": "Tillverkare och andra berörda ekonomiska aktörer samt den som genomför en väsentlig ändring enligt förordningen.",
+    "applies": "Berörda maskiner och relaterade produkter enligt förordningen. Kontrollera datum för utsläppande på marknaden, idrifttagning och ändringar. Övergången medför inte automatisk ny CE-märkning av befintliga maskiner.",
+    "alternatives": "Lagkraven är inte valbara. ISO 12100, ISO 13849 och IEC 62061 kan stödja riskbedömning och säkerhetsfunktioner; IEC 62443 kan stödja cybersäkerhet.",
+    "practice": "Vid DUC/PLC-byte eller AI-integration: utred om ändringen inte förutsetts av tillverkaren och skapar ny eller ökad risk som kräver nya skydd eller skyddsanordningar som innebär ändring av befintlig säkerhetsstyrning, eller ytterligare skydd för stabilitet eller mekanisk hållfasthet (artikel 3.16). Alla programändringar är inte väsentliga ändringar.",
+    "verify": "Dokumentera före/efter, riskbedömning, tillämplighet och ansvar. Om artikel 18 gäller, följ relevant överensstämmelsebedömning för berörd maskin eller produkt. Validera ändrade säkerhetsfunktioner.",
+    "links": [
+      "maskindirektiv",
+      "iso12100",
+      "iso13849",
+      "iec62061",
+      "iec62443",
+      "cra",
+      "nis2",
+      "afs311",
+      "ai"
+    ],
+    "alternativeIds": [
+      "iso12100",
+      "iso13849",
+      "iec62061",
+      "iec62443"
+    ],
+    "source": "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX%3A02023R1230-20260727",
+    "guide": {
+      "title": "Tre frågor före en maskinändring",
+      "steps": [
+        [
+          "1",
+          "Vilken maskin berörs?",
+          "Är det en komplett maskin, delvis fullbordad maskin eller sammansatt maskin? Gemensamt BMS räcker inte i sig."
+        ],
+        [
+          "2",
+          "Vilket regelverk och vilken roll?",
+          "Kontrollera tidpunkter och vem som färdigställer, ändrar eller använder maskinen."
+        ],
+        [
+          "3",
+          "Påverkas säkerheten?",
+          "Bedöm nya eller ökade risker, behov av skydd och kriterier för väsentlig ändring. Verifiera säkerhetsfunktioner innan drift."
+        ]
+      ],
+      "note": "En bedömning av ett verkligt projekt behöver göras utifrån originalkällor, risker och ansvar. Detta är en pedagogisk översikt."
+    }
+  },
+  {
+    "area": "Maskinsäkerhet",
+    "target": "Produkten",
+    "type": "Standard",
+    "status": "Frivillig standard / avtalskrav",
+    "id": "iso12100",
+    "name": "SS-EN ISO 12100",
+    "title": "Riskbedömning och riskreducering",
+    "why": "Identifiera faror och minska risker under maskinens livscykel.",
+    "what": "Principer för maskinsäkerhet, riskbedömning och riskreducering.",
+    "who": "Tillverkare, projektörer och ansvariga vid maskinändring som väljer metoden.",
+    "practice": "Identifiera exempelvis farlig rörelse, oväntad start och risk vid service innan styrfunktioner väljs.",
+    "verify": "Dokumenterad riskbedömning, riskreducerande åtgärder och kvarstående risker.",
+    "applies": "När metoden valts för maskinsäkerhet eller åberopats.",
+    "alternatives": "Andra riskbedömningsmetoder kan vara lämpliga om tillämpliga krav uppfylls.",
+    "links": [
+      "maskindirektiv",
+      "maskinforordning",
+      "iso13849",
+      "iec62061"
+    ],
+    "alternativeIds": [
+      "iso13849",
+      "iec62061"
+    ],
+    "source": "https://committee.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/05/15/51528.html"
+  },
+  {
+    "area": "Maskinsäkerhet",
+    "target": "Produkten",
+    "type": "Standard",
+    "status": "Frivillig standard / avtalskrav",
+    "id": "iso13849",
+    "name": "SS-EN ISO 13849-1 och -2",
+    "title": "Säkerhetsrelaterade delar av styrsystem",
+    "why": "Säkerställa att säkerhetsfunktioner uppnår tillräcklig tillförlitlighet.",
+    "what": "Del 1 behandlar konstruktion och Performance Level (PL); del 2 behandlar validering.",
+    "who": "De som konstruerar eller integrerar säkerhetsrelaterade styrsystem.",
+    "practice": "Utgå från riskbedömda säkerhetsfunktioner, exempelvis skydd mot oväntad start. Vanlig driftreglering är inte automatiskt en säkerhetsfunktion.",
+    "verify": "Bestäm erforderlig nivå, dokumentera konstruktion och validera uppnådd funktion enligt relevant utgåva.",
+    "applies": "När säkerhetsrelaterade styrfunktioner behöver utformas och metoden valts.",
+    "alternatives": "IEC 62061 är en alternativ eller kompletterande metod inom sitt tillämpningsområde.",
+    "links": [
+      "iso12100",
+      "iec62061",
+      "maskinforordning"
+    ],
+    "alternativeIds": [
+      "iso12100",
+      "iec62061"
+    ],
+    "source": "https://www.iso.org/standard/73481.html"
+  },
+  {
+    "area": "Maskinsäkerhet",
+    "target": "Produkten",
+    "type": "Standard",
+    "status": "Frivillig standard / avtalskrav",
+    "id": "iec62061",
+    "name": "IEC 62061",
+    "title": "Funktionell säkerhet i maskinstyrning",
+    "why": "Minska risker genom tillförlitliga säkerhetsrelaterade styrsystem.",
+    "what": "Konstruktion, integration och validering av säkerhetsrelaterade styrsystem med säkerhetsintegritetsnivå (SIL).",
+    "who": "Tillverkare och integratörer som väljer metoden.",
+    "practice": "Definiera säkerhetsfunktioner separat från normala driftfunktioner och fastställ erforderlig säkerhetsintegritet.",
+    "verify": "Verifiera och validera säkerhetsfunktioner och uppnådd integritet.",
+    "applies": "När riskbedömningen kräver säkerhetsrelaterad styrning och metoden valts.",
+    "alternatives": "ISO 13849 kan vara en alternativ eller kompletterande metod; välj efter tillämpning.",
+    "links": [
+      "iso13849",
+      "iso12100",
+      "maskinforordning"
+    ],
+    "alternativeIds": [
+      "iso13849",
+      "iso12100"
+    ],
+    "source": "https://webstore.iec.ch/en/publication/112847"
+  },
+  {
+    "area": "Maskinsäkerhet",
+    "target": "Produkten",
+    "type": "Standard",
+    "status": "Frivillig standard / avtalskrav",
+    "id": "iec60204",
+    "name": "SS-EN 60204-1",
+    "title": "Maskiners elektriska utrustning",
+    "why": "Minska elektriska risker och risker från maskinens elutrustning.",
+    "what": "Allmänna krav på elektrisk, elektronisk och programmerbar utrustning för maskiner.",
+    "who": "Tillverkare och integratörer av maskiners elektriska utrustning.",
+    "practice": "Avgränsa maskinens elutrustning från byggnadens elinstallation; hantera matning, skydd och styrkretsar enligt vald konstruktion.",
+    "verify": "Granska elscheman, dokumentation och genomför relevant elektrisk verifiering.",
+    "applies": "När maskinens elektriska utrustning omfattas och standarden åberopas eller används.",
+    "alternatives": "Byggnadens elinstallationsregler och maskinstandarder kan behöva tillämpas parallellt.",
+    "links": [
+      "electric",
+      "maskindirektiv",
+      "maskinforordning"
+    ],
+    "alternativeIds": [],
+    "source": "https://webstore.iec.ch/en/publication/71256"
+  },
+  {
+    "area": "Maskinsäkerhet",
+    "target": "Produkten",
+    "type": "Standard",
+    "status": "Frivillig standard / avtalskrav",
+    "id": "iso14118",
+    "name": "SS-EN ISO 14118",
+    "title": "Förhindrande av oväntad start",
+    "why": "Skydda personer som behöver arbeta i riskområden.",
+    "what": "Konstruktionsprinciper för skydd mot oväntad start från olika energikällor.",
+    "who": "Tillverkare och ansvariga för maskinkonstruktion.",
+    "practice": "Analysera återstart efter strömavbrott, fjärrstart och service. Ett stopp i BMS är inte i sig säker frånskiljning.",
+    "verify": "Validera riskreducerande åtgärder för service och återstart.",
+    "applies": "När risk för oväntad start finns och standarden valts som stöd.",
+    "alternatives": "Riskbedömningen avgör lämpliga lösningar. ISO 13849 eller IEC 62061 kan vara relevanta för säkerhetsfunktioner.",
+    "links": [
+      "iso12100",
+      "iso13849",
+      "iec62061",
+      "afs311"
+    ],
+    "alternativeIds": [
+      "iso12100",
+      "iso13849",
+      "iec62061"
+    ],
+    "source": "https://www.iso.org/standard/66460.html"
+  },
+  {
+    "area": "Maskinsäkerhet",
+    "target": "Verksamheten",
+    "type": "Myndighetsföreskrift",
+    "status": "Bindande när tillämpligt",
+    "id": "afs311",
+    "name": "AFS 2023:11",
+    "title": "Säker användning av arbetsutrustning",
+    "why": "Förebygga arbetsmiljörisker under användning och underhåll.",
+    "what": "Regler för säker användning av arbetsutrustning, inklusive riskbedömning.",
+    "who": "Arbetsgivare och andra ansvariga enligt föreskrifterna.",
+    "applies": "När arbetsutrustning används i verksamheten inom föreskrifternas omfattning.",
+    "alternatives": "Bindande krav kan inte väljas bort. Välj lämpliga riskreducerande åtgärder.",
+    "practice": "Vid styrbyte: bedöm säkert handhavande, service, drift, instruktioner och risker för återstart även när ny CE-märkning inte krävs.",
+    "verify": "Dokumentera riskbedömning, instruktioner, kontroller och säker användning.",
+    "links": [
+      "maskindirektiv",
+      "maskinforordning",
+      "iso12100",
+      "iso14118"
+    ],
+    "alternativeIds": [],
+    "source": "https://www.av.se/afs-202311/"
+  }
+]);
+window.FA.relations.push(...[
+  [
+    "maskindirektiv",
+    "maskinforordning",
+    "regelverksövergång",
+    "Den huvudsakliga tillämpningen av förordningen börjar 20 januari 2027. Bedöm datum och övergångsbestämmelser; befintlig maskin måste inte automatiskt CE-märkas om."
+  ],
+  [
+    "maskinforordning",
+    "iso12100",
+    "riskbedömning",
+    "Riskbedömning är central; ISO 12100 kan stödja metodiken."
+  ],
+  [
+    "iso13849",
+    "iec62061",
+    "metodalternativ",
+    "Båda behandlar säkerhetsrelaterade styrsystem inom respektive omfattning. Valet och nivån ska motiveras utifrån riskerna, inte utifrån protokoll eller fabrikat."
+  ],
+  [
+    "maskinforordning",
+    "iec62443",
+    "samverkan",
+    "Manipulation av säkerhetsrelevant styrning kan ge fysiska risker. IEC 62443 kan stödja cybersäkerhet men ersätter inte maskinsäkerhetskraven."
+  ],
+  [
+    "maskinforordning",
+    "cra",
+    "samverkan",
+    "Maskinreglerna och CRA har olika syften och tillämpningsområden. Kontrollera båda när en nätansluten produkt omfattas."
+  ],
+  [
+    "maskinforordning",
+    "nis2",
+    "samverkan",
+    "Maskinens säkerhet och verksamhetens cybersäkerhet är olika ansvar; de kan beröra samma styrsystem."
+  ],
+  [
+    "maskinforordning",
+    "afs311",
+    "kompletterar",
+    "Produktansvar skiljer sig från arbetsgivarens ansvar för säker användning. Även en befintlig maskin behöver användas säkert."
+  ],
+  [
+    "iec60204",
+    "electric",
+    "gränsdragning",
+    "Skilj maskinens elektriska utrustning från byggnadens installation och samordna kraven."
+  ],
+  [
+    "maskinforordning",
+    "ai",
+    "samverkan",
+    "AI-baserade ändringar i styrningen behöver bedömas utifrån faktisk säkerhetspåverkan och respektive regelverks tillämplighet."
+  ]
+]);
+window.FA.cases.push({
+  "id": "styrbyte",
+  "title": "Styrbyte i äldre ventilationsaggregat",
+  "intro": "Ett befintligt aggregat får ny DUC och BMS-anslutning. Projektet ska efter den 20 januari 2027 ändra styrningen; det är ännu inte känt om säkerhetsfunktionerna påverkas.",
+  "steps": [
+    [
+      "maskinforordning",
+      "Fastställ maskinens gräns, tidigare dokumentation och vilka regler som gäller för ändringen."
+    ],
+    [
+      "iso12100",
+      "Jämför tidigare och planerad funktion; identifiera nya eller ökade risker."
+    ],
+    [
+      "iso13849",
+      "Utred om skyddsfunktioner påverkas och hur de ska valideras; IEC 62061 kan vara relevant."
+    ],
+    [
+      "iec62443",
+      "Bedöm risker från fjärråtkomst, skrivning och kommunikationsbortfall."
+    ],
+    [
+      "afs311",
+      "Säkerställ säker drift, service och återstart även om ändringen inte medför nytt tillverkaransvar."
+    ],
+    [
+      "contract",
+      "Samordna ansvar, dokumentation och riskbedömning före idrifttagning."
+    ]
+  ],
+  "q": "Vad avgör om styrbytet medför nytt tillverkaransvar enligt maskinförordningen?",
+  "answers": [
+    [
+      "Att DUC har bytts till ett annat fabrikat.",
+      "Inte i sig. Det är ändringens art och säkerhetspåverkan enligt artikel 3.16 som ska bedömas."
+    ],
+    [
+      "En bedömning av ändringen mot kriterierna för väsentlig ändring.",
+      "Rätt. Utred nya eller ökade risker och om ytterligare åtgärder av de slag som anges i artikel 3.16 krävs. Om artikel 18 är tillämplig kan ansvar som tillverkare uppstå."
+    ],
+    [
+      "Att samtliga nya komponenter är CE-märkta.",
+      "Det räcker inte. Komponenternas CE-märkning fastställer inte säkerheten för hela maskinen efter ändringen."
+    ]
+  ]
+});
+// Kopplingar från befintliga kravområden.
+for (const [id,related] of Object.entries({electric:['iec60204','maskinforordning'],iec62443:['maskinforordning'],cra:['maskinforordning'],nis2:['maskinforordning'],ai:['maskinforordning']})) window.FA.topics.find(t=>t.id===id).links.push(...related);
+
+window.FA.topics.find(t=>t.id==='iso13849').links.push('iso14118');
