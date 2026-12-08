@@ -178,3 +178,13 @@ main{overflow-wrap:anywhere}
 .topic .num{margin-bottom:4px}
 header nav a[aria-current=page]{box-shadow:inset 0 -2px var(--nav-accent)}
 @media(max-width:720px){.section{margin:28px 0}.home-principles .grid{gap:10px}.home-principles .card{padding:14px}.arch-field .arch-devices div{padding:8px 2px}}
+
+/* Kopierbar kursprompt */
+.course-prompt{border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.course-prompt-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);font-size:14px}
+.course-prompt-toolbar button{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 14px;background:var(--paper);color:var(--ink);font:inherit;font-weight:650;cursor:pointer}
+.course-prompt-toolbar button:hover{border-color:var(--accent)}
+.course-prompt pre{margin:0;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font:inherit}
+.course-prompt code{font-family:var(--mono-font,monospace);font-size:.9em}
+.course-copy-status{margin:0;padding:0 14px 12px;color:var(--muted);font-size:14px}
+.course-copy-status:empty{display:none}
