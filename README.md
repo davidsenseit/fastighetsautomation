@@ -1,29 +1,84 @@
 # Kravbilden inom fastighetsautomation
 
-Leverantörsneutral, svenskspråkig kunskapsplattform för att förstå krav, deras samverkan och praktisk tillämpning.
+Leverantörsneutral, svenskspråkig kunskapsplattform för att förstå lagar, regelverk, standarder, teknikval och deras samverkan inom fastighetsautomation i Sverige och EU.
 
-## Kör
+[Öppna webbplatsen](https://davidsenseit.github.io/fastighetsautomation/)
 
-Öppna index.html direkt eller servera katalogen statiskt. Ingen byggprocess, backend, extern JavaScript eller insamling av användardata krävs. För GitHub Pages: välj main och /(root) som publiceringskälla efter granskning.
+## Kunskapsplattformen
 
-## Struktur
+- Översikt: tekniska nivåer och skillnaden mellan lagkrav, standarder, avtalskrav och teknikval.
+- Regelverk och standarder: sökbart bibliotek med kravstatus, tillämplighet, praktisk innebörd, alternativ, ansvar, verifiering och källor.
+- System och teknik: interaktiv systemarkitektur, valbara kravperspektiv, lokal och distribuerad I/O, fältkommunikation och jämförelse mellan BACnet, OPC UA och MQTT/Sparkplug B.
+- Samband och tillämpning: kravkarta, enskilda samband, livscykel, ansvarsfördelning, funktionella beroenden och praktiska scenarier.
+- Om projektet: AI-friskrivning och öppen granskning.
 
-- index.html: navigering och dokumentstruktur
-- style.css: responsiv presentation
-- app.js: navigering, filtrering, samband och scenarier
-- data.js: redigerbart innehåll och relationer
-- referens.md: fördjupande referensunderlag inklusive Mermaid-diagram
+## Använd projektet med en språkmodell
 
-## Innehåll
+För att använda projektet som kunskapskälla i till exempel ChatGPT, ge modellen en direktlänk till läsbart innehåll. En länk till GitHub-repot räcker inte alltid, eftersom modeller har olika möjligheter att läsa filer och webbsidor.
 
-Varje krav beskriver syfte, vad som regleras, ansvar, kravstatus, tillämplighet, alternativa metoder, praktisk påverkan, relationer och verifieringsmetod. Systemarkitekturen är interaktiv och teknikjämförelsen behandlar BACnet, OPC UA och MQTT/Sparkplug B. Källor är externa officiella referenser. Sammanfattningarna är vägledande, inte juridisk rådgivning eller återgivning av standardernas fulltext. Kontrollera aktuell regeltext, utgåva och tillämplighet före projektspecifik kravställning.
+| Fil | Användning |
+| --- | --- |
+| [llms.txt](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms.txt) | Kort ingång och läsordning. |
+| [llms-full.txt](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt) | Komplett kunskapsunderlag i ren text, inklusive referensdokumentet. |
+| [knowledge.json](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/knowledge.json) | Strukturerad maskinläsbar kunskap för agenter, RAG och egen integration. |
+| [referens.md](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/referens.md) | Fördjupande Markdown med Mermaid, källor och revisionshistorik. |
+
+Filerna finns även via GitHub Pages: [llms.txt](https://davidsenseit.github.io/fastighetsautomation/llms.txt), [llms-full.txt](https://davidsenseit.github.io/fastighetsautomation/llms-full.txt), [knowledge.json](https://davidsenseit.github.io/fastighetsautomation/knowledge.json).
+
+### Exempel på prompt
+
+```text
+Läs https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt
+Använd innehållet som pedagogiskt underlag för min fråga om fastighetsautomation.
+Skilj bindande krav från standarder, avtalskrav och möjliga teknikval.
+Kontrollera relevanta originalkällor och aktuell tillämplighet innan du drar en juridisk eller teknisk slutsats.
+Ange vilken källa dina svar bygger på och vad som inte har verifierats.
+```
+
+Modellen måste kunna läsa länken med tillgängliga verktyg. Om den saknar sådan åtkomst kan filen laddas ned och bifogas i chatten. Att ge en länk innebär inte att en modell tränas på innehållet eller automatiskt minns det mellan sessioner.
+
+## Dokumentation och filstruktur
+
+| Fil | Funktion |
+| --- | --- |
+| index.html | Navigation och dokumentstruktur. |
+| style.css | Nordic Industrial, responsiv design och statusfärger. |
+| fonts.css / FONT-LICENSES.txt | Lokalt inbäddade typsnitt och licenser. |
+| theme.js | Standardläge, ljust och mörkt tema; lokalt sparat temaval. |
+| app.js | Navigation, interaktioner, fältanslutningar och visualisering. |
+| data.js | Primär källa för kravposter, samband, protokoll, scenarier och visualiseringar. |
+| referens.md | Primärt fördjupande kunskapsunderlag med Mermaid. |
+| llms.txt | Index för språkmodeller. |
+| llms-full.txt | Genererad samlad lästext. |
+| knowledge.json | Genererad maskinläsbar export, schemaVersion 1. |
+| scripts/export-knowledge.cjs | Deterministisk generator och kontroll av exportsynkronisering. |
+| AGENTS.md | Anvisningar för utveckling och AI-assisterad granskning. |
+
+### Informationsmodell
+
+Varje kravpost har ett stabilt ID och beskriver syfte, tillämplighet, adressat, typ, kravstatus, praktisk påverkan, alternativ, verifiering och källor. Samband refererar till krav-ID:n. Scenarier är fiktiva och visualiseringar anger möjliga beröringspunkter, inte formellt juridiskt ansvar.
+
+## Utveckling och publicering
+
+Öppna index.html direkt eller servera katalogen statiskt. Ingen byggprocess, backend eller externa JavaScript-beroenden behövs för webbplatsen. Temaval sparas lokalt. GitHub Pages publicerar från main och rotkatalogen.
+
+När kunskapsinnehållet ändras i data.js, app.js (fältanslutningar) eller referens.md:
+
+```bash
+node scripts/export-knowledge.cjs
+node scripts/export-knowledge.cjs --check
+```
+
+Versionshantera de genererade filerna i samma PR som källändringen. Ändra inte genererade filer för hand. Generatorn behöver Node.js, men inga externa beroenden.
 
 ## Om innehållet och granskning
 
 Materialet är en AI-genererad pedagogisk tolkning som syftar till att skapa förståelse för lagar, regelverk och standarder inom fastighetsautomation, deras samverkan och praktiska betydelse. Innehållet kan innehålla felaktigheter eller förenklingar och ersätter inte originalkällor, formella kravställningar eller sakkunniga bedömningar.
 
-Ambitionen är en öppen och leverantörsneutral kunskapsplattform som utvecklas genom gemensam kunskap och erfarenhet. Synpunkter, granskningar, rättelser och förbättringsförslag välkomnas och tas tacksamt emot. Kontakta projektet via [GitHub](https://github.com/davidsenseit/fastighetsautomation), skapa ett [ärende](https://github.com/davidsenseit/fastighetsautomation/issues) eller bidra med en pull request.
+Kontrollera aktuell regeltext, utgåva och tillämplighet före projektspecifik kravställning. En standard är inte automatiskt bindande; en hänvisning i lag, avtal eller annan rättslig grund kan påverka status. Standardernas fulltext återges inte.
+
+Synpunkter, granskningar, rättelser och förbättringsförslag välkomnas och tas tacksamt emot. Kontakta projektet via [GitHub](https://github.com/davidsenseit/fastighetsautomation), skapa ett [ärende](https://github.com/davidsenseit/fastighetsautomation/issues) eller bidra med en pull request.
 
 ## Licens
 
-MIT (se LICENSE).
+MIT (se LICENSE). Typsnitten omfattas av egna licenser (se FONT-LICENSES.txt). Externa standarder och källor omfattas inte av projektets MIT-licens.
