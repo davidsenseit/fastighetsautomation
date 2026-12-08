@@ -1,0 +1,368 @@
+# Generella krav för fastighetsautomation
+
+| Dokumentuppgift | Värde |
+| --- | --- |
+| Dokumenttyp | Beskrivning och referensunderlag |
+| Revision | 01 |
+| Datum | 2026-12-08 |
+| Geografisk tillämpning | Sverige och EU |
+| Status | Vägledande underlag för kravställning |
+
+## 1. Syfte och omfattning
+
+Dokumentet beskriver de regelverk, standarder och avtalskrav som kan påverka projektering, installation, integration, driftsättning, förvaltning och avveckling av fastighetsautomation (FA). Det omfattar fältutrustning, DUC/PLC, nätverk, överordnade system (BMS), datahantering och eventuella AI-funktioner.
+
+Dokumentet är leverantörsneutralt och avsett som grund för projektspecifika krav. Det utgör inte en uttömmande juridisk bedömning, certifiering eller färdig kontraktshandling.
+
+### 1.1 Kravens status
+
+| Typ | Betydelse |
+| --- | --- |
+| Lag, förordning, myndighetsföreskrift | Bindande inom sitt tillämpningsområde. |
+| EU-direktiv | Genomförs normalt i nationell rätt; kontrollera svensk genomförandelagstiftning. |
+| Standard | Normalt frivillig; kan bli avtalskrav eller ge stöd för att visa överensstämmelse. |
+| Allmänt råd och branschregel | Vägledning; inte i sig likvärdig med lagkrav. |
+| Avtal och beställaranvisning | Bindande enligt kontraktet, utan att kunna sätta tvingande rätt ur spel. |
+
+Standarden ska anges med relevant utgåva i kontrakt och verifieringsplan. Att en produkt följer en standard innebär inte att hela installationen uppfyller den.
+
+```mermaid
+flowchart TD
+    A["Lagstiftning och föreskrifter"] --> E["Projektspecifik kravbild"]
+    B["Standarder och branschregler"] --> E
+    C["Verksamhetens behov och risker"] --> E
+    D["Avtal och tekniska anvisningar"] --> E
+    E --> F["Projektering och systemdesign"]
+    F --> G["Installation och integration"]
+    G --> H["Provning och verifiering"]
+    H --> I["Förvaltning och uppföljning"]
+    I --> E
+```
+
+## 2. Övergripande kravstruktur
+
+```mermaid
+flowchart TD
+    FA["Fastighetsautomation"]
+    FA --> A["Byggnad och installation"]
+    FA --> B["Digitala system"]
+    FA --> C["Genomförande och förvaltning"]
+    A --> A1["Energi och inomhusmiljö"]
+    A --> A2["Brand och personsäkerhet"]
+    A --> A3["Elsäkerhet och produktkrav"]
+    B --> B1["Interoperabilitet och data"]
+    B --> B2["IT- och OT-säkerhet"]
+    B --> B3["AI och integritet"]
+    C --> C1["Kontinuitet och robusthet"]
+    C --> C2["Entreprenad och kvalitet"]
+    C --> C3["Provning och dokumentation"]
+```
+
+## 3. Byggnad, energi och inomhusmiljö
+
+### 3.1 Regelverk
+
+| Referens | Tillämpning på FA |
+| --- | --- |
+| PBL (2010:900), PBF (2011:338) | Tekniska egenskaper, byggprocess och kontroll. |
+| Boverkets föreskrifter (BFS) | Byggnadens funktioner avseende energi, hälsa, brand, säkerhet och buller. |
+| EPBD, direktiv (EU) 2024/1275 | Energiprestanda, fastighetsautomation och styrning. |
+| EED, direktiv (EU) 2023/1791 | Energieffektivisering och, där tillämpligt, energikartläggning och energiledning. |
+| Lag (2006:985) om energideklaration för byggnader | Energiprestanda och uppföljning enligt gällande regler. |
+| Miljöbalken (1998:808) | Hälsoskydd, egenkontroll och förebyggande av olägenheter. |
+| Arbetsmiljölagen (1977:1160), AFS 2023:12 | Arbetsplatsens ventilation, luftkvalitet och klimat. |
+| OVK enligt PBL/PBF och tillämpliga föreskrifter | Funktionskontroll av ventilationssystem; automationen ska möjliggöra relevant provning enligt projektkraven. |
+| HSLF-FS 2024:10, FoHMFS 2014:18 | Allmänna råd om temperatur respektive ventilation; stöd i hälsoskyddsbedömningar. |
+
+### 3.2 EPBD och fastighetsautomation
+
+Artikel 13.9–13.10 i omarbetade EPBD anger att medlemsstater ska ställa krav på BACS i lokalbyggnader när det är tekniskt och ekonomiskt genomförbart:
+
+| Nominell systemeffekt | Tidpunkt enligt direktivet |
+| --- | --- |
+| Över 290 kW | 31 december 2024 |
+| Över 70 kW | 31 december 2029 |
+
+Effekten avser där angivna värme-, kyl- eller kombinerade ventilationssystem, inte byggnadens sammanlagda eleffekt. Artikel 13.10 omfattar kontinuerlig observation och analys av energianvändning, möjlighet till anpassning, jämförelse och identifiering av effektivitetsförluster, kommunikation över fabrikatsgränser samt övervakning av inomhusmiljön (med datum 29 maj 2026 för sistnämnda funktion i direktivet).
+
+Artikel 13 innehåller även bestämmelser om vissa bostadsbyggnader och automatisk belysningsstyrning. Kontrollera byggnadstyp, systemeffekt, undantag och svensk genomförandereglering innan konkreta krav tillämpas.
+
+**Svensk övergång:** Boverkets nya byggregler tillämpas fullt ut för nya ärenden från 1 juli 2026, med förbehåll för äldre ärenden. Nya energihushållningsföreskrifter BFS 2026:9 gäller från 1 oktober 2026, med särskild övergångstid till 30 september 2027 och vissa undantag. Avgör författningsval separat för varje projekt.
+
+### 3.3 Standarder och vägledning
+
+| Standard | Område |
+| --- | --- |
+| SS-EN ISO 52120-1 | Automationsfunktioners bidrag till energiprestanda; stöd för kravspecifikation. |
+| ISO 50001, ISO 50006 | Energiledning, energibaslinjer och indikatorer. |
+| SS-EN 16798-serien | Ventilation och inomhusmiljö. |
+| SS-EN ISO 7730 | Termisk komfort, PMV och PPD. |
+| SS-EN 12599 | Provning och mätning vid överlämnande av ventilationssystem. |
+| SS-EN 1434 | Värmeenergimätare. |
+| MID 2014/32/EU | Mätinstrument för reglerad användning, när instrumentet och användningen omfattas. |
+
+### 3.4 Exempel på projektspecifika funktioner
+
+- Tidstyrning, behovsstyrning, återvinning och samordning av värme, kyla och ventilation.
+- Mätning, trendloggning, energinyckeltal, avvikelselarm och dokumenterade beräkningsgrunder.
+- Verifierade gränsvärden för temperatur, luftflöde, CO₂, tryck och fukt där relevant.
+- Övervakning av mätkvalitet och felaktiga eller uteblivna värden.
+- Energioptimering underordnad avsedda verksamhets-, hygien- och säkerhetsfunktioner.
+- Tappvarmvatten- och VVC-funktioner utifrån hygienkrav och risk för skållning och mikrobiell tillväxt.
+- Mätpunkter och funktioner för OVK, injustering och uppföljning.
+
+## 4. Brand, funktionell säkerhet och kritiska installationer
+
+| Referens | Tillämpning |
+| --- | --- |
+| LSO (2003:778) | Ägares och nyttjanderättshavares brandskyddsansvar. |
+| Boverkets tillämpliga brandskyddsföreskrifter | Brandskyddsfunktioner i byggnaden. |
+| SS-EN 54-serien | Branddetekterings- och brandlarmsystem. |
+| SS-EN 12101-serien | Brandgas- och rökkontrollsystem. |
+| SBF 110 | Branschregel för brandlarmanläggningar när den åberopas. |
+| IEC 61508 | Funktionell säkerhet för elektriska/elektroniska/programmerbara säkerhetsrelaterade system, när tillämpligt. |
+| SS-EN ISO 13849-1 och IEC 62061 | Maskiners säkerhetsrelaterade styrsystem, när tillämpligt. |
+
+Brandskyddsbeskrivning och brandfunktionsmatris bestämmer vilka funktioner som berör FA. Säkerhetsfunktioner får inte göras beroende av ospecificerade BMS-, nätverks- eller AI-funktioner. Avgränsa ansvar mellan brandlarm, ventilation, brandgasstyrning, kraft, hiss och styrentreprenad.
+
+Exempel på verifiering: spjällposition, återkoppling, aggregatstopp, fläktar i branddrift, felindikering, spänningsbortfall och återställning. Provning ska utgå från godkänd brandskyddsprojektering, inte en generisk funktionslista.
+
+## 5. Elsäkerhet och produktkrav
+
+| Referens | Område |
+| --- | --- |
+| Elsäkerhetslagen (2016:732), Elsäkerhetsverkets föreskrifter | Säkert elinstallationsarbete, kompetens och kontroll. |
+| ELSÄK-FS 2017:3 | Elinstallationsföretagens egenkontroll. |
+| SS 436 40 00 / IEC 60364-serien | Lågspänningsinstallationer. |
+| SS-EN IEC 61439-serien | Kopplingsutrustning för lågspänning, där aktuell skåptyp omfattas. |
+| SS-EN 60204-1 | Maskiners elutrustning, när tillämpligt. |
+| IEC 60529 | Kapslingsklasser (IP). |
+| EMC-direktivet 2014/30/EU | Elektromagnetisk kompatibilitet. |
+| Lågspänningsdirektivet 2014/35/EU | Elektrisk utrustning inom angivna spänningsgränser. |
+| Radioutrustningsdirektivet 2014/53/EU | Radioutrustning, där tillämpligt. |
+| Maskindirektivet 2006/42/EG respektive maskinförordningen (EU) 2023/1230 | Maskiners säkerhet; kontrollera övergången till förordningens huvudsakliga tillämpning 20 januari 2027. |
+| RoHS 2011/65/EU, WEEE 2012/19/EU | Materialbegränsningar och avfallshantering, för berörda produktkategorier. |
+
+Avgör vem som är tillverkare, installatör respektive integratör och om ändringar påverkar produktens överensstämmelse. CE-märkning är inte ett allmänt bevis på hela anläggningens säkerhet. Kontrollera eventuella krav på försäkran om överensstämmelse och teknisk dokumentation.
+
+## 6. Systemdesign, kommunikation och informationsmodeller
+
+| Standard/specifikation | Område |
+| --- | --- |
+| ISO 16484-1 | Projektspecifikation och genomförande. |
+| ISO 16484-2 | Hårdvara. |
+| ISO 16484-3 | Automationsfunktioner. |
+| SS-EN ISO 16484-5:2026 | BACnet – datakommunikationsprotokoll; svensk fastställelse av den internationella utgåvan från augusti 2026 (utgåva 8), som ersätter 2022-utgåvan. |
+| ISO 16484-6 | Provning av kommunikationsöverensstämmelse. |
+| IEC 61131-3 | Programmeringsspråk för programmerbara styrsystem. |
+| IEC 81346-serien | Strukturering och referensbeteckningar. |
+| Modbus Application Protocol | Registerbaserad kommunikation. |
+| EN 13757-serien | M-Bus och mätarkommunikation. |
+| EN 50090 / ISO/IEC 14543-3 | KNX. |
+| IEC 62386-serien | DALI. |
+| IEC 62541-serien | OPC UA. |
+| OASIS MQTT | Meddelandekommunikation. |
+| IEEE 802.1Q, IEEE 802.3 | VLAN och Ethernet. |
+| ISO/IEC 11801-serien, EN 50173/50174 | Generella kabelsystem och installation. |
+| ISO 19650-serien | Informationshantering med BIM. |
+| Brick Schema, Project Haystack | Semantiska metadata; öppna specifikationer, inte generella lagkrav. |
+
+### 6.1 SS-EN ISO 16484-5:2026 – BACnet
+
+Den svenska beteckningen är SS-EN ISO 16484-5:2026, Styr-, regler- och övervakningssystem i byggnader (BACS) – Del 5: Datakommunikationsprotokoll. ISO-utgåvan publicerades i augusti 2026 och är den åttonde utgåvan. Standarden definierar tjänster, kommunikationsprotokoll och objektorienterad representation av information. Den är en central referens vid kravställning av BACnet-kommunikation mellan DUC/PLC, överordnade system och andra byggnadssystem.
+
+För nya projekt rekommenderas 2026-utgåvan som referens, med uttryckligt definierad kompatibilitet mot befintlig anläggning. Krav på protokollrevision, produktprofil, stöd för objekt och tjänster samt BACnet/SC där relevant måste härledas från projektets system- och säkerhetskrav; standardhänvisningen ensam specificerar inte allt detta. Den nya utgåvan innebär inte automatiskt att befintliga installationer måste uppgraderas.
+
+Alla protokoll behöver inte användas. Beställaren väljer tillåtna protokoll och versioner samt krav på interoperabilitet. Exempel på kompletterande BACnet-krav är BTL-listning för avsedda produktprofiler, PICS, BIBB, objektlista, enheter, tillståndstexter, larm, COV, trendfunktioner och prioritetshantering. BTL-listning ersätter inte samordnad funktionsprovning.
+
+```mermaid
+flowchart BT
+    F["Fält: givare, ställdon, mätare"] --> C["Styrnivå: DUC och PLC"]
+    C --> N["Kommunikation och integration"]
+    N --> B["Överordnat system: larm, trend och HMI"]
+    B --> D["Data, analys och förvaltning"]
+    S["Lokala skydd och förreglingar"] --> C
+```
+
+## 7. Informationssäkerhet och OT-cybersäkerhet
+
+### 7.1 Styrande regelverk
+
+| Referens | Ansvarsområde |
+| --- | --- |
+| ISO/IEC 27001 | Organisationens informationssäkerhetsledning. |
+| ISO/IEC 27002 och 27005 | Säkerhetsåtgärder och riskhantering. |
+| IEC 62443-serien | Anläggningsägare, integratör, system och produktutveckling inom OT. |
+| NIS2 (EU) 2022/2555 och cybersäkerhetslag (2025:1506) | Verksamhetsutövarens cybersäkerhet; svensk lag gäller från 15 januari 2026. |
+| CRA (EU) 2024/2847 | Tillverkare och andra berörda aktörers ansvar för produkter med digitala element. |
+| GDPR (EU) 2016/679 | Behandling av personuppgifter, t.ex. passersystem, loggar och närvarodata. |
+| Säkerhetsskyddslagen (2018:585) | Säkerhetskänslig verksamhet, om tillämpligt. |
+| Offentlighets- och sekretesslagen (2009:400), arkivlagen (1990:782) | Informationshantering hos offentliga aktörer, där tillämpligt. |
+
+NIS2-ansvaret ligger i första hand hos verksamhetsutövaren. Betydande incidenter rapporteras enligt svensk lag stegvis: normalt tidig upplysning inom 24 timmar, incidentanmälan inom 72 timmar och slutrapport inom en månad; särskilda regler och förutsättningar kan gälla.
+
+CRA:s rapporteringskrav för berörda tillverkare gäller från 11 september 2026 och huvuddelen från 11 december 2027. Icke-kommersiell öppen källkod kan vara undantagen; bedöm produktens distributionsform och aktörens roll. En känd sårbarhet är inte i sig lika med en rapporteringspliktig aktivt utnyttjad sårbarhet.
+
+### 7.2 IEC 62443
+
+| Del | Innehåll |
+| --- | --- |
+| 2-1 | Anläggningsägarens säkerhetsprogram. |
+| TR 2-3 | Uppdateringshantering i OT. |
+| 2-4 | Säkerhetsprogram för tjänsteleverantörer. |
+| 3-2 | Riskbedömning, zoner, kommunikationsvägar och målsatta säkerhetsnivåer. |
+| 3-3 | Systemkrav och säkerhetsnivåer. |
+| 4-1 | Säker produktutvecklingsprocess. |
+| 4-2 | Komponentkrav. |
+
+| Grundkrav (FR) | Område |
+| --- | --- |
+| FR 1 | Identifiering och autentisering. |
+| FR 2 | Användningskontroll. |
+| FR 3 | Systemintegritet. |
+| FR 4 | Datakonfidentialitet. |
+| FR 5 | Begränsade dataflöden. |
+| FR 6 | Snabb hantering av säkerhetshändelser. |
+| FR 7 | Resurstillgänglighet. |
+
+Säkerhetsnivåer ska härledas genom riskbedömning per zon och kommunikationsväg, inte fastställas generellt för samtliga byggnader. En VLAN-indelning i sig etablerar inte en verifierad säkerhetsnivå.
+
+### 7.3 Exempel på projektspecifika kontroller
+
+- Tillgångsinventering, klassning, riskanalys och dokumenterad nätverkstopologi.
+- Segmentering med explicit tillåtna trafikflöden och separerade administrativa åtkomstvägar.
+- Individuella konton, minsta privilegium, MFA där relevant och styrd fjärråtkomst.
+- Loggning med tidssynkronisering, loggskydd och bestämd retention.
+- Kontrollerad uppdatering, versionshantering, sårbarhetsbevakning och återställning.
+- Säkerhetskopior och testad återläsning.
+- Leverantörskrav, supportperioder och komponentförteckningar (SBOM, t.ex. SPDX eller CycloneDX).
+- Styrd skrivåtkomst med lokala gränser och förreglingar.
+- Felsäkert beteende vid kommunikationsbortfall, felaktig tid, otillgänglig server eller ogiltig mätdata.
+
+```mermaid
+flowchart TD
+    IT["IT och verksamhetsnät"] --> DMZ["Kontrollerad integrationszon"]
+    DMZ --> MG["OT-managementzon"]
+    DMZ --> OT["OT-driftzon"]
+    MG --> OT
+    OT --> F["Lokala fält- och styrsystem"]
+    OT --> L["Separat logg- och övervakningsfunktion"]
+    MG --> L
+```
+
+Diagrammet är en principiell zonmodell, inte en färdig brandväggsdesign. Varje kommunikationsväg måste motiveras och verifieras.
+
+## 8. AI och automatiserad beslutsfunktion
+
+Detta avsnitt tillämpas om systemet innehåller AI-funktioner.
+
+| Referens | Område |
+| --- | --- |
+| AI Act (EU) 2024/1689 | Riskklassificering och krav på aktörer, AI-system och AI-modeller. |
+| ISO/IEC 42001 | Ledningssystem för AI. |
+| ISO/IEC 23894 | AI-riskhantering. |
+| ISO/IEC 42005 | Bedömning av AI-systems påverkan. |
+
+Bedöm avsedd användning, aktörsroll och om AI påverkar säkerhetskritiska funktioner. Fastighetsautomation är inte automatiskt högrisk-AI. Om högriskkrav är tillämpliga behöver bland annat riskhantering, dokumentation, data, loggning, mänsklig kontroll, robusthet och cybersäkerhet hanteras.
+
+Rekommenderade beställarkrav: separera analys från exekvering, begränsa verktygsbehörigheter, validera resultat och källor, hantera manipulerade instruktioner, testa modellförändringar, spara beslutsunderlag i lämplig omfattning och säkerställ att kritisk styrning inte förutsätter AI-tjänstens tillgänglighet.
+
+## 9. Kontinuitet och verksamhetsspecifika krav
+
+| Referens | Område |
+| --- | --- |
+| CER-direktivet (EU) 2022/2557 | Kritiska verksamheters motståndskraft; tillämplighet och svensk genomförandereglering måste kontrolleras. |
+| ISO 22301 | Kontinuitetsledning. |
+| ISO 31000 | Generella principer för riskhantering. |
+| ISO 55001 | Tillgångsförvaltning. |
+| EN 50600-serien | Datacenter, när tillämpligt. |
+
+För exempelvis sjukvård, laboratorier, läkemedelsproduktion, säkerhetskänsliga lokaler och datacenter krävs särskild verksamhetsanalys. Möjliga kravområden är tryckkaskader, hygien, renrum, reservkraft, kyla, kontinuerlig drift och återställningstid. ISO 14644-serien och andra sektorspecifika krav kan bli relevanta; tillämpa dem inte generellt på alla byggnader.
+
+Fastställ kritikalitet, tolererbar avbrottstid, återställningsmål, reservdriftsfunktioner, lokalt handhavande och eskalering vid fel. Verifiera återstart, nätverksavbrott och återställning i kontrollerad miljö.
+
+## 10. Upphandling, entreprenad och kvalitet
+
+| Referens | Område |
+| --- | --- |
+| LOU (2016:1145), LUF (2016:1146) | Offentlig upphandling, beroende på upphandlande organisation och verksamhet. |
+| AB 04 | Utförandeentreprenad, när avtalad. |
+| ABT 06 | Totalentreprenad, när avtalad. |
+| ABK 09 | Konsultuppdrag, när avtalad. |
+| AMA EL, AMA VVS & Kyla, AMA AF | Teknisk och administrativ kravstruktur, när åberopade. |
+| RA och MER | Råd för beskrivningar och mät-/ersättningsregler enligt avtal. |
+| ISO 9001 | Kvalitetsledning. |
+
+Kravställ ansvar för projektering, installation, programmering, kommunikation, integration, provning, dokumentation och förvaltning. Gränssnitt mellan EL, VS, ventilation, kyla, brand, IT, styr och systemintegration behöver vara entydiga.
+
+Ange krav på leverantörsoberoende, livscykelkostnad, tillgång till källkod eller redigerbara projektfiler enligt avtal, licenser, utbildning, support, reservdelar, dataexport och dokumenterade gränssnitt. Leverantörsneutralitet innebär inte att samtliga tekniker måste tillåtas.
+
+## 11. Verifiering och överlämning
+
+```mermaid
+flowchart TD
+    A["Identifiera kravkälla och tillämplighet"] --> B["Formulera verifierbart krav"]
+    B --> C["Tilldela ansvar och kontrollmetod"]
+    C --> D["Projektera och genomför"]
+    D --> E["Egenkontroll och integreringsprov"]
+    E --> F["Samordnad funktionsprovning"]
+    F --> G{"Krav uppfyllt?"}
+    G -->|Nej| H["Avvikelse och rättelse"]
+    H --> E
+    G -->|Ja| I["Överlämning och förvaltning"]
+    I --> J["Återkommande uppföljning"]
+```
+
+Exempel på kravleveranser, vilka ska avtalas och anpassas:
+
+- Systembeskrivning, driftkort, funktionsmatriser och gränsdragningslista.
+- I/O-listor, apparatskåpsscheman, nätverkstopologi och kommunikationsparametrar.
+- Objektlistor, integrationsunderlag och dokumenterad larm- och trendkonfiguration.
+- Program, konfigurationer, säkerhetskopior, versionshistorik och återställningsanvisning.
+- Egenkontrollplaner, provningsprotokoll och dokumenterade avvikelser.
+- Drift- och underhållsinstruktioner, behörighetsmodell, licens- och supportinformation.
+
+### 11.1 Exempel på kravmatris
+
+Nedanstående är exempel på beställarkrav, inte ordagranna standardkrav. Status är inte bedömd.
+
+| ID | Kravkälla | Exempel på krav | Verifiering | Ansvar | Status |
+| --- | --- | --- | --- | --- | --- |
+| FA-01 | EPBD / ISO 52120-1 | Avtalade energimätvärden ska trendloggas med dokumenterad upplösning. | Prov av insamling och export. | Utses i projekt | Ej bedömt |
+| FA-02 | ISO 16484-5 / avtal | Avtalade BACnet-objekt ska kunna integreras med rätt enheter och tillstånd. | Integrationsprov mot objektlista. | Utses i projekt | Ej bedömt |
+| FA-03 | IEC 62443-3-2 | Tillåtna trafikflöden ska dokumenteras per zon. | Granskning och nätverksprov. | Utses i projekt | Ej bedömt |
+| FA-04 | IEC 62443-3-3 / riskanalys | Otillåten skrivning ska blockeras och felhanteras enligt fastställd policy. | Negativt behörighetsprov. | Utses i projekt | Ej bedömt |
+| FA-05 | Brandskyddsbeskrivning | Berörda ventilationssystem ska följa godkänd brandfunktionsmatris. | Samordnad brandfunktionsprovning. | Utses i projekt | Ej bedömt |
+| FA-06 | Kontinuitetsanalys | Avtalad lokal reglering ska upprätthållas vid bortfall av överordnad kommunikation. | Kontrollerat bortfallsprov. | Utses i projekt | Ej bedömt |
+| FA-07 | Avtal | Program och konfiguration ska lämnas i avtalat format och verifieras genom återläsning. | Dokumentgranskning och återställningsprov. | Utses i projekt | Ej bedömt |
+
+För varje skarpt krav registreras exakt källhänvisning, utgåva, tillämplighet, ansvarig part, acceptanskriterium, bevis och verifieringsstatus.
+
+## 12. Källor och vidare kontroll
+
+Följande offentliga källor har använts för översikten. Fulltext för standarder är ofta licensierad och har inte granskats i detalj. Övriga standardbeteckningar i dokumentet är en orienterande lista som ska utgåve- och tillämplighetskontrolleras före kontraktsanvändning.
+
+- [EPBD – direktiv (EU) 2024/1275, konsoliderad text](https://eur-lex.europa.eu/eli/dir/2024/1275)
+- [Boverket – nya byggregler](https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/nya-byggregler/)
+- [Boverket – energihushållning och övergångsbestämmelser](https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/energihushallning/)
+- [Arbetsmiljöverket – AFS 2023:12](https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-202312/)
+- [Folkhälsomyndigheten – HSLF-FS 2024:10](https://www.folkhalsomyndigheten.se/publikationer-och-material/publikationsarkiv/f/folkhalsomyndighetens-allmanna-rad-hslf-fs-2024-10/)
+- [Elsäkerhetsverket – egenkontrollprogram](https://www.elsakerhetsverket.se/yrkespersoner/krav-for-elinstallationsforetag/egenkontrollprogram/)
+- [Cybersäkerhetslag (2025:1506)](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/cybersakerhetslag-20251506_sfs-2025-1506/)
+- [CRA – förordning (EU) 2024/2847](https://eur-lex.europa.eu/eli/reg/2024/2847)
+- [EU-kommissionen – CRA rapporteringskrav](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting)
+- [AI Act – förordning (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689)
+- [CER – direktiv (EU) 2022/2557](https://eur-lex.europa.eu/eli/dir/2022/2557)
+- [ISA – IEC 62443-seriens struktur](https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards)
+- [ISO – ISO/IEC 27001](https://www.iso.org/standard/27001)
+- [SIS – SS-EN ISO 16484-5:2026](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/)
+- [ISO – ISO 16484-5:2026](https://www.iso.org/standard/92057.html)
+- [ISO – ISO 52120-1](https://www.iso.org/standard/65883.html)
+- [ISO – ISO/IEC 42001](https://www.iso.org/standard/42001)
+- [ISO – ISO/IEC 23894](https://www.iso.org/standard/77304.html)
+
+## 13. Revisionshistorik
+
+| Revision | Datum | Ändring |
+| --- | --- | --- |
+| 01 | 2026-12-08 | Första leverantörsneutrala översikt över generella kravområden. |
