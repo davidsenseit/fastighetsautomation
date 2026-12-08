@@ -38,3 +38,253 @@ window.FA = {
     {title:'AI-baserad energioptimering',intro:'En analysfunktion föreslår nya börvärden. Byggnaden måste fortsätta fungera när analysservern är otillgänglig.',steps:[['ai','Definiera avsedd användning och bedöm riskklass.'],['iso52120','Verifiera att energifunktionen är relevant.'],['afs','Skydda klimat och luftkvalitet.'],['iec62443','Avgränsa skrivåtkomst och lokala gränser.'],['cer','Prova bortfall och återgång till normal reglering.']],q:'Vad bör hända när analysservern försvinner?',answers:[['All lokal reglering stoppas.','Nej. Det skapar ett onödigt beroende av analystjänsten.'],['Lokala styrsystem fortsätter enligt en verifierad reservstrategi.','Rätt. Kritisk styrning ska fungera enligt definierade förutsättningar.'],['Senaste AI-värde ska alltid hållas obegränsat.','Inte generellt. Värdets giltighet och reservstrategi måste bedömas.']]}
   ]
 };
+
+// Kravstatus och alternativ: status för respektive källa, inte en bedömning av en specifik installation.
+const requirementDetails={
+  "epbd": [
+    "Direktiv – genomförs nationellt",
+    "Svenska genomföranderegler avgör vilka byggnader och funktioner som omfattas.",
+    "Interoperabiliteten kan tillgodoses genom olika protokoll och informationsmodeller; BACnet är inte föreskrivet.",
+    [
+      "bacnet",
+      "opcua",
+      "mqtt",
+      "iso52120"
+    ]
+  ],
+  "bfs": [
+    "Bindande när tillämpligt",
+    "Byggnadstyp, åtgärd och övergångsregler avgör vilka svenska föreskrifter gäller.",
+    "Tekniska lösningar kan variera om egenskapskraven uppfylls.",
+    []
+  ],
+  "iso52120": [
+    "Frivillig standard / avtalskrav",
+    "När standarden åberopas i avtal eller används som metod för energifunktioner.",
+    "Andra verifierade metoder kan användas om tillämpliga krav och avtal medger det.",
+    [
+      "iso50001"
+    ]
+  ],
+  "iso50001": [
+    "Frivillig standard / avtalskrav",
+    "När den valts eller åberopats; särskilda energiledningskrav kan gälla vissa verksamheter.",
+    "Alternativa ledningsmetoder måste bedömas mot tillämpliga krav.",
+    [
+      "iso52120"
+    ]
+  ],
+  "bacnet": [
+    "Frivillig standard / avtalskrav",
+    "När BACnet valts för integration eller avtalats; ny utgåva kräver inte automatiskt uppgradering.",
+    "OPC UA och MQTT med Sparkplug B kan utvärderas mot samma funktionskrav. Inte automatiskt likvärdiga.",
+    [
+      "opcua",
+      "mqtt"
+    ]
+  ],
+  "iec62443": [
+    "Frivillig standard / avtalskrav",
+    "När åberopad eller vald som riskbaserad metod för OT; tillämplig lagstiftning gäller oberoende av standardval.",
+    "Andra riskbaserade säkerhetsmetoder kan ge stöd; verifiera att samtliga krav täcks.",
+    [
+      "iso27001"
+    ]
+  ],
+  "nis2": [
+    "Bindande när tillämpligt",
+    "Cybersäkerhetslagen gäller berörda verksamhetsutövare; identifiera verksamhet och systemomfattning.",
+    "Lagkraven kan inte väljas bort; ISO 27001 och IEC 62443 är möjliga stöd, inte automatiska krav.",
+    [
+      "iso27001",
+      "iec62443"
+    ]
+  ],
+  "iso27001": [
+    "Frivillig standard / avtalskrav",
+    "När organisationen valt eller avtalat standarden; certifiering är inte ett generellt NIS2-krav.",
+    "Andra dokumenterade ledningsmetoder kan stödja laguppfyllelse.",
+    [
+      "iec62443"
+    ]
+  ],
+  "cra": [
+    "Bindande när tillämpligt",
+    "Produkt, ekonomisk aktör, tillhandahållande och respektive tillämpningsdatum avgör skyldigheter.",
+    "Välj lämpliga utvecklings- och verifieringsmetoder; lagkraven kan inte väljas bort.",
+    [
+      "iec62443"
+    ]
+  ],
+  "ai": [
+    "Bindande när tillämpligt",
+    "Avsedd AI-användning, riskklass, aktör och tillämpningsdatum avgör kraven.",
+    "ISO 42001 och ISO 23894 kan stödja styrning och riskhantering; de ersätter inte förordningen.",
+    []
+  ],
+  "gdpr": [
+    "Bindande när tillämpligt",
+    "När personuppgifter behandlas och förordningens tillämpningsområde är uppfyllt.",
+    "Välj exempelvis dataminimering och lämpliga tekniska skydd; skyldigheterna kvarstår.",
+    [
+      "iso27001"
+    ]
+  ],
+  "afs": [
+    "Bindande när tillämpligt",
+    "Arbetsplats, verksamhetsansvar och hälsoskyddsregler avgör kraven; allmänna råd är vägledning.",
+    "Olika ventilationslösningar kan användas om luftkvalitet och klimat uppfylls.",
+    [
+      "iso52120"
+    ]
+  ],
+  "brand": [
+    "Bindande när tillämpligt",
+    "Berörd byggnad, brandprojektering och ansvar enligt regelverken avgör vilka funktioner som krävs.",
+    "Val av brandskyddslösning styrs av verifierad projektering; säkerhetsfunktioner får inte väljas bort.",
+    []
+  ],
+  "electric": [
+    "Bindande när tillämpligt",
+    "Elinstallationsarbete, produktkategori och aktör avgör vilka regler gäller.",
+    "Olika komponenter och konstruktioner är möjliga om säkerhet och överensstämmelse visas.",
+    []
+  ],
+  "cer": [
+    "Direktiv + frivillig standard",
+    "CER genomförs nationellt och berör utsedda kritiska entiteter; ISO 22301 är frivillig om inte åberopad.",
+    "Olika kontinuitetsmetoder kan tillgodose avbrotts- och återställningsbehov.",
+    []
+  ],
+  "contract": [
+    "Avtalskrav när åberopat",
+    "AB 04, ABT 06 och AMA gäller enligt kontraktets hänvisningar och omfattning.",
+    "Entreprenadform och tekniska lösningar kan väljas innan avtal; bindande avtal kan inte ensidigt frångås.",
+    []
+  ]
+};
+for(const t of window.FA.topics){const [status,applies,alternatives,alternativeIds]=requirementDetails[t.id];Object.assign(t,{status,applies,alternatives,alternativeIds});}
+window.FA.topics.push(...[
+  {
+    "id": "opcua",
+    "name": "IEC 62541 – OPC UA",
+    "title": "Domänövergripande systemkommunikation",
+    "type": "Standardserie",
+    "area": "Interoperabilitet",
+    "target": "Automationssystemet",
+    "why": "Informationsutbyte mellan automation och överordnade system.",
+    "what": "Klient/server, PubSub, informationsmodellering, larm och historik enligt implementerade profiler.",
+    "who": "Beställare, tillverkare och integratörer som väljer OPC UA.",
+    "practice": "Definiera gemensam domänmodell, objekt, tjänster, säkerhetsinställningar och skrivbehörighet.",
+    "verify": "Prova gemensamma modeller, larm, kvittering, historik, certifikat och avbrottshantering.",
+    "links": [
+      "bacnet",
+      "mqtt",
+      "epbd",
+      "iec62443"
+    ],
+    "source": "https://reference.opcfoundation.org/",
+    "status": "Frivillig standard / avtalskrav",
+    "applies": "När OPC UA väljs eller avtalas; inget generellt lagkrav.",
+    "alternatives": "BACnet eller MQTT med Sparkplug B, efter verifiering mot funktionskrav.",
+    "alternativeIds": [
+      "bacnet",
+      "mqtt"
+    ]
+  },
+  {
+    "id": "mqtt",
+    "name": "MQTT / Sparkplug B",
+    "title": "Brokerbaserad systemkommunikation",
+    "type": "Öppen specifikation / standard",
+    "area": "Interoperabilitet",
+    "target": "Automationssystemet",
+    "why": "Löst kopplat, händelsedrivet datautbyte mellan system.",
+    "what": "MQTT transporterar meddelanden; Sparkplug definierar topicstruktur, payload och sessionsstatus för SCADA/IIoT.",
+    "who": "Beställare och integratörer som väljer en brokerbaserad arkitektur.",
+    "practice": "Definiera datapunkter, semantik, rättigheter, kommandon, återkoppling och status. Larmkvittering, historik och tidkanaler behöver kompletterande funktioner.",
+    "verify": "Prova avtalade funktioner, leverans och dataålder, avbrott, återanslutning, behörigheter och kommandokvittens.",
+    "links": [
+      "bacnet",
+      "opcua",
+      "epbd",
+      "iec62443"
+    ],
+    "source": "https://sparkplug.eclipse.org/specification/",
+    "status": "Frivillig standard / avtalskrav",
+    "applies": "När MQTT och eventuell Sparkplug-profil väljs eller avtalas; inget generellt lagkrav.",
+    "alternatives": "BACnet eller OPC UA kan vara alternativ för överordnad kommunikation.",
+    "alternativeIds": [
+      "bacnet",
+      "opcua"
+    ]
+  }
+]);
+window.FA.protocols=[
+  {
+    "id": "bacnet",
+    "name": "BACnet",
+    "standard": "SS-EN ISO 16484-5:2026",
+    "level": "Överordnad kommunikation och fält",
+    "strength": "Fastighetsspecifika objekt och tjänster.",
+    "limit": "Produktprofil och funktioner måste kontrolleras.",
+    "source": "https://www.iso.org/standard/92057.html"
+  },
+  {
+    "id": "opcua",
+    "name": "OPC UA",
+    "standard": "IEC 62541",
+    "level": "Överordnad kommunikation",
+    "strength": "Flexibel informationsmodell; larm och historik via profiler.",
+    "limit": "Gemensam fastighetsdomänmodell och funktioner behöver definieras.",
+    "source": "https://reference.opcfoundation.org/"
+  },
+  {
+    "id": "mqtt",
+    "name": "MQTT / Sparkplug B",
+    "standard": "OASIS MQTT; Eclipse Sparkplug",
+    "level": "Överordnad kommunikation och dataintegration",
+    "strength": "Brokerbaserad PubSub, Sparkplug ger gemensam meddelandestruktur och status.",
+    "limit": "Komplettera funktioner för larm, historik, tidkanaler och semantik.",
+    "source": "https://sparkplug.eclipse.org/specification/"
+  },
+  {
+    "id": "modbus",
+    "name": "Modbus",
+    "standard": "Modbus Application Protocol",
+    "level": "Fält och direkt integration",
+    "strength": "Enkelt registerbaserat datautbyte.",
+    "limit": "Registerbetydelse, larm och övriga funktioner behöver dokumenteras.",
+    "source": "https://www.modbus.org/modbus-specifications"
+  },
+  {
+    "id": "knx",
+    "name": "KNX",
+    "standard": "ISO/IEC 14543-3 / EN 50090",
+    "level": "Rumsautomation och fält",
+    "strength": "Standardiserade datapunkttyper.",
+    "limit": "Överordnade funktioner kan behöva kompletteras.",
+    "source": "https://www.knx.org/"
+  },
+  {
+    "id": "mbus",
+    "name": "M-Bus",
+    "standard": "EN 13757",
+    "level": "Mätinsamling",
+    "strength": "Specialiserat för mätare.",
+    "limit": "Inte ett generellt styr- och BMS-protokoll.",
+    "source": "https://www.sis.se/"
+  },
+  {
+    "id": "dali",
+    "name": "DALI",
+    "standard": "IEC 62386",
+    "level": "Belysningsstyrning",
+    "strength": "Specialiserade belysningsfunktioner.",
+    "limit": "Avgränsat till belysning.",
+    "source": "https://www.dali-alliance.org/"
+  }
+];
+window.FA.relations.push(['epbd','opcua','möjlig lösning','OPC UA kan stödja interoperabilitet om gemensamma informationsmodeller och funktioner avtalas och provas.'],['epbd','mqtt','möjlig lösning','MQTT med Sparkplug och kompletterande applikationsfunktioner kan stödja interoperabilitet; transporten ensam räcker inte.'],['bacnet','opcua','teknikalternativ','Båda kan användas mot BMS. Jämför profiler, semantik och krav på larm, historik och styrning.'],['bacnet','mqtt','teknikalternativ','MQTT ger en brokerbaserad arkitektur; funktionslikvärdighet behöver verifieras.']);
+window.FA.cases[0].steps[4]=['epbd','Specificera funktionskrav på integration och jämför BACnet, OPC UA och MQTT/Sparkplug utifrån befintlig miljö.'];
+window.FA.cases.push({"title":"Val av överordnad kommunikation","intro":"En ny byggnad behöver integreras med ett överordnat system. Inget specifikt protokoll är ännu avtalat.","steps":[["epbd","Bedöm tillämpliga krav på interoperabilitet."],["bacnet","Jämför fastighetsspecifika objekt och tjänster."],["opcua","Jämför informationsmodell och tjänsteprofiler."],["mqtt","Jämför brokerarkitektur och kompletterande funktioner."],["contract","Avtala funktioner och acceptanskriterier före val."]],"q":"Vad avgör om en teknik är lämplig?","answers":[["Att protokollet är en standard.","En standard är inte tillräcklig i sig; funktioner och kompatibilitet behöver verifieras."],["Att de avtalade och tillämpliga kraven kan verifieras i hela systemet.","Rätt. Valet ska bygga på behov, risker, kompatibilitet och verifiering."],["Att alla tre används samtidigt.","Nej. Välj de tekniker som behövs; kombination är möjlig men inte ett krav."]]});
