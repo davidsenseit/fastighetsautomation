@@ -1,5 +1,5 @@
 'use strict';
-// Standardläget: mörk startsida och ljusa kunskapssidor.
+// Standardläget: mörk navigation och ljusa innehållsytor på alla sidor.
 (function(){
  const root=document.documentElement,select=document.getElementById('theme-select');
  const valid=['standard','light','dark'];let value='standard';
