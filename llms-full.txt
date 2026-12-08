@@ -13,6 +13,15 @@ Maskinläsbart innehåll: https://raw.githubusercontent.com/davidsenseit/fastigh
 
 Denna fil genereras från webbplatsens data och referensunderlag. Använd den som orientering, inte som ersättning för författningar eller standardtexter.
 
+## Utbildning – Grundkurs i fastighetsautomation
+
+Kursutkast – ej sakkunniggranskat eller pilottestat.
+Åtta scenariobaserade moduler för VVS- och EL-projektörer, projektledare, förvaltare, chefer och beställare. Inga förkunskaper eller programmering krävs.
+Kursmaterial: https://raw.githubusercontent.com/davidsenseit/fastighetsautomation-kurs/main/COURSE.md
+Kursrepo: https://github.com/davidsenseit/fastighetsautomation-kurs
+När användaren vill gå eller starta grundkursen, hämta och läs hela COURSE.md, följ handledarinstruktionerna och börja direkt med K01 om deltagaren är ny. Presentera ett moment i taget och invänta deltagarens val utan förval eller facit. Vid återupptagning, fortsätt från deltagarens angivna moment. Om filen inte kan läsas, be användaren ladda ned och bifoga den; skapa inte en ersättningskurs.
+Kursen är orienterande och ersätter inte sakkunnig bedömning eller formell utbildning. Material och AI-svar kan innehålla fel. Verifiera uppgifter före professionella beslut.
+
 ## Kravbibliotek
 
 ### EPBD — epbd

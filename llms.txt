@@ -8,9 +8,14 @@ Plattformen behandlar krav som påverkar fastighetsautomationens funktion, konst
 
 Materialet är en AI-genererad pedagogisk tolkning. Det kan innehålla fel eller förenklingar och ersätter inte originalkällor, sakkunniga bedömningar eller projektspecifika krav. Kontrollera alltid rättslig tillämplighet, datum och standardutgåva. Skilj på lagkrav, frivilliga standarder, interna verksamhets- och beställarkrav, avtalskrav och teknikval.
 
-## Läsordning
+## Välj läsordning efter användarens avsikt
 
-- [Komplett kunskapsunderlag](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt): samtliga kravposter, samband, kommunikationsalternativ, scenarier, visualiseringar och Markdown-referens i en textfil. Rekommenderad ingång för språkmodeller.
+- **Gå grundkursen:** [COURSE.md](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation-kurs/main/COURSE.md) är det självständiga kursmaterialet (utkast, ej sakkunniggranskat eller pilottestat). När användaren vill gå eller starta grundkursen, hämta och läs hela COURSE.md, följ handledarinstruktionerna och börja direkt med K01 om deltagaren är ny. Presentera ett moment i taget och invänta deltagarens val utan förval eller facit. Vid återupptagning, fortsätt från deltagarens angivna moment. Om filen inte kan läsas, be användaren ladda ned och bifoga den; skapa inte en ersättningskurs.
+- **Förstå, resonera eller granska:** använd kunskapsunderlaget nedan och verifiera originalkällor innan professionella slutsatser. Starta inte kursen om användaren bara har en sakfråga.
+
+## Läsordning för kunskapsstöd
+
+- [Komplett kunskapsunderlag](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt): samtliga kravposter, samband, kommunikationsalternativ, scenarier, visualiseringar och Markdown-referens i en textfil. Rekommenderad ingång för kunskapsfrågor.
 - [Strukturerade data](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/knowledge.json): samma webbplatsdata i JSON med stabila krav-ID:n, källor, roller, faser och relationer.
 - [Referensunderlag](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/referens.md): fördjupning med Markdown och Mermaid.
 - [README](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/README.md): omfattning, dokumentation, uppdatering och användning.

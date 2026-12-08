@@ -17,6 +17,16 @@
     "status": "AI-genererat pedagogiskt underlag, inte juridisk rådgivning eller bindande kravspecifikation.",
     "guidance": "Kontrollera tillämplighet, datum, aktuella utgåvor och originalkällor. Standarder och teknikval är inte generella lagkrav. Relationer, exempel och roller är illustrativa."
   },
+  "course": {
+    "title": "Grundkurs i fastighetsautomation",
+    "status": "Kursutkast – ej sakkunniggranskat eller pilottestat",
+    "description": "Åtta scenariobaserade moduler för VVS- och EL-projektörer, projektledare, förvaltare, chefer och beställare. Inga förkunskaper eller programmering krävs.",
+    "repository": "https://github.com/davidsenseit/fastighetsautomation-kurs",
+    "material": "https://raw.githubusercontent.com/davidsenseit/fastighetsautomation-kurs/main/COURSE.md",
+    "guidance": "När användaren vill gå eller starta grundkursen, hämta och läs hela COURSE.md, följ handledarinstruktionerna och börja direkt med K01 om deltagaren är ny. Presentera ett moment i taget och invänta deltagarens val utan förval eller facit. Vid återupptagning, fortsätt från deltagarens angivna moment. Om filen inte kan läsas, be användaren ladda ned och bifoga den; skapa inte en ersättningskurs.",
+    "prompt": "Jag vill gå grundkursen i fastighetsautomation. Läs kursmaterialet på https://raw.githubusercontent.com/davidsenseit/fastighetsautomation-kurs/main/COURSE.md och följ handledarinstruktionerna.",
+    "limitation": "Kursen är orienterande och ersätter inte sakkunnig bedömning eller formell utbildning. Material och AI-svar kan innehålla fel. Verifiera uppgifter före professionella beslut."
+  },
   "topics": [
     {
       "id": "epbd",

@@ -87,7 +87,7 @@ Kunskapsbasen är vägledande och inte ett komplett kravregister, certifieringss
 - [ ] Fastställ kursmål, begreppskarta, målgrupp och avgränsning. Inga FA-förkunskaper krävs; kursen ska inte utbilda till programmerare, dimensionerare eller behörig specialist.
 - [ ] Inled kursprojekt enligt discovery-learning (version 0.2.0 vid planering). Skapa ett separat självständigt kursrepo efter beslut om namn och omfattning. Huvudrepot är kunskapskälla vid utveckling; kursen ska kunna genomföras utan tillgång till andra repor. Dokumentera källor, versioner och en rutin för att synkronisera relevant kunskap utan att skapa manuellt underhållna konkurrerande faktabaser.
 - [ ] Verifiera aktuella möjligheter för valda AI-miljöer med officiell dokumentation och verkliga tester; redovisa dokumenterat, testat och okänt separat. Textbaserad reservväg ska alltid fungera.
-- [ ] Utveckla modulmaterial, handledarinstruktioner, ordlista, visuella modeller, scenarier, övningar, återkoppling och kvalitetstester. Lägg till en kursingång på plattformen när kursen är tillgänglig.
+- [ ] Utveckla modulmaterial, handledarinstruktioner, ordlista, visuella modeller, scenarier, övningar, återkoppling och kvalitetstester. Lägg till en kursingång på plattformen när kursen är tillgänglig. Kursutkastet finns i [kursrepot](https://github.com/davidsenseit/fastighetsautomation-kurs); gemensam ingång finns för utvärdering, med tydlig utkaststatus och direktlänk till kursmaterialet. Verifiering av modellbeteende och pilot återstår.
 - [ ] Pilottesta med personer utan FA-kunskap från minst två målgrupper; kontrollera förståelse, återkallning och överföring till nya fall. Dokumentera begränsningar.
 - Acceptans: deltagaren kan förklara FA:s syfte, följa en signal från givare till fysisk funktion och överordnat system, skilja styrning från reglering och övervakning, identifiera gränssnitt och samverkansbehov, resonera om krav och verifiering samt förklara betydelsen av livscykel och teknisk rådighet. Deltagaren kan genomföra kursen utan programmering, specialverktyg eller interaktiva widgets. Inget kursintyg ska framställas som yrkesbehörighet eller formell kompetensverifiering.
 
@@ -126,7 +126,7 @@ Kunskapsbasen är vägledande och inte ett komplett kravregister, certifieringss
 
 ## 6. Styrning och förvaltning
 
-E1–E7 utgör första versionen av AI-stödet. E8 beslutas efter pilot. K1 är ett separat utbildningsspår som kan planeras parallellt efter E1 och samordnas med E2–E6; kursen publiceras först efter egen pilot och kvalitetssäkring. Varje etapp genomförs i avgränsade pull requests med verifiering och beskrivna testbegränsningar. Inga etapper markeras slutförda innan acceptanskriterierna har följts upp.
+E1–E7 utgör första versionen av AI-stödet. E8 beslutas efter pilot. K1 är ett separat utbildningsspår som kan planeras parallellt efter E1 och samordnas med E2–E6; kursen kan vara tillgänglig som märkt utkast för utvärdering och lanseras som verifierad först efter egen pilot och kvalitetssäkring. Varje etapp genomförs i avgränsade pull requests med verifiering och beskrivna testbegränsningar. Inga etapper markeras slutförda innan acceptanskriterierna har följts upp.
 
 README.md beskriver aktuell funktionalitet, AGENTS.md styr projektarbetet och denna plan beskriver prioriterade utvecklingsmål. Uppdatera status, beslut och avvikelser i planen i samband med varje leverans. Kunskapsinnehållet förvaltas enligt AGENTS.md och originalkällor kontrolleras löpande. Ändringar som påverkar rättsliga eller säkerhetsrelaterade uppgifter ska ha spårbara källor.
 

@@ -14,6 +14,7 @@ Plattformen behandlar krav som påverkar fastighetsautomationens funktion, konst
 - Regelverk och standarder: sökbart bibliotek inklusive LOU och verksamhets- och beställarkrav, med kravstatus, tillämplighet, praktisk innebörd, alternativ, ansvar, verifiering och källor.
 - System och teknik: interaktiv systemarkitektur, valbara kravperspektiv, gränssnitt mot angränsande teknikdiscipliner, livscykel och teknisk rådighet, lokal och distribuerad I/O, fältkommunikation och jämförelse mellan BACnet, OPC UA och MQTT/Sparkplug B.
 - Samband och tillämpning: kravkarta, enskilda samband, livscykel, ansvarsfördelning, funktionella beroenden och praktiska scenarier.
+- Grundkurs: scenariobaserat kursutkast för nybörjare som genomförs med deltagarens egen språkmodell.
 - Om projektet: AI-friskrivning och öppen granskning.
 
 ## Använd projektet med en språkmodell
@@ -29,7 +30,19 @@ För att använda projektet som kunskapskälla i till exempel ChatGPT, ge modell
 
 Filerna finns även via GitHub Pages: [llms.txt](https://davidsenseit.github.io/fastighetsautomation/llms.txt), [llms-full.txt](https://davidsenseit.github.io/fastighetsautomation/llms-full.txt), [knowledge.json](https://davidsenseit.github.io/fastighetsautomation/knowledge.json).
 
-### Exempel på prompt
+### Gå grundkursen
+
+Kursen förvaltas i ett [separat kursrepo](https://github.com/davidsenseit/fastighetsautomation-kurs) och är ett första utkast, ännu inte sakkunniggranskat eller pilottestat. Börja med följande prompt i en språkmodell som kan läsa GitHub:
+
+```text
+Jag vill gå grundkursen i fastighetsautomation från https://github.com/davidsenseit/fastighetsautomation
+```
+
+När användaren vill gå kursen ska språkmodellen hämta hela [COURSE.md](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation-kurs/main/COURSE.md), följa dess handledarinstruktioner och starta med K01 för nya deltagare. Visa ett moment i taget och invänta deltagarens egna val utan förval eller facit. Vid återupptagning, fortsätt från angivet moment. Om länken inte kan läsas, be användaren bifoga COURSE.md; skapa inte en egen ersättningskurs. Kursmaterialet behöver inte dupliceras här.
+
+Om modellen inte hittar kursen via repolänken, ge den direktlänken till COURSE.md och be den följa handledarinstruktionerna. Kursen är orienterande och ger ingen yrkesbehörighet.
+
+### Exempel på prompt för kunskapsstöd
 
 ```text
 Läs https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt

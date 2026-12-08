@@ -34,6 +34,7 @@ const metadata = {
 };
 const json = {
   metadata,
+  course: data.course,
   topics: data.topics.map(t => ({ ...t, url: site + '#krav/' + t.id })),
   relations: data.relations.map(([from,to,kind,description]) => ({from:topic(from).id,to:topic(to).id,kind,description})),
   cases: data.cases.map(c => ({id:c.id || null,title:c.title,intro:c.intro,steps:c.steps.map(([id,description])=>({topicId:topic(id).id,description})),question:c.q,answers:c.answers.map(([text,feedback])=>({text,feedback}))})),
@@ -55,7 +56,7 @@ const out = [
   '', metadata.purpose, metadata.audience, metadata.limitation, '', '> '+metadata.status, '> '+metadata.guidance, '',
   'Projekt: '+project, 'Webbplats: '+site, 'Maskinläsbart innehåll: '+raw+'knowledge.json', '',
   'Denna fil genereras från webbplatsens data och referensunderlag. Använd den som orientering, inte som ersättning för författningar eller standardtexter.',
-  '', '## Kravbibliotek', ''
+  '', '## Utbildning – '+json.course.title, '', json.course.status+'.', json.course.description, 'Kursmaterial: '+json.course.material, 'Kursrepo: '+json.course.repository, json.course.guidance, json.course.limitation, '', '## Kravbibliotek', ''
 ];
 const add = (...s)=>out.push(...s);
 for (const t of json.topics) {
