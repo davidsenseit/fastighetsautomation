@@ -395,12 +395,29 @@ flowchart TD
     A["Tillämpliga lagkrav"] --> D["Projektspecifika krav"]
     B["Verksamhetsbehov och risker"] --> D
     C["Beställarens anvisningar"] --> D
+    L["LOU – reglerar kravställning och anskaffning"] --> D
+    L --> E
     D --> E["Upphandling och kontrakt"]
     E --> F["Teknikval och projektering"]
     F --> G["Funktionsprov och överlämning"]
 ```
 
 Exempel: En fastighetsägare behöver enhetlig larmhantering i sitt bestånd. Kravställ vilka larm, prioriteringar, kvitteringar och återkopplingar som ska fungera och hur de provas. Utvärdera kommunikationsalternativen mot behovet och den befintliga miljön i stället för att betrakta ett protokoll som ett generellt lagkrav.
+
+### 10.2 LOU – offentlig upphandling
+
+LOU (2016:1145) reglerar anskaffningen, inte den tekniska konstruktionen av fastighetsautomation. Kontrollera tillämpligt upphandlingsregelverk, värde och förfarande; exempelvis kan LUF gälla inom försörjningssektorerna.
+
+| Bestämmelse i LOU | Praktisk betydelse |
+| --- | --- |
+| 4 kap. 1 § | Kraven behöver vara sakliga, tydliga och proportionerliga samt följa övriga upphandlingsprinciper. |
+| 9 kap. 3–5 §§ | Ange verifierbara funktions- och prestandakrav, standardhänvisningar eller en kombination. Vid hänvisning enligt 4 § ska likvärdighet medges. |
+| 9 kap. 6 § | Fabrikats- och varumärkeshänvisningar som påverkar konkurrensen är begränsade; undantagen måste bedömas i det enskilda fallet. |
+| 9 kap. 7–8 §§ | Bedöm hur anbudsgivaren visar att de angivna kraven uppfylls, även med en alternativ standard eller likvärdig lösning där reglerna gäller. |
+
+Bestämmelsernas tillämplighet beror på upphandlingen. LOU kräver inte att alla protokoll accepteras. Nödvändig kompatibilitet med befintligt BMS kan motivera krav, men utred om funktionen kan uppnås utan fabrikatslåsning. Dokumentera behov, marknadsanalys, risker, kostnader och hur likvärdighet ska bedömas innan upphandlingen; skilj bevisning i anbud från kontraktets senare acceptansprov.
+
+**Exempel:** En kommun behöver integrera nya DUC/PLC med befintligt BMS. BACnet ger en möjlig lösning; OPC UA eller MQTT med kompletterande funktioner kan vara alternativ om de faktiskt tillgodoser larm, historik, manövrering, säkerhet och förvaltning. Inget av alternativen är automatiskt likvärdigt. Bedöm varje lösning mot tydligt angivna krav.
 
 ## 11. Verifiering och överlämning
 
@@ -479,6 +496,8 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 
 - [EPBD – direktiv (EU) 2024/1275, konsoliderad text](https://eur-lex.europa.eu/eli/dir/2024/1275)
 - [Boverket – byggregelsystemet och sambandet mellan PBL, PBF och föreskrifter](https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/byggregelsystemet/)
+- [LOU – lag (2016:1145)](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-20161145-om-offentlig-upphandling_sfs-2016-1145/)
+- [Upphandlingsmyndigheten – kompatibilitet med befintligt system](https://www.upphandlingsmyndigheten.se/frageportalen/1985446/generell-fraga/)
 - [Upphandlingsmyndigheten – krav på föremålet för upphandlingen](https://www.upphandlingsmyndigheten.se/inkopsprocessen/genomfor-upphandlingen/krav-pa-foremalet-for-upphandlingen)
 - [Boverket – nya byggregler](https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/nya-byggregler/)
 - [Boverket – energihushållning och övergångsbestämmelser](https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/energihushallning/)
@@ -506,4 +525,4 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 | 02 | 2026-12-08 | Kommunikation, kravstatus och alternativa tekniker förtydligade. |
 | 03 | 2026-12-08 | Maskinsäkerhet, produktansvar och samband med cybersäkerhet. |
 | 04 | 2026-12-08 | Visualiseringar av kravperspektiv, livscykel, ansvar och funktionsberoenden. |
-| 05 | 2026-12-08 | Målgrupp, avgränsning av byggregler och verksamhets- och beställarkrav förtydligade. |
+| 05 | 2026-12-08 | Målgrupp, avgränsning av byggregler, verksamhets- och beställarkrav samt LOU förtydligade. |
