@@ -1275,3 +1275,123 @@ for (const id of ['bestallarkrav','contract','bacnet','opcua','mqtt']) window.FA
 window.FA.visuals.map.find(x=>x[0]==='Verksamhets- och beställarkrav')[1].push('lou');
 for (const phase of ['Behovsanalys','Projektering','Upphandling']) window.FA.visuals.life.find(x=>x[0]===phase)[3].push('lou');
 for (const role of ['Fastighetsägare / beställare','Projektör']) window.FA.visuals.roles.find(x=>x[0]===role)[4].push('lou');
+
+// Gränssnitt: endast information relevant för fastighetsautomation.
+window.FA.visuals.interfaces = [
+  [
+    "Ventilation",
+    "Reglering av luftflöde, tryck, temperatur och återvinning.",
+    "Börvärden och driftkommandon där funktionerna ingår i FA; mätvärden, driftstatus och fel.",
+    "Ventilationsprojekteringen anger funktion och flöden; FA omsätter och verifierar tilldelade styrfunktioner.",
+    "Prova reglering, mätvärden, driftlägen och avvikande förhållanden mot projekterade värden.",
+    [
+      "afs",
+      "bfs",
+      "iso52120",
+      "epbd"
+    ]
+  ],
+  [
+    "Värme och sanitet",
+    "Värmereglering, tappvarmvatten och VVC där övervakning eller reglering ingår.",
+    "Temperaturer, flöden, ventillägen, pumpstatus och larm.",
+    "VS-projekteringen anger hydraulik, hygien och skydd; FA hanterar tilldelad reglering och övervakning.",
+    "Prova temperaturhållning, pump- och ventilfunktion samt larm mot projekterade gränser.",
+    [
+      "bfs",
+      "iso52120",
+      "iso50001",
+      "bestallarkrav"
+    ]
+  ],
+  [
+    "Kyla",
+    "Samordning av kylproduktion, distribution och behovsstyrning.",
+    "Börvärden, driftfrigivning och kapacitetsbehov enligt avtalat gränssnitt; mätvärden, driftstatus och larm.",
+    "Kylutrustningens interna skydd och reglering hör till dess systemgräns; FA samordnar tilldelade funktioner.",
+    "Prova kylbehov, gränssnitt, driftlägen och avbrott enligt funktionsbeskrivningen.",
+    [
+      "bfs",
+      "iso52120",
+      "maskinforordning",
+      "contract"
+    ]
+  ],
+  [
+    "Elkraft och reservkraft",
+    "Energi- och effektuppföljning samt samordning vid kraftbortfall.",
+    "Mätvärden, brytar- och kraftstatus, summalarm; laststyrning endast där den projekterats.",
+    "Elkraftsystemets skydd och omkopplingsfunktioner projekteras inom eldisciplinen; FA hanterar avtalad övervakning och samordning.",
+    "Prova mätvärden, status, signalbortfall och projekterade funktioner vid reservdrift.",
+    [
+      "electric",
+      "iso50001",
+      "cer",
+      "contract"
+    ]
+  ],
+  [
+    "Belysning",
+    "Samordning av närvaro-, dagsljus- och tidstyrning där det ingår i FA.",
+    "Närvaro, ljusnivå, driftstatus och styrkommandon enligt gränssnittet.",
+    "Belysningsprojekteringen anger ljus- och säkerhetsfunktioner; FA integrerar avsedda funktioner.",
+    "Prova styrning, återkoppling och samverkan med övriga funktioner.",
+    [
+      "epbd",
+      "iso52120",
+      "afs",
+      "electric"
+    ]
+  ],
+  [
+    "Brandskydd",
+    "Samordning med byggnadens projekterade brandfunktioner.",
+    "Exempel: signal från brandlarmscentral för aggregatstopp och summalarm från sprinkler; återkoppling där den föreskrivs i projekteringen.",
+    "Brandlarm och sprinkler har egna funktioner. FA ansvarar för tilldelad signalhantering och styrning; brandskyddsprojekteringen fastställer hela funktionskedjan och säkerhetskraven.",
+    "Samordnad provning av signalväg, avsedd åtgärd, återkoppling, fel och återställning enligt brandfunktionsmatrisen.",
+    [
+      "brand",
+      "bfs",
+      "afs",
+      "contract"
+    ]
+  ],
+  [
+    "Övriga tekniska system",
+    "Informationsutbyte med exempelvis hissar, passersystem och medicinska gaser.",
+    "Avtalade larm, status och eventuella samordnade funktioner.",
+    "Respektive system hanterar sina interna funktioner och skydd; FA hanterar tilldelade gränssnitt.",
+    "Prova avtalade signaler, betydelse, felhantering och ansvar vid avvikelse.",
+    [
+      "bestallarkrav",
+      "contract",
+      "cer"
+    ]
+  ],
+  [
+    "IT och OT",
+    "Kommunikation, tillgänglighet och säker integration.",
+    "Nätverksanslutning, behörigheter, loggning, tidsynkronisering och status enligt avtalade gränssnitt.",
+    "Samordna informationssäkerhet, nätverksansvar och FA:s styrfunktioner; fördela ansvar efter systemgräns och avtal.",
+    "Prova kommunikation, behörigheter, nätbortfall och återställning enligt riskbedömning.",
+    [
+      "iec62443",
+      "nis2",
+      "iso27001",
+      "contract"
+    ]
+  ]
+];
+Object.assign(window.FA.topics.find(t=>t.id==='afs'),{title:'Inomhusmiljö och arbetsplatsens säkerhet',what:'Krav på ventilation och klimat i tillämpliga lokaler. AFS 2023:12 omfattar även utrymning, larm och brandskydd. Miljöbalken och allmänna råd kan aktualiseras vid hälsoskydd.',practice:'Behovsstyrning behöver respektera projekterade luftflöden, luftkvalitet och tryckförhållanden. Beakta tilldelade funktioner för larm och säker utrymning enligt arbetsplatsens risker och projektering.'});
+window.FA.topics.find(t=>t.id==='afs').links.push('brand');
+Object.assign(window.FA.topics.find(t=>t.id==='brand'),{
+what:'LSO och tillämpliga byggregler anger brandskyddsansvar och krav på byggnadens funktion. Vid hantering av brandfarliga varor kan LBE (2010:1011) och föreskrifter om gaser (MSBFS 2020:1) eller vätskor (MSBFS 2023:2) påverka FA:s tilldelade ventilations- och övervakningsfunktioner.',
+practice:'Brandlarm och sprinkler kan ha egna system. FA hanterar projekterade gränssnitt, exempelvis en signal från brandlarmscentral till ventilationsstyrningen för aggregatstopp, eller summalarm från sprinkler. SBF 110 och SBF 120 är referenser för respektive angränsande system. Brandskyddsprojekteringen avgör signalvägar, säkerhetskrav, prioritet och ansvar.',
+verify:'Samordnad funktionsprovning av tilldelade signalvägar, åtgärder, återkoppling, fel och återställning enligt brandfunktionsmatrisen. Skyddsfunktioner ska verifieras i sin avsedda helhet.',
+references:[["Boverket – BFS 2024:7","https://rinfo.boverket.se/BFS2024-7/pdf/BFS2024-7.pdf"],["LBE (2010:1011)","https://rkrattsbaser.gov.se/sfst?bet=2010%3A1011"],["MSBFS 2020:1","https://www.mcf.se/sv/regler/gallande-regler/msbfs-202012/"],["MSBFS 2023:2","https://www.mcf.se/sv/regler/gallande-regler/msbfs-20232/"],["Brandskyddsföreningen – SBF 110 och SBF 120","https://www.brandskyddsforeningen.se/normer-och-regelverk/enorm/regelverk-anvisningar-normer/"]]
+});
+window.FA.topics.find(t=>t.id==='brand').links.push('afs');
+window.FA.relations.push(['afs','brand','samverkar','Arbetsplatsens krav på utrymning och larm samordnas med projekterade brandskyddsfunktioner och tilldelade gränssnitt.']);
+const brandView=window.FA.visuals.perspectives.find(p=>p[0]==='brand');
+brandView[2]=['Presentation av tilldelade larm och status från angränsande system.','Projekterade styrsignaler, prioritering och återkoppling enligt brandfunktionsmatris.','Berörda aggregat, spjäll och signalgränssnitt.'];
+brandView[3].push('afs');brandView[4]='Brandlarm och sprinkler kan ha egna system. FA:s gränssnitt och säkerhetsfunktioner fastställs i brandskyddsprojekteringen.';
