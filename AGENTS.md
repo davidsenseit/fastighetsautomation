@@ -12,6 +12,14 @@ Projektet är en leverantörsneutral pedagogisk kunskapsplattform om fastighetsa
 - Behåll leverantörsneutralitet, AI-friskrivning, tema och befintliga direktlänkar om inte uppdraget anger annat.
 - Kopiera inte licensierade standardtexter. Sammanfatta och länka till officiella källor.
 
+## Redaktionell princip
+
+- Utgå från läsarens kunskapsbehov och projektets syfte, inte från tidigare dialoger, granskningskommentarer eller enskilda frågor.
+- Integrera nya insikter i befintlig struktur och formulera den generella principen i första hand. Nämn en viss standard, teknik eller produkt när det tillför saklig förståelse, inte för att bemöta en tidigare invändning.
+- Skriv koncentrerat och neutralt. Undvik defensiva negationer, upprepade friskrivningar, överflödiga förtydliganden och spår av rättelsehistorik i det pedagogiska innehållet.
+- Förklara hellre vad som avgör tillämplighet, teknikval och verifiering än vad som inte krävs. Bevara uttryckliga rättsliga eller tekniska begränsningar när de behövs för korrekt förståelse, kravstatus, säkerhet eller en relevant jämförelse. Behåll AI-friskrivningen och tydliga avgränsningar.
+- Granska berörda kravposter, samband, scenarier, visualiseringar och referenstext tillsammans så att uppdateringen känns som en naturlig del av helheten.
+
 ## Källor och exporter
 
 - data.js är huvudkälla för webbplatsens kunskapsdata. app.js innehåller bland annat fältanslutningar. referens.md är fördjupande referensunderlag.
