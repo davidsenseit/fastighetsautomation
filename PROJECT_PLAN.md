@@ -2,7 +2,7 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 01 |
+| Revision | 02 |
 | Datum | 2026-12-08 |
 | Status | Förslag till genomförandeplan |
 | Omfattning | Sverige och EU |
@@ -12,6 +12,8 @@
 En öppen, leverantörsneutral och AI-anpassad kunskapsplattform som stödjer förståelse, kravställning, dokumentgranskning och välgrundade tekniska beslut inom fastighetsautomation. Målgruppen är främst offentliga fastighetsägare och deras samarbetspartner.
 
 Plattformen ska kunna användas både direkt av människor och som kunskapsunderlag av användarens egen språkmodell. Användaren ska kunna hänvisa till repot eller en direktlänk och granska egna handlingar eller resonera kring krav, tillämplighet, systemarkitektur, teknisk rådighet och verifiering.
+
+Plattformen ska även fungera som ingång till en grundkurs i fastighetsautomation för personer utan tidigare kunskap inom FA, inklusive VVS- och EL-projektörer, projektledare, chefer inom beställarorganisationer, förvaltare och andra samverkande roller.
 
 ## 2. Nuläge och avgränsning
 
@@ -80,6 +82,36 @@ Kunskapsbasen är vägledande och inte ett komplett kravregister, certifieringss
 - [ ] Utvärdera MCP enbart om faktisk nytta motiverar ytterligare drift och underhåll.
 - Acceptans: ingen parallell faktabas; alla gränssnitt återanvänder huvudkällor och samma granskningsprinciper.
 
+### K1 – Grundkurs i fastighetsautomation (parallellt utbildningsspår)
+
+- [ ] Fastställ kursmål, begreppskarta, målgrupp och avgränsning. Inga FA-förkunskaper krävs; kursen ska inte utbilda till programmerare, dimensionerare eller behörig specialist.
+- [ ] Inled kursprojekt enligt discovery-learning (version 0.2.0 vid planering). Skapa ett separat självständigt kursrepo efter beslut om namn och omfattning. Huvudrepot är kunskapskälla vid utveckling; kursen ska kunna genomföras utan tillgång till andra repor. Dokumentera källor, versioner och en rutin för att synkronisera relevant kunskap utan att skapa manuellt underhållna konkurrerande faktabaser.
+- [ ] Verifiera aktuella möjligheter för valda AI-miljöer med officiell dokumentation och verkliga tester; redovisa dokumenterat, testat och okänt separat. Textbaserad reservväg ska alltid fungera.
+- [ ] Utveckla modulmaterial, handledarinstruktioner, ordlista, visuella modeller, scenarier, övningar, återkoppling och kvalitetstester. Lägg till en kursingång på plattformen när kursen är tillgänglig.
+- [ ] Pilottesta med personer utan FA-kunskap från minst två målgrupper; kontrollera förståelse, återkallning och överföring till nya fall. Dokumentera begränsningar.
+- Acceptans: deltagaren kan förklara FA:s syfte, följa en signal från givare till fysisk funktion och överordnat system, skilja styrning från reglering och övervakning, identifiera gränssnitt och samverkansbehov, resonera om krav och verifiering samt förklara betydelsen av livscykel och teknisk rådighet. Deltagaren kan genomföra kursen utan programmering, specialverktyg eller interaktiva widgets. Inget kursintyg ska framställas som yrkesbehörighet eller formell kompetensverifiering.
+
+#### Föreslagen kursstruktur
+
+| Modul | Innehåll och exempel på lärandemål |
+| --- | --- |
+| K01 – Vad är fastighetsautomation? | Förstå varför byggnadens tekniska installationer behöver övervakas, styras och samverka. |
+| K02 – Från mätning till funktion | Följa en temperaturgivare, reglerfunktion och ett ställdon; skilja mätvärde, börvärde, styrsignal, styrning och reglering. |
+| K03 – Systemets nivåer | Förstå fältutrustning, DUC/PLC, kommunikation, BMS/SCADA, larm, trender och operatörsgränssnitt utan programmering. |
+| K04 – Teknikdiscipliner och gränssnitt | Förstå vad VVS, EL, styr, IT/OT och andra aktörer behöver samordna; skilja lokal styrning från integration och hantera funktionsberoenden. |
+| K05 – Energi, inomhusmiljö och robusthet | Resonera om hur funktion, driftfall och fel påverkar verksamhet, energi, tillgänglighet och säkerhet. |
+| K06 – Krav, ansvar och verifiering | Skilja kravtyper, förstå projektspecifik ansvarsfördelning och följa funktion från projektering till provning och överlämning. |
+| K07 – Livscykel och teknisk rådighet | Resonera om interoperabilitet, äganderätt och åtkomst till program och dokumentation, utbytbarhet samt förändringsbarhet och förvaltningskostnad. |
+| K08 – Tillämpning | Arbeta igenom ett fiktivt byggprojekt, identifiera samverkansbehov, formulera frågor och förklara hur valda funktioner kan verifieras. |
+
+#### Pedagogik och målgruppsanpassning
+
+- Gemensam grund för alla; frivilliga tillämpningsspår för VVS, EL, beställare/ledning och projektledning/förvaltning. Samma sakliga grund och likvärdiga perspektiv.
+- Låt en fiktiv byggnad och ett ventilationsaggregat vara återkommande exempel, kompletterat med värme, kyla, belysning och andra gränssnitt. Börja i verksamhetens behov och fysisk funktion, introducera fackbegrepp i sitt sammanhang och öka detaljnivån successivt.
+- Discovery-led lärande: situation, utforskande val, konsekvens, förklaring, tillämpning och naturlig återkoppling till tidigare begrepp. Undvik förvalda svar och missvisande förenklingar.
+- Använd interaktiva diagram när de tillför förståelse, med tydliga textalternativ. Alla centrala moment ska kunna genomföras i vanlig AI-dialog.
+- Behåll leverantörsneutralitet, källspårbarhet och ansvarsfriskrivning. Säkerhetskritiska och rättsliga exempel ska granskas mot relevanta primärkällor innan publicering; kursen ska inte ge obestyrkta drift- eller installationsanvisningar.
+
 ## 5. Risker och hantering
 
 | Risk | Hantering | Etapp |
@@ -90,10 +122,11 @@ Kunskapsbasen är vägledande och inte ett komplett kravregister, certifieringss
 | Känslig fastighetsinformation | Ingen egen uppladdning; godkänd AI-miljö, fiktiva testdata | E2, E6, E7 |
 | Divergerande dokument och exporter | Gemensam huvudkälla, generator och CI-kontroll | E1, E5 |
 | Olika modellbeteenden och ofullständig åtkomst | Testa olika miljöer; nedladdningsalternativ; redovisa lästa delar | E5, E7 |
+| Nybörjare överskattar sin kompetens eller tappar förståelse genom fackspråk | Stegvis introduktion, tillämpning i nya fall, tydliga avgränsningar och pilot med målgrupper | K1 |
 
 ## 6. Styrning och förvaltning
 
-E1–E7 utgör första versionen. E8 beslutas efter pilot. Varje etapp genomförs i avgränsade pull requests med verifiering och beskrivna testbegränsningar. Inga etapper markeras slutförda innan acceptanskriterierna har följts upp.
+E1–E7 utgör första versionen av AI-stödet. E8 beslutas efter pilot. K1 är ett separat utbildningsspår som kan planeras parallellt efter E1 och samordnas med E2–E6; kursen publiceras först efter egen pilot och kvalitetssäkring. Varje etapp genomförs i avgränsade pull requests med verifiering och beskrivna testbegränsningar. Inga etapper markeras slutförda innan acceptanskriterierna har följts upp.
 
 README.md beskriver aktuell funktionalitet, AGENTS.md styr projektarbetet och denna plan beskriver prioriterade utvecklingsmål. Uppdatera status, beslut och avvikelser i planen i samband med varje leverans. Kunskapsinnehållet förvaltas enligt AGENTS.md och originalkällor kontrolleras löpande. Ändringar som påverkar rättsliga eller säkerhetsrelaterade uppgifter ska ha spårbara källor.
 
@@ -102,3 +135,4 @@ README.md beskriver aktuell funktionalitet, AGENTS.md styr projektarbetet och de
 | Datum | Beslut/förslag | Status |
 | --- | --- | --- |
 | 2026-12-08 | Föreslagen inriktning: användarens egen språkmodell, två arbetslägen, statiskt gränssnitt och friskrivning från första versionen. | För granskning |
+| 2026-12-08 | Utöka planeringen med en grundkurs för personer utan FA-förkunskaper. Föreslaget separat kursrepo och gemensam ingång via plattformen. | För granskning |
