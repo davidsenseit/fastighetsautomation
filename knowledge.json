@@ -53,7 +53,7 @@
       "area": "Byggnad",
       "target": "Byggnaden",
       "why": "Byggnader ska vara säkra, hälsosamma och funktionella.",
-      "what": "Plan- och byggregler anger krav som bland annat rör energi, ventilation, hygien och brandskydd. Val av föreskrifter påverkas av projektets tidpunkt och övergångsbestämmelser.",
+      "what": "PBL (plan- och bygglagen) anger övergripande krav, PBF (plan- och byggförordningen) preciserar dem och Boverkets föreskrifter ger mer detaljerade regler. BFS är Boverkets författningssamling, som även innehåller allmänna råd. Här behandlas endast delar som kan beröra fastighetsautomation, exempelvis energi, ventilation, hygien och brandskydd. Allmänna råd är vägledning, inte bindande föreskrifter.",
       "who": "Byggherre och andra ansvariga enligt tillämpligt regelverk.",
       "practice": "Styrsystemet behöver bidra till att de projekterade funktionerna uppnås, exempelvis ventilationsflöden och branddrift.",
       "verify": "Kontrollplan, projekterade funktioner, samordnad provning och relevanta mätningar.",
@@ -61,9 +61,10 @@
         "epbd",
         "afs",
         "brand",
-        "iso52120"
+        "iso52120",
+        "bestallarkrav"
       ],
-      "source": "https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/nya-byggregler/",
+      "source": "https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/byggregelsystemet/",
       "status": "Bindande när tillämpligt",
       "applies": "Byggnadstyp, åtgärd och övergångsregler avgör vilka svenska föreskrifter gäller.",
       "alternatives": "Tekniska lösningar kan variera om egenskapskraven uppfylls.",
@@ -138,7 +139,8 @@
         "iec62443",
         "iso52120",
         "epbd",
-        "contract"
+        "contract",
+        "bestallarkrav"
       ],
       "source": "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/",
       "status": "Frivillig standard / avtalskrav",
@@ -168,7 +170,8 @@
         "cra",
         "bacnet",
         "cer",
-        "maskinforordning"
+        "maskinforordning",
+        "bestallarkrav"
       ],
       "source": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards",
       "status": "Frivillig standard / avtalskrav",
@@ -407,7 +410,8 @@
         "nis2",
         "iec62443",
         "brand",
-        "ai"
+        "ai",
+        "bestallarkrav"
       ],
       "source": "https://eur-lex.europa.eu/eli/dir/2022/2557",
       "status": "Direktiv + frivillig standard",
@@ -432,7 +436,8 @@
         "bacnet",
         "iec62443",
         "brand",
-        "electric"
+        "electric",
+        "bestallarkrav"
       ],
       "source": "https://www.svenskbyggtjanst.se/",
       "status": "Avtalskrav när åberopat",
@@ -457,7 +462,8 @@
         "bacnet",
         "mqtt",
         "epbd",
-        "iec62443"
+        "iec62443",
+        "bestallarkrav"
       ],
       "source": "https://reference.opcfoundation.org/",
       "status": "Frivillig standard / avtalskrav",
@@ -485,7 +491,8 @@
         "bacnet",
         "opcua",
         "epbd",
-        "iec62443"
+        "iec62443",
+        "bestallarkrav"
       ],
       "source": "https://sparkplug.eclipse.org/specification/",
       "status": "Frivillig standard / avtalskrav",
@@ -765,6 +772,35 @@
       "alternativeIds": [],
       "source": "https://www.av.se/afs-202311/",
       "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/afs311"
+    },
+    {
+      "id": "bestallarkrav",
+      "name": "Verksamhets- och beställarkrav",
+      "title": "Från verksamhetsbehov till verifierbara leveranskrav",
+      "type": "Organisations- och avtalskrav",
+      "area": "Genomförande",
+      "target": "Projektet",
+      "why": "Anpassa fastighetsautomation till verksamheten, fastighetsbeståndet och långsiktig förvaltning, utöver samhällets tillämpliga minimikrav.",
+      "what": "Verksamhetskrav beskriver vilken funktion som behövs, exempelvis driftsäkerhet, inomhusmiljö och kontinuitet i skolor, vårdlokaler eller andra offentliga byggnader. Beställarkrav preciserar leverans och förvaltning, exempelvis tekniska anvisningar, märkning, integration, larm, trendloggning, behörigheter och dokumentation.",
+      "who": "Verksamhetsansvariga, fastighetsägare, beställare, drift och IT/OT identifierar behov; projektörer och leverantörer omsätter relevanta krav i projektering och kontrakterad leverans.",
+      "status": "Internt styrande / avtalskrav",
+      "applies": "Interna styrdokument gäller enligt organisationens beslut och omfattning. För externa leverantörer blir beställarens egna krav bindande enligt upphandlings- och kontraktshandlingarna. De är inte generella lagkrav och ersätter inte tillämplig lagstiftning.",
+      "alternatives": "Utgå från verifierbara funktionsbehov och motivera detaljkrav. Vid offentlig upphandling behöver krav vara proportionerliga; när tekniska specifikationer hänvisar till standarder enligt LOU ska hänvisningen följas av ”eller likvärdigt”. Bedöm likvärdighet mot de faktiska kraven, inte enbart protokollets namn.",
+      "practice": "En kommun kan behöva enhetlig larmhantering i skolor; en region kan behöva lokal reglering vid nätverksavbrott i kritiska lokaler. Beställaren kan precisera larm, historik, integration och överlämning i sina anvisningar. Behov och risk avgör omfattningen.",
+      "verify": "Spåra varje krav till behov, risk eller styrdokument, ange ansvar och acceptanskriterier och verifiera genom dokumentgranskning, integrationstest, funktionsprov och överlämning.",
+      "links": [
+        "contract",
+        "bfs",
+        "epbd",
+        "cer",
+        "iec62443",
+        "bacnet",
+        "opcua",
+        "mqtt"
+      ],
+      "alternativeIds": [],
+      "source": "https://www.upphandlingsmyndigheten.se/inkopsprocessen/genomfor-upphandlingen/krav-pa-foremalet-for-upphandlingen",
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/bestallarkrav"
     }
   ],
   "relations": [
@@ -917,6 +953,36 @@
       "to": "ai",
       "kind": "samverkan",
       "description": "AI-baserade ändringar i styrningen behöver bedömas utifrån faktisk säkerhetspåverkan och respektive regelverks tillämplighet."
+    },
+    {
+      "from": "bestallarkrav",
+      "to": "contract",
+      "kind": "avtalas",
+      "description": "Interna anvisningar behöver omsättas i tydliga kontraktskrav, ansvar och acceptanskriterier för den externa leveransen."
+    },
+    {
+      "from": "bestallarkrav",
+      "to": "bfs",
+      "kind": "kompletterar",
+      "description": "Beställaren kan precisera eller höja ambitionsnivån för byggnadens funktion, men inte ersätta tillämpliga bindande krav."
+    },
+    {
+      "from": "bestallarkrav",
+      "to": "cer",
+      "kind": "konkretiserar",
+      "description": "Verksamhetens kritikalitet och avbrottstolerans kan omsättas i krav på lokal drift, reservfunktioner och återställning."
+    },
+    {
+      "from": "bestallarkrav",
+      "to": "iec62443",
+      "kind": "konkretiserar",
+      "description": "Organisationens säkerhetskrav kan omsättas i riskbaserade zoner, åtkomstkontroll och verifiering."
+    },
+    {
+      "from": "bestallarkrav",
+      "to": "bacnet",
+      "kind": "styr teknikval",
+      "description": "Integrationens funktionsbehov, befintlig miljö och tillämpliga upphandlingsregler styr val av kommunikationslösning; en standard innebär inte automatisk likvärdighet."
     }
   ],
   "cases": [
@@ -1372,6 +1438,20 @@
           "maskinforordning"
         ],
         "note": "Bedöm avsedd användning och faktisk säkerhetspåverkan. AI innebär inte automatiskt högrisk."
+      },
+      {
+        "id": "bestallare",
+        "title": "Verksamhets- och beställarkrav",
+        "levels": {
+          "supervisory": "Larmhantering, historik, integration och behörigheter.",
+          "automation": "Lokal drift, funktionskrav, programmering och återställning.",
+          "field": "Märkning, mätkvalitet, komponentkrav och underhåll."
+        },
+        "topicIds": [
+          "bestallarkrav",
+          "contract"
+        ],
+        "note": "Exempel på projektspecifika krav; omfattningen styrs av behov, risker och kontrakt."
       }
     ],
     "life": [
@@ -1383,7 +1463,8 @@
           "bfs",
           "epbd",
           "nis2",
-          "iso12100"
+          "iso12100",
+          "bestallarkrav"
         ]
       },
       {
@@ -1395,7 +1476,8 @@
           "bacnet",
           "opcua",
           "iec62443",
-          "iso13849"
+          "iso13849",
+          "bestallarkrav"
         ]
       },
       {
@@ -1405,7 +1487,8 @@
         "topicIds": [
           "contract",
           "cra",
-          "iec62443"
+          "iec62443",
+          "bestallarkrav"
         ]
       },
       {
@@ -1427,7 +1510,8 @@
           "contract",
           "brand",
           "iso13849",
-          "iec62061"
+          "iec62061",
+          "bestallarkrav"
         ]
       },
       {
@@ -1438,7 +1522,8 @@
           "iso50001",
           "afs311",
           "nis2",
-          "cer"
+          "cer",
+          "bestallarkrav"
         ]
       },
       {
@@ -1473,7 +1558,8 @@
           "contract",
           "epbd",
           "nis2",
-          "cer"
+          "cer",
+          "bestallarkrav"
         ]
       },
       {
@@ -1485,7 +1571,8 @@
           "bfs",
           "iso52120",
           "iso12100",
-          "iec62443"
+          "iec62443",
+          "bestallarkrav"
         ]
       },
       {
@@ -1508,7 +1595,8 @@
           "bacnet",
           "opcua",
           "mqtt",
-          "iec62443"
+          "iec62443",
+          "bestallarkrav"
         ]
       },
       {
@@ -1519,7 +1607,8 @@
         "topicIds": [
           "iso50001",
           "afs311",
-          "cer"
+          "cer",
+          "bestallarkrav"
         ]
       },
       {
@@ -1613,6 +1702,22 @@
           "iso27001"
         ],
         "note": "Avsedd användning, säkerhetspåverkan och kontinuitetsbehov styr bedömningen."
+      },
+      {
+        "area": "Verksamhets- och beställarkrav",
+        "requirementIds": [
+          "bestallarkrav",
+          "contract",
+          "bfs"
+        ],
+        "methodIds": [
+          "iso52120",
+          "bacnet",
+          "opcua",
+          "mqtt",
+          "iec62443"
+        ],
+        "note": "Verksamhetens behov och beställarens anvisningar omsätts i funktionskrav, teknikval och verifiering utan att åsidosätta tillämpliga lagkrav."
       }
     ],
     "dependencies": [
