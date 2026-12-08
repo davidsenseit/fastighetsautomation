@@ -41,14 +41,14 @@ Byggnadens tekniska egenskaper
 - Kravstatus: Bindande när tillämpligt
 - Tillämplighet: Byggnadstyp, åtgärd och övergångsregler avgör vilka svenska föreskrifter gäller.
 - Varför: Byggnader ska vara säkra, hälsosamma och funktionella.
-- Vad: Plan- och byggregler anger krav som bland annat rör energi, ventilation, hygien och brandskydd. Val av föreskrifter påverkas av projektets tidpunkt och övergångsbestämmelser.
+- Vad: PBL (plan- och bygglagen) anger övergripande krav, PBF (plan- och byggförordningen) preciserar dem och Boverkets föreskrifter ger mer detaljerade regler. BFS är Boverkets författningssamling, som även innehåller allmänna råd. Här behandlas endast delar som kan beröra fastighetsautomation, exempelvis energi, ventilation, hygien och brandskydd. Allmänna råd är vägledning, inte bindande föreskrifter.
 - Vem: Byggherre och andra ansvariga enligt tillämpligt regelverk.
 - Praktisk innebörd: Styrsystemet behöver bidra till att de projekterade funktionerna uppnås, exempelvis ventilationsflöden och branddrift.
 - Verifiering: Kontrollplan, projekterade funktioner, samordnad provning och relevanta mätningar.
 - Alternativ: Tekniska lösningar kan variera om egenskapskraven uppfylls.
-- Relaterade krav: EPBD (epbd); AFS 2023:12 · Miljöbalken (afs); LSO · Brandskyddsföreskrifter (brand); SS-EN ISO 52120-1 (iso52120)
+- Relaterade krav: EPBD (epbd); AFS 2023:12 · Miljöbalken (afs); LSO · Brandskyddsföreskrifter (brand); SS-EN ISO 52120-1 (iso52120); Verksamhets- och beställarkrav (bestallarkrav)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Originalkälla: https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/nya-byggregler/
+- Originalkälla: https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/byggregelsystemet/
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/bfs
 
 ### SS-EN ISO 52120-1 — iso52120
@@ -106,7 +106,7 @@ BACnet – datakommunikation
 - Praktisk innebörd: Specificera objekt, tjänster, enheter, tillstånd, larm, trend, skrivprioritet och kompatibilitet. BTL-listning kan vara ett beställarkrav men ersätter inte integrationstest.
 - Verifiering: Granska PICS och produktprofil; prova avtalade läs-, skriv-, larm- och trendfunktioner.
 - Alternativ: OPC UA och MQTT med Sparkplug B kan utvärderas mot samma funktionskrav. Inte automatiskt likvärdiga.
-- Relaterade krav: IEC 62443 (iec62443); SS-EN ISO 52120-1 (iso52120); EPBD (epbd); AB 04 · ABT 06 · AMA (contract)
+- Relaterade krav: IEC 62443 (iec62443); SS-EN ISO 52120-1 (iso52120); EPBD (epbd); AB 04 · ABT 06 · AMA (contract); Verksamhets- och beställarkrav (bestallarkrav)
 - Alternativa eller kompletterande metoder: IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt)
 - Originalkälla: https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/bacnet
@@ -126,7 +126,7 @@ Industriell cybersäkerhet
 - Praktisk innebörd: Separera nät, begränsa trafik och rättigheter, skydda loggar, testa återställning. Säkerhetsnivå härleds ur riskanalysen.
 - Verifiering: Granska riskbedömning (3-2), prova systemkrav (3-3) och bedöm komponenter och utvecklingsprocess (4-2/4-1).
 - Alternativ: Andra riskbaserade säkerhetsmetoder kan ge stöd; verifiera att samtliga krav täcks.
-- Relaterade krav: NIS2 · Cybersäkerhetslagen (nis2); ISO/IEC 27001 (iso27001); CRA (cra); SS-EN ISO 16484-5:2026 (bacnet); CER · ISO 22301 (cer); Maskinförordningen (EU) 2023/1230 (maskinforordning)
+- Relaterade krav: NIS2 · Cybersäkerhetslagen (nis2); ISO/IEC 27001 (iso27001); CRA (cra); SS-EN ISO 16484-5:2026 (bacnet); CER · ISO 22301 (cer); Maskinförordningen (EU) 2023/1230 (maskinforordning); Verksamhets- och beställarkrav (bestallarkrav)
 - Alternativa eller kompletterande metoder: ISO/IEC 27001 (iso27001)
 - Originalkälla: https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443
@@ -306,7 +306,7 @@ Motståndskraft och kontinuitet
 - Praktisk innebörd: Definiera reservdrift, lokal reglering, avbrottstolerans och prioriterade funktioner.
 - Verifiering: Kontrollerat bortfallsprov, återställningsövning och dokumenterade kontinuitetsmål.
 - Alternativ: Olika kontinuitetsmetoder kan tillgodose avbrotts- och återställningsbehov.
-- Relaterade krav: NIS2 · Cybersäkerhetslagen (nis2); IEC 62443 (iec62443); LSO · Brandskyddsföreskrifter (brand); AI Act (ai)
+- Relaterade krav: NIS2 · Cybersäkerhetslagen (nis2); IEC 62443 (iec62443); LSO · Brandskyddsföreskrifter (brand); AI Act (ai); Verksamhets- och beställarkrav (bestallarkrav)
 - Alternativa eller kompletterande metoder: Inga angivna
 - Originalkälla: https://eur-lex.europa.eu/eli/dir/2022/2557
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/cer
@@ -326,7 +326,7 @@ Entreprenad och kravställning
 - Praktisk innebörd: Fördela ansvar för projektering, programmering, systemintegration, provning och överlämning.
 - Verifiering: Kontrakt, gränsdragningslista, egenkontroller, samordnad provning och besiktning.
 - Alternativ: Entreprenadform och tekniska lösningar kan väljas innan avtal; bindande avtal kan inte ensidigt frångås.
-- Relaterade krav: SS-EN ISO 16484-5:2026 (bacnet); IEC 62443 (iec62443); LSO · Brandskyddsföreskrifter (brand); Elsäkerhet · EMC · LVD (electric)
+- Relaterade krav: SS-EN ISO 16484-5:2026 (bacnet); IEC 62443 (iec62443); LSO · Brandskyddsföreskrifter (brand); Elsäkerhet · EMC · LVD (electric); Verksamhets- och beställarkrav (bestallarkrav)
 - Alternativa eller kompletterande metoder: Inga angivna
 - Originalkälla: https://www.svenskbyggtjanst.se/
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/contract
@@ -346,7 +346,7 @@ Domänövergripande systemkommunikation
 - Praktisk innebörd: Definiera gemensam domänmodell, objekt, tjänster, säkerhetsinställningar och skrivbehörighet.
 - Verifiering: Prova gemensamma modeller, larm, kvittering, historik, certifikat och avbrottshantering.
 - Alternativ: BACnet eller MQTT med Sparkplug B, efter verifiering mot funktionskrav.
-- Relaterade krav: SS-EN ISO 16484-5:2026 (bacnet); MQTT / Sparkplug B (mqtt); EPBD (epbd); IEC 62443 (iec62443)
+- Relaterade krav: SS-EN ISO 16484-5:2026 (bacnet); MQTT / Sparkplug B (mqtt); EPBD (epbd); IEC 62443 (iec62443); Verksamhets- och beställarkrav (bestallarkrav)
 - Alternativa eller kompletterande metoder: SS-EN ISO 16484-5:2026 (bacnet); MQTT / Sparkplug B (mqtt)
 - Originalkälla: https://reference.opcfoundation.org/
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/opcua
@@ -366,7 +366,7 @@ Brokerbaserad systemkommunikation
 - Praktisk innebörd: Definiera datapunkter, semantik, rättigheter, kommandon, återkoppling och status. Larmkvittering, historik och tidkanaler behöver kompletterande funktioner.
 - Verifiering: Prova avtalade funktioner, leverans och dataålder, avbrott, återanslutning, behörigheter och kommandokvittens.
 - Alternativ: BACnet eller OPC UA kan vara alternativ för överordnad kommunikation.
-- Relaterade krav: SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); EPBD (epbd); IEC 62443 (iec62443)
+- Relaterade krav: SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); EPBD (epbd); IEC 62443 (iec62443); Verksamhets- och beställarkrav (bestallarkrav)
 - Alternativa eller kompletterande metoder: SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua)
 - Originalkälla: https://sparkplug.eclipse.org/specification/
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/mqtt
@@ -547,6 +547,26 @@ Säker användning av arbetsutrustning
 - Originalkälla: https://www.av.se/afs-202311/
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/afs311
 
+### Verksamhets- och beställarkrav — bestallarkrav
+
+Från verksamhetsbehov till verifierbara leveranskrav
+
+- Typ: Organisations- och avtalskrav
+- Område: Genomförande
+- Berör: Projektet
+- Kravstatus: Internt styrande / avtalskrav
+- Tillämplighet: Interna styrdokument gäller enligt organisationens beslut och omfattning. För externa leverantörer blir beställarens egna krav bindande enligt upphandlings- och kontraktshandlingarna. De är inte generella lagkrav och ersätter inte tillämplig lagstiftning.
+- Varför: Anpassa fastighetsautomation till verksamheten, fastighetsbeståndet och långsiktig förvaltning, utöver samhällets tillämpliga minimikrav.
+- Vad: Verksamhetskrav beskriver vilken funktion som behövs, exempelvis driftsäkerhet, inomhusmiljö och kontinuitet i skolor, vårdlokaler eller andra offentliga byggnader. Beställarkrav preciserar leverans och förvaltning, exempelvis tekniska anvisningar, märkning, integration, larm, trendloggning, behörigheter och dokumentation.
+- Vem: Verksamhetsansvariga, fastighetsägare, beställare, drift och IT/OT identifierar behov; projektörer och leverantörer omsätter relevanta krav i projektering och kontrakterad leverans.
+- Praktisk innebörd: En kommun kan behöva enhetlig larmhantering i skolor; en region kan behöva lokal reglering vid nätverksavbrott i kritiska lokaler. Beställaren kan precisera larm, historik, integration och överlämning i sina anvisningar. Behov och risk avgör omfattningen.
+- Verifiering: Spåra varje krav till behov, risk eller styrdokument, ange ansvar och acceptanskriterier och verifiera genom dokumentgranskning, integrationstest, funktionsprov och överlämning.
+- Alternativ: Utgå från verifierbara funktionsbehov och motivera detaljkrav. Vid offentlig upphandling behöver krav vara proportionerliga; när tekniska specifikationer hänvisar till standarder enligt LOU ska hänvisningen följas av ”eller likvärdigt”. Bedöm likvärdighet mot de faktiska kraven, inte enbart protokollets namn.
+- Relaterade krav: AB 04 · ABT 06 · AMA (contract); PBL · PBF · BFS (bfs); EPBD (epbd); CER · ISO 22301 (cer); IEC 62443 (iec62443); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt)
+- Alternativa eller kompletterande metoder: Inga angivna
+- Originalkälla: https://www.upphandlingsmyndigheten.se/inkopsprocessen/genomfor-upphandlingen/krav-pa-foremalet-for-upphandlingen
+- Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/bestallarkrav
+
 ## Samband
 
 - NIS2 · Cybersäkerhetslagen ↔ IEC 62443 (bidrar till): IEC 62443 ger riskbaserade tekniska och organisatoriska OT-kontroller som kan stödja verksamhetens säkerhetsarbete. Det är inte en automatisk garanti för laguppfyllelse.
@@ -574,6 +594,11 @@ Säker användning av arbetsutrustning
 - Maskinförordningen (EU) 2023/1230 ↔ AFS 2023:11 (kompletterar): Produktansvar skiljer sig från arbetsgivarens ansvar för säker användning. Även en befintlig maskin behöver användas säkert.
 - SS-EN 60204-1 ↔ Elsäkerhet · EMC · LVD (gränsdragning): Skilj maskinens elektriska utrustning från byggnadens installation och samordna kraven.
 - Maskinförordningen (EU) 2023/1230 ↔ AI Act (samverkan): AI-baserade ändringar i styrningen behöver bedömas utifrån faktisk säkerhetspåverkan och respektive regelverks tillämplighet.
+- Verksamhets- och beställarkrav ↔ AB 04 · ABT 06 · AMA (avtalas): Interna anvisningar behöver omsättas i tydliga kontraktskrav, ansvar och acceptanskriterier för den externa leveransen.
+- Verksamhets- och beställarkrav ↔ PBL · PBF · BFS (kompletterar): Beställaren kan precisera eller höja ambitionsnivån för byggnadens funktion, men inte ersätta tillämpliga bindande krav.
+- Verksamhets- och beställarkrav ↔ CER · ISO 22301 (konkretiserar): Verksamhetens kritikalitet och avbrottstolerans kan omsättas i krav på lokal drift, reservfunktioner och återställning.
+- Verksamhets- och beställarkrav ↔ IEC 62443 (konkretiserar): Organisationens säkerhetskrav kan omsättas i riskbaserade zoner, åtkomstkontroll och verifiering.
+- Verksamhets- och beställarkrav ↔ SS-EN ISO 16484-5:2026 (styr teknikval): Integrationens funktionsbehov, befintlig miljö och tillämpliga upphandlingsregler styr val av kommunikationslösning; en standard innebär inte automatisk likvärdighet.
 
 ## Kommunikationsprotokoll och fältanslutningar
 
@@ -824,6 +849,14 @@ Kritikalitet och konsekvens styr behovet av reservfunktioner.
 - Kravkällor: AI Act (ai); IEC 62443 (iec62443); Maskinförordningen (EU) 2023/1230 (maskinforordning)
 Bedöm avsedd användning och faktisk säkerhetspåverkan. AI innebär inte automatiskt högrisk.
 
+### Verksamhets- och beställarkrav
+
+- Överordnat: Larmhantering, historik, integration och behörigheter.
+- Automation: Lokal drift, funktionskrav, programmering och återställning.
+- Fält: Märkning, mätkvalitet, komponentkrav och underhåll.
+- Kravkällor: Verksamhets- och beställarkrav (bestallarkrav); AB 04 · ABT 06 · AMA (contract)
+Exempel på projektspecifika krav; omfattningen styrs av behov, risker och kontrakt.
+
 ## Livscykel
 
 ### Behovsanalys
@@ -832,7 +865,7 @@ Vilka funktioner, risker och verksamhetsbehov ska styra projektet?
 
 Underlag: Dokumentera systemgräns, kritikalitet och tillämplighet.
 
-Kravkällor: PBL · PBF · BFS (bfs); EPBD (epbd); NIS2 · Cybersäkerhetslagen (nis2); SS-EN ISO 12100 (iso12100)
+Kravkällor: PBL · PBF · BFS (bfs); EPBD (epbd); NIS2 · Cybersäkerhetslagen (nis2); SS-EN ISO 12100 (iso12100); Verksamhets- och beställarkrav (bestallarkrav)
 
 ### Projektering
 
@@ -840,7 +873,7 @@ Hur uppfylls kraven i systemdesignen?
 
 Underlag: Funktionsbeskrivning, riskbedömning, gränssnitt och verifieringsplan.
 
-Kravkällor: SS-EN ISO 52120-1 (iso52120); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); IEC 62443 (iec62443); SS-EN ISO 13849-1 och -2 (iso13849)
+Kravkällor: SS-EN ISO 52120-1 (iso52120); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); IEC 62443 (iec62443); SS-EN ISO 13849-1 och -2 (iso13849); Verksamhets- och beställarkrav (bestallarkrav)
 
 ### Upphandling
 
@@ -848,7 +881,7 @@ Vad ska avtalas och hur ska leveransen bedömas?
 
 Underlag: Kravspecifikation, gränsdragning, acceptanskriterier.
 
-Kravkällor: AB 04 · ABT 06 · AMA (contract); CRA (cra); IEC 62443 (iec62443)
+Kravkällor: AB 04 · ABT 06 · AMA (contract); CRA (cra); IEC 62443 (iec62443); Verksamhets- och beställarkrav (bestallarkrav)
 
 ### Installation
 
@@ -864,7 +897,7 @@ Kravkällor: Elsäkerhet · EMC · LVD (electric); SS-EN 60204-1 (iec60204); Mas
 
 Underlag: Integrationsprov, funktionsprov och relevant säkerhetsvalidering.
 
-Kravkällor: AB 04 · ABT 06 · AMA (contract); LSO · Brandskyddsföreskrifter (brand); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061)
+Kravkällor: AB 04 · ABT 06 · AMA (contract); LSO · Brandskyddsföreskrifter (brand); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061); Verksamhets- och beställarkrav (bestallarkrav)
 
 ### Förvaltning
 
@@ -872,7 +905,7 @@ Hur upprätthålls funktion och säkerhet?
 
 Underlag: Energiuppföljning, incidentrutiner, underhåll och återställningsprov.
 
-Kravkällor: ISO 50001 (iso50001); AFS 2023:11 (afs311); NIS2 · Cybersäkerhetslagen (nis2); CER · ISO 22301 (cer)
+Kravkällor: ISO 50001 (iso50001); AFS 2023:11 (afs311); NIS2 · Cybersäkerhetslagen (nis2); CER · ISO 22301 (cer); Verksamhets- och beställarkrav (bestallarkrav)
 
 ### Ombyggnad
 
@@ -900,7 +933,7 @@ Samverkan: Projektör, drift, säkerhetsfunktion och entreprenör.
 
 Underlag: Kravspecifikation, gränsdragning och acceptanskriterier.
 
-Kravkällor: AB 04 · ABT 06 · AMA (contract); EPBD (epbd); NIS2 · Cybersäkerhetslagen (nis2); CER · ISO 22301 (cer)
+Kravkällor: AB 04 · ABT 06 · AMA (contract); EPBD (epbd); NIS2 · Cybersäkerhetslagen (nis2); CER · ISO 22301 (cer); Verksamhets- och beställarkrav (bestallarkrav)
 
 ### Projektör
 
@@ -910,7 +943,7 @@ Samverkan: Beställare, entreprenör, integratör och specialister.
 
 Underlag: Systembeskrivning, driftkort, riskanalys och provningsplan.
 
-Kravkällor: PBL · PBF · BFS (bfs); SS-EN ISO 52120-1 (iso52120); SS-EN ISO 12100 (iso12100); IEC 62443 (iec62443)
+Kravkällor: PBL · PBF · BFS (bfs); SS-EN ISO 52120-1 (iso52120); SS-EN ISO 12100 (iso12100); IEC 62443 (iec62443); Verksamhets- och beställarkrav (bestallarkrav)
 
 ### Entreprenör
 
@@ -930,7 +963,7 @@ Samverkan: Entreprenör, IT/OT och drift.
 
 Underlag: Objektlista, gränssnitt, integrationstest och dokumenterade behörigheter.
 
-Kravkällor: SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt); IEC 62443 (iec62443)
+Kravkällor: SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt); IEC 62443 (iec62443); Verksamhets- och beställarkrav (bestallarkrav)
 
 ### Drift och förvaltning
 
@@ -940,7 +973,7 @@ Samverkan: Beställare, leverantörer och säkerhetsfunktion.
 
 Underlag: Driftinstruktioner, avvikelsehantering och återställningsplaner.
 
-Kravkällor: ISO 50001 (iso50001); AFS 2023:11 (afs311); CER · ISO 22301 (cer)
+Kravkällor: ISO 50001 (iso50001); AFS 2023:11 (afs311); CER · ISO 22301 (cer); Verksamhets- och beställarkrav (bestallarkrav)
 
 ### Produkttillverkare
 
@@ -1004,6 +1037,14 @@ Möjliga metoder: IEC 62443 (iec62443); ISO/IEC 27001 (iso27001)
 
 Avsedd användning, säkerhetspåverkan och kontinuitetsbehov styr bedömningen.
 
+### Verksamhets- och beställarkrav
+
+Kravkällor: Verksamhets- och beställarkrav (bestallarkrav); AB 04 · ABT 06 · AMA (contract); PBL · PBF · BFS (bfs)
+
+Möjliga metoder: SS-EN ISO 52120-1 (iso52120); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt); IEC 62443 (iec62443)
+
+Verksamhetens behov och beställarens anvisningar omsätts i funktionskrav, teknikval och verifiering utan att åsidosätta tillämpliga lagkrav.
+
 ## Funktionella beroenden
 
 ### Normal funktion
@@ -1047,7 +1088,7 @@ Kravkällor: IEC 62443 (iec62443); Maskinförordningen (EU) 2023/1230 (maskinfor
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 04 |
+| Revision | 05 |
 | Datum | 2026-12-08 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -1056,7 +1097,7 @@ Kravkällor: IEC 62443 (iec62443); Maskinförordningen (EU) 2023/1230 (maskinfor
 
 Dokumentet beskriver de regelverk, standarder och avtalskrav som kan påverka projektering, installation, integration, driftsättning, förvaltning och avveckling av fastighetsautomation (FA). Det omfattar fältutrustning, DUC/PLC, nätverk, överordnade system (BMS), datahantering och eventuella AI-funktioner.
 
-Dokumentet är leverantörsneutralt och avsett som grund för projektspecifika krav. Det utgör inte en uttömmande juridisk bedömning, certifiering eller färdig kontraktshandling.
+Dokumentet är leverantörsneutralt och riktar sig främst till offentliga fastighetsägare, exempelvis kommuner och regioner, samt deras samarbetspartner. Endast kravområden som kan vara relevanta för fastighetsautomation behandlas; översikten är inte uttömmande. Det utgör inte en uttömmande juridisk bedömning, certifiering eller färdig kontraktshandling.
 
 ### 1.1 Kravens status
 
@@ -1066,7 +1107,7 @@ Dokumentet är leverantörsneutralt och avsett som grund för projektspecifika k
 | EU-direktiv | Genomförs normalt i nationell rätt; kontrollera svensk genomförandelagstiftning. |
 | Standard | Normalt frivillig; kan bli avtalskrav eller ge stöd för att visa överensstämmelse. |
 | Allmänt råd och branschregel | Vägledning; inte i sig likvärdig med lagkrav. |
-| Avtal och beställaranvisning | Bindande enligt kontraktet, utan att kunna sätta tvingande rätt ur spel. |
+| Verksamhets- och beställarkrav | Internt styrande enligt organisationens beslut; bindande för externa leverantörer enligt kontraktet. Kan inte sätta tvingande rätt ur spel. |
 
 Standarden ska anges med relevant utgåva i kontrakt och verifieringsplan. Att en produkt följer en standard innebär inte att hela installationen uppfyller den.
 
@@ -1105,6 +1146,8 @@ flowchart TD
 ## 3. Byggnad, energi och inomhusmiljö
 
 ### 3.1 Regelverk
+
+PBL är plan- och bygglagen, PBF är plan- och byggförordningen och BFS är Boverkets författningssamling. PBL anger övergripande krav, PBF preciserar dem och Boverkets föreskrifter ger detaljerade regler. BFS innehåller även allmänna råd, som är vägledning. Här behandlas inte hela författningsmassan, utan endast exempel på områden som kan beröra fastighetsautomation.
 
 | Referens | Tillämpning på FA |
 | --- | --- |
@@ -1426,6 +1469,24 @@ Kravställ ansvar för projektering, installation, programmering, kommunikation,
 
 Ange krav på leverantörsoberoende, livscykelkostnad, tillgång till källkod eller redigerbara projektfiler enligt avtal, licenser, utbildning, support, reservdelar, dataexport och dokumenterade gränssnitt. Leverantörsneutralitet innebär inte att samtliga tekniker måste tillåtas.
 
+### 10.1 Verksamhets- och beställarkrav
+
+Verksamhetskrav beskriver vad lokalerna behöver klara, exempelvis inomhusmiljö i skolor, kontinuerlig drift i kritiska vårdlokaler eller återställning efter avbrott. Beställarkrav omsätter behov och förvaltningsstrategi i exempelvis tekniska anvisningar, märkning, objektstruktur, integration, larm, historik, åtkomst och dokumentation.
+
+Interna anvisningar styr enligt organisationens beslut och blir externa leveranskrav enligt upphandlings- och kontraktshandlingarna. De utgör inte generella lagkrav. Vid offentlig upphandling behöver kraven vara proportionerliga. Vid hänvisning till standarder i tekniska specifikationer enligt LOU anges ”eller likvärdigt”; bedöm och verifiera likvärdighet mot de faktiska funktionskraven.
+
+```mermaid
+flowchart TD
+    A["Tillämpliga lagkrav"] --> D["Projektspecifika krav"]
+    B["Verksamhetsbehov och risker"] --> D
+    C["Beställarens anvisningar"] --> D
+    D --> E["Upphandling och kontrakt"]
+    E --> F["Teknikval och projektering"]
+    F --> G["Funktionsprov och överlämning"]
+```
+
+Exempel: En fastighetsägare behöver enhetlig larmhantering i sitt bestånd. Kravställ vilka larm, prioriteringar, kvitteringar och återkopplingar som ska fungera och hur de provas. Utvärdera kommunikationsalternativen mot behovet och den befintliga miljön i stället för att betrakta ett protokoll som ett generellt lagkrav.
+
 ## 11. Verifiering och överlämning
 
 ```mermaid
@@ -1502,6 +1563,8 @@ Mätfel, kommunikationsbortfall eller felaktiga styrbeslut kan påverka olika fu
 Följande offentliga källor har använts för översikten. Fulltext för standarder är ofta licensierad och har inte granskats i detalj. Övriga standardbeteckningar i dokumentet är en orienterande lista som ska utgåve- och tillämplighetskontrolleras före kontraktsanvändning.
 
 - [EPBD – direktiv (EU) 2024/1275, konsoliderad text](https://eur-lex.europa.eu/eli/dir/2024/1275)
+- [Boverket – byggregelsystemet och sambandet mellan PBL, PBF och föreskrifter](https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/byggregelsystemet/)
+- [Upphandlingsmyndigheten – krav på föremålet för upphandlingen](https://www.upphandlingsmyndigheten.se/inkopsprocessen/genomfor-upphandlingen/krav-pa-foremalet-for-upphandlingen)
 - [Boverket – nya byggregler](https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/nya-byggregler/)
 - [Boverket – energihushållning och övergångsbestämmelser](https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/energihushallning/)
 - [Arbetsmiljöverket – AFS 2023:12](https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-202312/)
@@ -1528,3 +1591,4 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 | 02 | 2026-12-08 | Kommunikation, kravstatus och alternativa tekniker förtydligade. |
 | 03 | 2026-12-08 | Maskinsäkerhet, produktansvar och samband med cybersäkerhet. |
 | 04 | 2026-12-08 | Visualiseringar av kravperspektiv, livscykel, ansvar och funktionsberoenden. |
+| 05 | 2026-12-08 | Målgrupp, avgränsning av byggregler och verksamhets- och beställarkrav förtydligade. |
