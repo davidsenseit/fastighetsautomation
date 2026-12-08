@@ -570,6 +570,27 @@ flowchart TD
 
 Mätfel, kommunikationsbortfall eller felaktiga styrbeslut kan påverka olika funktioner. Verifiering ska utgå från verklig konstruktion, avsedda skydd och projektspecifika krav. Kravkartan visar standarder och teknikval som kan stödja kravuppfyllelse.
 
+### 11.3 Teknisk rådighet och successiv modernisering
+
+Kommunikationsmässig, informationsmässig, programmässig och teknisk öppenhet samt leverantörsoberoende bedöms var för sig. En fungerande integration visar inte ensam att beställaren kan ändra applikationsprogram eller ersätta interna komponenter. Avtalade rättigheter, kompetens och verktyg behöver motsvara förvaltningsbehovet.
+
+Stomme, mekanik, fältutrustning, styrsystem och programvara kan ha olika underhålls-, utbytes- och stödperioder. Planera successiva delutbyten och behåll fungerande delar där det är lämpligt; jämför kostnad, resursanvändning, avbrottsrisk och funktion. ISO 55000/55001, ISO 15686-serien, IEC 62402 och ISO 20887 ger stöd för tillgångsförvaltning, livslängdsplanering, obsolescenshantering och anpassningsbarhet.
+
+```mermaid
+flowchart TD
+    A["Externa krav"] --> C["Förändrade funktionsbehov"]
+    B["Interna krav"] --> C
+    C --> D["Bedöm funktion, risk och ändringsrätt"]
+    D --> E["Parameterändring"]
+    D --> F["Programändring"]
+    D --> G["Delutbyte"]
+    E --> H["Verifiera funktion och uppdatera information"]
+    F --> H
+    G --> H
+```
+
+Verifiera avtalad rådighet vid överlämning: redigerbara filer och rättigheter, verktyg och licenser, återställning i lämplig testmiljö, ersättningsalternativ och möjlighet till leverantörsbyte. Förvalta program, konfiguration, driftkort, elscheman och objektlistor synkroniserat med anläggningen. Bedöm även hela fastighetsbeståndets behov av kompetens, informationsstruktur, reservdelsstrategi och samordnade utbyten.
+
 ## 12. Källor och vidare kontroll
 
 Följande offentliga källor har använts för översikten. Fulltext för standarder är ofta licensierad och har inte granskats i detalj. Övriga standardbeteckningar i dokumentet är en orienterande lista som ska utgåve- och tillämplighetskontrolleras före kontraktsanvändning.
@@ -614,3 +635,4 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 | 06 | 2026-12-08 | Det pedagogiska syftet och avgränsningen förtydligade. |
 | 07 | 2026-12-08 | Redaktionell bearbetning för koncentrerad och neutral vägledning. |
 | 08 | 2026-12-08 | Systemgränser, gränssnitt, livscykel och teknisk rådighet. |
+| 09 | 2026-12-08 | Öppenhet, förändringsförmåga, verifierbar rådighet och beståndsperspektiv. |
