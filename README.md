@@ -1,13 +1,13 @@
 # Kravbilden inom fastighetsautomation
 
-Leverantörsneutral, svenskspråkig kunskapsplattform för att förstå lagar, regelverk, standarder, teknikval och deras samverkan inom fastighetsautomation i Sverige och EU.
+Leverantörsneutral, svenskspråkig kunskapsplattform för att förstå lagar, regelverk, standarder, teknikval och deras samverkan inom fastighetsautomation i Sverige och EU. Plattformen riktar sig främst till offentliga fastighetsägare, exempelvis kommuner och regioner, samt deras samarbetspartner. Biblioteket behandlar relevanta delar av regelverken, inte hela författningsmassan.
 
 [Öppna webbplatsen](https://davidsenseit.github.io/fastighetsautomation/)
 
 ## Kunskapsplattformen
 
 - Översikt: tekniska nivåer och skillnaden mellan lagkrav, standarder, avtalskrav och teknikval.
-- Regelverk och standarder: sökbart bibliotek med kravstatus, tillämplighet, praktisk innebörd, alternativ, ansvar, verifiering och källor.
+- Regelverk och standarder: sökbart bibliotek inklusive verksamhets- och beställarkrav, med kravstatus, tillämplighet, praktisk innebörd, alternativ, ansvar, verifiering och källor.
 - System och teknik: interaktiv systemarkitektur, valbara kravperspektiv, lokal och distribuerad I/O, fältkommunikation och jämförelse mellan BACnet, OPC UA och MQTT/Sparkplug B.
 - Samband och tillämpning: kravkarta, enskilda samband, livscykel, ansvarsfördelning, funktionella beroenden och praktiska scenarier.
 - Om projektet: AI-friskrivning och öppen granskning.
