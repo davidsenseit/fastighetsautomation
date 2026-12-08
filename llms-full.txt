@@ -29,7 +29,7 @@ Byggnaders energiprestanda
 - Vem: Medlemsstater genomför direktivet; byggnadsägare och byggherrar omfattas av tillämpliga svenska regler.
 - Praktisk innebörd: Mät energianvändning, identifiera effektivitetsförluster och möjliggör anpassning. Nyttan beror på verklig funktion, inte enbart installerad utrustning.
 - Verifiering: Kontrollera svenska genomföranderegler, systemeffekt, byggnadstyp, undantag och provade funktioner.
-- Alternativ: Interoperabiliteten kan tillgodoses genom olika protokoll och informationsmodeller; BACnet är inte föreskrivet.
+- Alternativ: Interoperabiliteten kan tillgodoses genom olika kommunikationsprotokoll och informationsmodeller.
 - Relaterade krav: PBL · PBF · BFS (bfs); SS-EN ISO 52120-1 (iso52120); ISO 50001 (iso50001); SS-EN ISO 16484-5:2026 (bacnet)
 - Alternativa eller kompletterande metoder: SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt); SS-EN ISO 52120-1 (iso52120)
 - Originalkälla: https://eur-lex.europa.eu/eli/dir/2024/1275
@@ -109,7 +109,7 @@ BACnet – datakommunikation
 - Vem: Tillverkare, projektörer och integratörer när BACnet används eller kravställs.
 - Praktisk innebörd: Specificera objekt, tjänster, enheter, tillstånd, larm, trend, skrivprioritet och kompatibilitet. BTL-listning kan vara ett beställarkrav men ersätter inte integrationstest.
 - Verifiering: Granska PICS och produktprofil; prova avtalade läs-, skriv-, larm- och trendfunktioner.
-- Alternativ: OPC UA och MQTT med Sparkplug B kan utvärderas mot samma funktionskrav. Inte automatiskt likvärdiga.
+- Alternativ: OPC UA och MQTT med Sparkplug B kan utvärderas mot samma funktions- och kompatibilitetskrav.
 - Relaterade krav: IEC 62443 (iec62443); SS-EN ISO 52120-1 (iso52120); EPBD (epbd); AB 04 · ABT 06 · AMA (contract); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou)
 - Alternativa eller kompletterande metoder: IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt)
 - Originalkälla: https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/
@@ -149,7 +149,7 @@ Verksamhetens cybersäkerhet
 - Vem: Verksamhetsutövare inom lagens tillämpningsområde.
 - Praktisk innebörd: Fastighetsautomation måste ingå i verksamhetens riskarbete om den stöder berörda tjänster.
 - Verifiering: Inventering, riskhantering, incidentrutiner, övningar och leverantörsuppföljning.
-- Alternativ: Lagkraven kan inte väljas bort; ISO 27001 och IEC 62443 är möjliga stöd, inte automatiska krav.
+- Alternativ: ISO 27001 och IEC 62443 kan användas som stöd för att uppfylla tillämpliga lagkrav.
 - Relaterade krav: IEC 62443 (iec62443); ISO/IEC 27001 (iso27001); CRA (cra); CER · ISO 22301 (cer); Maskinförordningen (EU) 2023/1230 (maskinforordning)
 - Alternativa eller kompletterande metoder: ISO/IEC 27001 (iso27001); IEC 62443 (iec62443)
 - Originalkälla: https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/cybersakerhetslag-20251506_sfs-2025-1506/
@@ -189,7 +189,7 @@ Cybersäkerhet i digitala produkter
 - Vem: Berörda tillverkare, importörer, distributörer och andra aktörer; särskilda regler gäller öppen källkod.
 - Praktisk innebörd: Kravställ supportperiod, säkerhetsuppdateringar och information om sårbarheter för berörda produkter.
 - Verifiering: Kontrollera roll, omfattning, dokumentation och tillämplig överensstämmelsebedömning.
-- Alternativ: Välj lämpliga utvecklings- och verifieringsmetoder; lagkraven kan inte väljas bort.
+- Alternativ: Välj utvecklings- och verifieringsmetoder som täcker tillämpliga produktkrav.
 - Relaterade krav: IEC 62443 (iec62443); NIS2 · Cybersäkerhetslagen (nis2); Elsäkerhet · EMC · LVD (electric); Maskinförordningen (EU) 2023/1230 (maskinforordning)
 - Alternativa eller kompletterande metoder: IEC 62443 (iec62443)
 - Originalkälla: https://eur-lex.europa.eu/eli/reg/2024/2847
@@ -205,7 +205,7 @@ Säker och ansvarsfull AI
 - Kravstatus: Bindande när tillämpligt
 - Tillämplighet: Avsedd AI-användning, riskklass, aktör och tillämpningsdatum avgör kraven.
 - Varför: Hantera AI-risker för hälsa, säkerhet och grundläggande rättigheter.
-- Vad: Skyldigheter skiljer sig efter avsedd användning, riskklass och aktörsroll; FA är inte automatiskt högrisk-AI.
+- Vad: Skyldigheter skiljer sig efter avsedd användning, riskklass och aktörsroll.
 - Vem: Berörda leverantörer och användarorganisationer.
 - Praktisk innebörd: Separera analys och styrning, bedöm felkonsekvenser, inför mänsklig kontroll där relevant och begränsa automatiserade åtgärder.
 - Verifiering: Dokumentera klassificering, riskanalys, tester och tillämpliga krav. ISO/IEC 42001 och 23894 kan ge stöd.
@@ -229,7 +229,7 @@ Personuppgiftsskydd
 - Vem: Personuppgiftsansvariga och biträden där personuppgifter behandlas.
 - Praktisk innebörd: Närvaro, passageloggar, konton och driftloggar kan innehålla personuppgifter. Samla inte in mer än nödvändigt.
 - Verifiering: Kartlägg behandling, åtkomst, ändamål, gallring och eventuell konsekvensbedömning.
-- Alternativ: Välj exempelvis dataminimering och lämpliga tekniska skydd; skyldigheterna kvarstår.
+- Alternativ: Anpassa datainsamling och tekniska skydd efter ändamål och tillämpliga skyldigheter.
 - Relaterade krav: ISO/IEC 27001 (iso27001); AI Act (ai); IEC 62443 (iec62443)
 - Alternativa eller kompletterande metoder: ISO/IEC 27001 (iso27001)
 - Originalkälla: https://eur-lex.europa.eu/eli/reg/2016/679
@@ -343,7 +343,7 @@ Domänövergripande systemkommunikation
 - Område: Interoperabilitet
 - Berör: Automationssystemet
 - Kravstatus: Frivillig standard / avtalskrav
-- Tillämplighet: När OPC UA väljs eller avtalas; inget generellt lagkrav.
+- Tillämplighet: När OPC UA väljs för systemkommunikation eller åberopas i avtal.
 - Varför: Informationsutbyte mellan automation och överordnade system.
 - Vad: Klient/server, PubSub, informationsmodellering, larm och historik enligt implementerade profiler.
 - Vem: Beställare, tillverkare och integratörer som väljer OPC UA.
@@ -363,7 +363,7 @@ Brokerbaserad systemkommunikation
 - Område: Interoperabilitet
 - Berör: Automationssystemet
 - Kravstatus: Frivillig standard / avtalskrav
-- Tillämplighet: När MQTT och eventuell Sparkplug-profil väljs eller avtalas; inget generellt lagkrav.
+- Tillämplighet: När MQTT och eventuell Sparkplug-profil väljs för systemkommunikation eller åberopas i avtal.
 - Varför: Löst kopplat, händelsedrivet datautbyte mellan system.
 - Vad: MQTT transporterar meddelanden; Sparkplug definierar topicstruktur, payload och sessionsstatus för SCADA/IIoT.
 - Vem: Beställare och integratörer som väljer en brokerbaserad arkitektur.
@@ -389,7 +389,7 @@ Maskinsäkerhet före övergången
 - Vem: Tillverkare och andra berörda aktörer; den som färdigställer en delvis fullbordad maskin eller bygger en sammansatt maskin kan bli tillverkare.
 - Praktisk innebörd: Vid leverans av ett aggregat utan komplett styrning: klarlägg leveransgräns, risker, ansvar för säkerhetsfunktioner och vem som färdigställer maskinen. Ett gemensamt BMS innebär inte automatiskt en sammansatt maskin.
 - Verifiering: Bedöm maskinens gräns, riskbedömning, teknisk dokumentation, försäkran och behov av CE-märkning. Validera säkerhetsfunktioner.
-- Alternativ: Inget alternativ till bindande krav. Standarder kan stödja riskbedömning och verifiering.
+- Alternativ: Standarder kan stödja riskbedömning och verifiering av tillämpliga maskinkrav.
 - Relaterade krav: Maskinförordningen (EU) 2023/1230 (maskinforordning); SS-EN ISO 12100 (iso12100); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061); SS-EN 60204-1 (iec60204); AFS 2023:11 (afs311)
 - Alternativa eller kompletterande metoder: SS-EN ISO 12100 (iso12100); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061)
 - Originalkälla: https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/
@@ -417,7 +417,7 @@ Maskinsäkerhet, digital påverkan och produktansvar
 - Vem: Tillverkare och andra berörda ekonomiska aktörer samt den som genomför en väsentlig ändring enligt förordningen.
 - Praktisk innebörd: Vid DUC/PLC-byte eller AI-integration: utred om ändringen inte förutsetts av tillverkaren och skapar ny eller ökad risk som kräver nya skydd eller skyddsanordningar som innebär ändring av befintlig säkerhetsstyrning, eller ytterligare skydd för stabilitet eller mekanisk hållfasthet (artikel 3.16). Alla programändringar är inte väsentliga ändringar.
 - Verifiering: Dokumentera före/efter, riskbedömning, tillämplighet och ansvar. Om artikel 18 gäller, följ relevant överensstämmelsebedömning för berörd maskin eller produkt. Validera ändrade säkerhetsfunktioner.
-- Alternativ: Lagkraven är inte valbara. ISO 12100, ISO 13849 och IEC 62061 kan stödja riskbedömning och säkerhetsfunktioner; IEC 62443 kan stödja cybersäkerhet.
+- Alternativ: ISO 12100, ISO 13849 och IEC 62061 kan stödja riskbedömning och säkerhetsfunktioner; IEC 62443 kan stödja cybersäkerhet.
 - Relaterade krav: Maskindirektivet (2006/42/EG) (maskindirektiv); SS-EN ISO 12100 (iso12100); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061); IEC 62443 (iec62443); CRA (cra); NIS2 · Cybersäkerhetslagen (nis2); AFS 2023:11 (afs311); AI Act (ai)
 - Alternativa eller kompletterande metoder: SS-EN ISO 12100 (iso12100); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061); IEC 62443 (iec62443)
 - Originalkälla: https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX%3A02023R1230-20260727
@@ -545,7 +545,7 @@ Säker användning av arbetsutrustning
 - Vem: Arbetsgivare och andra ansvariga enligt föreskrifterna.
 - Praktisk innebörd: Vid styrbyte: bedöm säkert handhavande, service, drift, instruktioner och risker för återstart även när ny CE-märkning inte krävs.
 - Verifiering: Dokumentera riskbedömning, instruktioner, kontroller och säker användning.
-- Alternativ: Bindande krav kan inte väljas bort. Välj lämpliga riskreducerande åtgärder.
+- Alternativ: Välj riskreducerande åtgärder som uppfyller tillämpliga krav på säker användning.
 - Relaterade krav: Maskindirektivet (2006/42/EG) (maskindirektiv); Maskinförordningen (EU) 2023/1230 (maskinforordning); SS-EN ISO 12100 (iso12100); SS-EN ISO 14118 (iso14118)
 - Alternativa eller kompletterande metoder: Inga angivna
 - Originalkälla: https://www.av.se/afs-202311/
@@ -565,7 +565,7 @@ Från verksamhetsbehov till verifierbara leveranskrav
 - Vem: Verksamhetsansvariga, fastighetsägare, beställare, drift och IT/OT identifierar behov; projektörer och leverantörer omsätter relevanta krav i projektering och kontrakterad leverans.
 - Praktisk innebörd: En kommun kan behöva enhetlig larmhantering i skolor; en region kan behöva lokal reglering vid nätverksavbrott i kritiska lokaler. Beställaren kan precisera larm, historik, integration och överlämning i sina anvisningar. Behov och risk avgör omfattningen.
 - Verifiering: Spåra varje krav till behov, risk eller styrdokument, ange ansvar och acceptanskriterier och verifiera genom dokumentgranskning, integrationstest, funktionsprov och överlämning.
-- Alternativ: Utgå från verifierbara funktionsbehov och motivera detaljkrav. Vid offentlig upphandling behöver krav vara proportionerliga; när tekniska specifikationer hänvisar till standarder enligt LOU ska hänvisningen följas av ”eller likvärdigt”. Bedöm likvärdighet mot de faktiska kraven, inte enbart protokollets namn.
+- Alternativ: Utgå från verifierbara funktionsbehov och motivera detaljkrav. Vid offentlig upphandling behöver krav vara proportionerliga; när tekniska specifikationer hänvisar till standarder enligt LOU ska hänvisningen följas av ”eller likvärdigt”. Bedöm likvärdighet mot de faktiska funktions- och kompatibilitetskraven.
 - Relaterade krav: AB 04 · ABT 06 · AMA (contract); PBL · PBF · BFS (bfs); EPBD (epbd); CER · ISO 22301 (cer); IEC 62443 (iec62443); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt); LOU – Offentlig upphandling (lou)
 - Alternativa eller kompletterande metoder: Inga angivna
 - Originalkälla: https://www.upphandlingsmyndigheten.se/inkopsprocessen/genomfor-upphandlingen/krav-pa-foremalet-for-upphandlingen
@@ -585,7 +585,7 @@ Kravställning, konkurrens och likvärdighet
 - Vem: Upphandlande myndigheter, exempelvis kommuner och regioner, inom lagens tillämpningsområde. Beställare, projektörer och upphandlare behöver samverka kring krav och utvärdering.
 - Praktisk innebörd: Vid utökning av ett befintligt överordnat system: dokumentera nödvändig kompatibilitet, larm, historik, skrivfunktioner, informationssäkerhet, livscykelkostnad och förvaltningsbehov. Undersök alternativa lösningar och motivera eventuella begränsningar. Befintlig teknik innebär inte i sig att ett visst fabrikat får krävas.
 - Verifiering: Dokumentera behov, marknadsanalys, proportionalitetsbedömning, tekniska specifikationer och hur likvärdighet och kravuppfyllelse ska visas. Bedöm anbud enligt angivna villkor och följ upp kontrakterade funktioner genom provning. Samråd med upphandlingskompetens i det enskilda fallet.
-- Alternativ: LOU föreskriver inte BACnet, OPC UA eller MQTT. Funktions- och prestandakrav kan kombineras med standardhänvisningar. Hänvisningar enligt 9 kap. 4 § ska medge likvärdighet. Fabrikatshänvisningar som gynnar eller missgynnar leverantörer är begränsade enligt 9 kap. 6 §. Alternativa lösningar måste faktiskt uppfylla kraven; alla protokoll är inte automatiskt likvärdiga.
+- Alternativ: Funktions- och prestandakrav kan kombineras med standardhänvisningar. Hänvisningar enligt 9 kap. 4 § ska medge likvärdighet. Fabrikatshänvisningar som gynnar eller missgynnar leverantörer är begränsade enligt 9 kap. 6 §. Bedöm alternativa lösningar utifrån hur de uppfyller kraven.
 - Relaterade krav: Verksamhets- och beställarkrav (bestallarkrav); AB 04 · ABT 06 · AMA (contract); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt)
 - Alternativa eller kompletterande metoder: Inga angivna
 - Originalkälla: https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-20161145-om-offentlig-upphandling_sfs-2016-1145/
@@ -597,7 +597,7 @@ Kravställning, konkurrens och likvärdighet
 - NIS2 · Cybersäkerhetslagen ↔ ISO/IEC 27001 (organiserar): Ledningssystemet kan samla riskägare, policyer och uppföljning för att stödja lagkrav.
 - CRA ↔ IEC 62443 (kompletterar): Produktutveckling och komponentkrav i 62443 kan stödja CRA-arbetet; produktens rättsliga krav bedöms separat.
 - EPBD ↔ SS-EN ISO 52120-1 (konkretiserar): EPBD beskriver vilka förmågor som eftersträvas. ISO 52120-1 hjälper beställaren välja och bedöma automationsfunktioner.
-- EPBD ↔ SS-EN ISO 16484-5:2026 (möjliggör): Standardiserad kommunikation stödjer samverkan mellan fabrikat; EPBD föreskriver inte BACnet specifikt.
+- EPBD ↔ SS-EN ISO 16484-5:2026 (möjliggör): BACnet är ett exempel på standardiserad kommunikation som kan stödja samverkan mellan tekniker och fabrikat.
 - SS-EN ISO 52120-1 ↔ ISO 50001 (ger underlag): Verifierade energifunktioner och mätdata kan stödja energiledning och uppföljning.
 - SS-EN ISO 52120-1 ↔ AFS 2023:12 · Miljöbalken (målkonflikt): Minskade luftflöden kan spara energi, men måste respektera byggnadens och verksamhetens luftkvalitetskrav.
 - SS-EN ISO 16484-5:2026 ↔ IEC 62443 (målkonflikt): Interoperabilitet kräver informationsutbyte; cybersäkerhet kräver att bara avsedda flöden tillåts.
@@ -611,7 +611,7 @@ Kravställning, konkurrens och likvärdighet
 - SS-EN ISO 16484-5:2026 ↔ MQTT / Sparkplug B (teknikalternativ): MQTT ger en brokerbaserad arkitektur; funktionslikvärdighet behöver verifieras.
 - Maskindirektivet (2006/42/EG) ↔ Maskinförordningen (EU) 2023/1230 (regelverksövergång): Den huvudsakliga tillämpningen av förordningen börjar 20 januari 2027. Bedöm datum och övergångsbestämmelser; befintlig maskin måste inte automatiskt CE-märkas om.
 - Maskinförordningen (EU) 2023/1230 ↔ SS-EN ISO 12100 (riskbedömning): Riskbedömning är central; ISO 12100 kan stödja metodiken.
-- SS-EN ISO 13849-1 och -2 ↔ IEC 62061 (metodalternativ): Båda behandlar säkerhetsrelaterade styrsystem inom respektive omfattning. Valet och nivån ska motiveras utifrån riskerna, inte utifrån protokoll eller fabrikat.
+- SS-EN ISO 13849-1 och -2 ↔ IEC 62061 (metodalternativ): Båda behandlar säkerhetsrelaterade styrsystem inom respektive omfattning. Riskbedömningen ligger till grund för val av metod och erforderlig säkerhetsnivå.
 - Maskinförordningen (EU) 2023/1230 ↔ IEC 62443 (samverkan): Manipulation av säkerhetsrelevant styrning kan ge fysiska risker. IEC 62443 kan stödja cybersäkerhet men ersätter inte maskinsäkerhetskraven.
 - Maskinförordningen (EU) 2023/1230 ↔ CRA (samverkan): Maskinreglerna och CRA har olika syften och tillämpningsområden. Kontrollera båda när en nätansluten produkt omfattas.
 - Maskinförordningen (EU) 2023/1230 ↔ NIS2 · Cybersäkerhetslagen (samverkan): Maskinens säkerhet och verksamhetens cybersäkerhet är olika ansvar; de kan beröra samma styrsystem.
@@ -622,12 +622,12 @@ Kravställning, konkurrens och likvärdighet
 - Verksamhets- och beställarkrav ↔ PBL · PBF · BFS (kompletterar): Beställaren kan precisera eller höja ambitionsnivån för byggnadens funktion, men inte ersätta tillämpliga bindande krav.
 - Verksamhets- och beställarkrav ↔ CER · ISO 22301 (konkretiserar): Verksamhetens kritikalitet och avbrottstolerans kan omsättas i krav på lokal drift, reservfunktioner och återställning.
 - Verksamhets- och beställarkrav ↔ IEC 62443 (konkretiserar): Organisationens säkerhetskrav kan omsättas i riskbaserade zoner, åtkomstkontroll och verifiering.
-- Verksamhets- och beställarkrav ↔ SS-EN ISO 16484-5:2026 (styr teknikval): Integrationens funktionsbehov, befintlig miljö och tillämpliga upphandlingsregler styr val av kommunikationslösning; en standard innebär inte automatisk likvärdighet.
+- Verksamhets- och beställarkrav ↔ SS-EN ISO 16484-5:2026 (styr teknikval): Integrationens funktionsbehov, befintlig miljö och tillämpliga upphandlingsregler styr val och bedömning av kommunikationslösning.
 - LOU – Offentlig upphandling ↔ Verksamhets- och beställarkrav (reglerar kravställning): Verksamhetsbehov och tekniska anvisningar omsätts i proportionerliga, tydliga och sakligt motiverade upphandlingskrav.
 - LOU – Offentlig upphandling ↔ AB 04 · ABT 06 · AMA (reglerar anskaffning): LOU styr upphandlingen; entreprenadavtalet reglerar den avtalade leveransen. Krav och verifiering behöver framgå av upphandlings- och kontraktshandlingarna.
 - LOU – Offentlig upphandling ↔ SS-EN ISO 16484-5:2026 (prövar teknikval): En hänvisning till BACnet-standard enligt 9 kap. 4 § måste medge likvärdighet. Bedöm kompatibilitet och funktion i den aktuella miljön.
-- LOU – Offentlig upphandling ↔ IEC 62541 – OPC UA (prövar likvärdighet): OPC UA kan vara en alternativ lösning om den uppfyller angivna krav; standardens namn visar inte i sig likvärdighet.
-- LOU – Offentlig upphandling ↔ MQTT / Sparkplug B (prövar likvärdighet): MQTT med lämpliga kompletterande funktioner kan utvärderas mot samma krav. Meddelandetransport ensam bevisar inte likvärdighet.
+- LOU – Offentlig upphandling ↔ IEC 62541 – OPC UA (prövar likvärdighet): OPC UA kan utvärderas mot angivna krav på funktion, kompatibilitet och säkerhet.
+- LOU – Offentlig upphandling ↔ MQTT / Sparkplug B (prövar likvärdighet): MQTT med lämpliga kompletterande funktioner kan utvärderas mot angivna krav på datautbyte, larm, historik och styrning.
 
 ## Kommunikationsprotokoll och fältanslutningar
 
@@ -861,7 +861,7 @@ Energifunktioner behöver samordnas med klimat och säkerhet.
 - Automation: Standardiserade kommunikationsgränssnitt.
 - Fält: Integrering av utrustning från olika fabrikat.
 - Kravkällor: EPBD (epbd); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt)
-Protokoll är alternativa teknikval, inte generella lagkrav.
+Val av protokoll och informationsmodell utgår från systemets funktions- och kompatibilitetskrav.
 
 ### Brandskydd
 
@@ -893,7 +893,7 @@ Kritikalitet och konsekvens styr behovet av reservfunktioner.
 - Automation: Kontrollerad påverkan på reglering.
 - Fält: Mätdata och fysisk konsekvens av AI-beslut.
 - Kravkällor: AI Act (ai); IEC 62443 (iec62443); Maskinförordningen (EU) 2023/1230 (maskinforordning)
-Bedöm avsedd användning och faktisk säkerhetspåverkan. AI innebär inte automatiskt högrisk.
+Avsedd användning och faktisk säkerhetspåverkan ligger till grund för riskklassificeringen.
 
 ### Verksamhets- och beställarkrav
 
@@ -1134,7 +1134,7 @@ Kravkällor: IEC 62443 (iec62443); Maskinförordningen (EU) 2023/1230 (maskinfor
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 06 |
+| Revision | 07 |
 | Datum | 2026-12-08 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -1342,7 +1342,7 @@ Källor:
 | IEEE 802.1Q, IEEE 802.3 | VLAN och Ethernet. |
 | ISO/IEC 11801-serien, EN 50173/50174 | Generella kabelsystem och installation. |
 | ISO 19650-serien | Informationshantering med BIM. |
-| Brick Schema, Project Haystack | Semantiska metadata; öppna specifikationer, inte generella lagkrav. |
+| Brick Schema, Project Haystack | Öppna specifikationer för semantiska metadata. |
 
 ### 6.1 SS-EN ISO 16484-5:2026 – BACnet
 
@@ -1350,7 +1350,7 @@ Den svenska beteckningen är SS-EN ISO 16484-5:2026, Styr-, regler- och övervak
 
 För nya projekt rekommenderas 2026-utgåvan som referens, med uttryckligt definierad kompatibilitet mot befintlig anläggning. Krav på protokollrevision, produktprofil, stöd för objekt och tjänster samt BACnet/SC där relevant måste härledas från projektets system- och säkerhetskrav; standardhänvisningen ensam specificerar inte allt detta. Den nya utgåvan innebär inte automatiskt att befintliga installationer måste uppgraderas.
 
-Alla protokoll behöver inte användas. Beställaren väljer tillåtna protokoll och versioner samt krav på interoperabilitet. Exempel på kompletterande BACnet-krav är BTL-listning för avsedda produktprofiler, PICS, BIBB, objektlista, enheter, tillståndstexter, larm, COV, trendfunktioner och prioritetshantering. BTL-listning ersätter inte samordnad funktionsprovning.
+Beställaren definierar krav på interoperabilitet, protokoll och versioner i projektet. Exempel på kompletterande BACnet-krav är BTL-listning för avsedda produktprofiler, PICS, BIBB, objektlista, enheter, tillståndstexter, larm, COV, trendfunktioner och prioritetshantering. BTL-listning ersätter inte samordnad funktionsprovning.
 
 ```mermaid
 flowchart BT
@@ -1364,7 +1364,7 @@ flowchart BT
 
 ### 6.2 Kommunikationsalternativ mellan automationsnivå och överordnat system
 
-Interoperabilitet är ett funktionsbehov och, där EPBD:s bestämmelser är tillämpliga, ett regulatoriskt krav. Inget generellt lagkrav föreskriver BACnet, OPC UA eller MQTT. Val av protokoll kan bli ett avtalskrav. Likvärdighet bedöms mot faktiska funktionskrav och, vid offentlig upphandling, tillämpliga upphandlingsregler.
+Interoperabilitet är ett funktionsbehov och, där EPBD:s bestämmelser är tillämpliga, ett regulatoriskt krav. Kommunikationsprotokoll och informationsmodell väljs utifrån systemets krav och kan regleras i avtal. Likvärdighet bedöms mot faktiska funktionskrav och, vid offentlig upphandling, tillämpliga upphandlingsregler.
 
 ```mermaid
 flowchart TD
@@ -1401,7 +1401,7 @@ Anslutningsprinciperna kan kombineras. En Pt1000-givare behöver exempelvis inte
 | Tidkanaler | Schedule och Calendar | Scheduler (IEC 62541-24) | Kompletterande funktion |
 | Arkitektur | Objekt och tjänster | Klient/server och PubSub | Brokerbaserad PubSub |
 
-Stöd för funktioner måste verifieras i de valda produkterna. Sparkplug kompletterar MQTT med gemensamma meddelandestrukturer och sessionsstatus men utgör inte en komplett fastighetsmodell. Även andra protokoll kan användas direkt mot överordnade system. Jämförelsen är avgränsad till dessa tre, inte en rangordning.
+Verifiera funktionsstödet i de valda produkterna. Sparkplug kompletterar MQTT med gemensamma meddelandestrukturer och sessionsstatus; en fastighetsmodell kan behöva tillföras. Tabellen jämför tre exempel på kommunikationsalternativ.
 
 Källor: [OPC UA Alarms & Conditions](https://reference.opcfoundation.org/specs/OPC-10000-9/4), [IEC 62541-24](https://webstore.iec.ch/en/publication/81523), [OASIS MQTT 5.0](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html), [Sparkplug](https://sparkplug.eclipse.org/specification/), [Upphandlingsmyndigheten – standard och likvärdigt](https://www.upphandlingsmyndigheten.se/frageportalen/1498597/hanvisa-till-svensk-standard/).
 
@@ -1484,7 +1484,7 @@ Detta avsnitt tillämpas om systemet innehåller AI-funktioner.
 | ISO/IEC 23894 | AI-riskhantering. |
 | ISO/IEC 42005 | Bedömning av AI-systems påverkan. |
 
-Bedöm avsedd användning, aktörsroll och om AI påverkar säkerhetskritiska funktioner. Fastighetsautomation är inte automatiskt högrisk-AI. Om högriskkrav är tillämpliga behöver bland annat riskhantering, dokumentation, data, loggning, mänsklig kontroll, robusthet och cybersäkerhet hanteras.
+Bedöm avsedd användning, aktörsroll och om AI påverkar säkerhetskritiska funktioner. Om högriskkrav är tillämpliga behöver bland annat riskhantering, dokumentation, data, loggning, mänsklig kontroll, robusthet och cybersäkerhet hanteras.
 
 Rekommenderade beställarkrav: separera analys från exekvering, begränsa verktygsbehörigheter, validera resultat och källor, hantera manipulerade instruktioner, testa modellförändringar, spara beslutsunderlag i lämplig omfattning och säkerställ att kritisk styrning inte förutsätter AI-tjänstens tillgänglighet.
 
@@ -1536,7 +1536,7 @@ flowchart TD
     F --> G["Funktionsprov och överlämning"]
 ```
 
-Exempel: En fastighetsägare behöver enhetlig larmhantering i sitt bestånd. Kravställ vilka larm, prioriteringar, kvitteringar och återkopplingar som ska fungera och hur de provas. Utvärdera kommunikationsalternativen mot behovet och den befintliga miljön i stället för att betrakta ett protokoll som ett generellt lagkrav.
+Exempel: En fastighetsägare behöver enhetlig larmhantering i sitt bestånd. Kravställ vilka larm, prioriteringar, kvitteringar och återkopplingar som ska fungera och hur de provas. Utvärdera kommunikationsalternativen mot behovet och den befintliga miljön.
 
 ### 10.2 LOU – offentlig upphandling
 
@@ -1549,9 +1549,9 @@ LOU (2016:1145) reglerar anskaffningen, inte den tekniska konstruktionen av fast
 | 9 kap. 6 § | Fabrikats- och varumärkeshänvisningar som påverkar konkurrensen är begränsade; undantagen måste bedömas i det enskilda fallet. |
 | 9 kap. 7–8 §§ | Bedöm hur anbudsgivaren visar att de angivna kraven uppfylls, även med en alternativ standard eller likvärdig lösning där reglerna gäller. |
 
-Bestämmelsernas tillämplighet beror på upphandlingen. LOU kräver inte att alla protokoll accepteras. Nödvändig kompatibilitet med befintligt BMS kan motivera krav, men utred om funktionen kan uppnås utan fabrikatslåsning. Dokumentera behov, marknadsanalys, risker, kostnader och hur likvärdighet ska bedömas innan upphandlingen; skilj bevisning i anbud från kontraktets senare acceptansprov.
+Bestämmelsernas tillämplighet beror på upphandlingen. Nödvändig kompatibilitet med befintligt BMS kan motivera krav; utred hur funktionen kan uppnås med så få konkurrensbegränsningar som möjligt. Dokumentera behov, marknadsanalys, risker, kostnader och hur likvärdighet ska bedömas innan upphandlingen; skilj bevisning i anbud från kontraktets senare acceptansprov.
 
-**Exempel:** En kommun behöver integrera nya DUC/PLC med befintligt BMS. BACnet ger en möjlig lösning; OPC UA eller MQTT med kompletterande funktioner kan vara alternativ om de faktiskt tillgodoser larm, historik, manövrering, säkerhet och förvaltning. Inget av alternativen är automatiskt likvärdigt. Bedöm varje lösning mot tydligt angivna krav.
+**Exempel:** En kommun behöver integrera nya DUC/PLC med befintligt BMS. BACnet ger en möjlig lösning; OPC UA eller MQTT med kompletterande funktioner kan vara alternativ om de faktiskt tillgodoser larm, historik, manövrering, säkerhet och förvaltning. Bedöm likvärdighet för varje lösning mot tydligt angivna krav.
 
 ## 11. Verifiering och överlämning
 
@@ -1622,7 +1622,7 @@ flowchart TD
     D --> G["Avvikelsedetektering"]
 ```
 
-Mätfel, kommunikationsbortfall eller felaktiga styrbeslut kan påverka olika funktioner. Verifiering ska utgå från verklig konstruktion, avsedda skydd och projektspecifika krav. Kravkartan visar möjliga stödjande standarder och teknikval; ingen sådan relation innebär i sig att en viss standard är obligatorisk.
+Mätfel, kommunikationsbortfall eller felaktiga styrbeslut kan påverka olika funktioner. Verifiering ska utgå från verklig konstruktion, avsedda skydd och projektspecifika krav. Kravkartan visar standarder och teknikval som kan stödja kravuppfyllelse.
 
 ## 12. Källor och vidare kontroll
 
@@ -1661,3 +1661,4 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 | 04 | 2026-12-08 | Visualiseringar av kravperspektiv, livscykel, ansvar och funktionsberoenden. |
 | 05 | 2026-12-08 | Målgrupp, avgränsning av byggregler, verksamhets- och beställarkrav samt LOU förtydligade. |
 | 06 | 2026-12-08 | Det pedagogiska syftet och avgränsningen förtydligade. |
+| 07 | 2026-12-08 | Redaktionell bearbetning för koncentrerad och neutral vägledning. |
