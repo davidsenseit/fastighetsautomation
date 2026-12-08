@@ -21,6 +21,8 @@ Projektet är en leverantörsneutral pedagogisk kunskapsplattform om fastighetsa
 
 - Avgränsa kunskapsplattformens innehåll utan att förutsätta en viss teknisk systemgräns. Fastighetsautomation kan omfatta direkt styrning och reglering av tekniska installationer, integration av system med egen styrutrustning eller en kombination. Systemgräns och rådighet bestäms av funktion, risk, tillämpliga krav och avtal. Skilj interoperabilitet från teknisk rådighet, och belys förändringsbarhet, utbytbarhet, robusthet och livscykelkostnad.
 
+- Behandla kommunikation, information, program, teknik och leverantörsoberoende som skilda egenskaper. Beskriv verifiering av avtalad rådighet, successiv modernisering och informationsförvaltning över livscykeln; illustrativa utbytescykler ska inte framstå som fastställda intervall.
+
 ## Redaktionell princip
 
 - Utgå från läsarens kunskapsbehov och projektets syfte, inte från tidigare dialoger, granskningskommentarer eller enskilda frågor.
