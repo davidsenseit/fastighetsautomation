@@ -1,0 +1,103 @@
+#!/usr/bin/env node
+'use strict';
+// Deterministic exports from the same content used by the website.
+// Run: node scripts/export-knowledge.cjs [--check]
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.resolve(__dirname, '..');
+const read = name => fs.readFileSync(path.join(root, name), 'utf8');
+const sandbox = { window: {} };
+vm.runInNewContext(read('data.js'), sandbox, { filename: 'data.js', timeout: 1000 });
+const data = sandbox.window.FA;
+const ioMatch = read('app.js').match(/const fieldConnections=(\[[^\n]*\]);/);
+if (!ioMatch) throw new Error('Fältanslutningar saknas');
+const fieldConnections = JSON.parse(ioMatch[1]);
+const ids = new Map(data.topics.map(t => [t.id, t]));
+if (ids.size !== data.topics.length) throw new Error('Dubblett-ID');
+function topic(id) {
+  if (!ids.has(id)) throw new Error('Okänt krav-ID: ' + id);
+  return ids.get(id);
+}
+const project = 'https://github.com/davidsenseit/fastighetsautomation';
+const site = 'https://davidsenseit.github.io/fastighetsautomation/';
+const raw = 'https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/';
+const metadata = {
+  schemaVersion: 1, title: 'Kravbilden inom fastighetsautomation',
+  language: 'sv', scope: 'Sverige och EU',
+  project, site, sourceFiles: ['data.js', 'app.js', 'referens.md'],
+  status: 'AI-genererat pedagogiskt underlag, inte juridisk rådgivning eller bindande kravspecifikation.',
+  guidance: 'Kontrollera tillämplighet, datum, aktuella utgåvor och originalkällor. Standarder och teknikval är inte generella lagkrav. Relationer, exempel och roller är illustrativa.'
+};
+const json = {
+  metadata,
+  topics: data.topics.map(t => ({ ...t, url: site + '#krav/' + t.id })),
+  relations: data.relations.map(([from,to,kind,description]) => ({from:topic(from).id,to:topic(to).id,kind,description})),
+  cases: data.cases.map(c => ({id:c.id || null,title:c.title,intro:c.intro,steps:c.steps.map(([id,description])=>({topicId:topic(id).id,description})),question:c.q,answers:c.answers.map(([text,feedback])=>({text,feedback}))})),
+  protocols: data.protocols,
+  fieldConnections,
+  visuals: {
+    perspectives: data.visuals.perspectives.map(([id,title,levels,refs,note])=>({id,title,levels:{supervisory:levels[0],automation:levels[1],field:levels[2]},topicIds:refs.map(id=>topic(id).id),note})),
+    life: data.visuals.life.map(([phase,question,evidence,refs])=>({phase,question,evidence,topicIds:refs.map(id=>topic(id).id)})),
+    roles: data.visuals.roles.map(([role,tasks,collaborates,evidence,refs])=>({role,tasks,collaborates,evidence,topicIds:refs.map(id=>topic(id).id)})),
+    map: data.visuals.map.map(([area,requirements,methods,note])=>({area,requirementIds:requirements.map(id=>topic(id).id),methodIds:methods.map(id=>topic(id).id),note})),
+    dependencies: data.visuals.dependencies.map(([scenario,chain,note,refs])=>({scenario,chain,note,topicIds:refs.map(id=>topic(id).id)}))
+  }
+};
+const names = refs => refs.map(id => topic(id).name + ' ('+id+')').join('; ');
+const out = [
+  '# '+metadata.title,
+  '', '> '+metadata.status, '> '+metadata.guidance, '',
+  'Projekt: '+project, 'Webbplats: '+site, 'Maskinläsbart innehåll: '+raw+'knowledge.json', '',
+  'Denna fil genereras från webbplatsens data och referensunderlag. Använd den som orientering, inte som ersättning för författningar eller standardtexter.',
+  '', '## Kravbibliotek', ''
+];
+const add = (...s)=>out.push(...s);
+for (const t of json.topics) {
+  add('### '+t.name+' — '+t.id, '', t.title, '',
+    '- Typ: '+t.type, '- Område: '+t.area, '- Berör: '+t.target,
+    '- Kravstatus: '+t.status, '- Tillämplighet: '+t.applies,
+    '- Varför: '+t.why, '- Vad: '+t.what, '- Vem: '+t.who,
+    '- Praktisk innebörd: '+t.practice, '- Verifiering: '+t.verify,
+    '- Alternativ: '+t.alternatives, '- Relaterade krav: '+names(t.links),
+    '- Alternativa eller kompletterande metoder: '+(names(t.alternativeIds)||'Inga angivna'),
+    '- Originalkälla: '+t.source, '- Fördjupning: '+t.url, '');
+  if(t.guide) {
+    add('**'+t.guide.title+'**','');
+    for(const [num,title,desc] of t.guide.steps) add(num+'. '+title+' — '+desc);
+    add('', t.guide.note, '');
+  }
+}
+add('## Samband', '');
+for(const r of json.relations) add('- '+topic(r.from).name+' ↔ '+topic(r.to).name+' ('+r.kind+'): '+r.description);
+add('', '## Kommunikationsprotokoll och fältanslutningar', '');
+for(const p of json.protocols) add('### '+p.name,'',p.standard,'','- Typisk roll: '+p.level,'- Styrka: '+p.strength,'- Begränsning: '+p.limit,'- Källa: '+p.source,'');
+for(const p of fieldConnections) add('### '+p.name,'',p.desc,'','Exempel: '+p.example,'',p.note,'');
+add('## Tillämpningsscenarier','');
+for(const c of json.cases) {
+  add('### '+c.title,'',c.intro,'');
+  for(const [i,s] of c.steps.entries()) add((i+1)+'. '+topic(s.topicId).name+' — '+s.description);
+  add('', '**Fråga:** '+c.question,'');
+  for(const a of c.answers) add('- '+a.text+' — '+a.feedback);
+  add('');
+}
+add('## Systemperspektiv', '');
+for(const p of json.visuals.perspectives) add('### '+p.title,'','- Överordnat: '+(p.levels.supervisory||'Grundvy'),'- Automation: '+(p.levels.automation||'Grundvy'),'- Fält: '+(p.levels.field||'Grundvy'),'- Kravkällor: '+names(p.topicIds),p.note,'');
+add('## Livscykel','');
+for(const p of json.visuals.life) add('### '+p.phase,'',p.question,'','Underlag: '+p.evidence,'','Kravkällor: '+names(p.topicIds),'');
+add('## Roller och ansvar','');
+for(const p of json.visuals.roles) add('### '+p.role,'',p.tasks,'','Samverkan: '+p.collaborates,'','Underlag: '+p.evidence,'','Kravkällor: '+names(p.topicIds),'');
+add('## Kravkarta','');
+for(const p of json.visuals.map) add('### '+p.area,'','Kravkällor: '+names(p.requirementIds),'','Möjliga metoder: '+names(p.methodIds),'',p.note,'');
+add('## Funktionella beroenden','');
+for(const p of json.visuals.dependencies) add('### '+p.scenario,'',p.chain.join(' → '),'',p.note,'','Kravkällor: '+names(p.topicIds),'');
+add('---','','# Referensunderlag (referens.md)','',read('referens.md').trimEnd(),'');
+const files = { 'knowledge.json': JSON.stringify(json,null,2)+'\n', 'llms-full.txt':out.join('\n') };
+let failed = false;
+for(const [name,content] of Object.entries(files)) {
+  const target=path.join(root,name);
+  if(process.argv.includes('--check')){
+    if(!fs.existsSync(target)||fs.readFileSync(target,'utf8')!==content){console.error(name+' behöver regenereras.');failed=true;}
+  }else{fs.writeFileSync(target,content,'utf8');console.log(name+' uppdaterad.');}
+}
+if(failed)process.exitCode=1;
