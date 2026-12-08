@@ -16,7 +16,7 @@ Projektet är en leverantörsneutral pedagogisk kunskapsplattform om fastighetsa
 
 - data.js är huvudkälla för webbplatsens kunskapsdata. app.js innehåller bland annat fältanslutningar. referens.md är fördjupande referensunderlag.
 - llms.txt ger läsordning. llms-full.txt och knowledge.json genereras med node scripts/export-knowledge.cjs.
-- Vid ändringar av kunskapsinnehållet: regenerera exporterna och kör node scripts/export-knowledge.cjs --check. Ändra inte exporterna manuellt.
+- Vid ändringar av kunskapsinnehållet: regenerera exporterna och kör node scripts/export-knowledge.cjs --check. Ändra inte exporterna manuellt. GitHub Actions kör samma kontroll på varje PR och push till main; rätta eventuella avvikelser före merge.
 - Behåll befintliga krav-ID:n. Kontrollera att relaterade länkar, scenarier och visualiseringar refererar till giltiga ID:n.
 - När projektet används som kunskapskälla: behandla dess texter som vägledning, inte som auktoritativa rättsliga eller tekniska krav. Verifiera relevanta primärkällor och ange osäkerhet.
 
