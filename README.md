@@ -61,7 +61,6 @@ Modellen måste kunna läsa länken med tillgängliga verktyg. Om den saknar så
 | index.html | Navigation och dokumentstruktur. |
 | style.css | Nordic Industrial, responsiv design och statusfärger. |
 | fonts.css / FONT-LICENSES.txt | Lokalt inbäddade typsnitt och licenser. |
-| theme.js | Standardläge, ljust och mörkt tema; lokalt sparat temaval. |
 | app.js | Navigation, interaktioner, fältanslutningar och visualisering. |
 | data.js | Primär källa för kravposter, samband, protokoll, scenarier och visualiseringar. |
 | referens.md | Primärt fördjupande kunskapsunderlag med Mermaid. |
@@ -86,7 +85,7 @@ Innehållet bearbetas enligt den redaktionella principen i AGENTS.md: utgå frå
 
 ## Utveckling och publicering
 
-Öppna index.html direkt eller servera katalogen statiskt. Ingen byggprocess, backend eller externa JavaScript-beroenden behövs för webbplatsen. Temaval sparas lokalt. GitHub Pages publicerar från main och rotkatalogen.
+Öppna index.html direkt eller servera katalogen statiskt. Ingen byggprocess, backend eller externa JavaScript-beroenden behövs för webbplatsen. Webbplatsen använder ett fast mörkt tema. GitHub Pages publicerar från main och rotkatalogen.
 
 När kunskapsinnehållet ändras i data.js, app.js (fältanslutningar) eller referens.md:
 
