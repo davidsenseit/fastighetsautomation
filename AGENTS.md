@@ -39,6 +39,12 @@ Projektet är en leverantörsneutral pedagogisk kunskapsplattform om fastighetsa
 - Behåll befintliga krav-ID:n. Kontrollera att relaterade länkar, scenarier och visualiseringar refererar till giltiga ID:n.
 - När projektet används som kunskapskälla: behandla dess texter som vägledning, inte som auktoritativa rättsliga eller tekniska krav. Verifiera relevanta primärkällor och ange osäkerhet.
 
+## Utbildningsspår
+
+- Huvudrepot är gemensam ingång. Kursen förvaltas självständigt i https://github.com/davidsenseit/fastighetsautomation-kurs; kopiera inte kursinnehållet till huvudrepot.
+- Vid uttrycklig önskan att gå kursen, hämta och läs hela COURSE.md, följ dess handledarinstruktioner och börja med K01 eller återuppta angivet moment. Visa ett moment i taget, utan förval eller facit före deltagarens val. Vid utebliven åtkomst, be deltagaren bifoga kursfilen i stället för att skapa ersättningsinnehåll.
+- Håll kurshänvisning och status synkroniserade i README.md, llms.txt, data.js, webbplatsen och genererade exporter. Sakkunniggranskning och pilot krävs innan kursen kan beskrivas som verifierad.
+
 ## Kontroll
 
 Kontrollera syntax, referensintegritet och berörda funktioner. Beskriv testbegränsningar i pull request. Ändring av juridiska eller säkerhetsrelaterade uppgifter ska ha spårbara källor.
