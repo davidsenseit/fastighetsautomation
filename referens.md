@@ -198,11 +198,23 @@ flowchart TD
     P1 <--> A["Automationsnivå: DUC / PLC / Edge"]
     P2 <--> A
     P3 <--> A
-    A <--> F["Modbus / KNX / M-Bus / DALI / BACnet"]
-    F <--> G["Fältutrustning"]
+    A <--> L["Lokal I/O"]
+    A <--> D["Distribuerad I/O"]
+    A <--> F["Fältkommunikation"]
+    L <--> G["Fältutrustning"]
+    D <--> G
+    F <--> G
 ```
 
 Diagrammet visar typiska användningsområden, inte absoluta begränsningar. MQTT-kommunikation är normalt brokerbaserad.
+
+| Fältanslutning | Princip och exempel |
+| --- | --- |
+| Lokal I/O | Givare och ställdon ansluts direkt till DUC/PLC:s in- och utgångar, exempelvis Pt1000, 0–10 V, 4–20 mA eller digitala signaler. |
+| Distribuerad I/O | Samma typer av fältsignaler kan anslutas till separata I/O-moduler, som kommunicerar med DUC/PLC via exempelvis PROFINET, EtherCAT eller en I/O-buss. |
+| Fältkommunikation | En utrustning med kommunikationsgränssnitt utbyter data direkt eller via gateway, exempelvis Modbus, KNX, M-Bus, DALI eller BACnet. |
+
+Anslutningsprinciperna kan kombineras. En Pt1000-givare behöver exempelvis inte ha ett eget protokoll för att anslutas till en distribuerad I/O-modul. Valet styrs av funktion, kompatibilitet, installation och projektspecifika krav.
 
 | Funktion | BACnet | OPC UA | MQTT + Sparkplug B |
 | --- | --- | --- | --- |
