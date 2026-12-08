@@ -44,6 +44,8 @@ const json = {
     life: data.visuals.life.map(([phase,question,evidence,refs])=>({phase,question,evidence,topicIds:refs.map(id=>topic(id).id)})),
     roles: data.visuals.roles.map(([role,tasks,collaborates,evidence,refs])=>({role,tasks,collaborates,evidence,topicIds:refs.map(id=>topic(id).id)})),
     map: data.visuals.map.map(([area,requirements,methods,note])=>({area,requirementIds:requirements.map(id=>topic(id).id),methodIds:methods.map(id=>topic(id).id),note})),
+    ownership: {...data.visuals.ownership,topicIds:data.visuals.ownership.topicIds.map(id=>topic(id).id)},
+    interfaces: data.visuals.interfaces.map(([discipline,functionality,signals,boundary,verification,refs])=>({discipline,functionality,signals,boundary,verification,topicIds:refs.map(id=>topic(id).id)})),
     dependencies: data.visuals.dependencies.map(([scenario,chain,note,refs])=>({scenario,chain,note,topicIds:refs.map(id=>topic(id).id)}))
   }
 };
@@ -65,6 +67,7 @@ for (const t of json.topics) {
     '- Alternativ: '+t.alternatives, '- Relaterade krav: '+names(t.links),
     '- Alternativa eller kompletterande metoder: '+(names(t.alternativeIds)||'Inga angivna'),
     '- Originalkälla: '+t.source, '- Fördjupning: '+t.url, '');
+  if(t.references) for(const [label,url] of t.references) add('- Relaterad källa: '+label+' — '+url);
   if(t.guide) {
     add('**'+t.guide.title+'**','');
     for(const [num,title,desc] of t.guide.steps) add(num+'. '+title+' — '+desc);
@@ -86,6 +89,17 @@ for(const c of json.cases) {
 }
 add('## Systemperspektiv', '');
 for(const p of json.visuals.perspectives) add('### '+p.title,'','- Överordnat: '+(p.levels.supervisory||'Grundvy'),'- Automation: '+(p.levels.automation||'Grundvy'),'- Fält: '+(p.levels.field||'Grundvy'),'- Kravkällor: '+names(p.topicIds),p.note,'');
+add('## Systemgränser och gränssnitt','');
+for(const p of json.visuals.interfaces) add('### '+p.discipline,'','- FA-funktion: '+p.functionality,'- Gränssnitt: '+p.signals,'- Systemgräns och ansvar: '+p.boundary,'- Verifiering: '+p.verification,'- Kravkällor: '+names(p.topicIds),'');
+const own=json.visuals.ownership;
+add('## Livscykel och teknisk rådighet','',own.intro,own.distinction,'');
+for(const m of own.models) add('### '+m.title,'',m.layers.join(' ↔ '),m.note,'');
+for(const [title,desc] of own.dimensions) add('- '+title+': '+desc);
+add('', '### '+own.example.title,'',own.example.intro);
+for(const [title,desc] of own.example.steps) add('- '+title+': '+desc);
+add(own.example.note,'','Kravkällor: '+names(own.topicIds),'');
+for(const [title,desc,url] of own.sources) add('- '+title+': '+desc+' — '+url);
+add('',own.note,'');
 add('## Livscykel','');
 for(const p of json.visuals.life) add('### '+p.phase,'',p.question,'','Underlag: '+p.evidence,'','Kravkällor: '+names(p.topicIds),'');
 add('## Roller och ansvar','');

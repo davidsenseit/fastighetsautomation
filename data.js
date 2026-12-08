@@ -1275,3 +1275,250 @@ for (const id of ['bestallarkrav','contract','bacnet','opcua','mqtt']) window.FA
 window.FA.visuals.map.find(x=>x[0]==='Verksamhets- och beställarkrav')[1].push('lou');
 for (const phase of ['Behovsanalys','Projektering','Upphandling']) window.FA.visuals.life.find(x=>x[0]===phase)[3].push('lou');
 for (const role of ['Fastighetsägare / beställare','Projektör']) window.FA.visuals.roles.find(x=>x[0]===role)[4].push('lou');
+
+// Gränssnitt: endast information relevant för fastighetsautomation.
+window.FA.visuals.interfaces = [
+  [
+    "Ventilation",
+    "Reglering av luftflöde, tryck, temperatur och återvinning.",
+    "Börvärden och driftkommandon där funktionerna ingår i FA; mätvärden, driftstatus och fel.",
+    "Ventilationsprojekteringen anger funktion och flöden; FA omsätter och verifierar tilldelade styrfunktioner.",
+    "Prova reglering, mätvärden, driftlägen och avvikande förhållanden mot projekterade värden.",
+    [
+      "afs",
+      "bfs",
+      "iso52120",
+      "epbd"
+    ]
+  ],
+  [
+    "Värme och sanitet",
+    "Värmereglering, tappvarmvatten och VVC där övervakning eller reglering ingår.",
+    "Temperaturer, flöden, ventillägen, pumpstatus och larm.",
+    "VS-projekteringen anger hydraulik, hygien och skydd; FA hanterar tilldelad reglering och övervakning.",
+    "Prova temperaturhållning, pump- och ventilfunktion samt larm mot projekterade gränser.",
+    [
+      "bfs",
+      "iso52120",
+      "iso50001",
+      "bestallarkrav"
+    ]
+  ],
+  [
+    "Kyla",
+    "Samordning av kylproduktion, distribution och behovsstyrning.",
+    "Börvärden, driftfrigivning och kapacitetsbehov enligt avtalat gränssnitt; mätvärden, driftstatus och larm.",
+    "Kylutrustningens interna skydd och reglering hör till dess systemgräns; FA samordnar tilldelade funktioner.",
+    "Prova kylbehov, gränssnitt, driftlägen och avbrott enligt funktionsbeskrivningen.",
+    [
+      "bfs",
+      "iso52120",
+      "maskinforordning",
+      "contract"
+    ]
+  ],
+  [
+    "Elkraft och reservkraft",
+    "Energi- och effektuppföljning samt samordning vid kraftbortfall.",
+    "Mätvärden, brytar- och kraftstatus, summalarm; laststyrning endast där den projekterats.",
+    "Elkraftsystemets skydd och omkopplingsfunktioner projekteras inom eldisciplinen; FA hanterar avtalad övervakning och samordning.",
+    "Prova mätvärden, status, signalbortfall och projekterade funktioner vid reservdrift.",
+    [
+      "electric",
+      "iso50001",
+      "cer",
+      "contract"
+    ]
+  ],
+  [
+    "Belysning",
+    "Samordning av närvaro-, dagsljus- och tidstyrning där det ingår i FA.",
+    "Närvaro, ljusnivå, driftstatus och styrkommandon enligt gränssnittet.",
+    "Belysningsprojekteringen anger ljus- och säkerhetsfunktioner; FA integrerar avsedda funktioner.",
+    "Prova styrning, återkoppling och samverkan med övriga funktioner.",
+    [
+      "epbd",
+      "iso52120",
+      "afs",
+      "electric"
+    ]
+  ],
+  [
+    "Brandskydd",
+    "Samordning med byggnadens projekterade brandfunktioner.",
+    "Exempel: signal från brandlarmscentral för aggregatstopp och summalarm från sprinkler; återkoppling där den föreskrivs i projekteringen.",
+    "Brandlarm och sprinkler har egna funktioner. FA ansvarar för tilldelad signalhantering och styrning; brandskyddsprojekteringen fastställer hela funktionskedjan och säkerhetskraven.",
+    "Samordnad provning av signalväg, avsedd åtgärd, återkoppling, fel och återställning enligt brandfunktionsmatrisen.",
+    [
+      "brand",
+      "bfs",
+      "afs",
+      "contract"
+    ]
+  ],
+  [
+    "Övriga tekniska system",
+    "Informationsutbyte med exempelvis hissar, passersystem och medicinska gaser.",
+    "Avtalade larm, status och eventuella samordnade funktioner.",
+    "Respektive system hanterar sina interna funktioner och skydd; FA hanterar tilldelade gränssnitt.",
+    "Prova avtalade signaler, betydelse, felhantering och ansvar vid avvikelse.",
+    [
+      "bestallarkrav",
+      "contract",
+      "cer"
+    ]
+  ],
+  [
+    "IT och OT",
+    "Kommunikation, tillgänglighet och säker integration.",
+    "Nätverksanslutning, behörigheter, loggning, tidsynkronisering och status enligt avtalade gränssnitt.",
+    "Samordna informationssäkerhet, nätverksansvar och FA:s styrfunktioner; fördela ansvar efter systemgräns och avtal.",
+    "Prova kommunikation, behörigheter, nätbortfall och återställning enligt riskbedömning.",
+    [
+      "iec62443",
+      "nis2",
+      "iso27001",
+      "contract"
+    ]
+  ]
+];
+Object.assign(window.FA.topics.find(t=>t.id==='afs'),{title:'Inomhusmiljö och arbetsplatsens säkerhet',what:'Krav på ventilation och klimat i tillämpliga lokaler. AFS 2023:12 omfattar även utrymning, larm och brandskydd. Miljöbalken och allmänna råd kan aktualiseras vid hälsoskydd.',practice:'Behovsstyrning behöver respektera projekterade luftflöden, luftkvalitet och tryckförhållanden. Beakta tilldelade funktioner för larm och säker utrymning enligt arbetsplatsens risker och projektering.'});
+window.FA.topics.find(t=>t.id==='afs').links.push('brand');
+Object.assign(window.FA.topics.find(t=>t.id==='brand'),{
+what:'LSO och tillämpliga byggregler anger brandskyddsansvar och krav på byggnadens funktion. Vid hantering av brandfarliga varor kan LBE (2010:1011) och föreskrifter om gaser (MSBFS 2020:1) eller vätskor (MSBFS 2023:2) påverka FA:s tilldelade ventilations- och övervakningsfunktioner.',
+practice:'Brandlarm och sprinkler kan ha egna system. FA hanterar projekterade gränssnitt, exempelvis en signal från brandlarmscentral till ventilationsstyrningen för aggregatstopp, eller summalarm från sprinkler. SBF 110 och SBF 120 är referenser för respektive angränsande system. Brandskyddsprojekteringen avgör signalvägar, säkerhetskrav, prioritet och ansvar.',
+verify:'Samordnad funktionsprovning av tilldelade signalvägar, åtgärder, återkoppling, fel och återställning enligt brandfunktionsmatrisen. Skyddsfunktioner ska verifieras i sin avsedda helhet.',
+references:[["Boverket – BFS 2024:7","https://rinfo.boverket.se/BFS2024-7/pdf/BFS2024-7.pdf"],["LBE (2010:1011)","https://rkrattsbaser.gov.se/sfst?bet=2010%3A1011"],["MSBFS 2020:1","https://www.mcf.se/sv/regler/gallande-regler/msbfs-202012/"],["MSBFS 2023:2","https://www.mcf.se/sv/regler/gallande-regler/msbfs-20232/"],["Brandskyddsföreningen – SBF 110 och SBF 120","https://www.brandskyddsforeningen.se/normer-och-regelverk/enorm/regelverk-anvisningar-normer/"]]
+});
+window.FA.topics.find(t=>t.id==='brand').links.push('afs');
+window.FA.relations.push(['afs','brand','samverkar','Arbetsplatsens krav på utrymning och larm samordnas med projekterade brandskyddsfunktioner och tilldelade gränssnitt.']);
+const brandView=window.FA.visuals.perspectives.find(p=>p[0]==='brand');
+brandView[2]=['Presentation av tilldelade larm och status från angränsande system.','Projekterade styrsignaler, prioritering och återkoppling enligt brandfunktionsmatris.','Berörda aggregat, spjäll och signalgränssnitt.'];
+brandView[3].push('afs');brandView[4]='Brandlarm och sprinkler kan ha egna system. FA:s gränssnitt och säkerhetsfunktioner fastställs i brandskyddsprojekteringen.';
+
+// Livscykel och teknisk rådighet – teknikneutrala exempel.
+window.FA.visuals.ownership = {
+  "intro": "Fastighetsautomation kan omfatta direkt styrning och reglering av tekniska installationer, integration av system med egen styrutrustning eller en kombination. Systemgräns och rådighet bestäms av funktion, risk, tillämpliga krav och avtal.",
+  "distinction": "Interoperabilitet möjliggör informationsutbyte. Teknisk rådighet beskriver beställarens faktiska och avtalade möjlighet att förvalta, ändra och ersätta systemets delar under livslängden. Ägande, nyttjanderätt, åtkomst och teknisk ändringsmöjlighet behöver bedömas var för sig.",
+  "models": [
+    {
+      "title": "Direkt integrerad automation",
+      "layers": [
+        "BMS – övervakning och samordning",
+        "DUC / PLC – tilldelad applikationslogik",
+        "Lokal eller distribuerad I/O – givare och ställdon"
+      ],
+      "note": "Exempel: ett ventilationsaggregats styrning byggs i beställarens automationsmiljö. Rådighet förutsätter avtalade rättigheter, redigerbara program, dokumentation, verktyg och kompetens."
+    },
+    {
+      "title": "Integration av system med egen styrning",
+      "layers": [
+        "BMS – övervakning och samordning",
+        "Avtalat informationsgränssnitt",
+        "Separat styrsystem – egen applikationslogik och I/O"
+      ],
+      "note": "Exempel: ett aggregat levereras med fabriksstyrning. Omfattningen av tillgång till program, dokumentation och ändringsrätt avgörs av produkt och avtal."
+    }
+  ],
+  "dimensions": [
+    [
+      "Program och dokumentation",
+      "Redigerbara projektfiler, versionshistorik, funktionsbeskrivningar och rätt att använda och ändra dem; avtalad tillgång även vid leverantörsbyte."
+    ],
+    [
+      "Verktyg och licenser",
+      "Tillgång till programmeringsmiljö, nödvändiga licenser, behörigheter, kompatibla versioner och fungerande återställning."
+    ],
+    [
+      "Modularitet och utbytbarhet",
+      "Definierade signal- och kommunikationsgränssnitt, reservdelar, ersättningsprodukter och möjlighet att byta delsystem utan onödigt utbyte av fungerande delar."
+    ],
+    [
+      "Robusthet och kontinuitet",
+      "Riskbaserad lokal drift, avbrottstolerans, reservdelshållning, backup och återställningsprov; planera även för bortfall av leverantör eller support."
+    ],
+    [
+      "Förändringsbarhet",
+      "Bedöm nya externa regelkrav och interna verksamhetsbehov; dokumentera, riskbedöm, prova och versionshantera ändringar inklusive säkerhetsfunktioner."
+    ],
+    [
+      "Livscykelkostnad",
+      "Jämför investering, energi, licenser, service, reservdelar, migration, avbrott och avveckling över samma analysperiod."
+    ]
+  ],
+  "example": {
+    "title": "Ventilationsaggregat med olika livslängder",
+    "intro": "Stomme, värmeväxlare, fläktar, givare, DUC/PLC och digitala plattformar kan behöva underhållas eller bytas vid olika tidpunkter. Fysisk livslängd, reservdelstillgång och supportperiod är skilda förutsättningar.",
+    "steps": [
+      [
+        "Utgångsläge",
+        "Mekanik, fältutrustning och styrsystem fungerar."
+      ],
+      [
+        "Ändrade krav",
+        "Anpassa exempelvis reglering, larm eller energiuppföljning där ändringsrätt, teknik och säkerhet medger det."
+      ],
+      [
+        "Styrsystem når slutet av stödperioden",
+        "Bedöm reservdelar, kompatibilitet, säkerhetsuppdateringar och migration."
+      ],
+      [
+        "Planerat delutbyte",
+        "Behåll fungerande delar där det är lämpligt; ersätt styrutrustning och verifiera systemets funktion, risker och dokumentation."
+      ]
+    ],
+    "note": "Illustrativ livscykel, inte angivna tekniska livslängder. Utbyte av styrning kan påverka maskinens säkerhet och ansvar; bedöm varje ändring."
+  },
+  "sources": [
+    [
+      "ISO 55000/55001:2024",
+      "Tillgångsförvaltning: balansera funktion, risk, kostnad och värde under livscykeln.",
+      "https://www.iso.org/standard/83054.html"
+    ],
+    [
+      "ISO 15686-serien",
+      "Planering av byggnaders och delsystems livslängd, inklusive underhåll och utbyte. Kontrollera aktuell utgåva.",
+      "https://www.iso.org/standard/45798.html"
+    ],
+    [
+      "ISO 15686-5:2017",
+      "Livscykelkostnader och jämförelse av alternativ.",
+      "https://www.iso.org/standard/61148.html"
+    ],
+    [
+      "IEC 62402:2019",
+      "Hantering av obsolescens, till exempel komponenter eller teknik som inte längre tillhandahålls, och planering av åtgärder.",
+      "https://webstore.iec.ch/en/publication/59531"
+    ],
+    [
+      "ISO 20887:2020",
+      "Utformning för demontering och anpassningsbarhet, relevant för utbytbara delar i byggnadssystem.",
+      "https://www.iso.org/standard/69370.html"
+    ],
+    [
+      "CRA (EU) 2024/2847",
+      "Stödperiod och sårbarhetshantering för produkter med digitala element inom förordningens omfattning. Kontrollera tillämpningsdatum.",
+      "https://eur-lex.europa.eu/eli/reg/2024/2847/oj?locale=sv"
+    ],
+    [
+      "Upphandlingsmyndigheten – LCC",
+      "Stöd för livscykelkostnader i offentlig upphandling.",
+      "https://www.upphandlingsmyndigheten.se/om-hallbar-upphandling/ekonomiskt-hallbar-upphandling/lcc-for-langsiktigt-hallbara-inkop/arbeta-strategiskt-med-lcc/"
+    ]
+  ],
+  "topicIds": [
+    "bestallarkrav",
+    "contract",
+    "lou",
+    "cer",
+    "cra",
+    "iec62443",
+    "maskinforordning"
+  ],
+  "note": "Standarderna är stöd för kravställning och förvaltning. Avtalade rättigheter och tekniska förutsättningar avgör rådighet; inget av alternativen är generellt att föredra."
+};
+window.FA.visuals.interfaces.find(x=>x[0]==='Ventilation')[3]='Ventilationsprojekteringen anger funktion och flöden. Styrningen kan byggas direkt i FA:s DUC/PLC eller integreras från separat styrsystem. Ansvar, säkerhetsfunktioner och ändringsrätt fastställs i projektet.';
+window.FA.visuals.interfaces.find(x=>x[0]==='Kyla')[3]='Tilldelad reglering kan byggas i FA eller integreras från utrustning med egen styrning. Utrustningens skydd, ansvar och tillåtna ändringar bedöms utifrån systemgräns, risk och avtal.';
+window.FA.visuals.interfaces.find(x=>x[0]==='Värme och sanitet')[3]='VS-projekteringen anger hydraulik, hygien och skydd; styrningen kan ingå direkt i FA eller samordnas med separat reglerutrustning enligt projektets gränsdragning.';
+window.FA.visuals.interfaces.find(x=>x[0]==='Belysning')[3]='Belysningsprojekteringen anger ljus- och säkerhetsfunktioner; FA kan omfatta direkt styrning eller integration av separat belysningssystem.';
+window.FA.topics.find(t=>t.id==='bestallarkrav').verify+=' Definiera och verifiera tillgång till avtalade program, redigerbar dokumentation, licenser, reservdelar och återställningsmöjligheter där de behövs för förvaltning och ändringar.';

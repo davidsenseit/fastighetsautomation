@@ -12,6 +12,15 @@ Projektet är en leverantörsneutral pedagogisk kunskapsplattform om fastighetsa
 - Behåll leverantörsneutralitet, AI-friskrivning, tema och befintliga direktlänkar om inte uppdraget anger annat.
 - Kopiera inte licensierade standardtexter. Sammanfatta och länka till officiella källor.
 
+## Systemgräns och urval
+
+- Plattformen behandlar krav som påverkar fastighetsautomationens funktion, konstruktion, integration, säkerhet och förvaltning. Angränsande tekniska system beskrivs genom relevanta gränssnitt, ansvar och funktionsberoenden.
+- Lägg till en kravpost när en direkt påverkan på FA motiverar det. När påverkan begränsas till ett gränssnitt, beskriv den relevanta delen och referera till angränsande regelverk. Krav på angränsande systems interna konstruktion och installation ligger utanför omfattningen.
+- Tillämpa samma urvalsprincip på alla teknikdiscipliner. Anpassa detaljnivån efter relevans, risk och läsarens behov, inte efter mängden regelverk eller enskilda granskningskommentarer.
+- Skilj tilldelad FA-funktion från övriga systems egna funktioner, särskilt säkerhetsfunktioner. Utgå från projektspecifika gränssnitt och ansvar; generalisera inte en lokal systemlösning.
+
+- Avgränsa kunskapsplattformens innehåll utan att förutsätta en viss teknisk systemgräns. Fastighetsautomation kan omfatta direkt styrning och reglering av tekniska installationer, integration av system med egen styrutrustning eller en kombination. Systemgräns och rådighet bestäms av funktion, risk, tillämpliga krav och avtal. Skilj interoperabilitet från teknisk rådighet, och belys förändringsbarhet, utbytbarhet, robusthet och livscykelkostnad.
+
 ## Redaktionell princip
 
 - Utgå från läsarens kunskapsbehov och projektets syfte, inte från tidigare dialoger, granskningskommentarer eller enskilda frågor.

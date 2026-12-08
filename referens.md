@@ -3,7 +3,7 @@
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 07 |
+| Revision | 08 |
 | Datum | 2026-12-08 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -16,6 +16,8 @@ Ett leverantörsneutralt kunskapsstöd för att förstå vad som påverkar fasti
 Dokumentet beskriver de regelverk, standarder och avtalskrav som kan påverka projektering, installation, integration, driftsättning, förvaltning och avveckling av fastighetsautomation (FA). Det omfattar fältutrustning, DUC/PLC, nätverk, överordnade system (BMS), datahantering och eventuella AI-funktioner.
 
 Dokumentet är leverantörsneutralt och riktar sig främst till offentliga fastighetsägare, exempelvis kommuner och regioner, samt deras samarbetspartner. Endast kravområden som kan vara relevanta för fastighetsautomation behandlas; översikten är inte uttömmande. Det utgör inte en uttömmande juridisk bedömning, certifiering, färdig kravspecifikation eller kontraktshandling.
+
+Plattformen behandlar krav som påverkar fastighetsautomationens funktion, konstruktion, integration, säkerhet och förvaltning. Angränsande tekniska system beskrivs genom relevanta gränssnitt, ansvar och funktionsberoenden. Krav på angränsande systems interna konstruktion och installation ligger utanför omfattningen.
 
 ### 1.1 Kravens status
 
@@ -75,7 +77,7 @@ PBL är plan- och bygglagen, PBF är plan- och byggförordningen och BFS är Bov
 | EED, direktiv (EU) 2023/1791 | Energieffektivisering och, där tillämpligt, energikartläggning och energiledning. |
 | Lag (2006:985) om energideklaration för byggnader | Energiprestanda och uppföljning enligt gällande regler. |
 | Miljöbalken (1998:808) | Hälsoskydd, egenkontroll och förebyggande av olägenheter. |
-| Arbetsmiljölagen (1977:1160), AFS 2023:12 | Arbetsplatsens ventilation, luftkvalitet och klimat. |
+| Arbetsmiljölagen (1977:1160), AFS 2023:12 | Arbetsplatsens ventilation, luftkvalitet, klimat samt relevanta gränssnitt för utrymning och larm. |
 | OVK enligt PBL/PBF och tillämpliga föreskrifter | Funktionskontroll av ventilationssystem; automationen ska möjliggöra relevant provning enligt projektkraven. |
 | HSLF-FS 2024:10, FoHMFS 2014:18 | Allmänna råd om temperatur respektive ventilation; stöd i hälsoskyddsbedömningar. |
 
@@ -121,16 +123,36 @@ Artikel 13 innehåller även bestämmelser om vissa bostadsbyggnader och automat
 | Referens | Tillämpning |
 | --- | --- |
 | LSO (2003:778) | Ägares och nyttjanderättshavares brandskyddsansvar. |
-| Boverkets tillämpliga brandskyddsföreskrifter | Brandskyddsfunktioner i byggnaden. |
+| Boverkets tillämpliga brandskyddsföreskrifter, exempelvis BFS 2024:7 | Projekterade brandfunktioner som påverkar FA. |
 | SS-EN 54-serien | Branddetekterings- och brandlarmsystem. |
 | SS-EN 12101-serien | Brandgas- och rökkontrollsystem. |
-| SBF 110 | Branschregel för brandlarmanläggningar när den åberopas. |
+| SBF 110 och SBF 120 | Branschregler för angränsande brandlarm respektive vattensprinklersystem; relevanta som referenser vid gränssnitt och samordning. |
+| LBE (2010:1011), MSBFS 2020:1 och MSBFS 2023:2 | Vid tillämplig hantering av brandfarlig gas eller vätska: ventilationsfunktion och övervakning enligt projektering och riskbedömning. |
 | IEC 61508 | Funktionell säkerhet för elektriska/elektroniska/programmerbara säkerhetsrelaterade system, när tillämpligt. |
 | SS-EN ISO 13849-1 och IEC 62061 | Maskiners säkerhetsrelaterade styrsystem, när tillämpligt. |
 
-Brandskyddsbeskrivning och brandfunktionsmatris bestämmer vilka funktioner som berör FA. Säkerhetsfunktioner får inte göras beroende av ospecificerade BMS-, nätverks- eller AI-funktioner. Avgränsa ansvar mellan brandlarm, ventilation, brandgasstyrning, kraft, hiss och styrentreprenad.
+Brandskyddsbeskrivning och brandfunktionsmatris bestämmer vilka funktioner som berör FA. Brandlarmscentral och sprinklersystem kan vara separata system; exempel på FA-gränssnitt är styrsignal från brandlarmscentral för aggregatstopp samt summalarm från sprinkler. SBF 110 och SBF 120 behandlas här som referenser till angränsande system. Säkerhetsfunktioner får inte göras beroende av ospecificerade BMS-, nätverks- eller AI-funktioner. Avgränsa ansvar mellan brandlarm, ventilation, brandgasstyrning, kraft, hiss och styrentreprenad.
 
 Exempel på verifiering: spjällposition, återkoppling, aggregatstopp, fläktar i branddrift, felindikering, spänningsbortfall och återställning. Provning ska utgå från godkänd brandskyddsprojektering, inte en generisk funktionslista.
+
+### 4.1 Systemgräns och samverkan
+
+```mermaid
+flowchart TD
+    subgraph FA["Fastighetsautomation"]
+        B["BMS: driftinformation"]
+        A["DUC / PLC: tilldelad styrning"]
+        A --- B
+    end
+    subgraph T["Angränsande system"]
+        F["Brandlarmscentral"]
+        S["Sprinklersystem"]
+    end
+    F -->|Exempel på projekterad styrsignal| A
+    S -->|Exempel på summalarm| A
+```
+
+Illustrativt exempel på separata system. Brandskyddsprojekteringen avgör signalväg, funktion, prioritet, felhantering och ansvar.
 
 ## 5. Elsäkerhet och produktkrav
 
@@ -273,6 +295,61 @@ Anslutningsprinciperna kan kombineras. En Pt1000-givare behöver exempelvis inte
 Verifiera funktionsstödet i de valda produkterna. Sparkplug kompletterar MQTT med gemensamma meddelandestrukturer och sessionsstatus; en fastighetsmodell kan behöva tillföras. Tabellen jämför tre exempel på kommunikationsalternativ.
 
 Källor: [OPC UA Alarms & Conditions](https://reference.opcfoundation.org/specs/OPC-10000-9/4), [IEC 62541-24](https://webstore.iec.ch/en/publication/81523), [OASIS MQTT 5.0](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html), [Sparkplug](https://sparkplug.eclipse.org/specification/), [Upphandlingsmyndigheten – standard och likvärdigt](https://www.upphandlingsmyndigheten.se/frageportalen/1498597/hanvisa-till-svensk-standard/).
+
+### 6.3 Gränssnitt mot andra teknikdiscipliner
+
+Fastighetsautomation kan omfatta direkt styrning och reglering av tekniska installationer, integration av system med egen styrutrustning eller en kombination. Systemgräns och rådighet bestäms av funktion, risk, tillämpliga krav och avtal.
+
+| Teknikdisciplin | Exempel på FA-funktion och samverkan | Verifiering |
+| --- | --- | --- |
+| Ventilation | Reglering av luftflöde, tryck, temperatur och återvinning. Börvärden och driftkommandon där funktionerna ingår i FA; mätvärden, driftstatus och fel. | Prova reglering, mätvärden, driftlägen och avvikande förhållanden mot projekterade värden. |
+| Värme och sanitet | Värmereglering, tappvarmvatten och VVC där övervakning eller reglering ingår. Temperaturer, flöden, ventillägen, pumpstatus och larm. | Prova temperaturhållning, pump- och ventilfunktion samt larm mot projekterade gränser. |
+| Kyla | Samordning av kylproduktion, distribution och behovsstyrning. Börvärden, driftfrigivning och kapacitetsbehov enligt avtalat gränssnitt; mätvärden, driftstatus och larm. | Prova kylbehov, gränssnitt, driftlägen och avbrott enligt funktionsbeskrivningen. |
+| Elkraft och reservkraft | Energi- och effektuppföljning samt samordning vid kraftbortfall. Mätvärden, brytar- och kraftstatus, summalarm; laststyrning endast där den projekterats. | Prova mätvärden, status, signalbortfall och projekterade funktioner vid reservdrift. |
+| Belysning | Samordning av närvaro-, dagsljus- och tidstyrning där det ingår i FA. Närvaro, ljusnivå, driftstatus och styrkommandon enligt gränssnittet. | Prova styrning, återkoppling och samverkan med övriga funktioner. |
+| Brandskydd | Samordning med byggnadens projekterade brandfunktioner. Exempel: signal från brandlarmscentral för aggregatstopp och summalarm från sprinkler; återkoppling där den föreskrivs i projekteringen. | Samordnad provning av signalväg, avsedd åtgärd, återkoppling, fel och återställning enligt brandfunktionsmatrisen. |
+| Övriga tekniska system | Informationsutbyte med exempelvis hissar, passersystem och medicinska gaser. Avtalade larm, status och eventuella samordnade funktioner. | Prova avtalade signaler, betydelse, felhantering och ansvar vid avvikelse. |
+| IT och OT | Kommunikation, tillgänglighet och säker integration. Nätverksanslutning, behörigheter, loggning, tidsynkronisering och status enligt avtalade gränssnitt. | Prova kommunikation, behörigheter, nätbortfall och återställning enligt riskbedömning. |
+
+Gränsdragningen fastställs i projekteringen och kontraktet. Respektive teknikdisciplin ansvarar för sin tilldelade konstruktion och sina skydd; FA:s funktioner och gränssnitt provas tillsammans med berörda system.
+
+### 6.4 Livscykel och teknisk rådighet
+
+Interoperabilitet möjliggör informationsutbyte. Teknisk rådighet beskriver beställarens faktiska och avtalade möjlighet att förvalta, ändra och ersätta systemets delar under livslängden. Ägande, nyttjanderätt, åtkomst och teknisk ändringsmöjlighet behöver bedömas var för sig.
+
+```mermaid
+flowchart TD
+    A["Direkt integrerad FA"] --> B["DUC/PLC: applikationslogik"]
+    B --> C["Lokal eller distribuerad I/O"]
+    D["Integration av separat system"] --> E["Avtalat gränssnitt"]
+    E --> F["Eget styrsystem och I/O"]
+```
+
+- **Direkt integrerad automation:** Exempel: ett ventilationsaggregats styrning byggs i beställarens automationsmiljö. Rådighet förutsätter avtalade rättigheter, redigerbara program, dokumentation, verktyg och kompetens.
+- **Integration av system med egen styrning:** Exempel: ett aggregat levereras med fabriksstyrning. Omfattningen av tillgång till program, dokumentation och ändringsrätt avgörs av produkt och avtal.
+
+Stomme, värmeväxlare, fläktar, givare, DUC/PLC och digitala plattformar kan behöva underhållas eller bytas vid olika tidpunkter. Fysisk livslängd, reservdelstillgång och supportperiod är skilda förutsättningar. Exempelvis kan ett styrsystem ersättas medan fungerande mekaniska delar behålls, om det är lämpligt enligt projektering, riskbedömning och tillämpliga krav. Säkerhetsfunktioner, ändringsansvar och dokumentation behöver verifieras vid förändring.
+
+| Kravområde | Praktisk innebörd |
+| --- | --- |
+| Program och dokumentation | Redigerbara projektfiler, versionshistorik, funktionsbeskrivningar och rätt att använda och ändra dem; avtalad tillgång även vid leverantörsbyte. |
+| Verktyg och licenser | Tillgång till programmeringsmiljö, nödvändiga licenser, behörigheter, kompatibla versioner och fungerande återställning. |
+| Modularitet och utbytbarhet | Definierade signal- och kommunikationsgränssnitt, reservdelar, ersättningsprodukter och möjlighet att byta delsystem utan onödigt utbyte av fungerande delar. |
+| Robusthet och kontinuitet | Riskbaserad lokal drift, avbrottstolerans, reservdelshållning, backup och återställningsprov; planera även för bortfall av leverantör eller support. |
+| Förändringsbarhet | Bedöm nya externa regelkrav och interna verksamhetsbehov; dokumentera, riskbedöm, prova och versionshantera ändringar inklusive säkerhetsfunktioner. |
+| Livscykelkostnad | Jämför investering, energi, licenser, service, reservdelar, migration, avbrott och avveckling över samma analysperiod. |
+
+Stödjande referenser (tillämpning och utgåva bedöms i projektet):
+
+- [ISO 55000/55001:2024](https://www.iso.org/standard/83054.html): Tillgångsförvaltning: balansera funktion, risk, kostnad och värde under livscykeln.
+- [ISO 15686-serien](https://www.iso.org/standard/45798.html): Planering av byggnaders och delsystems livslängd, inklusive underhåll och utbyte. Kontrollera aktuell utgåva.
+- [ISO 15686-5:2017](https://www.iso.org/standard/61148.html): Livscykelkostnader och jämförelse av alternativ.
+- [IEC 62402:2019](https://webstore.iec.ch/en/publication/59531): Hantering av obsolescens, till exempel komponenter eller teknik som inte längre tillhandahålls, och planering av åtgärder.
+- [ISO 20887:2020](https://www.iso.org/standard/69370.html): Utformning för demontering och anpassningsbarhet, relevant för utbytbara delar i byggnadssystem.
+- [CRA (EU) 2024/2847](https://eur-lex.europa.eu/eli/reg/2024/2847/oj?locale=sv): Stödperiod och sårbarhetshantering för produkter med digitala element inom förordningens omfattning. Kontrollera tillämpningsdatum.
+- [Upphandlingsmyndigheten – LCC](https://www.upphandlingsmyndigheten.se/om-hallbar-upphandling/ekonomiskt-hallbar-upphandling/lcc-for-langsiktigt-hallbara-inkop/arbeta-strategiskt-med-lcc/): Stöd för livscykelkostnader i offentlig upphandling.
+
+Standarderna är stöd för kravställning och förvaltning. Avtalade rättigheter och tekniska förutsättningar avgör rådighet; inget av alternativen är generellt att föredra.
 
 ## 7. Informationssäkerhet och OT-cybersäkerhet
 
@@ -502,6 +579,11 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 - [LOU – lag (2016:1145)](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-20161145-om-offentlig-upphandling_sfs-2016-1145/)
 - [Upphandlingsmyndigheten – kompatibilitet med befintligt system](https://www.upphandlingsmyndigheten.se/frageportalen/1985446/generell-fraga/)
 - [Upphandlingsmyndigheten – krav på föremålet för upphandlingen](https://www.upphandlingsmyndigheten.se/inkopsprocessen/genomfor-upphandlingen/krav-pa-foremalet-for-upphandlingen)
+- [Boverket – BFS 2024:7](https://rinfo.boverket.se/BFS2024-7/pdf/BFS2024-7.pdf)
+- [LBE (2010:1011)](https://rkrattsbaser.gov.se/sfst?bet=2010%3A1011)
+- [MSBFS 2020:1](https://www.mcf.se/sv/regler/gallande-regler/msbfs-202012/)
+- [MSBFS 2023:2](https://www.mcf.se/sv/regler/gallande-regler/msbfs-20232/)
+- [Brandskyddsföreningen – SBF 110 och SBF 120](https://www.brandskyddsforeningen.se/normer-och-regelverk/enorm/regelverk-anvisningar-normer/)
 - [Boverket – nya byggregler](https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/nya-byggregler/)
 - [Boverket – energihushållning och övergångsbestämmelser](https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/energihushallning/)
 - [Arbetsmiljöverket – AFS 2023:12](https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-202312/)
@@ -531,3 +613,4 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 | 05 | 2026-12-08 | Målgrupp, avgränsning av byggregler, verksamhets- och beställarkrav samt LOU förtydligade. |
 | 06 | 2026-12-08 | Det pedagogiska syftet och avgränsningen förtydligade. |
 | 07 | 2026-12-08 | Redaktionell bearbetning för koncentrerad och neutral vägledning. |
+| 08 | 2026-12-08 | Systemgränser, gränssnitt, livscykel och teknisk rådighet. |
