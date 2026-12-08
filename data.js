@@ -1166,3 +1166,112 @@ window.FA.visuals.perspectives.push(["bestallare","Verksamhets- och beställarkr
 window.FA.visuals.map.push(["Verksamhets- och beställarkrav",["bestallarkrav","contract","bfs"],["iso52120","bacnet","opcua","mqtt","iec62443"],"Verksamhetens behov och beställarens anvisningar omsätts i funktionskrav, teknikval och verifiering utan att åsidosätta tillämpliga lagkrav."]);
 for (const i of [0,1,2,4,5]) window.FA.visuals.life[i][3].push('bestallarkrav');
 for (const i of [0,1,3,4]) window.FA.visuals.roles[i][4].push('bestallarkrav');
+
+// Offentlig upphandling reglerar anskaffningen, inte systemets tekniska nivåer.
+window.FA.topics.push({
+  "id": "lou",
+  "name": "LOU – Offentlig upphandling",
+  "title": "Kravställning, konkurrens och likvärdighet",
+  "type": "Lag",
+  "area": "Genomförande",
+  "target": "Upphandlande organisation",
+  "why": "Säkerställa att offentliga inköp genomförs på sakliga, öppna och konkurrensneutrala villkor.",
+  "what": "Lag (2016:1145) om offentlig upphandling reglerar hur anskaffning genomförs, inte hur ett automationssystem ska konstrueras. I 4 kap. 1 § anges principerna om likabehandling, icke-diskriminering, öppenhet, proportionalitet och ömsesidigt erkännande. I 9 kap. 3–8 §§ finns regler om funktions- och prestandakrav, standardhänvisningar, begränsningar för fabrikatshänvisningar och likvärdiga lösningar.",
+  "who": "Upphandlande myndigheter, exempelvis kommuner och regioner, inom lagens tillämpningsområde. Beställare, projektörer och upphandlare behöver samverka kring krav och utvärdering.",
+  "status": "Bindande när tillämpligt",
+  "applies": "Vid anskaffning som omfattas av LOU. Kontrollera upphandlingens art, värde och tillämpligt kapitel; LUF eller andra regler kan gälla i vissa verksamheter. De detaljerade reglerna i 9 kap. ska bedömas utifrån upphandlingens tillämpliga regelverk.",
+  "alternatives": "LOU föreskriver inte BACnet, OPC UA eller MQTT. Funktions- och prestandakrav kan kombineras med standardhänvisningar. Hänvisningar enligt 9 kap. 4 § ska medge likvärdighet. Fabrikatshänvisningar som gynnar eller missgynnar leverantörer är begränsade enligt 9 kap. 6 §. Alternativa lösningar måste faktiskt uppfylla kraven; alla protokoll är inte automatiskt likvärdiga.",
+  "practice": "Vid utökning av ett befintligt överordnat system: dokumentera nödvändig kompatibilitet, larm, historik, skrivfunktioner, informationssäkerhet, livscykelkostnad och förvaltningsbehov. Undersök alternativa lösningar och motivera eventuella begränsningar. Befintlig teknik innebär inte i sig att ett visst fabrikat får krävas.",
+  "verify": "Dokumentera behov, marknadsanalys, proportionalitetsbedömning, tekniska specifikationer och hur likvärdighet och kravuppfyllelse ska visas. Bedöm anbud enligt angivna villkor och följ upp kontrakterade funktioner genom provning. Samråd med upphandlingskompetens i det enskilda fallet.",
+  "links": [
+    "bestallarkrav",
+    "contract",
+    "bacnet",
+    "opcua",
+    "mqtt"
+  ],
+  "alternativeIds": [],
+  "source": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-20161145-om-offentlig-upphandling_sfs-2016-1145/"
+});
+window.FA.relations.push(...[
+  [
+    "lou",
+    "bestallarkrav",
+    "reglerar kravställning",
+    "Verksamhetsbehov och tekniska anvisningar omsätts i proportionerliga, tydliga och sakligt motiverade upphandlingskrav."
+  ],
+  [
+    "lou",
+    "contract",
+    "reglerar anskaffning",
+    "LOU styr upphandlingen; entreprenadavtalet reglerar den avtalade leveransen. Krav och verifiering behöver framgå av upphandlings- och kontraktshandlingarna."
+  ],
+  [
+    "lou",
+    "bacnet",
+    "prövar teknikval",
+    "En hänvisning till BACnet-standard enligt 9 kap. 4 § måste medge likvärdighet. Bedöm kompatibilitet och funktion i den aktuella miljön."
+  ],
+  [
+    "lou",
+    "opcua",
+    "prövar likvärdighet",
+    "OPC UA kan vara en alternativ lösning om den uppfyller angivna krav; standardens namn visar inte i sig likvärdighet."
+  ],
+  [
+    "lou",
+    "mqtt",
+    "prövar likvärdighet",
+    "MQTT med lämpliga kompletterande funktioner kan utvärderas mot samma krav. Meddelandetransport ensam bevisar inte likvärdighet."
+  ]
+]);
+window.FA.cases.push({
+  "id": "offentlig-upphandling",
+  "title": "Upphandling till befintligt överordnat system",
+  "intro": "En kommun ska ansluta nya DUC/PLC till sitt befintliga BMS. Det stöder BACnet. Beställaren vill behålla enhetlig larmhantering, historik, lokal drift och säker åtkomst utan onödig leverantörsinlåsning.",
+  "steps": [
+    [
+      "bestallarkrav",
+      "Identifiera funktioner, befintliga gränssnitt, risker och förvaltningsbehov."
+    ],
+    [
+      "lou",
+      "Undersök marknaden och bedöm varför eventuella protokoll- eller kompatibilitetskrav behövs och är proportionerliga."
+    ],
+    [
+      "bacnet",
+      "Bedöm direkt integration, objekt, larm, trender och skrivfunktioner."
+    ],
+    [
+      "opcua",
+      "Undersök om alternativ integration kan uppfylla kraven, inklusive eventuella gateways och informationsmodeller."
+    ],
+    [
+      "mqtt",
+      "Bedöm kompletterande funktioner, driftsäkerhet, säkerhet och kostnader för en brokerbaserad lösning."
+    ],
+    [
+      "contract",
+      "Ange i upphandlingsdokumenten hur krav och likvärdighet ska visas och hur leveransen senare ska provas."
+    ]
+  ],
+  "q": "Hur bör beställaren hantera kompatibilitetskravet?",
+  "answers": [
+    [
+      "Kräva samma fabrikat enbart för att det redan används.",
+      "Inte tillräckligt. Utred objektiva behov och om kompatibilitet kan uppnås utan sådan begränsning."
+    ],
+    [
+      "Acceptera alla standardiserade protokoll utan ytterligare bedömning.",
+      "Inte tillräckligt. De är inte automatiskt likvärdiga vad gäller funktion, integration, säkerhet eller kostnad."
+    ],
+    [
+      "Motivera och beskriva kompatibilitet och funktion, samt bedöma likvärdighet enligt tillämpliga regler.",
+      "Rätt. Kraven ska vara tydliga och proportionerliga; alternativ behöver bedömas mot kraven. En befintlig miljö kan motivera kompatibilitetskrav, men inte automatiskt ett visst fabrikat."
+    ]
+  ]
+});
+for (const id of ['bestallarkrav','contract','bacnet','opcua','mqtt']) window.FA.topics.find(t=>t.id===id).links.push('lou');
+window.FA.visuals.map.find(x=>x[0]==='Verksamhets- och beställarkrav')[1].push('lou');
+for (const phase of ['Behovsanalys','Projektering','Upphandling']) window.FA.visuals.life.find(x=>x[0]===phase)[3].push('lou');
+for (const role of ['Fastighetsägare / beställare','Projektör']) window.FA.visuals.roles.find(x=>x[0]===role)[4].push('lou');
