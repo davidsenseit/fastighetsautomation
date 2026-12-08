@@ -3,7 +3,7 @@
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 01 |
+| Revision | 02 |
 | Datum | 2026-12-08 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -183,6 +183,38 @@ flowchart BT
     B --> D["Data, analys och förvaltning"]
     S["Lokala skydd och förreglingar"] --> C
 ```
+
+
+### 6.2 Kommunikationsalternativ mellan automationsnivå och överordnat system
+
+Interoperabilitet är ett funktionsbehov och, där EPBD:s bestämmelser är tillämpliga, ett regulatoriskt krav. Inget generellt lagkrav föreskriver BACnet, OPC UA eller MQTT. Val av protokoll kan bli ett avtalskrav. Likvärdighet bedöms mot faktiska funktionskrav och, vid offentlig upphandling, tillämpliga upphandlingsregler.
+
+```mermaid
+flowchart TD
+    B["Överordnat system: BMS / SCADA / HMI"]
+    B <--> P1["BACnet"]
+    B <--> P2["OPC UA"]
+    B <--> P3["MQTT / Sparkplug B"]
+    P1 <--> A["Automationsnivå: DUC / PLC / Edge"]
+    P2 <--> A
+    P3 <--> A
+    A <--> F["Modbus / KNX / M-Bus / DALI / BACnet"]
+    F <--> G["Fältutrustning"]
+```
+
+Diagrammet visar typiska användningsområden, inte absoluta begränsningar. MQTT-kommunikation är normalt brokerbaserad.
+
+| Funktion | BACnet | OPC UA | MQTT + Sparkplug B |
+| --- | --- | --- | --- |
+| Informationsmodell | Fastighetsspecifika objekt | Flexibel modell; domänmodell behövs | Mätvärdesstruktur; domänmodell behövs |
+| Larm och kvittering | Standardiserade tjänster | Alarms & Conditions | Kompletterande applikationsfunktion |
+| Historik | Trendobjekt | Historical Access | Kompletterande funktion |
+| Tidkanaler | Schedule och Calendar | Scheduler (IEC 62541-24) | Kompletterande funktion |
+| Arkitektur | Objekt och tjänster | Klient/server och PubSub | Brokerbaserad PubSub |
+
+Stöd för funktioner måste verifieras i de valda produkterna. Sparkplug kompletterar MQTT med gemensamma meddelandestrukturer och sessionsstatus men utgör inte en komplett fastighetsmodell. Även andra protokoll kan användas direkt mot överordnade system. Jämförelsen är avgränsad till dessa tre, inte en rangordning.
+
+Källor: [OPC UA Alarms & Conditions](https://reference.opcfoundation.org/specs/OPC-10000-9/4), [IEC 62541-24](https://webstore.iec.ch/en/publication/81523), [OASIS MQTT 5.0](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html), [Sparkplug](https://sparkplug.eclipse.org/specification/), [Upphandlingsmyndigheten – standard och likvärdigt](https://www.upphandlingsmyndigheten.se/frageportalen/1498597/hanvisa-till-svensk-standard/).
 
 ## 7. Informationssäkerhet och OT-cybersäkerhet
 
@@ -366,3 +398,4 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 | Revision | Datum | Ändring |
 | --- | --- | --- |
 | 01 | 2026-12-08 | Första leverantörsneutrala översikt över generella kravområden. |
+| 02 | 2026-12-08 | Kommunikation, kravstatus och alternativa tekniker förtydligade. |
