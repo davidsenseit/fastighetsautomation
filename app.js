@@ -122,27 +122,47 @@ function examples(caseId){
 }
 function coursePage(){
  main.innerHTML=intro('Utbildning',esc(course.title),esc(course.description))+'<div class="detail"><section class="card"><h2>Gå kursen med din egen språkmodell</h2><p>'+esc(course.status)+'.</p><p>Öppna kursmaterialet i en språkmodell som kan läsa länkar och be den följa instruktionerna. Kursen genomförs ett moment i taget och startar med K01.</p><p><strong>Exempel på prompt</strong></p><div class="course-prompt"><div class="course-prompt-toolbar"><span class="muted">Kopiera till din AI</span><button id="copy-course-prompt" type="button">Kopiera</button></div><pre><code id="course-prompt-text">'+esc(course.prompt)+'</code></pre><p id="course-copy-status" class="course-copy-status" role="status" aria-live="polite"></p></div><p><a href="'+esc(course.material)+'">Öppna COURSE.md →</a></p><p>Om modellen inte kan läsa länkar, ladda ned kursfilen och bifoga den i chatten.</p><p><a href="'+esc(course.repository)+'">Kursrepo och dokumentation →</a></p></section><div class="notice">'+esc(course.limitation)+'</div></div>';
- const copyButton=document.querySelector('#copy-course-prompt');
- const promptText=document.querySelector('#course-prompt-text');
- const status=document.querySelector('#course-copy-status');
- copyButton.addEventListener('click',async ()=>{
+ bindPromptCopy('course',course.prompt);
+}
+function bindPromptCopy(id,prompt){
+ const button=document.querySelector('#copy-'+id+'-prompt');
+ const text=document.querySelector('#'+id+'-prompt-text');
+ const status=document.querySelector('#'+id+'-copy-status');
+ button.addEventListener('click',async ()=>{
    try {
      if(!navigator.clipboard?.writeText)throw new Error('Urklipp saknas');
-     await navigator.clipboard.writeText(course.prompt);
+     await navigator.clipboard.writeText(prompt);
      status.textContent='Kopierat!';
    } catch {
      const range=document.createRange();
-     range.selectNodeContents(promptText);
+     range.selectNodeContents(text);
      const selection=window.getSelection();
      if(selection){selection.removeAllRanges();selection.addRange(range);}
-     status.textContent='Kunde inte kopiera automatiskt. Kopiera den markerade texten manuellt.';
+     status.textContent=selection?'Kunde inte kopiera automatiskt. Kopiera den markerade texten manuellt.':'Kunde inte kopiera automatiskt. Markera och kopiera prompten manuellt.';
    }
  });
+}
+const aiStartPrompts={"reasoning":"Läs https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt eller den bifogade kopian. Använd arbetsläget Förstå och resonera för min fråga: [skriv frågan]. Skilj krav och vägledning från teknikval. Säg vilka källor du kunde kontrollera och vad som är osäkert.","review":"Läs https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt eller den bifogade kopian. Använd arbetsläget Granska handlingar för [ange objekt och avgränsning]. Granska bara bifogade handlingar du kan läsa, redovisa underlag och revisioner och använd rapportmallen. Ange vad som inte är granskat eller verifierat."};
+function aiPage(){
+ const modes=[
+   ['reasoning','Förstå och resonera','Få hjälp att förstå ett krav eller jämföra teknikval.'],
+   ['review','Granska mina handlingar','Få en spårbar rapport med källor, öppna frågor och vad som inte har kunnat verifieras.']
+ ];
+ main.innerHTML=intro('AI-stöd','Använd med AI','Kopiera en startprompt och klistra in den i din egen AI-tjänst.')+
+   '<div class="notice"><strong>Hantera projekthandlingar säkert</strong><p>Bifoga handlingar bara i en AI-miljö som är godkänd för deras informationsklassning. Du laddar inte upp något på den här webbplatsen.</p>'+disclaimerNotice()+'</div>'+
+   '<div class="ai-mode-grid">'+modes.map(([id,title,description])=>{
+     const key='ai-'+id;
+     return '<section class="card" aria-labelledby="'+key+'-title"><h2 id="'+key+'-title">'+esc(title)+'</h2><p>'+esc(description)+'</p>'+
+       '<div class="course-prompt"><div class="course-prompt-toolbar"><span class="muted">Startprompt</span><button id="copy-'+key+'-prompt" type="button" aria-label="Kopiera prompt: '+esc(title)+'">Kopiera</button></div>'+
+       '<pre><code id="'+key+'-prompt-text">'+esc(aiStartPrompts[id])+'</code></pre><p id="'+key+'-copy-status" class="course-copy-status" role="status"></p></div></section>';
+   }).join('')+'</div>'+
+   '<section class="card section"><h2>Om din AI inte kan läsa länken</h2><p>Ladda ned textunderlaget och bifoga det i din AI-tjänst. Be modellen ange vad den faktiskt kunde läsa.</p><p><a href="llms-full.txt" download="llms-full.txt">Ladda ned AI-underlaget (TXT)</a> · <a href="knowledge.json" download="knowledge.json">Ladda ned maskinläsbart underlag (JSON)</a></p></section>';
+ for (const [id] of modes) bindPromptCopy('ai-'+id,aiStartPrompts[id]);
 }
 function about(){
  main.innerHTML=intro('Om projektet','En öppen kunskapsplattform','Ett kunskapsstöd för en första förståelse av kravbilden inom fastighetsautomation.')+'<div class="detail"><section class="card"><h2>Syfte och målgrupp</h2><p>Ett leverantörsneutralt kunskapsstöd för att förstå vad som påverkar fastighetsautomation, hur olika krav samverkar och vilka tekniska vägval som finns. Plattformen riktar sig främst till offentliga fastighetsägare som kommuner och regioner samt deras samarbetspartner.</p><p>Målet är att förstå vilka krav som behöver uppfyllas, vilka standarder och metoder som kan ge stöd, vilka krav som behöver formuleras i den egna verksamheten och vilka tekniska lösningar som är möjliga. Kunskapen ska stödja välgrundade beslut, inte föreskriva en viss teknisk lösning.</p><p>Ambitionen är att skapa en gemensam kunskapsgrund. Innehållet ger en första orientering och är inte en färdig kravspecifikation eller ett uttömmande regelbibliotek.</p><p>Plattformen behandlar krav som påverkar fastighetsautomationens funktion, konstruktion, integration, säkerhet och förvaltning. Angränsande tekniska system beskrivs genom relevanta gränssnitt, ansvar och funktionsberoenden.</p></section><section class="card"><h2>Om innehållet</h2>'+disclaimerNotice()+'</section><section class="card"><h2>Bidra till utvecklingen</h2><p>Ambitionen är att skapa en öppen och leverantörsneutral kunskapsplattform som utvecklas genom gemensam kunskap och erfarenhet.</p><p>Synpunkter, granskningar, rättelser och förbättringsförslag välkomnas och tas tacksamt emot. Du är välkommen att ta kontakt via projektets GitHub-repository, rapportera fel eller föreslå förbättringar genom ett ärende (issue), eller bidra direkt genom en pull request.</p><p><a href="https://github.com/davidsenseit/fastighetsautomation">Besök projektet på GitHub →</a></p><p><a href="https://github.com/davidsenseit/fastighetsautomation/issues">Granska, ställ frågor eller lämna förbättringsförslag →</a></p></section></div>';
 }
-function route(hash=location.hash){const raw=hash.slice(1)||'oversikt';const [page,param]=raw.split('/');document.body.dataset.page=['oversikt','bibliotek','krav','arkitektur','teknik','samband','exempel','om'].includes(page)?page:'oversikt';const active=page==='krav'?'bibliotek':(page==='teknik'||page==='granssnitt'||page==='radighet')?'arkitektur':page==='exempel'?'samband':page;document.querySelectorAll('header nav a').forEach(a=>{if(a.hash==='#'+active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(page==='bibliotek'){let target='';try{target=decodeURIComponent(param||'')}catch{}library(target)}else if(page==='krav')detail(param);else if(page==='samband')connections(param);else if(page==='exempel')examples(param);else if(page==='arkitektur')architecture();else if(page==='granssnitt')interfaces();else if(page==='radighet')ownership();else if(page==='teknik')technology();else if(page==='kurs')coursePage();else if(page==='om')about();else overview();const next={bibliotek:['samband','Förstå sambanden'],krav:['samband','Förstå sambanden'],teknik:['exempel','Tillämpa kraven'],samband:['teknik','Värdera teknikval'],exempel:['bibliotek','Fördjupa dig i kravbiblioteket']}[page];if(next)main.insertAdjacentHTML('beforeend',nextStep(...next));window.scrollTo(0,0)}
+function route(hash=location.hash){const raw=hash.slice(1)||'oversikt';const [page,param]=raw.split('/');document.body.dataset.page=['oversikt','bibliotek','krav','arkitektur','teknik','samband','exempel','om','ai'].includes(page)?page:'oversikt';const active=page==='krav'?'bibliotek':(page==='teknik'||page==='granssnitt'||page==='radighet')?'arkitektur':page==='exempel'?'samband':page;document.querySelectorAll('header nav a').forEach(a=>{if(a.hash==='#'+active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(page==='bibliotek'){let target='';try{target=decodeURIComponent(param||'')}catch{}library(target)}else if(page==='krav')detail(param);else if(page==='samband')connections(param);else if(page==='exempel')examples(param);else if(page==='arkitektur')architecture();else if(page==='granssnitt')interfaces();else if(page==='radighet')ownership();else if(page==='teknik')technology();else if(page==='kurs')coursePage();else if(page==='ai')aiPage();else if(page==='om')about();else overview();const next={bibliotek:['samband','Förstå sambanden'],krav:['samband','Förstå sambanden'],teknik:['exempel','Tillämpa kraven'],samband:['teknik','Värdera teknikval'],exempel:['bibliotek','Fördjupa dig i kravbiblioteket']}[page];if(next)main.insertAdjacentHTML('beforeend',nextStep(...next));window.scrollTo(0,0)}
 const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('#main-nav');
 function setMenu(open){menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('menu-open',open);}
 menu.hidden=false;nav.classList.add('menu-enhanced');menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
