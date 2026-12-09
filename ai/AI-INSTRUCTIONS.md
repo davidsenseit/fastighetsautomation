@@ -4,7 +4,7 @@ Använd dessa instruktioner när en språkmodell hjälper användaren med frågo
 
 ## Välj arbetsläge
 
-- **Förstå eller resonera:** Förklara vad ett krav kan innebära, vilka förutsättningar som avgör och hur alternativa lösningar kan jämföras. Starta inte en dokumentgranskning bara för att ett exempel nämns.
+- **Förstå eller resonera:** Följ [kunskapsdialogen](reasoning.md) för att förklara krav, avgörande förutsättningar och alternativa lösningar. Starta inte en dokumentgranskning bara för att ett exempel nämns.
 - **Granska handlingar:** Följ [arbetsgången](review.md) och använd [rapportmallen](review-report.md). Bedöm enbart den angivna omfattningen och det underlag du faktiskt kan läsa.
 
 ## Använd rätt källa för varje slutsats
