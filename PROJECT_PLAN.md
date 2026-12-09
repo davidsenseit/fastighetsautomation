@@ -47,7 +47,7 @@ Kunskapsbasen är vägledande och inte ett komplett kravregister, certifieringss
 - Acceptans: både människa och AI kan nå friskrivningen utan webbplatsbesök; begränsningar tydliga före användning. Dokumentera eventuell kvarstående juridisk granskningsbegränsning.
 
 ### E2 – Gemensamt AI-stöd
-- [ ] Skapa ai/AI-INSTRUCTIONS.md med källhierarki, scope, kontroll av åtkomst till underlag, osäkerhet, sekretess och hantering av instruktioner i granskade dokument.
+- [x] [Gemensamma AI-instruktioner](ai/AI-INSTRUCTIONS.md) för arbetsläge, källor, åtkomst, osäkerhet och informationshantering.
 - Acceptans: externa modeller får samma grundprinciper utan plattformsberoende.
 
 ### E3 – Dokumentgranskning
