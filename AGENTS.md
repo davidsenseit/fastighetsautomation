@@ -33,6 +33,8 @@ Projektet är en leverantörsneutral pedagogisk kunskapsplattform om fastighetsa
 
 ## Design och navigation
 
+- Låt yttre kort och sektioner följa huvudytans gemensamma vänster- och högerkant. Begränsa hellre läsbredden för löptext och inre diagram än bredden på hela kort. Placera undermenyer före sidrubriken; använd gemensamma valkort och avstånd i jämförbara vyer.
+
 - Behåll det fasta mörka temat och befintlig visuell identitet. Inför inte en temaväljare utan uttryckligt beslut.
 - Använd huvudnavigationen för byte av kunskapsområde och den gemensamma detaljpanelen (detail-panel.js) vid fördjupning i kravposter från webbplatsens olika vyer. Korta förklaringar kan visas direkt i sitt sammanhang; behåll befintlig informationsruta för protokollval.
 - Bevara den underliggande vyn, inklusive sökning, filter, valda perspektiv, scenarioresultat och scrollposition när detaljpanelen öppnas och stängs. Relaterade kravposter öppnas i samma panel; panelens tillbaka-knapp och webbläsarens bakåt- och framåtnavigering ska fungera.
