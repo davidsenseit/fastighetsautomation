@@ -30,6 +30,7 @@ Projektet är en leverantörsneutral pedagogisk kunskapsplattform om fastighetsa
 - Skriv koncentrerat och neutralt. Undvik defensiva negationer, upprepade friskrivningar, överflödiga förtydliganden och spår av rättelsehistorik i det pedagogiska innehållet.
 - Förklara hellre vad som avgör tillämplighet, teknikval och verifiering än vad som inte krävs. Bevara uttryckliga rättsliga eller tekniska begränsningar när de behövs för korrekt förståelse, kravstatus, säkerhet eller en relevant jämförelse. Behåll AI-friskrivningen och tydliga avgränsningar.
 - Granska berörda kravposter, samband, scenarier, visualiseringar och referenstext tillsammans så att uppdateringen känns som en naturlig del av helheten.
+- Samla alternativa tekniker i ett gemensamt utredningsmoment. Namngivna tekniker är exempel; värdera även andra relevanta lösningar och kombinationer mot samma projektspecifika kriterier.
 
 ## Design och navigation
 

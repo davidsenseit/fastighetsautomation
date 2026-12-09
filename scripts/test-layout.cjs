@@ -46,6 +46,23 @@ const withTabs=new Set(['arkitektur','granssnitt','teknik','radighet','samband',
     if(withTabs.has(route.split('/')[0]))assert.equal(result.tabsBeforeHeading,true,label+' undermeny ska ligga före rubriken');
     assert.deepEqual(pageErrors,[],label+' JavaScript-fel');
    }
+   // Every communication scenario presents the protocol examples in a single numbered step.
+   await page.goto(url+'#exempel');
+   for(const title of ['Nytt luftbehandlingsaggregat','Val av överordnad kommunikation','Upphandling till befintligt överordnat system']){
+    await page.locator('#case-picker').evaluate((select,name)=>{
+     select.value=[...select.options].find(o=>o.textContent===name).value;
+     select.dispatchEvent(new Event('change',{bubbles:true}));
+    },title);
+    const grouped=page.locator('#case-content .step').filter({hasText:'Utvärdera kommunikationsalternativ'});
+    assert.equal(await grouped.count(),1,width+' px / '+title+' ska ha ett teknikvalsmoment');
+    for(const id of ['bacnet','opcua','mqtt']){
+     assert.equal(await grouped.locator('a[href="#krav/'+id+'"]').count(),1,title+' ska ha exempel för '+id);
+     assert.equal(await page.locator('#case-content .step a[href="#krav/'+id+'"]').count(),1,title+' ska inte upprepa protokollet som separat steg');
+    }
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,title+' får inte orsaka sidscroll');
+    assert.ok((await grouped.textContent()).includes('andra tekniker'),title+' ska omfatta övriga möjliga tekniker');
+   }
+   assert.deepEqual(pageErrors,[],width+' px / grupperade scenarier: JavaScript-fel');
    console.log(width+' px: '+routes.length+' vyer godkända');
   }
  }finally{await browser.close()}

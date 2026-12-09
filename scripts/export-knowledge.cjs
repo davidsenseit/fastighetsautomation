@@ -84,7 +84,7 @@ const json = {
   aiSupport,
   topics: data.topics.map(t => ({ ...t, url: site + '#krav/' + t.id })),
   relations: data.relations.map(([from,to,kind,description]) => ({from:topic(from).id,to:topic(to).id,kind,description})),
-  cases: data.cases.map(c => ({id:c.id || null,title:c.title,intro:c.intro,steps:c.steps.map(([id,description])=>({topicId:topic(id).id,description})),question:c.q,answers:c.answers.map(([text,feedback])=>({text,feedback}))})),
+  cases: data.cases.map(c => ({id:c.id || null,title:c.title,intro:c.intro,steps:c.steps.map(([id,description,title])=>Array.isArray(id)?({title,topicIds:id.map(ref=>topic(ref).id),description}):({topicId:topic(id).id,description})),question:c.q,answers:c.answers.map(([text,feedback])=>({text,feedback}))})),
   protocols: data.protocols,
   fieldConnections,
   visuals: {
@@ -140,7 +140,7 @@ for(const p of fieldConnections) add('### '+p.name,'',p.desc,'','Exempel: '+p.ex
 add('## Tillämpningsscenarier','');
 for(const c of json.cases) {
   add('### '+c.title,'',c.intro,'');
-  for(const [i,s] of c.steps.entries()) add((i+1)+'. '+topic(s.topicId).name+' — '+s.description);
+  for(const [i,s] of c.steps.entries()) add((i+1)+'. '+(s.topicIds?s.title:topic(s.topicId).name)+' — '+s.description+(s.topicIds?' (Exempel för fördjupning: '+names(s.topicIds)+')':''));
   add('', '**Fråga:** '+c.question,'');
   for(const a of c.answers) add('- '+a.text+' — '+a.feedback);
   add('');
