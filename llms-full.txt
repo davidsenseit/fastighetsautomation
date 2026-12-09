@@ -34,7 +34,7 @@ Kursen är orienterande och ersätter inte sakkunnig bedömning eller formell ut
 ## AI-metodik och villkor
 
 Källa: https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/AI-INSTRUCTIONS.md
-SHA-256 för normaliserad källtext: 3e2c6b369437da13483562d79ddcf0559d1889406af34c42824006d361229453
+SHA-256 för normaliserad källtext: 58bbd91d77d79065031c3bbc79d4e5203e79dece9345ea93a443a06b2a74f00d
 
 ### Gemensamma AI-instruktioner för fastighetsautomation
 
@@ -51,6 +51,10 @@ Använd dessa instruktioner när en språkmodell hjälper användaren med frågo
 2. **Krav och ansvar i projektet:** Använd gällande kontraktshandlingar, ändringar och beslutad gränsdragning. Kontrollera revision och företrädesordning. Anta inte ansvar utifrån rolltitel eller teknikval.
 3. **Standarder och vägledning:** Verifiera aktuell utgåva och vilken hänvisning som gör den relevant. Ange om den beskriver en möjlig metod eller om det finns stöd för att den är bindande i fallet.
 4. **Utförd eller observerad funktion:** Använd dokumenterad konfiguration som stöd för vad som har ställts in och provprotokoll eller mätningar som stöd för vad som faktiskt har observerats. En beskrivning av avsedd funktion är inte bevis på att den fungerar.
+
+##### AMA i projekthandlingar
+
+Identifiera aktuell AMA-familj, åberopad generation, koder och överordnade koder, kompletteringar och avvikande beskrivningstext. Skilj AMA:s referenskrav från RA:s råd, MER och avtalets egna regler om handlingars företräde. Använd endast behörigt tillgänglig originaltext för konkreta AMA-bedömningar; gissa inte koders innehåll, och återge inte licensierade texter i onödan. Saknad AMA-text innebär ej verifierat, inte en verifierad konflikt eller godkänd AMA-efterlevnad. Granska ändå läsbara projektspecifika krav.
 
 #### Redovisa åtkomst och osäkerhet
 
@@ -75,7 +79,7 @@ Använd [de gemensamma AI-instruktionerna](https://raw.githubusercontent.com/dav
 Se [exempel för båda arbetslägena](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/examples.md).
 
 Källa: https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/review.md
-SHA-256 för normaliserad källtext: dd2b568f6053cdde44ddda258b84462ebdc467a64112a25f967f2a570f254629
+SHA-256 för normaliserad källtext: 995e3b99d8e6499043957b25cccc5289c3cd15c4959c9bfe889475d5b93555f8
 
 ### Granska dokumentation för fastighetsautomation
 
@@ -93,6 +97,7 @@ Ge din språkmodell den här filen, rapportmallen och de handlingar du vill gran
 
 1. **Inventera.** Ange syfte, objekt, systemgräns och skede. Registrera handlingarnas identitet, datum, revision, status och vilka delar som faktiskt har lästs. Kontrollera vilka handlingar som gäller och om de anger en inbördes ordning. Håll beslutade, föreslagna och ersatta versioner isär. Om underlaget är ofullständigt, granska de delar som går och redovisa begränsningen.
 2. **Spåra kraven.** Lägg en rad per krav som går att verifiera för sig. Återge funktionen utan att skärpa eller försvaga kravet. Spara källa, revision, avsnitt eller sida och källans eventuella krav-ID. Skilj föreskrift, standard, verksamhets- eller avtalskrav och teknikval. Kunskapsbiblioteket är vägledning; verifiera originalkälla, utgåva, datum och eventuell avtals- eller rättslig hänvisning innan du behandlar en uppgift som bindande.
+   - Vid AMA-anslutning: registrera AMA-familj, åberopad generation, kod, relevanta överordnade koder och projektspecifika ändringar. Kontrollera tillämpningsregler och kontraktshandlingarnas ordning separat. När originaltext saknas, märk AMA-bedömningen ej verifierad och ange vilket underlag som behövs; fortsätt granska åtkomliga projektkrav.
 3. **Bedöm tillämplighet.** Sätt gäller, gäller inte eller oklart, med en motivering. Vid exempelvis oklar projektstatus, systemgräns eller saknad handling: ange vilket underlag som behövs. Om källor motsäger varandra, visa båda och kontrollera inbördes ordning. Välj inte en tolkning utan stöd.
 4. **Spåra ansvar och gränssnitt.** Utgå från det aktuella avtalet och projektets gränsdragning. Identifiera, där det är relevant, vem som levererar, vem som tar emot eller integrerar och vem som verifierar varje led. Funktion och kontroll kan vara lika i olika projekt även när ansvar eller systemväg skiljer sig. Om handlingarna inte fördelar ansvaret: skriv oklart och formulera frågan till projektet. Härled aldrig ansvar enbart ur en rolltitel, ett teknikval eller ett fabrikat.
 5. **Jämför och verifiera.** Håll avsedd funktion i kravet, redovisad lösning i handlingen och observerad funktion i provningen isär. Ange kontrollmetod och godtagbart utfall från källan; hitta inte på toleranser eller tidsgränser. För en funktion mellan system: följ händelse, överföring och respons hos mottagaren samt återgång när det är relevant. En signallista ensam visar inte att kedjan fungerar. För ett planerat funktionsprov: ange säker provförutsättning, vad som observeras och hur ordinarie drift återställs. Gör inga driftändringar som del av dokumentgranskningen.
@@ -272,7 +277,7 @@ BACnet – datakommunikation
 - Praktisk innebörd: Specificera objekt, tjänster, enheter, tillstånd, larm, trend, skrivprioritet och kompatibilitet. BTL-listning kan vara ett beställarkrav men ersätter inte integrationstest.
 - Verifiering: Granska PICS och produktprofil; prova avtalade läs-, skriv-, larm- och trendfunktioner.
 - Alternativ: OPC UA och MQTT med Sparkplug B kan utvärderas mot samma funktions- och kompatibilitetskrav.
-- Relaterade krav: IEC 62443 (iec62443); SS-EN ISO 52120-1 (iso52120); EPBD (epbd); AB 04 · ABT 06 · AMA (contract); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou)
+- Relaterade krav: IEC 62443 (iec62443); SS-EN ISO 52120-1 (iso52120); EPBD (epbd); AB 04 · ABT 06 (contract); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou); AMA · RA · MER (ama)
 - Alternativa eller kompletterande metoder: IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt)
 - Originalkälla: https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/bacnet
@@ -292,7 +297,7 @@ Industriell cybersäkerhet
 - Praktisk innebörd: Separera nät, begränsa trafik och rättigheter, skydda loggar, testa återställning. Säkerhetsnivå härleds ur riskanalysen.
 - Verifiering: Granska riskbedömning (3-2), prova systemkrav (3-3) och bedöm komponenter och utvecklingsprocess (4-2/4-1).
 - Alternativ: Andra riskbaserade säkerhetsmetoder kan ge stöd; verifiera att samtliga krav täcks.
-- Relaterade krav: NIS2 · Cybersäkerhetslagen (nis2); ISO/IEC 27001 (iso27001); CRA (cra); SS-EN ISO 16484-5:2026 (bacnet); CER · ISO 22301 (cer); Maskinförordningen (EU) 2023/1230 (maskinforordning); Verksamhets- och beställarkrav (bestallarkrav)
+- Relaterade krav: NIS2 · Cybersäkerhetslagen (nis2); ISO/IEC 27001 (iso27001); CRA (cra); SS-EN ISO 16484-5:2026 (bacnet); CER · ISO 22301 (cer); Maskinförordningen (EU) 2023/1230 (maskinforordning); Verksamhets- och beställarkrav (bestallarkrav); AMA · RA · MER (ama)
 - Alternativa eller kompletterande metoder: ISO/IEC 27001 (iso27001)
 - Originalkälla: https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443
@@ -432,7 +437,7 @@ Brand- och personsäkerhet
 - Praktisk innebörd: Brandlarm och sprinkler kan ha egna system. FA hanterar projekterade gränssnitt, exempelvis en signal från brandlarmscentral till ventilationsstyrningen för aggregatstopp, eller summalarm från sprinkler. SBF 110 och SBF 120 är referenser för respektive angränsande system. Brandskyddsprojekteringen avgör signalvägar, säkerhetskrav, prioritet och ansvar.
 - Verifiering: Samordnad funktionsprovning av tilldelade signalvägar, åtgärder, återkoppling, fel och återställning enligt brandfunktionsmatrisen. Skyddsfunktioner ska verifieras i sin avsedda helhet.
 - Alternativ: Val av brandskyddslösning styrs av verifierad projektering; säkerhetsfunktioner får inte väljas bort.
-- Relaterade krav: PBL · PBF · BFS (bfs); Elsäkerhet · EMC · LVD (electric); CER · ISO 22301 (cer); AB 04 · ABT 06 · AMA (contract); AFS 2023:12 · Miljöbalken (afs)
+- Relaterade krav: PBL · PBF · BFS (bfs); Elsäkerhet · EMC · LVD (electric); CER · ISO 22301 (cer); AB 04 · ABT 06 (contract); AFS 2023:12 · Miljöbalken (afs)
 - Alternativa eller kompletterande metoder: Inga angivna
 - Originalkälla: https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/brand
@@ -457,7 +462,7 @@ Elektrisk säkerhet och produktkrav
 - Praktisk innebörd: Korrekt dimensionering, apparatskåp, skydd, installation och kontroll. CE-märkning betyder inte att hela anläggningen är verifierad.
 - Verifiering: Kontroll före idrifttagning och relevant produktdokumentation.
 - Alternativ: Olika komponenter och konstruktioner är möjliga om säkerhet och överensstämmelse visas.
-- Relaterade krav: LSO · Brandskyddsföreskrifter (brand); CRA (cra); AB 04 · ABT 06 · AMA (contract); SS-EN 60204-1 (iec60204); Maskinförordningen (EU) 2023/1230 (maskinforordning)
+- Relaterade krav: LSO · Brandskyddsföreskrifter (brand); CRA (cra); AB 04 · ABT 06 (contract); SS-EN 60204-1 (iec60204); Maskinförordningen (EU) 2023/1230 (maskinforordning); AMA · RA · MER (ama)
 - Alternativa eller kompletterande metoder: Inga angivna
 - Originalkälla: https://www.elsakerhetsverket.se/yrkespersoner/
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/electric
@@ -482,22 +487,22 @@ Motståndskraft och kontinuitet
 - Originalkälla: https://eur-lex.europa.eu/eli/dir/2022/2557
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/cer
 
-### AB 04 · ABT 06 · AMA — contract
+### AB 04 · ABT 06 — contract
 
-Entreprenad och kravställning
+Entreprenadavtal och ansvar
 
 - Typ: Avtal och branschregler
 - Område: Genomförande
 - Berör: Projektet
 - Kravstatus: Avtalskrav när åberopat
-- Tillämplighet: AB 04, ABT 06 och AMA gäller enligt kontraktets hänvisningar och omfattning.
+- Tillämplighet: AB 04 och ABT 06 gäller när de avtalats; kontrollera kontraktets omfattning, ändringar och handlingarnas inbördes ordning.
 - Varför: Göra ansvar, leverans och verifiering tydliga.
-- Vad: Avtalade standardvillkor samt tekniska och administrativa beskrivningar.
+- Vad: Avtalade standardvillkor för utförande- respektive totalentreprenad; projektspecifika handlingar preciserar leveransen.
 - Vem: Avtalsparterna när reglerna har åberopats.
 - Praktisk innebörd: Fördela ansvar för projektering, programmering, systemintegration, provning och överlämning.
 - Verifiering: Kontrakt, gränsdragningslista, egenkontroller, samordnad provning och besiktning.
 - Alternativ: Entreprenadform och tekniska lösningar kan väljas innan avtal; bindande avtal kan inte ensidigt frångås.
-- Relaterade krav: SS-EN ISO 16484-5:2026 (bacnet); IEC 62443 (iec62443); LSO · Brandskyddsföreskrifter (brand); Elsäkerhet · EMC · LVD (electric); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou)
+- Relaterade krav: SS-EN ISO 16484-5:2026 (bacnet); IEC 62443 (iec62443); LSO · Brandskyddsföreskrifter (brand); Elsäkerhet · EMC · LVD (electric); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou); AMA · RA · MER (ama)
 - Alternativa eller kompletterande metoder: Inga angivna
 - Originalkälla: https://www.svenskbyggtjanst.se/
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/contract
@@ -733,7 +738,7 @@ Från verksamhetsbehov till verifierbara leveranskrav
 - Praktisk innebörd: En kommun kan behöva enhetlig larmhantering i skolor; en region kan behöva lokal reglering vid nätverksavbrott i kritiska lokaler. Beställaren kan precisera larm, historik, integration och överlämning i sina anvisningar. Behov och risk avgör omfattningen.
 - Verifiering: Spåra varje krav till behov, risk eller styrdokument, ange ansvar och acceptanskriterier och verifiera genom dokumentgranskning, integrationstest, funktionsprov och överlämning. Definiera och verifiera tillgång till avtalade program, redigerbar dokumentation, licenser, reservdelar och återställningsmöjligheter där de behövs för förvaltning och ändringar. Prova avtalad rådighet praktiskt, exempelvis genom att öppna projektfiler och återläsa en säkerhetskopia i lämplig testmiljö.
 - Alternativ: Utgå från verifierbara funktionsbehov och motivera detaljkrav. Vid offentlig upphandling behöver krav vara proportionerliga; när tekniska specifikationer hänvisar till standarder enligt LOU ska hänvisningen följas av ”eller likvärdigt”. Bedöm likvärdighet mot de faktiska funktions- och kompatibilitetskraven.
-- Relaterade krav: AB 04 · ABT 06 · AMA (contract); PBL · PBF · BFS (bfs); EPBD (epbd); CER · ISO 22301 (cer); IEC 62443 (iec62443); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt); LOU – Offentlig upphandling (lou)
+- Relaterade krav: AB 04 · ABT 06 (contract); PBL · PBF · BFS (bfs); EPBD (epbd); CER · ISO 22301 (cer); IEC 62443 (iec62443); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt); LOU – Offentlig upphandling (lou); AMA · RA · MER (ama)
 - Alternativa eller kompletterande metoder: Inga angivna
 - Originalkälla: https://www.upphandlingsmyndigheten.se/inkopsprocessen/genomfor-upphandlingen/krav-pa-foremalet-for-upphandlingen
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/bestallarkrav
@@ -753,11 +758,34 @@ Kravställning, konkurrens och likvärdighet
 - Praktisk innebörd: Vid utökning av ett befintligt överordnat system: dokumentera nödvändig kompatibilitet, larm, historik, skrivfunktioner, informationssäkerhet, livscykelkostnad och förvaltningsbehov. Undersök alternativa lösningar och motivera eventuella begränsningar. Befintlig teknik innebär inte i sig att ett visst fabrikat får krävas. Jämför också förvaltningsbehov för hela fastighetsbeståndet, inklusive kompetens, informationsförvaltning, reservdelar och framtida delutbyten.
 - Verifiering: Dokumentera behov, marknadsanalys, proportionalitetsbedömning, tekniska specifikationer och hur likvärdighet och kravuppfyllelse ska visas. Bedöm anbud enligt angivna villkor och följ upp kontrakterade funktioner genom provning. Samråd med upphandlingskompetens i det enskilda fallet.
 - Alternativ: Funktions- och prestandakrav kan kombineras med standardhänvisningar. Hänvisningar enligt 9 kap. 4 § ska medge likvärdighet. Fabrikatshänvisningar som gynnar eller missgynnar leverantörer är begränsade enligt 9 kap. 6 §. Bedöm alternativa lösningar utifrån hur de uppfyller kraven.
-- Relaterade krav: Verksamhets- och beställarkrav (bestallarkrav); AB 04 · ABT 06 · AMA (contract); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt)
+- Relaterade krav: Verksamhets- och beställarkrav (bestallarkrav); AB 04 · ABT 06 (contract); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt); AMA · RA · MER (ama)
 - Alternativa eller kompletterande metoder: Inga angivna
 - Originalkälla: https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-20161145-om-offentlig-upphandling_sfs-2016-1145/
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/lou
 
+### AMA · RA · MER — ama
+
+Tekniska beskrivningar och administrativa föreskrifter
+
+- Typ: Avtal och branschregler
+- Område: Genomförande
+- Berör: Projektet
+- Kravstatus: Avtalskrav när åberopat
+- Tillämplighet: Sambandsregeln: ange vilken AMA och generation beskrivningen ansluter till. Pyramidregeln: läs angiven kod tillsammans med överordnade koder. Företrädesregeln: avvikande beskrivningstext gäller före motsvarande AMA-text inom AMA-systemet. Kontrollera även kontraktshandlingarnas inbördes ordning. RA:s råd blir inte automatiskt entreprenadkrav.
+- Varför: Ge beställare, projektörer och entreprenörer en gemensam struktur för tydliga, kalkylerbara och verifierbara projektkrav.
+- Vad: AMA (Allmän material- och arbetsbeskrivning) innehåller referenskrav och en kodstruktur. AMA VVS & Kyla och AMA EL berör bland annat styr- och övervakningssystem; AMA AF stöder administrativa föreskrifter. RA ger råd vid upprättande av beskrivningar, MER reglerar mätning och ersättning när avtalat.
+- Vem: Beställare och projektörer som utformar handlingar samt avtalsparter som tillämpar åberopade krav.
+- Praktisk innebörd: Samordna EL, VS, ventilation och styr. Ange avsedda funktioner, ansvar för integration, larm och historik, dokumentationsformat, redigerbara original, avtalade ändringsrättigheter samt verifiering där det behövs. För exempelvis ett integrerat aggregat behöver gränssnitt och ansvar preciseras; vid direkt styrning kan även programstruktur och fältanslutningar behöva beskrivas.
+- Verifiering: Kontrollera åberopad AMA-utgåva, koder inklusive överordnade krav, projektspecifika kompletteringar och avvikelser. Spåra leveranskrav till kontrollmetod, egenkontroll och samordnade prov.
+- Alternativ: AMA ersätter inte projektspecifik kravställning eller tillämplig lag. Val av systemarkitektur, protokoll, integrationsgränser och teknisk rådighet utgår från behov, regler och avtal.
+- Relaterade krav: AB 04 · ABT 06 (contract); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou); SS-EN ISO 16484-5:2026 (bacnet); IEC 62443 (iec62443); Elsäkerhet · EMC · LVD (electric)
+- Alternativa eller kompletterande metoder: Inga angivna
+- Originalkälla: https://byggtjanst.se/kunskapsbank/guider/hur-gor-jag-en-teknisk-beskrivning
+- Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/ama
+
+- Relaterad källa: Läsa tekniska beskrivningar — https://byggtjanst.se/kunskapsbank/guider/hur-laser-jag-en-teknisk-beskrivning
+- Relaterad källa: AMA VVS & Kyla 25 – provläsning — https://byggtjanstcms.byggtjanst.se/globalassets/bokhandeln/provlas/ama-vvs-kyla-25_6361461.pdf
+- Relaterad källa: AMA EL 25 — https://byggtjanst.se/bokhandel/ama/ama-el/ama-el/ama-el-25
 ## Samband
 
 - NIS2 · Cybersäkerhetslagen ↔ IEC 62443 (bidrar till): IEC 62443 ger riskbaserade tekniska och organisatoriska OT-kontroller som kan stödja verksamhetens säkerhetsarbete. Det är inte en automatisk garanti för laguppfyllelse.
@@ -771,7 +799,7 @@ Kravställning, konkurrens och likvärdighet
 - AI Act ↔ CER · ISO 22301 (målkonflikt): Optimering ska inte göra kritisk drift beroende av att en AI-tjänst fungerar.
 - PBL · PBF · BFS ↔ LSO · Brandskyddsföreskrifter (samordnar): Byggnadens brandskyddsprojektering bestämmer hur berörda automationsfunktioner agerar.
 - NIS2 · Cybersäkerhetslagen ↔ CER · ISO 22301 (kompletterar): Cyberrisker och andra störningar behöver hanteras samordnat där respektive regelverk gäller.
-- AB 04 · ABT 06 · AMA ↔ SS-EN ISO 16484-5:2026 (verifierar): Avtalet preciserar vilka BACnet-funktioner som ska levereras och provas.
+- AB 04 · ABT 06 ↔ SS-EN ISO 16484-5:2026 (verifierar): Avtalet preciserar vilka BACnet-funktioner som ska levereras och provas.
 - EPBD ↔ IEC 62541 – OPC UA (möjlig lösning): OPC UA kan stödja interoperabilitet om gemensamma informationsmodeller och funktioner avtalas och provas.
 - EPBD ↔ MQTT / Sparkplug B (möjlig lösning): MQTT med Sparkplug och kompletterande applikationsfunktioner kan stödja interoperabilitet; transporten ensam räcker inte.
 - SS-EN ISO 16484-5:2026 ↔ IEC 62541 – OPC UA (teknikalternativ): Båda kan användas mot BMS. Jämför profiler, semantik och krav på larm, historik och styrning.
@@ -785,17 +813,20 @@ Kravställning, konkurrens och likvärdighet
 - Maskinförordningen (EU) 2023/1230 ↔ AFS 2023:11 (kompletterar): Produktansvar skiljer sig från arbetsgivarens ansvar för säker användning. Även en befintlig maskin behöver användas säkert.
 - SS-EN 60204-1 ↔ Elsäkerhet · EMC · LVD (gränsdragning): Skilj maskinens elektriska utrustning från byggnadens installation och samordna kraven.
 - Maskinförordningen (EU) 2023/1230 ↔ AI Act (samverkan): AI-baserade ändringar i styrningen behöver bedömas utifrån faktisk säkerhetspåverkan och respektive regelverks tillämplighet.
-- Verksamhets- och beställarkrav ↔ AB 04 · ABT 06 · AMA (avtalas): Interna anvisningar behöver omsättas i tydliga kontraktskrav, ansvar och acceptanskriterier för den externa leveransen.
+- Verksamhets- och beställarkrav ↔ AB 04 · ABT 06 (avtalas): Interna anvisningar behöver omsättas i tydliga kontraktskrav, ansvar och acceptanskriterier för den externa leveransen.
 - Verksamhets- och beställarkrav ↔ PBL · PBF · BFS (kompletterar): Beställaren kan precisera eller höja ambitionsnivån för byggnadens funktion, men inte ersätta tillämpliga bindande krav.
 - Verksamhets- och beställarkrav ↔ CER · ISO 22301 (konkretiserar): Verksamhetens kritikalitet och avbrottstolerans kan omsättas i krav på lokal drift, reservfunktioner och återställning.
 - Verksamhets- och beställarkrav ↔ IEC 62443 (konkretiserar): Organisationens säkerhetskrav kan omsättas i riskbaserade zoner, åtkomstkontroll och verifiering.
 - Verksamhets- och beställarkrav ↔ SS-EN ISO 16484-5:2026 (styr teknikval): Integrationens funktionsbehov, befintlig miljö och tillämpliga upphandlingsregler styr val och bedömning av kommunikationslösning.
 - LOU – Offentlig upphandling ↔ Verksamhets- och beställarkrav (reglerar kravställning): Verksamhetsbehov och tekniska anvisningar omsätts i proportionerliga, tydliga och sakligt motiverade upphandlingskrav.
-- LOU – Offentlig upphandling ↔ AB 04 · ABT 06 · AMA (reglerar anskaffning): LOU styr upphandlingen; entreprenadavtalet reglerar den avtalade leveransen. Krav och verifiering behöver framgå av upphandlings- och kontraktshandlingarna.
+- LOU – Offentlig upphandling ↔ AB 04 · ABT 06 (reglerar anskaffning): LOU styr upphandlingen; entreprenadavtalet reglerar den avtalade leveransen. Krav och verifiering behöver framgå av upphandlings- och kontraktshandlingarna.
 - LOU – Offentlig upphandling ↔ SS-EN ISO 16484-5:2026 (prövar teknikval): En hänvisning till BACnet-standard enligt 9 kap. 4 § måste medge likvärdighet. Bedöm kompatibilitet och funktion i den aktuella miljön.
 - LOU – Offentlig upphandling ↔ IEC 62541 – OPC UA (prövar likvärdighet): OPC UA kan utvärderas mot angivna krav på funktion, kompatibilitet och säkerhet.
 - LOU – Offentlig upphandling ↔ MQTT / Sparkplug B (prövar likvärdighet): MQTT med lämpliga kompletterande funktioner kan utvärderas mot angivna krav på datautbyte, larm, historik och styrning.
 - AFS 2023:12 · Miljöbalken ↔ LSO · Brandskyddsföreskrifter (samverkar): Arbetsplatsens krav på utrymning och larm samordnas med projekterade brandskyddsfunktioner och tilldelade gränssnitt.
+- Verksamhets- och beställarkrav ↔ AMA · RA · MER (konkretiserar): Verksamhetsbehov och tekniska anvisningar omsätts till projektspecifika beskrivningar med stöd av AMA och RA.
+- AB 04 · ABT 06 ↔ AMA · RA · MER (avtalar): Entreprenadavtal och åberopade beskrivningar behöver läsas tillsammans; AMA:s tillämpningsregler ersätter inte handlingarnas inbördes ordning.
+- AMA · RA · MER ↔ SS-EN ISO 16484-5:2026 (preciserar): Projektets tekniska beskrivning kan ange avsedda kommunikationsfunktioner och verifiering; AMA föreskriver inte automatiskt ett visst protokoll.
 
 ## Kommunikationsprotokoll och fältanslutningar
 
@@ -899,7 +930,8 @@ Ett aggregat ansluts till ett befintligt BMS i en lokalbyggnad. Målet är energ
 5. EPBD — Specificera funktionskrav på integration och jämför BACnet, OPC UA och MQTT/Sparkplug utifrån befintlig miljö.
 6. IEC 62443 — Avgränsa nätverksåtkomst och skrivbehörigheter.
 7. LSO · Brandskyddsföreskrifter — Prova brandfunktioner enligt brandfunktionsmatrisen.
-8. AB 04 · ABT 06 · AMA — Tilldela ansvar och dokumentera samordnat prov.
+8. AMA · RA · MER — Ange relevant AMA-utgåva och samordna tekniska beskrivningar, systemgränser och verifierbara funktionskrav.
+9. AB 04 · ABT 06 — Tilldela ansvar och dokumentera samordnat prov.
 
 **Fråga:** En energibesparingsfunktion sänker flödet under den projekterade miniminivån. Hur bör du hantera det?
 
@@ -915,7 +947,7 @@ En integratör behöver ändra ett styrprogram på distans, men anläggningen ha
 2. ISO/IEC 27001 — Fastställ behörighetsprocess och spårbarhet.
 3. IEC 62443 — Begränsa anslutning till avsedda system och tider.
 4. CER · ISO 22301 — Säkerställ återställning och lokal drift vid fel.
-5. AB 04 · ABT 06 · AMA — Avtala ändringsrutin, ansvar och provning.
+5. AB 04 · ABT 06 — Avtala ändringsrutin, ansvar och provning.
 
 **Fråga:** Vilken åtkomst bör leverantören få?
 
@@ -947,7 +979,7 @@ En ny byggnad behöver integreras med ett överordnat system. Inget specifikt pr
 2. SS-EN ISO 16484-5:2026 — Jämför fastighetsspecifika objekt och tjänster.
 3. IEC 62541 – OPC UA — Jämför informationsmodell och tjänsteprofiler.
 4. MQTT / Sparkplug B — Jämför brokerarkitektur och kompletterande funktioner.
-5. AB 04 · ABT 06 · AMA — Avtala funktioner och acceptanskriterier före val.
+5. AB 04 · ABT 06 — Avtala funktioner och acceptanskriterier före val.
 
 **Fråga:** Vad avgör om en teknik är lämplig?
 
@@ -964,7 +996,7 @@ Ett befintligt aggregat får ny DUC och BMS-anslutning. Projektet ska efter den 
 3. SS-EN ISO 13849-1 och -2 — Utred om skyddsfunktioner påverkas och hur de ska valideras; IEC 62061 kan vara relevant.
 4. IEC 62443 — Bedöm risker från fjärråtkomst, skrivning och kommunikationsbortfall.
 5. AFS 2023:11 — Säkerställ säker drift, service och återstart även om ändringen inte medför nytt tillverkaransvar.
-6. AB 04 · ABT 06 · AMA — Samordna ansvar, dokumentation och riskbedömning före idrifttagning.
+6. AB 04 · ABT 06 — Samordna ansvar, dokumentation och riskbedömning före idrifttagning.
 
 **Fråga:** Vad avgör om styrbytet medför nytt tillverkaransvar enligt maskinförordningen?
 
@@ -981,7 +1013,7 @@ En kommun ska ansluta nya DUC/PLC till sitt befintliga BMS. Det stöder BACnet. 
 3. SS-EN ISO 16484-5:2026 — Bedöm direkt integration, objekt, larm, trender och skrivfunktioner.
 4. IEC 62541 – OPC UA — Undersök om alternativ integration kan uppfylla kraven, inklusive eventuella gateways och informationsmodeller.
 5. MQTT / Sparkplug B — Bedöm kompletterande funktioner, driftsäkerhet, säkerhet och kostnader för en brokerbaserad lösning.
-6. AB 04 · ABT 06 · AMA — Ange i upphandlingsdokumenten hur krav och likvärdighet ska visas och hur leveransen senare ska provas.
+6. AB 04 · ABT 06 — Ange i upphandlingsdokumenten hur krav och likvärdighet ska visas och hur leveransen senare ska provas.
 
 **Fråga:** Hur bör beställaren hantera kompatibilitetskravet?
 
@@ -994,7 +1026,7 @@ En kommun ska ansluta nya DUC/PLC till sitt befintliga BMS. Det stöder BACnet. 
 En fastighetsägare jämför två fiktiva aggregat med motsvarande projekterad funktion. A styrs av beställarens DUC/PLC med redigerbara projektfiler och avtalad ändringsrätt. B har separat fabriksstyrning med avtalat informationsgränssnitt och leverantörsservice. Båda kan vara lämpliga beroende på förvaltningsbehov.
 
 1. Verksamhets- och beställarkrav — Jämför faktisk tillgång till program, information, verktyg och serviceaktörer.
-2. AB 04 · ABT 06 · AMA — Avtala leveranser, support, ändringsrätt och verifiering av återställning.
+2. AB 04 · ABT 06 — Avtala leveranser, support, ändringsrätt och verifiering av återställning.
 3. CER · ISO 22301 — Bedöm lokal drift, reservdelar och tillgänglighet vid avbrott.
 4. CRA — Bedöm produktens support och uppdateringar inom tillämpliga krav.
 5. Maskinförordningen (EU) 2023/1230 — Bedöm säkerhet och ansvar när styrningen förändras.
@@ -1085,7 +1117,7 @@ Avsedd användning och faktisk säkerhetspåverkan ligger till grund för riskkl
 - Överordnat: Larmhantering, historik, integration och behörigheter.
 - Automation: Lokal drift, funktionskrav, programmering och återställning.
 - Fält: Märkning, mätkvalitet, komponentkrav och underhåll.
-- Kravkällor: Verksamhets- och beställarkrav (bestallarkrav); AB 04 · ABT 06 · AMA (contract)
+- Kravkällor: Verksamhets- och beställarkrav (bestallarkrav); AB 04 · ABT 06 (contract); AMA · RA · MER (ama)
 Exempel på projektspecifika krav; omfattningen styrs av behov, risker och kontrakt.
 
 ## Systemgränser och gränssnitt
@@ -1112,7 +1144,7 @@ Exempel på projektspecifika krav; omfattningen styrs av behov, risker och kontr
 - Gränssnitt: Börvärden, driftfrigivning och kapacitetsbehov enligt avtalat gränssnitt; mätvärden, driftstatus och larm.
 - Systemgräns och ansvar: Tilldelad reglering kan byggas i FA eller integreras från utrustning med egen styrning. Utrustningens skydd, ansvar och tillåtna ändringar bedöms utifrån systemgräns, risk och avtal.
 - Verifiering: Prova kylbehov, gränssnitt, driftlägen och avbrott enligt funktionsbeskrivningen.
-- Kravkällor: PBL · PBF · BFS (bfs); SS-EN ISO 52120-1 (iso52120); Maskinförordningen (EU) 2023/1230 (maskinforordning); AB 04 · ABT 06 · AMA (contract)
+- Kravkällor: PBL · PBF · BFS (bfs); SS-EN ISO 52120-1 (iso52120); Maskinförordningen (EU) 2023/1230 (maskinforordning); AB 04 · ABT 06 (contract)
 
 ### Elkraft och reservkraft
 
@@ -1120,7 +1152,7 @@ Exempel på projektspecifika krav; omfattningen styrs av behov, risker och kontr
 - Gränssnitt: Mätvärden, brytar- och kraftstatus, summalarm; laststyrning endast där den projekterats.
 - Systemgräns och ansvar: Elkraftsystemets skydd och omkopplingsfunktioner projekteras inom eldisciplinen; FA hanterar avtalad övervakning och samordning.
 - Verifiering: Prova mätvärden, status, signalbortfall och projekterade funktioner vid reservdrift.
-- Kravkällor: Elsäkerhet · EMC · LVD (electric); ISO 50001 (iso50001); CER · ISO 22301 (cer); AB 04 · ABT 06 · AMA (contract)
+- Kravkällor: Elsäkerhet · EMC · LVD (electric); ISO 50001 (iso50001); CER · ISO 22301 (cer); AB 04 · ABT 06 (contract)
 
 ### Belysning
 
@@ -1136,7 +1168,7 @@ Exempel på projektspecifika krav; omfattningen styrs av behov, risker och kontr
 - Gränssnitt: Exempel: signal från brandlarmscentral för aggregatstopp och summalarm från sprinkler; återkoppling där den föreskrivs i projekteringen.
 - Systemgräns och ansvar: Brandlarm och sprinkler har egna funktioner. FA ansvarar för tilldelad signalhantering och styrning; brandskyddsprojekteringen fastställer hela funktionskedjan och säkerhetskraven.
 - Verifiering: Samordnad provning av signalväg, avsedd åtgärd, återkoppling, fel och återställning enligt brandfunktionsmatrisen.
-- Kravkällor: LSO · Brandskyddsföreskrifter (brand); PBL · PBF · BFS (bfs); AFS 2023:12 · Miljöbalken (afs); AB 04 · ABT 06 · AMA (contract)
+- Kravkällor: LSO · Brandskyddsföreskrifter (brand); PBL · PBF · BFS (bfs); AFS 2023:12 · Miljöbalken (afs); AB 04 · ABT 06 (contract)
 
 ### Övriga tekniska system
 
@@ -1144,7 +1176,7 @@ Exempel på projektspecifika krav; omfattningen styrs av behov, risker och kontr
 - Gränssnitt: Avtalade larm, status och eventuella samordnade funktioner.
 - Systemgräns och ansvar: Respektive system hanterar sina interna funktioner och skydd; FA hanterar tilldelade gränssnitt.
 - Verifiering: Prova avtalade signaler, betydelse, felhantering och ansvar vid avvikelse.
-- Kravkällor: Verksamhets- och beställarkrav (bestallarkrav); AB 04 · ABT 06 · AMA (contract); CER · ISO 22301 (cer)
+- Kravkällor: Verksamhets- och beställarkrav (bestallarkrav); AB 04 · ABT 06 (contract); CER · ISO 22301 (cer)
 
 ### IT och OT
 
@@ -1152,7 +1184,7 @@ Exempel på projektspecifika krav; omfattningen styrs av behov, risker och kontr
 - Gränssnitt: Nätverksanslutning, behörigheter, loggning, tidsynkronisering och status enligt avtalade gränssnitt.
 - Systemgräns och ansvar: Samordna informationssäkerhet, nätverksansvar och FA:s styrfunktioner; fördela ansvar efter systemgräns och avtal.
 - Verifiering: Prova kommunikation, behörigheter, nätbortfall och återställning enligt riskbedömning.
-- Kravkällor: IEC 62443 (iec62443); NIS2 · Cybersäkerhetslagen (nis2); ISO/IEC 27001 (iso27001); AB 04 · ABT 06 · AMA (contract)
+- Kravkällor: IEC 62443 (iec62443); NIS2 · Cybersäkerhetslagen (nis2); ISO/IEC 27001 (iso27001); AB 04 · ABT 06 (contract)
 
 ## Livscykel och teknisk rådighet
 
@@ -1232,7 +1264,7 @@ Verifiera funktion och säkerhet; uppdatera program, dokumentation och konfigura
 - Produktreservdelar → Reservdelsstrategi och kompatibilitet
 - Produktsupport → Samordnad utbytes- och förvaltningsplan
 
-Kravkällor: Verksamhets- och beställarkrav (bestallarkrav); AB 04 · ABT 06 · AMA (contract); LOU – Offentlig upphandling (lou); CER · ISO 22301 (cer); CRA (cra); IEC 62443 (iec62443); Maskinförordningen (EU) 2023/1230 (maskinforordning)
+Kravkällor: Verksamhets- och beställarkrav (bestallarkrav); AB 04 · ABT 06 (contract); LOU – Offentlig upphandling (lou); CER · ISO 22301 (cer); CRA (cra); IEC 62443 (iec62443); Maskinförordningen (EU) 2023/1230 (maskinforordning); AMA · RA · MER (ama)
 
 - ISO 55000/55001:2024: Tillgångsförvaltning: balansera funktion, risk, kostnad och värde under livscykeln. — https://www.iso.org/standard/83054.html
 - ISO 15686-serien: Planering av byggnaders och delsystems livslängd, inklusive underhåll och utbyte. Kontrollera aktuell utgåva. — https://www.iso.org/standard/45798.html
@@ -1260,7 +1292,7 @@ Hur uppfylls kraven i systemdesignen?
 
 Underlag: Funktionsbeskrivning, riskbedömning, gränssnitt och verifieringsplan.
 
-Kravkällor: SS-EN ISO 52120-1 (iso52120); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); IEC 62443 (iec62443); SS-EN ISO 13849-1 och -2 (iso13849); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou)
+Kravkällor: SS-EN ISO 52120-1 (iso52120); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); IEC 62443 (iec62443); SS-EN ISO 13849-1 och -2 (iso13849); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou); AMA · RA · MER (ama)
 
 ### Upphandling
 
@@ -1268,7 +1300,7 @@ Vad ska avtalas och hur ska leveransen bedömas?
 
 Underlag: Kravspecifikation, gränsdragning, acceptanskriterier.
 
-Kravkällor: AB 04 · ABT 06 · AMA (contract); CRA (cra); IEC 62443 (iec62443); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou)
+Kravkällor: AB 04 · ABT 06 (contract); CRA (cra); IEC 62443 (iec62443); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou); AMA · RA · MER (ama)
 
 ### Installation
 
@@ -1276,7 +1308,7 @@ Hur genomförs installationen säkert?
 
 Underlag: Egenkontroller, produktdokumentation och ändringshantering.
 
-Kravkällor: Elsäkerhet · EMC · LVD (electric); SS-EN 60204-1 (iec60204); Maskindirektivet (2006/42/EG) (maskindirektiv); Maskinförordningen (EU) 2023/1230 (maskinforordning)
+Kravkällor: Elsäkerhet · EMC · LVD (electric); SS-EN 60204-1 (iec60204); Maskindirektivet (2006/42/EG) (maskindirektiv); Maskinförordningen (EU) 2023/1230 (maskinforordning); AMA · RA · MER (ama)
 
 ### Driftsättning
 
@@ -1284,7 +1316,7 @@ Kravkällor: Elsäkerhet · EMC · LVD (electric); SS-EN 60204-1 (iec60204); Mas
 
 Underlag: Integrationsprov, funktionsprov och relevant säkerhetsvalidering.
 
-Kravkällor: AB 04 · ABT 06 · AMA (contract); LSO · Brandskyddsföreskrifter (brand); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061); Verksamhets- och beställarkrav (bestallarkrav)
+Kravkällor: AB 04 · ABT 06 (contract); LSO · Brandskyddsföreskrifter (brand); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061); Verksamhets- och beställarkrav (bestallarkrav); AMA · RA · MER (ama)
 
 ### Förvaltning
 
@@ -1300,7 +1332,7 @@ Vad förändras och vilka risker tillkommer?
 
 Underlag: Före/efter-bedömning, plan för delutbyte, ansvar, verifiering och synkroniserad program- och dokumentationsversion.
 
-Kravkällor: Maskinförordningen (EU) 2023/1230 (maskinforordning); SS-EN ISO 12100 (iso12100); IEC 62443 (iec62443); AB 04 · ABT 06 · AMA (contract)
+Kravkällor: Maskinförordningen (EU) 2023/1230 (maskinforordning); SS-EN ISO 12100 (iso12100); IEC 62443 (iec62443); AB 04 · ABT 06 (contract)
 
 ### Avveckling
 
@@ -1320,7 +1352,7 @@ Samverkan: Projektör, drift, säkerhetsfunktion och entreprenör.
 
 Underlag: Kravspecifikation, gränsdragning och acceptanskriterier.
 
-Kravkällor: AB 04 · ABT 06 · AMA (contract); EPBD (epbd); NIS2 · Cybersäkerhetslagen (nis2); CER · ISO 22301 (cer); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou)
+Kravkällor: AB 04 · ABT 06 (contract); EPBD (epbd); NIS2 · Cybersäkerhetslagen (nis2); CER · ISO 22301 (cer); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou)
 
 ### Projektör
 
@@ -1340,7 +1372,7 @@ Samverkan: Projektör, beställare och integratör.
 
 Underlag: Egenkontroll, provningsresultat och relationshandlingar.
 
-Kravkällor: AB 04 · ABT 06 · AMA (contract); Elsäkerhet · EMC · LVD (electric); Maskinförordningen (EU) 2023/1230 (maskinforordning)
+Kravkällor: AB 04 · ABT 06 (contract); Elsäkerhet · EMC · LVD (electric); Maskinförordningen (EU) 2023/1230 (maskinforordning)
 
 ### Systemintegratör
 
@@ -1426,11 +1458,11 @@ Avsedd användning, säkerhetspåverkan och kontinuitetsbehov styr bedömningen.
 
 ### Verksamhets- och beställarkrav
 
-Kravkällor: Verksamhets- och beställarkrav (bestallarkrav); AB 04 · ABT 06 · AMA (contract); PBL · PBF · BFS (bfs); LOU – Offentlig upphandling (lou)
+Kravkällor: Verksamhets- och beställarkrav (bestallarkrav); AB 04 · ABT 06 (contract); PBL · PBF · BFS (bfs); LOU – Offentlig upphandling (lou); AMA · RA · MER (ama)
 
 Möjliga metoder: SS-EN ISO 52120-1 (iso52120); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt); IEC 62443 (iec62443)
 
-Verksamhetens behov och beställarens anvisningar omsätts i funktionskrav, teknikval och verifiering utan att åsidosätta tillämpliga lagkrav.
+Verksamhetens behov och beställarens anvisningar omsätts i funktionskrav, teknikval och verifiering utan att åsidosätta tillämpliga lagkrav. AMA och RA stöder upprättandet av projektspecifika beskrivningar; upphandling och kontrakt fastställer leveransen som sedan verifieras.
 
 ## Funktionella beroenden
 
@@ -1456,7 +1488,7 @@ Mätdata eller status uteblir → BMS kan förlora aktuell information → Lokal
 
 Prova relevanta bortfallsfall och verifiera reservfunktion enligt projekterade krav.
 
-Kravkällor: CER · ISO 22301 (cer); IEC 62443 (iec62443); AB 04 · ABT 06 · AMA (contract)
+Kravkällor: CER · ISO 22301 (cer); IEC 62443 (iec62443); AB 04 · ABT 06 (contract)
 
 ### Felaktigt styrbeslut
 
@@ -1475,8 +1507,8 @@ Kravkällor: IEC 62443 (iec62443); Maskinförordningen (EU) 2023/1230 (maskinfor
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 08 |
-| Datum | 2026-12-08 |
+| Revision | 10 |
+| Datum | 2026-12-09 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
 
@@ -1929,7 +1961,8 @@ Fastställ kritikalitet, tolererbar avbrottstid, återställningsmål, reservdri
 | ABT 06 | Totalentreprenad, när avtalad. |
 | ABK 09 | Konsultuppdrag, när avtalad. |
 | AMA EL, AMA VVS & Kyla, AMA AF | Teknisk och administrativ kravstruktur, när åberopade. |
-| RA och MER | Råd för beskrivningar och mät-/ersättningsregler enligt avtal. |
+| RA | Råd och anvisningar för att upprätta beskrivningar. |
+| MER | Mät- och ersättningsregler när avtalade. |
 | ISO 9001 | Kvalitetsledning. |
 
 Kravställ ansvar för projektering, installation, programmering, kommunikation, integration, provning, dokumentation och förvaltning. Gränssnitt mellan EL, VS, ventilation, kyla, brand, IT, styr och systemintegration behöver vara entydiga.
@@ -1970,6 +2003,31 @@ LOU (2016:1145) reglerar anskaffningen, inte den tekniska konstruktionen av fast
 Bestämmelsernas tillämplighet beror på upphandlingen. Nödvändig kompatibilitet med befintligt BMS kan motivera krav; utred hur funktionen kan uppnås med så få konkurrensbegränsningar som möjligt. Dokumentera behov, marknadsanalys, risker, kostnader och hur likvärdighet ska bedömas innan upphandlingen; skilj bevisning i anbud från kontraktets senare acceptansprov.
 
 **Exempel:** En kommun behöver integrera nya DUC/PLC med befintligt BMS. BACnet ger en möjlig lösning; OPC UA eller MQTT med kompletterande funktioner kan vara alternativ om de faktiskt tillgodoser larm, historik, manövrering, säkerhet och förvaltning. Bedöm likvärdighet för varje lösning mot tydligt angivna krav.
+
+### 10.3 AMA – från kravkälla till projekthandling
+
+AMA är en branschgemensam referens för tekniska och administrativa beskrivningar. AMA VVS & Kyla och AMA EL omfattar bland annat styr- och övervakningssystem; i 2025 års utgåvor finns systemavsnitt 8 och 81. AMA AF används som stöd för administrativa föreskrifter. Välj relevanta fackområden och utgåvor i projektet; RA är stöd för beskrivningsförfattaren och MER reglerar mätning och ersättning när avtalat.
+
+| Tillämpningsprincip | Praktisk betydelse |
+| --- | --- |
+| Samband | Ange vilken AMA och generation handlingen ansluter till. |
+| Pyramid | Krav under angiven kod läses tillsammans med relevanta överordnade koder. |
+| Företräde | Projektspecifik avvikande beskrivningstext går före motsvarande AMA-text enligt AMA-systemets regler. Kontrollera separat avtalets inbördes ordning. |
+
+```mermaid
+flowchart TD
+    A["Tillämpliga regler"] --> D["Projektspecifika handlingar"]
+    B["Standarder och beställarbehov"] --> D
+    C["AMA referenskrav och RA stöd"] --> D
+    D --> E["Upphandling och kontrakt"]
+    E --> F["Genomförande och verifiering"]
+```
+
+Figuren visar en process, inte en juridisk rangordning. AMA är inte lag. Referenskrav blir avtalskrav genom relevanta hänvisningar i gällande handlingar; RA:s råd blir inte automatiskt krav.
+
+Exempel: vid ett nytt ventilationsaggregat preciseras systemgräns, kommunikation, larm, historik, programmeringsansvar och provning i samordnade handlingar. När verksamheten behöver teknisk rådighet behöver även dokumentationsformat, redigerbara original, licenser, ändringsrätt och återställning avtalas och verifieras. Integrerad leverantörsstyrning, direkt styrning eller en kombination kan vara lämplig beroende på behov och risk.
+
+Källor: [Svensk Byggtjänst – upprätta teknisk beskrivning](https://byggtjanst.se/kunskapsbank/guider/hur-gor-jag-en-teknisk-beskrivning), [läsa teknisk beskrivning](https://byggtjanst.se/kunskapsbank/guider/hur-laser-jag-en-teknisk-beskrivning), [AMA VVS & Kyla 25 – provläsning](https://byggtjanstcms.byggtjanst.se/globalassets/bokhandeln/provlas/ama-vvs-kyla-25_6361461.pdf), [AMA EL 25](https://byggtjanst.se/bokhandel/ama/ama-el/ama-el/ama-el-25). Kontrollera den utgåva och de koder projektet faktiskt åberopar; licensierad kravtext återges inte här.
 
 ## 11. Verifiering och överlämning
 
@@ -2108,3 +2166,4 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 | 07 | 2026-12-08 | Redaktionell bearbetning för koncentrerad och neutral vägledning. |
 | 08 | 2026-12-08 | Systemgränser, gränssnitt, livscykel och teknisk rådighet. |
 | 09 | 2026-12-08 | Öppenhet, förändringsförmåga, verifierbar rådighet och beståndsperspektiv. |
+| 10 | 2026-12-09 | AMA-systemet, projektspecifika beskrivningar och verifiering. |

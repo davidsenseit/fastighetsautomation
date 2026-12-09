@@ -3,8 +3,8 @@
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 08 |
-| Datum | 2026-12-08 |
+| Revision | 10 |
+| Datum | 2026-12-09 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
 
@@ -457,7 +457,8 @@ Fastställ kritikalitet, tolererbar avbrottstid, återställningsmål, reservdri
 | ABT 06 | Totalentreprenad, när avtalad. |
 | ABK 09 | Konsultuppdrag, när avtalad. |
 | AMA EL, AMA VVS & Kyla, AMA AF | Teknisk och administrativ kravstruktur, när åberopade. |
-| RA och MER | Råd för beskrivningar och mät-/ersättningsregler enligt avtal. |
+| RA | Råd och anvisningar för att upprätta beskrivningar. |
+| MER | Mät- och ersättningsregler när avtalade. |
 | ISO 9001 | Kvalitetsledning. |
 
 Kravställ ansvar för projektering, installation, programmering, kommunikation, integration, provning, dokumentation och förvaltning. Gränssnitt mellan EL, VS, ventilation, kyla, brand, IT, styr och systemintegration behöver vara entydiga.
@@ -498,6 +499,31 @@ LOU (2016:1145) reglerar anskaffningen, inte den tekniska konstruktionen av fast
 Bestämmelsernas tillämplighet beror på upphandlingen. Nödvändig kompatibilitet med befintligt BMS kan motivera krav; utred hur funktionen kan uppnås med så få konkurrensbegränsningar som möjligt. Dokumentera behov, marknadsanalys, risker, kostnader och hur likvärdighet ska bedömas innan upphandlingen; skilj bevisning i anbud från kontraktets senare acceptansprov.
 
 **Exempel:** En kommun behöver integrera nya DUC/PLC med befintligt BMS. BACnet ger en möjlig lösning; OPC UA eller MQTT med kompletterande funktioner kan vara alternativ om de faktiskt tillgodoser larm, historik, manövrering, säkerhet och förvaltning. Bedöm likvärdighet för varje lösning mot tydligt angivna krav.
+
+### 10.3 AMA – från kravkälla till projekthandling
+
+AMA är en branschgemensam referens för tekniska och administrativa beskrivningar. AMA VVS & Kyla och AMA EL omfattar bland annat styr- och övervakningssystem; i 2025 års utgåvor finns systemavsnitt 8 och 81. AMA AF används som stöd för administrativa föreskrifter. Välj relevanta fackområden och utgåvor i projektet; RA är stöd för beskrivningsförfattaren och MER reglerar mätning och ersättning när avtalat.
+
+| Tillämpningsprincip | Praktisk betydelse |
+| --- | --- |
+| Samband | Ange vilken AMA och generation handlingen ansluter till. |
+| Pyramid | Krav under angiven kod läses tillsammans med relevanta överordnade koder. |
+| Företräde | Projektspecifik avvikande beskrivningstext går före motsvarande AMA-text enligt AMA-systemets regler. Kontrollera separat avtalets inbördes ordning. |
+
+```mermaid
+flowchart TD
+    A["Tillämpliga regler"] --> D["Projektspecifika handlingar"]
+    B["Standarder och beställarbehov"] --> D
+    C["AMA referenskrav och RA stöd"] --> D
+    D --> E["Upphandling och kontrakt"]
+    E --> F["Genomförande och verifiering"]
+```
+
+Figuren visar en process, inte en juridisk rangordning. AMA är inte lag. Referenskrav blir avtalskrav genom relevanta hänvisningar i gällande handlingar; RA:s råd blir inte automatiskt krav.
+
+Exempel: vid ett nytt ventilationsaggregat preciseras systemgräns, kommunikation, larm, historik, programmeringsansvar och provning i samordnade handlingar. När verksamheten behöver teknisk rådighet behöver även dokumentationsformat, redigerbara original, licenser, ändringsrätt och återställning avtalas och verifieras. Integrerad leverantörsstyrning, direkt styrning eller en kombination kan vara lämplig beroende på behov och risk.
+
+Källor: [Svensk Byggtjänst – upprätta teknisk beskrivning](https://byggtjanst.se/kunskapsbank/guider/hur-gor-jag-en-teknisk-beskrivning), [läsa teknisk beskrivning](https://byggtjanst.se/kunskapsbank/guider/hur-laser-jag-en-teknisk-beskrivning), [AMA VVS & Kyla 25 – provläsning](https://byggtjanstcms.byggtjanst.se/globalassets/bokhandeln/provlas/ama-vvs-kyla-25_6361461.pdf), [AMA EL 25](https://byggtjanst.se/bokhandel/ama/ama-el/ama-el/ama-el-25). Kontrollera den utgåva och de koder projektet faktiskt åberopar; licensierad kravtext återges inte här.
 
 ## 11. Verifiering och överlämning
 
@@ -636,3 +662,4 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 | 07 | 2026-12-08 | Redaktionell bearbetning för koncentrerad och neutral vägledning. |
 | 08 | 2026-12-08 | Systemgränser, gränssnitt, livscykel och teknisk rådighet. |
 | 09 | 2026-12-08 | Öppenhet, förändringsförmåga, verifierbar rådighet och beståndsperspektiv. |
+| 10 | 2026-12-09 | AMA-systemet, projektspecifika beskrivningar och verifiering. |

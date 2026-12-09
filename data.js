@@ -26,7 +26,7 @@ window.FA = {
     {id:'brand',name:'LSO · Brandskyddsföreskrifter',title:'Brand- och personsäkerhet',type:'Lag och föreskrifter',area:'Byggnad',target:'Byggnaden',why:'Begränsa risken för brand och skador.',what:'Brandskyddsansvar och krav på projekterade byggnadsfunktioner.',who:'Ägare, nyttjanderättshavare och ansvariga i byggprojekt enligt relevant regelverk.',practice:'Brandfunktionsmatris avgör exempelvis spjäll, fläktdrift och återkoppling; normal energioptimering får inte åsidosätta skyddsfunktioner.',verify:'Samordnad brandfunktionsprovning, inklusive fel och återställning enligt projektering.',links:['bfs','electric','cer','contract'],source:'https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/'},
     {id:'electric',name:'Elsäkerhet · EMC · LVD',title:'Elektrisk säkerhet och produktkrav',type:'Lag och direktiv',area:'Produkter',target:'Produkten',why:'Förebygga elrisker och elektromagnetiska störningar.',what:'Krav på installation och produkter inom respektive regelverks omfattning.',who:'Elinstallationsföretag, anläggningsinnehavare och berörda produktaktörer.',practice:'Korrekt dimensionering, apparatskåp, skydd, installation och kontroll. CE-märkning betyder inte att hela anläggningen är verifierad.',verify:'Kontroll före idrifttagning och relevant produktdokumentation.',links:['brand','cra','contract'],source:'https://www.elsakerhetsverket.se/yrkespersoner/'},
     {id:'cer',name:'CER · ISO 22301',title:'Motståndskraft och kontinuitet',type:'Direktiv och standard',area:'Kontinuitet',target:'Verksamheten',why:'Samhällsviktiga funktioner behöver tåla störningar.',what:'CER avser berörda kritiska verksamheter; ISO 22301 ger stöd för kontinuitetsledning.',who:'Berörda verksamheter respektive organisationer som tillämpar standarden.',practice:'Definiera reservdrift, lokal reglering, avbrottstolerans och prioriterade funktioner.',verify:'Kontrollerat bortfallsprov, återställningsövning och dokumenterade kontinuitetsmål.',links:['nis2','iec62443','brand','ai'],source:'https://eur-lex.europa.eu/eli/dir/2022/2557'},
-    {id:'contract',name:'AB 04 · ABT 06 · AMA',title:'Entreprenad och kravställning',type:'Avtal och branschregler',area:'Genomförande',target:'Projektet',why:'Göra ansvar, leverans och verifiering tydliga.',what:'Avtalade standardvillkor samt tekniska och administrativa beskrivningar.',who:'Avtalsparterna när reglerna har åberopats.',practice:'Fördela ansvar för projektering, programmering, systemintegration, provning och överlämning.',verify:'Kontrakt, gränsdragningslista, egenkontroller, samordnad provning och besiktning.',links:['bacnet','iec62443','brand','electric'],source:'https://www.svenskbyggtjanst.se/'}
+    {id:'contract',name:'AB 04 · ABT 06',title:'Entreprenadavtal och ansvar',type:'Avtal och branschregler',area:'Genomförande',target:'Projektet',why:'Göra ansvar, leverans och verifiering tydliga.',what:'Avtalade standardvillkor för utförande- respektive totalentreprenad; projektspecifika handlingar preciserar leveransen.',who:'Avtalsparterna när reglerna har åberopats.',practice:'Fördela ansvar för projektering, programmering, systemintegration, provning och överlämning.',verify:'Kontrakt, gränsdragningslista, egenkontroller, samordnad provning och besiktning.',links:['bacnet','iec62443','brand','electric'],source:'https://www.svenskbyggtjanst.se/'}
   ],
   relations:[
     ['nis2','iec62443','bidrar till','IEC 62443 ger riskbaserade tekniska och organisatoriska OT-kontroller som kan stödja verksamhetens säkerhetsarbete. Det är inte en automatisk garanti för laguppfyllelse.'],
@@ -168,7 +168,7 @@ const requirementDetails={
   ],
   "contract": [
     "Avtalskrav när åberopat",
-    "AB 04, ABT 06 och AMA gäller enligt kontraktets hänvisningar och omfattning.",
+    "AB 04 och ABT 06 gäller när de avtalats; kontrollera kontraktets omfattning, ändringar och handlingarnas inbördes ordning.",
     "Entreprenadform och tekniska lösningar kan väljas innan avtal; bindande avtal kan inte ensidigt frångås.",
     []
   ]
@@ -1663,3 +1663,37 @@ window.FA.visuals.life.find(x=>x[0]==='Ombyggnad')[2]='Före/efter-bedömning, p
 window.FA.topics.find(t=>t.id==='bestallarkrav').verify+=' Prova avtalad rådighet praktiskt, exempelvis genom att öppna projektfiler och återläsa en säkerhetskopia i lämplig testmiljö.';
 window.FA.topics.find(t=>t.id==='lou').practice+=' Jämför också förvaltningsbehov för hela fastighetsbeståndet, inklusive kompetens, informationsförvaltning, reservdelar och framtida delutbyten.';
 window.FA.cases.push({"id":"radighet-aggregat","title":"Två ventilationsaggregat – samma funktion, olika rådighet","intro":"En fastighetsägare jämför två fiktiva aggregat med motsvarande projekterad funktion. A styrs av beställarens DUC/PLC med redigerbara projektfiler och avtalad ändringsrätt. B har separat fabriksstyrning med avtalat informationsgränssnitt och leverantörsservice. Båda kan vara lämpliga beroende på förvaltningsbehov.","steps":[["bestallarkrav","Jämför faktisk tillgång till program, information, verktyg och serviceaktörer."],["contract","Avtala leveranser, support, ändringsrätt och verifiering av återställning."],["cer","Bedöm lokal drift, reservdelar och tillgänglighet vid avbrott."],["cra","Bedöm produktens support och uppdateringar inom tillämpliga krav."],["maskinforordning","Bedöm säkerhet och ansvar när styrningen förändras."],["lou","Jämför livscykelkostnad och förvaltningsbehov på gemensamma grunder."]],"q":"Efter några år behöver regleringen anpassas och styrutrustningen ersättas. Vad avgör möjligheten?","answers":[["Att båda kommunicerar med BMS.","Informationsutbyte ger inte i sig tillgång till intern applikationslogik."],["Avtalade rättigheter, teknik, kompetens och verifierad säkerhet.","Rätt. Bedöm förändrings- och utbytesmöjlighet tillsammans med kostnad och verksamhetsrisk."],["Att direktstyrning alltid är bättre.","Inte generellt. Separat styrning kan ge ändamålsenlig produktservice och tydliga ansvarsgränser."]]});
+
+// AMA som egen kravkälla; befintligt contract-ID behåller sin direktlänk.
+window.FA.topics.push({
+  id:'ama',name:'AMA · RA · MER',title:'Tekniska beskrivningar och administrativa föreskrifter',
+  type:'Avtal och branschregler',area:'Genomförande',target:'Projektet',
+  why:'Ge beställare, projektörer och entreprenörer en gemensam struktur för tydliga, kalkylerbara och verifierbara projektkrav.',
+  what:'AMA (Allmän material- och arbetsbeskrivning) innehåller referenskrav och en kodstruktur. AMA VVS & Kyla och AMA EL berör bland annat styr- och övervakningssystem; AMA AF stöder administrativa föreskrifter. RA ger råd vid upprättande av beskrivningar, MER reglerar mätning och ersättning när avtalat.',
+  who:'Beställare och projektörer som utformar handlingar samt avtalsparter som tillämpar åberopade krav.',
+  status:'Avtalskrav när åberopat',
+  applies:'Sambandsregeln: ange vilken AMA och generation beskrivningen ansluter till. Pyramidregeln: läs angiven kod tillsammans med överordnade koder. Företrädesregeln: avvikande beskrivningstext gäller före motsvarande AMA-text inom AMA-systemet. Kontrollera även kontraktshandlingarnas inbördes ordning. RA:s råd blir inte automatiskt entreprenadkrav.',
+  alternatives:'AMA ersätter inte projektspecifik kravställning eller tillämplig lag. Val av systemarkitektur, protokoll, integrationsgränser och teknisk rådighet utgår från behov, regler och avtal.',
+  alternativeIds:[],
+  practice:'Samordna EL, VS, ventilation och styr. Ange avsedda funktioner, ansvar för integration, larm och historik, dokumentationsformat, redigerbara original, avtalade ändringsrättigheter samt verifiering där det behövs. För exempelvis ett integrerat aggregat behöver gränssnitt och ansvar preciseras; vid direkt styrning kan även programstruktur och fältanslutningar behöva beskrivas.',
+  verify:'Kontrollera åberopad AMA-utgåva, koder inklusive överordnade krav, projektspecifika kompletteringar och avvikelser. Spåra leveranskrav till kontrollmetod, egenkontroll och samordnade prov.',
+  links:['contract','bestallarkrav','lou','bacnet','iec62443','electric'],
+  source:'https://byggtjanst.se/kunskapsbank/guider/hur-gor-jag-en-teknisk-beskrivning',
+  references:[['Läsa tekniska beskrivningar','https://byggtjanst.se/kunskapsbank/guider/hur-laser-jag-en-teknisk-beskrivning'],['AMA VVS & Kyla 25 – provläsning','https://byggtjanstcms.byggtjanst.se/globalassets/bokhandeln/provlas/ama-vvs-kyla-25_6361461.pdf'],['AMA EL 25','https://byggtjanst.se/bokhandel/ama/ama-el/ama-el/ama-el-25']]
+});
+for (const id of ['contract','bestallarkrav','lou','bacnet','iec62443','electric']) window.FA.topics.find(t=>t.id===id).links.push('ama');
+window.FA.relations.push(
+  ['bestallarkrav','ama','konkretiserar','Verksamhetsbehov och tekniska anvisningar omsätts till projektspecifika beskrivningar med stöd av AMA och RA.'],
+  ['contract','ama','avtalar','Entreprenadavtal och åberopade beskrivningar behöver läsas tillsammans; AMA:s tillämpningsregler ersätter inte handlingarnas inbördes ordning.'],
+  ['ama','bacnet','preciserar','Projektets tekniska beskrivning kan ange avsedda kommunikationsfunktioner och verifiering; AMA föreskriver inte automatiskt ett visst protokoll.']
+);
+const amaMap=window.FA.visuals.map.find(x=>x[0]==='Verksamhets- och beställarkrav');
+amaMap[1].push('ama');
+amaMap[3]+=' AMA och RA stöder upprättandet av projektspecifika beskrivningar; upphandling och kontrakt fastställer leveransen som sedan verifieras.';
+for (const phase of ['Projektering','Upphandling','Installation','Driftsättning']) {
+  const item=window.FA.visuals.life.find(x=>x[0]===phase);
+  item[3].push('ama');
+}
+window.FA.visuals.perspectives.find(x=>x[0]==='bestallare')[3].push('ama');
+window.FA.visuals.ownership.topicIds.push('ama');
+window.FA.cases.find(c=>c.title==='Nytt luftbehandlingsaggregat').steps.splice(-1,0,['ama','Ange relevant AMA-utgåva och samordna tekniska beskrivningar, systemgränser och verifierbara funktionskrav.']);
