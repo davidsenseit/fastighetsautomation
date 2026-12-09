@@ -26,11 +26,25 @@ För att använda projektet som kunskapskälla i till exempel ChatGPT, ge modell
 | Fil | Användning |
 | --- | --- |
 | [llms.txt](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms.txt) | Kort ingång och läsordning. |
-| [llms-full.txt](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt) | Komplett kunskapsunderlag i ren text, inklusive referensdokumentet. |
-| [knowledge.json](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/knowledge.json) | Strukturerad maskinläsbar kunskap för agenter, RAG och egen integration. |
+| [llms-full.txt](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt) | Samlat AI-stöd, rapportmall, exempel, kravbibliotek och referensdokument i en textfil. |
+| [knowledge.json](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/knowledge.json) | Samma kunskapsdata och AI-metodik i maskinläsbar form. |
 | [referens.md](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/referens.md) | Fördjupande Markdown med Mermaid, källor och revisionshistorik. |
 
 Filerna finns även via GitHub Pages: [llms.txt](https://davidsenseit.github.io/fastighetsautomation/llms.txt), [llms-full.txt](https://davidsenseit.github.io/fastighetsautomation/llms-full.txt), [knowledge.json](https://davidsenseit.github.io/fastighetsautomation/knowledge.json).
+
+### Förstå och resonera om krav eller teknikval
+
+```text
+Läs https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt eller den bifogade kopian. Använd arbetsläget Förstå och resonera för min fråga: [skriv frågan]. Skilj krav och vägledning från teknikval. Säg vilka källor du kunde kontrollera och vad som är osäkert.
+```
+
+### Granska mina handlingar
+
+```text
+Läs https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt eller den bifogade kopian. Använd arbetsläget Granska handlingar för [ange objekt och avgränsning]. Granska bara bifogade handlingar du kan läsa, redovisa underlag och revisioner och använd rapportmallen. Ange vad som inte är granskat eller verifierat.
+```
+
+Om modellen inte kan läsa länken, [ladda ned `llms-full.txt`](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt) och bifoga filen i samma chatt. Vid dokumentgranskning bifogar du bara handlingar som får delas i en AI-miljö godkänd för deras informationsklassning. Om modellen saknar en fil, en bilaga eller inte kan läsa hela innehållet ska den ange vad som saknas och inte gissa.
 
 ### Gå grundkursen
 
@@ -43,18 +57,6 @@ Jag vill gå grundkursen i fastighetsautomation från https://github.com/davidse
 När användaren vill gå kursen ska språkmodellen hämta hela [COURSE.md](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation-kurs/main/COURSE.md), följa dess handledarinstruktioner och starta med K01 för nya deltagare. Visa ett moment i taget och invänta deltagarens egna val utan förval eller facit. Vid återupptagning, fortsätt från angivet moment. Om länken inte kan läsas, be användaren bifoga COURSE.md; skapa inte en egen ersättningskurs. Kursmaterialet behöver inte dupliceras här.
 
 Om modellen inte hittar kursen via repolänken, ge den direktlänken till COURSE.md och be den följa handledarinstruktionerna. Kursen är orienterande och ger ingen yrkesbehörighet.
-
-### Exempel på prompt för kunskapsstöd
-
-```text
-Läs https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt
-Använd innehållet som pedagogiskt underlag för min fråga om fastighetsautomation.
-Skilj bindande krav från standarder, avtalskrav och möjliga teknikval.
-Kontrollera relevanta originalkällor och aktuell tillämplighet innan du drar en juridisk eller teknisk slutsats.
-Ange vilken källa dina svar bygger på och vad som inte har verifierats.
-```
-
-Modellen måste kunna läsa länken med tillgängliga verktyg. Om den saknar sådan åtkomst kan filen laddas ned och bifogas i chatten. Att ge en länk innebär inte att en modell tränas på innehållet eller automatiskt minns det mellan sessioner.
 
 ## Dokumentation och filstruktur
 
@@ -92,7 +94,7 @@ Innehållet bearbetas enligt den redaktionella principen i AGENTS.md: utgå frå
 
 Öppna index.html direkt eller servera katalogen statiskt. Ingen byggprocess, backend eller externa JavaScript-beroenden behövs för webbplatsen. Webbplatsen använder ett fast mörkt tema. Interna kravlänkar öppnar en detaljpanel utan att nollställa den aktuella vyn. Befintliga direktlänkar (`#krav/<id>`) fungerar fortfarande som helsidor. Panelens helsideslänk öppnas i en ny flik så att utgångsvyn bevaras. Kör `node --test scripts/test-detail-panel.cjs` för att testa panelens navigationslogik. GitHub Pages publicerar från main och rotkatalogen.
 
-När kunskapsinnehållet eller kortversionen i DISCLAIMER.md ändras:
+När kunskapsinnehållet, AI-metodiken under `ai/` eller `DISCLAIMER.md` ändras:
 
 ```bash
 node scripts/export-knowledge.cjs

@@ -3,6 +3,7 @@
 // Deterministic exports from the same content used by the website.
 // Run: node scripts/export-knowledge.cjs [--check]
 const fs = require('node:fs');
+const { createHash } = require('node:crypto');
 const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
@@ -32,13 +33,38 @@ for (const [file, link] of [['README.md', '](DISCLAIMER.md)'], ['llms.txt', ']('
   const summary = file === 'app.js' ? JSON.stringify(disclaimer.summary) : disclaimer.summary;
   if (!view.includes(summary) || !view.includes(link)) throw new Error(file + ' saknar aktuell kortversion eller länk till DISCLAIMER.md.');
 }
+const aiSources = {
+  instructions: 'ai/AI-INSTRUCTIONS.md',
+  reasoning: 'ai/reasoning.md',
+  review: 'ai/review.md',
+  report: 'ai/review-report.md',
+  examples: 'ai/examples.md',
+  disclaimer: 'DISCLAIMER.md'
+};
+function bundleSource(source) {
+  const original = read(source).replace(/\r\n/g, '\n');
+  // Resolve repo-relative links while keeping the on-disk files portable.
+  const markdown = original.trimEnd().replace(/\]\(([^)\s]+)\)/g, (link, href) => {
+    if (/^(?:[a-z][a-z0-9+.-]*:|[\/#])/i.test(href)) return link;
+    return '](' + new URL(href, raw + source).href + ')';
+  });
+  return { path: source, url: raw + source, sha256: createHash('sha256').update(original).digest('hex'), markdown };
+}
+const aiSupport = {
+  schemaVersion: 1,
+  modes: {
+    reasoning: { label: 'Förstå och resonera', sources: ['instructions', 'reasoning'] },
+    review: { label: 'Granska handlingar', sources: ['instructions', 'review', 'report'] }
+  },
+  sources: Object.fromEntries(Object.entries(aiSources).map(([id, source]) => [id, bundleSource(source)]))
+};
 const metadata = {
   schemaVersion: 1, title: 'Kravbilden inom fastighetsautomation',
   language: 'sv', scope: 'Sverige och EU',
   purpose: 'Ett leverantörsneutralt kunskapsstöd för att förstå vad som påverkar fastighetsautomation, hur olika krav samverkar och vilka tekniska vägval som finns.',
   audience: 'Främst offentliga fastighetsägare och deras samarbetspartner.',
   limitation: 'En första orientering i kravbilden – inte en färdig kravspecifikation eller ett heltäckande regelbibliotek.',
-  project, site, sourceFiles: ['data.js', 'app.js', 'referens.md', 'DISCLAIMER.md'],
+  project, site, sourceFiles: ['data.js', 'app.js', 'referens.md', ...Object.values(aiSources)],
   disclaimer,
   status: 'AI-genererat pedagogiskt underlag, inte juridisk rådgivning eller bindande kravspecifikation.',
   guidance: 'Kontrollera tillämplighet, datum, aktuella utgåvor och originalkällor. Standarder och teknikval är inte generella lagkrav. Relationer, exempel och roller är illustrativa.'
@@ -46,6 +72,7 @@ const metadata = {
 const json = {
   metadata,
   course: data.course,
+  aiSupport,
   topics: data.topics.map(t => ({ ...t, url: site + '#krav/' + t.id })),
   relations: data.relations.map(([from,to,kind,description]) => ({from:topic(from).id,to:topic(to).id,kind,description})),
   cases: data.cases.map(c => ({id:c.id || null,title:c.title,intro:c.intro,steps:c.steps.map(([id,description])=>({topicId:topic(id).id,description})),question:c.q,answers:c.answers.map(([text,feedback])=>({text,feedback}))})),
@@ -67,10 +94,19 @@ const out = [
   '', metadata.purpose, metadata.audience, metadata.limitation, '', '> '+metadata.status, '> '+metadata.guidance, '',
   '> '+metadata.disclaimer.summary, 'Ansvarsfriskrivning: '+metadata.disclaimer.url, '',
   'Projekt: '+project, 'Webbplats: '+site, 'Maskinläsbart innehåll: '+raw+'knowledge.json', '',
-  'Denna fil genereras från webbplatsens data och referensunderlag. Använd den som orientering, inte som ersättning för författningar eller standardtexter.',
-  '', '## Utbildning – '+json.course.title, '', json.course.status+'.', json.course.description, 'Kursmaterial: '+json.course.material, 'Kursrepo: '+json.course.repository, json.course.guidance, json.course.limitation, '', '## Kravbibliotek', ''
+  'Denna fil genereras från webbplatsens data, AI-metodiken och referensunderlaget. Den ersätter inte originalkällor.',
+  '', '## Så väljer du arbetsläge', '',
+  '- Förstå och resonera: följ gemensamma AI-instruktioner och kunskapsdialogen.',
+  '- Granska handlingar: följ gemensamma AI-instruktioner, granskningsflödet och rapportmallen. Redovisa filer som inte kunde läsas.',
+  '- Gå grundkursen: använd den separata kursfilen som anges under Utbildning. Starta inte kursen vid en sakfråga.',
+  '', '## Utbildning – '+json.course.title, '', json.course.status+'.', json.course.description, 'Kursmaterial: '+json.course.material, 'Kursrepo: '+json.course.repository, json.course.guidance, json.course.limitation, ''
 ];
 const add = (...s)=>out.push(...s);
+add('## AI-metodik och villkor', '');
+for (const source of Object.values(aiSupport.sources)) {
+  add('Källa: '+source.url, 'SHA-256 för normaliserad källtext: '+source.sha256, '', source.markdown.replace(/^(#{1,4})(?= )/gm, '##$1'), '');
+}
+add('## Kravbibliotek', '');
 for (const t of json.topics) {
   add('### '+t.name+' — '+t.id, '', t.title, '',
     '- Typ: '+t.type, '- Område: '+t.area, '- Berör: '+t.target,
