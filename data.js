@@ -1690,3 +1690,80 @@ for (const phase of ['Projektering','Upphandling','Installation','Driftsättning
 window.FA.visuals.perspectives.find(x=>x[0]==='bestallare')[3].push('ama');
 window.FA.visuals.ownership.topicIds.push('ama');
 window.FA.cases.find(c=>c.title==='Nytt luftbehandlingsaggregat').steps.splice(-1,0,['ama','Ange relevant AMA-utgåva och samordna tekniska beskrivningar, systemgränser och verifierbara funktionskrav.']);
+
+// Redaktionell relevans är oberoende av rättslig status och faktisk tillämplighet.
+window.FA.relevanceLevels = [
+  ['core','Centralt för fastighetsautomation','Systemets funktion, konstruktion, genomförande och förvaltning.'],
+  ['context','Beroende på system och verksamhet','Tillämpligheten avgörs av byggnad, verksamhet, systemgränser och risk.'],
+  ['reference','Fördjupande referenser','Specialiserade metoder, teknikexempel och enskilda regelverk inom större områden.']
+];
+const machineRefs=['maskindirektiv','maskinforordning','afs311','iso12100','iso13849','iec62061','iec60204','iso14118'];
+const coreRefs=['epbd','bfs','iso52120','iec62443','electric','bestallarkrav','contract','ama','lou','bacs'];
+const contextRefs=['nis2','cra','gdpr','ai','cer','afs','brand','maskinsakerhet'];
+window.FA.topics.push(
+  {
+    id:'bacs',name:'ISO 16484-serien – BACS',title:'Systemdesign, funktion och projektgenomförande',type:'Standardserie',area:'Systemdesign',target:'Automationssystemet',
+    status:'Frivillig standard / avtalskrav',
+    why:'Ge en gemensam grund för utformning och genomförande av byggnadsautomation.',
+    what:'Del 1 (2024) behandlar projektspecificering, genomförande och överlämning. Del 2 (2025) behandlar fysisk systemutrustning. Del 3 (2005; ny utgåva under utveckling) behandlar funktioner. Del 5 och 6 gäller BACnet och dess kommunikationsprovning.',
+    who:'Beställare, projektörer, tillverkare och integratörer när relevanta delar används.',
+    applies:'Välj relevanta delar och utgåvor utifrån projektets behov och avtal. Serien är inte ett generellt lagkrav.',
+    alternatives:'Systemets funktion och verifiering är utgångspunkt. BACnet är ett teknikval, inte ett krav som följer av att andra delar av serien används.',
+    practice:'Beskriv funktionsbehov, systemgränser, utrustning, integrationsgränssnitt, dokumentation och acceptans innan leverans.',
+    verify:'Granska projektspecifika funktionsbeskrivningar, provningar och överlämningsunderlag mot avtalade krav.',
+    links:['iso52120','bestallarkrav','contract','ama','iec62443','bacnet','opcua','mqtt'],
+    alternativeIds:[],
+    source:'https://www.iso.org/standard/84890.html',
+    references:[['SS-EN ISO 16484-1:2024','https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-12024/'],['ISO 16484-2:2025','https://www.iso.org/standard/86354.html'],['ISO 16484-3:2005','https://www.iso.org/standard/37205.html'],['Pågående revision av del 3 (utkast)','https://www.iso.org/standard/91799.html'],['ISO 16484-6:2026','https://www.iso.org/standard/93006.html']]
+  },
+  {
+    id:'maskinsakerhet',name:'Maskinsäkerhet och produktansvar',title:'Gränssnitt, säkerhetsfunktioner och förändringar',type:'Regelverk och kompletterande standarder',area:'Maskinsäkerhet',target:'Produkten',
+    status:'Bindande när tillämpligt / frivilliga metoder',
+    why:'Skilja fastighetsautomationens normaldrift från maskinens säkerhetsfunktioner och ansvar.',
+    what:'Tillämpligt maskinregelverk och regler för användning av arbetsutrustning bedöms utifrån maskin, åtgärd och aktör. Standarder kan stödja riskbedömning och säkerhetsfunktioner. Detaljer om respektive regelverk finns i fördjupningarna.',
+    who:'Berörda tillverkare, integratörer och arbetsgivare enligt faktisk roll och tillämpligt regelverk.',
+    applies:'När FA påverkar en maskins funktion eller säkerhetsrelaterade styrning, särskilt vid integration eller ändring. Bedöm systemgräns och risk; övervakning av en säkerhetsfunktion är inte i sig detsamma som att utföra den.',
+    alternatives:'ISO 12100, ISO 13849 och IEC 62061 kan stödja olika delar av säkerhetsarbetet där relevanta. Val av metod och omfattning avgörs i riskbedömningen.',
+    practice:'Klargör vilka funktioner FA utför, vilka maskinen själv ansvarar för och om ändringen kan påverka skydd, återstart eller produktansvar. Involvera sakkunnig där säkerhetsfunktioner berörs.',
+    verify:'Granska systemgräns, riskbedömning, ansvar och dokumenterade verifieringar av berörda funktioner.',
+    links:[...machineRefs,'brand','electric','iec62443','contract'],
+    alternativeIds:[],source:'https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/',
+    references:[['Arbetsmiljöverket – den nya maskinförordningen','https://www.av.se/arbetsmiljoarbete-och-inspektioner/inspektioner-utredningar-och-kontroller/produktregler-och-marknadskontroll/produktregler/krav-pa-maskiner/den-nya-maskinforordningen/']]
+  }
+);
+for(const t of window.FA.topics){
+  t.relevance=coreRefs.includes(t.id)?'core':contextRefs.includes(t.id)?'context':'reference';
+  if(machineRefs.includes(t.id)){t.parentId='maskinsakerhet';t.links=[...new Set(['maskinsakerhet',...t.links])];}
+}
+for(const id of ['bacnet','opcua','mqtt','iso52120','bestallarkrav','contract','ama','iec62443']){
+  const t=window.FA.topics.find(x=>x.id===id);t.links=[...new Set([...t.links,'bacs'])];
+}
+for(const id of ['brand','electric','iec62443','contract']){
+  const t=window.FA.topics.find(x=>x.id===id);t.links=[...new Set([...t.links,'maskinsakerhet'])];
+}
+window.FA.topics.find(t=>t.id==='cer').name='CER';
+window.FA.topics.find(t=>t.id==='cer').title='Motståndskraft och kontinuitet';
+window.FA.topics.find(t=>t.id==='cer').references=[['ISO 22301 – kontinuitetsledning','https://www.iso.org/standard/75106.html']];
+window.FA.relations.push(
+  ['bacs','iso52120','kompletterar','Systemdesign och val av energifunktioner samordnas med byggnadens behov.'],
+  ['bacs','contract','konkretiserar','Projektspecifikation, funktion, installation och överlämning preciseras i handlingarna.'],
+  ['maskinsakerhet','iec62443','samverkar','Risker från kommunikation eller ändrad styrning behöver bedömas tillsammans med säkerhetsfunktionernas faktiska påverkan.'],
+  ['maskinsakerhet','electric','gränsdragning','Klargör gränsen mellan maskinens elektriska utrustning och byggnadens installation.']
+);
+const compactMachine=refs=>[...new Set(refs.map(id=>machineRefs.includes(id)?'maskinsakerhet':id))];
+for(const p of window.FA.visuals.perspectives)p[3]=compactMachine(p[3]);
+for(const p of window.FA.visuals.life)p[3]=compactMachine(p[3]);
+for(const p of window.FA.visuals.roles)p[4]=compactMachine(p[4]);
+for(const p of window.FA.visuals.interfaces)p[5]=compactMachine(p[5]);
+for(const p of window.FA.visuals.dependencies)p[3]=compactMachine(p[3]);
+window.FA.visuals.ownership.topicIds=compactMachine(window.FA.visuals.ownership.topicIds);
+const machineMap=window.FA.visuals.map.find(p=>p[0]==='Maskin- och personsäkerhet');
+machineMap[1]=['maskinsakerhet','brand'];
+machineMap[3]='Bedöm vilka säkerhetsfunktioner FA påverkar, vem som ansvarar och om en specialiserad metod behövs.';
+window.FA.visuals.map.push(['Systemdesign och genomförande',['bestallarkrav','contract','ama'],['bacs','iso52120','iec62443'],'Beskriv funktion, systemgräns, utrustning och verifiering utifrån projektets behov.']);
+for(const phase of ['Behovsanalys','Projektering','Upphandling','Driftsättning'])window.FA.visuals.life.find(p=>p[0]===phase)[3].push('bacs');
+window.FA.visuals.ownership.topicIds.push('bacs');
+const machineCase=window.FA.cases.find(c=>c.id==='styrbyte');
+machineCase.steps.splice(0,3,['maskinsakerhet','Fastställ maskinens gräns, dokumentation, tillämpliga regler och om risker eller skyddsfunktioner påverkas. Välj relevanta risk- och verifieringsmetoder.']);
+window.FA.cases.find(c=>c.id==='radighet-aggregat').steps=window.FA.cases.find(c=>c.id==='radighet-aggregat').steps.map(s=>s[0]==='maskinforordning'?['maskinsakerhet',s[1]]:s);
+window.FA.cases[0].steps.splice(3,0,['bacs','Beskriv automationsfunktioner, utrustning, systemgränser och underlag för överlämning.']);

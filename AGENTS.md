@@ -16,6 +16,7 @@ Projektet är en leverantörsneutral pedagogisk kunskapsplattform om fastighetsa
 
 - Plattformen behandlar krav som påverkar fastighetsautomationens funktion, konstruktion, integration, säkerhet och förvaltning. Angränsande tekniska system beskrivs genom relevanta gränssnitt, ansvar och funktionsberoenden.
 - Lägg till en kravpost när en direkt påverkan på FA motiverar det. När påverkan begränsas till ett gränssnitt, beskriv den relevanta delen och referera till angränsande regelverk. Krav på angränsande systems interna konstruktion och installation ligger utanför omfattningen.
+- Fastighetsautomationens funktion, konstruktion, integration och förvaltning utgör kärnan. Dela in innehållet i centrala, tillämpningsberoende och fördjupande referenser; indelningen är redaktionell och får aldrig ersätta faktisk kravstatus eller riskbedömning. Samla specialistområden under tematisk huvudpost och bevara sökning samt direktlänkar.
 - Tillämpa samma urvalsprincip på alla teknikdiscipliner. Anpassa detaljnivån efter relevans, risk och läsarens behov, inte efter mängden regelverk eller enskilda granskningskommentarer.
 - Skilj tilldelad FA-funktion från övriga systems egna funktioner, särskilt säkerhetsfunktioner. Utgå från projektspecifika gränssnitt och ansvar; generalisera inte en lokal systemlösning.
 

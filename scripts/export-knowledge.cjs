@@ -29,6 +29,7 @@ function topic(id) {
   if (!ids.has(id)) throw new Error('Okänt krav-ID: ' + id);
   return ids.get(id);
 }
+for(const t of data.topics){if(!data.relevanceLevels.some(l=>l[0]===t.relevance))throw new Error('Saknad relevans: '+t.id);if(t.parentId)topic(t.parentId);for(const ref of [...t.links,...t.alternativeIds])topic(ref);}
 const project = 'https://github.com/davidsenseit/fastighetsautomation';
 const site = 'https://davidsenseit.github.io/fastighetsautomation/';
 const raw = 'https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/';
@@ -81,6 +82,7 @@ const metadata = {
 const json = {
   metadata,
   course: data.course,
+  relevanceLevels: data.relevanceLevels.map(([id,title,description])=>({id,title,description})),
   aiSupport,
   topics: data.topics.map(t => ({ ...t, url: site + '#krav/' + t.id })),
   relations: data.relations.map(([from,to,kind,description]) => ({from:topic(from).id,to:topic(to).id,kind,description})),
@@ -115,11 +117,13 @@ add('## AI-metodik och villkor', '');
 for (const source of Object.values(aiSupport.sources)) {
   add('Källa: '+source.url, 'SHA-256 för normaliserad källtext: '+source.sha256, '', source.markdown.replace(/^(#{1,4})(?= )/gm, '##$1'), '');
 }
-add('## Kravbibliotek', '');
-for (const t of json.topics) {
+add('## Kravbibliotek', '', 'Relevans är en redaktionell indelning, inte juridisk rangordning. Bedöm faktisk tillämplighet i varje projekt.', '');
+for(const level of json.relevanceLevels) add('- '+level.title+': '+level.description);
+add('');
+for (const t of [...json.topics].sort((a,b)=>data.relevanceLevels.findIndex(x=>x[0]===a.relevance)-data.relevanceLevels.findIndex(x=>x[0]===b.relevance))) {
   add('### '+t.name+' — '+t.id, '', t.title, '',
     '- Typ: '+t.type, '- Område: '+t.area, '- Berör: '+t.target,
-    '- Kravstatus: '+t.status, '- Tillämplighet: '+t.applies,
+    '- Kravstatus: '+t.status, '- Redaktionell relevans: '+json.relevanceLevels.find(l=>l.id===t.relevance).title, ...(t.parentId?['- Huvudområde: '+topic(t.parentId).name]:[]), '- Tillämplighet: '+t.applies,
     '- Varför: '+t.why, '- Vad: '+t.what, '- Vem: '+t.who,
     '- Praktisk innebörd: '+t.practice, '- Verifiering: '+t.verify,
     '- Alternativ: '+t.alternatives, '- Relaterade krav: '+names(t.links),

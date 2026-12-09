@@ -46,6 +46,21 @@ const withTabs=new Set(['arkitektur','granssnitt','teknik','radighet','samband',
     if(withTabs.has(route.split('/')[0]))assert.equal(result.tabsBeforeHeading,true,label+' undermeny ska ligga före rubriken');
     assert.deepEqual(pageErrors,[],label+' JavaScript-fel');
    }
+   await page.goto(url+'#bibliotek');
+   const library=page.locator('#results');
+   await library.waitFor();
+   assert.equal(await library.locator('a[href="#krav/bacs"]').isVisible(),true);
+   assert.equal(await library.locator('a[href="#krav/maskinsakerhet"]').isVisible(),true);
+   assert.equal(await library.locator('a[href="#krav/iec62061"]').isVisible(),false);
+   await page.locator('#search').fill('IEC 62061');
+   assert.equal(await library.locator('a[href="#krav/iec62061"]').isVisible(),true);
+   await page.goto(url+'#krav/iec62061');
+   await page.reload();
+   assert.equal(await page.locator('main h1').textContent(),'IEC 62061');
+   assert.equal(await page.locator('main a[href="#krav/maskinsakerhet"]').count()>0,true);
+   await page.goto(url+'#krav/maskinsakerhet');
+   await page.reload();
+   assert.equal(await page.locator('main a[href="#krav/iec62061"]').count()>0,true);
    // Every communication scenario presents the protocol examples in a single numbered step.
    await page.goto(url+'#exempel');
    for(const title of ['Nytt luftbehandlingsaggregat','Val av överordnad kommunikation','Upphandling till befintligt överordnat system']){
