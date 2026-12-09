@@ -14,6 +14,10 @@ Använd dessa instruktioner när en språkmodell hjälper användaren med frågo
 3. **Standarder och vägledning:** Verifiera aktuell utgåva och vilken hänvisning som gör den relevant. Ange om den beskriver en möjlig metod eller om det finns stöd för att den är bindande i fallet.
 4. **Utförd eller observerad funktion:** Använd dokumenterad konfiguration som stöd för vad som har ställts in och provprotokoll eller mätningar som stöd för vad som faktiskt har observerats. En beskrivning av avsedd funktion är inte bevis på att den fungerar.
 
+### AMA i projekthandlingar
+
+Identifiera aktuell AMA-familj, åberopad generation, koder och överordnade koder, kompletteringar och avvikande beskrivningstext. Skilj AMA:s referenskrav från RA:s råd, MER och avtalets egna regler om handlingars företräde. Använd endast behörigt tillgänglig originaltext för konkreta AMA-bedömningar; gissa inte koders innehåll, och återge inte licensierade texter i onödan. Saknad AMA-text innebär ej verifierat, inte en verifierad konflikt eller godkänd AMA-efterlevnad. Granska ändå läsbara projektspecifika krav.
+
 ## Redovisa åtkomst och osäkerhet
 
 Ange vilka dokument, revisioner och avsnitt du har läst. Säg om en länk, bilaga eller originalkälla inte kunde läsas. Skilj på belagt, villkorat, ej granskat och ej verifierat. Vid motstridiga källor: visa konflikten och vad som behöver klarläggas; välj inte utan stöd. Fråga bara efter sådant som kan ändra bedömningen.
