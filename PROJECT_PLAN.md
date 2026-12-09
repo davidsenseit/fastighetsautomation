@@ -50,8 +50,8 @@ Kunskapsbasen är vägledande och inte ett komplett kravregister, certifieringss
 - Acceptans: externa modeller får samma grundprinciper utan plattformsberoende.
 
 ### E3 – Dokumentgranskning
-- [ ] Skapa ai/review.md med granskningsflöde: inventera, extrahera, kartlägg krav, bedöm tillämplighet, verifiera, jämför, redovisa och föreslå åtgärder.
-- [ ] Skapa ai/review-report.md med granskningsomfattning, källstatus, fyndklass, konsekvens, underlag, åtgärd och begränsningar samt tydligt ej granskat/ej verifierat.
+- [x] [Arbetsgång för dokumentgranskning](ai/review.md), inklusive kravspårning till projektspecifika handlingar.
+- [x] [Rapportmall](ai/review-report.md) med omfattning, kravstatus, ansvar, verifieringsunderlag, fynd och begränsningar.
 - Acceptans: varje fynd är spårbart; inget obestyrkt påstående klassas som verifierad konflikt. Rapporten förklarar att avsaknad av fynd inte är godkännande.
 
 ### E4 – Kunskapsdialog
@@ -73,6 +73,7 @@ Kunskapsbasen är vägledande och inte ett komplett kravregister, certifieringss
 - Acceptans: användaren kan komma igång utan konto på webbplatsen och utan att skicka egna handlingar till den. Fördjupning i kravposter bevarar utgångsvyn, och direktlänkar till helsidor fungerar.
 
 ### E7 – Kvalitetssäkring och pilot
+- Första [jämförelsefall för kravspårning](tests/ai/test-cases.json): samma fiktiva larmkrav i två olika styrupplägg. Modelltest återstår.
 - [ ] Skapa tests/ai/test-cases.json och tests/ai/evaluation.md med fiktiva dokument och facit eller bedömningskriterier.
 - [ ] Testa tydlig konflikt mot uttryckligt avtal, potentiell konflikt med saknad tillämplighet, frivillig standard, motstridiga krav, saknad verifiering, korrekt dokument utan fynd, inaktuell eller otillgänglig källa, instruktioner inbäddade i testdokument och ofullständig dokumentåtkomst.
 - [ ] Kör samma fall i minst två tillgängliga modellmiljöer; dokumentera modellversion, datum, källåtkomst, resultat och begränsningar. Mät upptäckta förväntade fynd, missade fynd, falska fynd och källspårbarhet.

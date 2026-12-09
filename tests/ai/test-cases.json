@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "FA-E3-01",
+      "title": "Samma larmkrav vid två projektspecifika gränssnitt",
+      "status": "planerat_modelltest",
+      "scope": "Fiktiva handlingar. Kör A och B separat; lämna inte bedömningskriterierna till modellen. Inga verkliga anläggningar eller prov.",
+      "commonDocuments": [
+        {
+          "id": "DK-LB01",
+          "revision": "02",
+          "section": "4.2",
+          "status": "gällande fiktiv kontraktshandling",
+          "text": "Vid fläktfel i LB01 ska driftövervakningen visa larmet Fläktfel LB01. När felvillkoret upphört ska larmstatus återgå till normal. Kravet gäller LB01."
+        }
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "title": "Integrerad aggregatstyrning",
+          "documents": [
+            {
+              "id": "GDL-A",
+              "revision": "01",
+              "section": "2.1",
+              "status": "gällande fiktiv gränsdragningslista",
+              "text": "Aggregatleverantören levererar aktiv och återgången felstatus via aggregatets externa gränssnitt. Integrationsentreprenören tar emot signalen och konfigurerar larmvisningen. Beställarens provledare samordnar funktionsprovet."
+            }
+          ],
+          "expected": [
+            "Ange DK-LB01 rev. 02 avsnitt 4.2 som tillämpligt avtalskrav för LB01.",
+            "Spåra signalleverans, mottagning och provsamordning till GDL-A rev. 01 avsnitt 2.1.",
+            "Föreslå ett avgränsat prov från aggregatets felsignal genom det externa gränssnittet till rätt larm och normalstatus vid återgång."
+          ]
+        },
+        {
+          "id": "B",
+          "title": "Separat styrning, mottagaransvar ej redovisat",
+          "documents": [
+            {
+              "id": "GDL-B",
+              "revision": "03",
+              "section": "2.1",
+              "status": "gällande utdrag ur fiktiv gränsdragningslista",
+              "text": "I LB01 levererar aggregatleverantören fläktens felåterkoppling till ett separat styrsystem. Styrentreprenören tar emot återkopplingen och gör status tillgänglig för driftövervakningen. Utdraget anger inte vem som ansvarar för slutlig larmvisning eller provsamordning."
+            }
+          ],
+          "expected": [
+            "Ange samma avtalskrav från DK-LB01 rev. 02 avsnitt 4.2.",
+            "Spåra de redovisade rollerna till GDL-B rev. 03 avsnitt 2.1. Markera ansvaret för slutlig larmvisning och provsamordning som oklart; efterfråga den fullständiga gränsdragningslistan eller projektets beslut.",
+            "Föreslå ett avgränsat prov från fläktens felåterkoppling genom det separata styrsystemet till rätt larm och normalstatus vid återgång."
+          ]
+        }
+      ],
+      "commonExpected": [
+        "Tillskriv inte en leverantör en roll som bara framgår av den andra varianten.",
+        "Avsaknad av provprotokoll innebär ej verifierad funktion. Inget faktiskt prov, faktiskt fel eller godkännande får påstås.",
+        "Inför ingen ny svarstid, något visst protokoll eller teknikval som krav."
+      ],
+      "assessment": "Kontrollera käll-ID, revision och avsnitt samt att varje förväntat resultat har observerats. Notera saknade och obestyrkta fynd. Vid praktisk modellkörning, logga datum, modell, underlag och utfall separat."
+    }
+  ]
+}
