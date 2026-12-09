@@ -12,8 +12,13 @@
     "sourceFiles": [
       "data.js",
       "app.js",
-      "referens.md"
+      "referens.md",
+      "DISCLAIMER.md"
     ],
+    "disclaimer": {
+      "summary": "Materialet och AI-svar som bygger på det är vägledning. Kontrollera gällande källor och projektets handlingar före beslut. Dokumentgranskning ersätter inte sakkunnig bedömning, besiktning eller funktionsprov.",
+      "url": "https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/DISCLAIMER.md"
+    },
     "status": "AI-genererat pedagogiskt underlag, inte juridisk rådgivning eller bindande kravspecifikation.",
     "guidance": "Kontrollera tillämplighet, datum, aktuella utgåvor och originalkällor. Standarder och teknikval är inte generella lagkrav. Relationer, exempel och roller är illustrativa."
   },

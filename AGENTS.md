@@ -40,6 +40,12 @@ Projektet är en leverantörsneutral pedagogisk kunskapsplattform om fastighetsa
 - Säkerställ responsivitet, tangentbordsnavigation, tydlig stängning, återställt fokus, tillgänglighetsanpassad modalitet och respekt för reducerad rörelse. På små skärmar visas panelen i helbredd. Visa kompletterande information när den tillför värde i den valda vyn.
 - Håll presentationslogik åtskild från kunskapsinnehåll och exporter.
 
+## Friskrivning och licens
+
+- Använd [DISCLAIMER.md](DISCLAIMER.md) som huvudkälla för friskrivningen och användningsbegränsningarna. Uppdatera huvudtexten först. Håll kortversionen synlig i README.md, llms.txt och webbplatsen med länk till huvudtexten. Duplicera inte den fullständiga friskrivningen i andra filer.
+- Exportgeneratorn läser kortversionen från huvudkällan och kontrollerar att de manuella ingångarna inte har glidit isär. Regenerera och verifiera båda kunskapsexporterna när kortversionen ändras. Redovisa när juridisk granskning ännu inte skett.
+- Ändra inte LICENSE i arbetet med friskrivningen.
+
 ## Källor och exporter
 
 - data.js är huvudkälla för webbplatsens kunskapsdata. app.js innehåller bland annat fältanslutningar. referens.md är fördjupande referensunderlag.
