@@ -56,8 +56,8 @@ Kunskapsbasen är vägledande och inte ett komplett kravregister, certifieringss
 - Acceptans: varje fynd är spårbart; inget obestyrkt påstående klassas som verifierad konflikt. Rapporten förklarar att avsaknad av fynd inte är godkännande.
 
 ### E4 – Kunskapsdialog
-- [ ] Skapa ai/reasoning.md för frågor, alternativa tekniklösningar, sakliga förklaringar och stegvis fördjupning.
-- [ ] Skapa ai/examples.md med representativa användningsfall för båda arbetslägena.
+- [x] [Arbetsgång för kunskapsdialog](ai/reasoning.md) med frågor, alternativa tekniklösningar, sakliga förklaringar och stegvis fördjupning.
+- [x] [Exempel för båda arbetslägena](ai/examples.md) med samma fiktiva aggregatfall.
 - Acceptans: användaren kan förstå varför krav är relevanta, vilka förutsättningar som avgör och hur funktionen kan verifieras utan att AI:n föreskriver en produkt.
 
 ### E5 – Ingångar och exporter
