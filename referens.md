@@ -3,7 +3,7 @@
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 10 |
+| Revision | 11 |
 | Datum | 2026-12-09 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -274,7 +274,7 @@ flowchart TD
     F <--> G
 ```
 
-Diagrammet visar typiska användningsområden, inte absoluta begränsningar. MQTT-kommunikation är normalt brokerbaserad.
+Diagrammet visar exempel på typiska användningsområden. Andra kommunikationslösningar och kombinationer kan vara lämpliga utifrån projektets krav. MQTT-kommunikation är normalt brokerbaserad.
 
 | Fältanslutning | Princip och exempel |
 | --- | --- |
@@ -292,7 +292,7 @@ Anslutningsprinciperna kan kombineras. En Pt1000-givare behöver exempelvis inte
 | Tidkanaler | Schedule och Calendar | Scheduler (IEC 62541-24) | Kompletterande funktion |
 | Arkitektur | Objekt och tjänster | Klient/server och PubSub | Brokerbaserad PubSub |
 
-Verifiera funktionsstödet i de valda produkterna. Sparkplug kompletterar MQTT med gemensamma meddelandestrukturer och sessionsstatus; en fastighetsmodell kan behöva tillföras. Tabellen jämför tre exempel på kommunikationsalternativ.
+Verifiera funktionsstödet i de valda produkterna. Sparkplug kompletterar MQTT med gemensamma meddelandestrukturer och sessionsstatus; en fastighetsmodell kan behöva tillföras. Tabellen jämför exempel på kommunikationsalternativ. Utvärdera relevanta lösningar mot samma kriterier för funktion, kompatibilitet, säkerhet, robusthet, rådighet, förvaltning och livscykelkostnad.
 
 Källor: [OPC UA Alarms & Conditions](https://reference.opcfoundation.org/specs/OPC-10000-9/4), [IEC 62541-24](https://webstore.iec.ch/en/publication/81523), [OASIS MQTT 5.0](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html), [Sparkplug](https://sparkplug.eclipse.org/specification/), [Upphandlingsmyndigheten – standard och likvärdigt](https://www.upphandlingsmyndigheten.se/frageportalen/1498597/hanvisa-till-svensk-standard/).
 
@@ -498,7 +498,7 @@ LOU (2016:1145) reglerar anskaffningen, inte den tekniska konstruktionen av fast
 
 Bestämmelsernas tillämplighet beror på upphandlingen. Nödvändig kompatibilitet med befintligt BMS kan motivera krav; utred hur funktionen kan uppnås med så få konkurrensbegränsningar som möjligt. Dokumentera behov, marknadsanalys, risker, kostnader och hur likvärdighet ska bedömas innan upphandlingen; skilj bevisning i anbud från kontraktets senare acceptansprov.
 
-**Exempel:** En kommun behöver integrera nya DUC/PLC med befintligt BMS. BACnet ger en möjlig lösning; OPC UA eller MQTT med kompletterande funktioner kan vara alternativ om de faktiskt tillgodoser larm, historik, manövrering, säkerhet och förvaltning. Bedöm likvärdighet för varje lösning mot tydligt angivna krav.
+**Exempel:** En kommun behöver integrera nya DUC/PLC med befintligt BMS. BACnet ger en möjlig lösning; andra tekniker, exempelvis OPC UA eller MQTT med kompletterande funktioner, och kombinationer kan vara alternativ om de faktiskt tillgodoser larm, historik, manövrering, säkerhet och förvaltning. Bedöm likvärdighet för varje lösning mot tydligt angivna krav.
 
 ### 10.3 AMA – från kravkälla till projekthandling
 
@@ -663,3 +663,4 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 | 08 | 2026-12-08 | Systemgränser, gränssnitt, livscykel och teknisk rådighet. |
 | 09 | 2026-12-08 | Öppenhet, förändringsförmåga, verifierbar rådighet och beståndsperspektiv. |
 | 10 | 2026-12-09 | AMA-systemet, projektspecifika beskrivningar och verifiering. |
+| 11 | 2026-12-09 | Samlad bedömning av relevanta kommunikationsalternativ. |

@@ -296,8 +296,8 @@ window.FA.protocols=[
   }
 ];
 window.FA.relations.push(['epbd','opcua','möjlig lösning','OPC UA kan stödja interoperabilitet om gemensamma informationsmodeller och funktioner avtalas och provas.'],['epbd','mqtt','möjlig lösning','MQTT med Sparkplug och kompletterande applikationsfunktioner kan stödja interoperabilitet; transporten ensam räcker inte.'],['bacnet','opcua','teknikalternativ','Båda kan användas mot BMS. Jämför profiler, semantik och krav på larm, historik och styrning.'],['bacnet','mqtt','teknikalternativ','MQTT ger en brokerbaserad arkitektur; funktionslikvärdighet behöver verifieras.']);
-window.FA.cases[0].steps[4]=['epbd','Specificera funktionskrav på integration och jämför BACnet, OPC UA och MQTT/Sparkplug utifrån befintlig miljö.'];
-window.FA.cases.push({"title":"Val av överordnad kommunikation","intro":"En ny byggnad behöver integreras med ett överordnat system. Inget specifikt protokoll är ännu avtalat.","steps":[["epbd","Bedöm tillämpliga krav på interoperabilitet."],["bacnet","Jämför fastighetsspecifika objekt och tjänster."],["opcua","Jämför informationsmodell och tjänsteprofiler."],["mqtt","Jämför brokerarkitektur och kompletterande funktioner."],["contract","Avtala funktioner och acceptanskriterier före val."]],"q":"Vad avgör om en teknik är lämplig?","answers":[["Att protokollet är en standard.","En standard är inte tillräcklig i sig; funktioner och kompatibilitet behöver verifieras."],["Att de avtalade och tillämpliga kraven kan verifieras i hela systemet.","Rätt. Valet ska bygga på behov, risker, kompatibilitet och verifiering."],["Att alla tre används samtidigt.","Nej. Välj de tekniker som behövs; kombination är möjlig men inte ett krav."]]});
+window.FA.cases[0].steps[4]=[['bacnet','opcua','mqtt'],'Specificera integrationsfunktionerna och jämför relevanta lösningar utifrån befintlig miljö, säkerhet och förvaltning. Även andra tekniker och kombinationer kan vara lämpliga.','Utvärdera kommunikationsalternativ'];
+window.FA.cases.push({"title":"Val av överordnad kommunikation","intro":"En ny byggnad behöver integreras med ett överordnat system. Inget specifikt protokoll är ännu avtalat.","steps":[["epbd","Bedöm tillämpliga krav på interoperabilitet."],[["bacnet","opcua","mqtt"],"Jämför relevanta lösningar, även andra tekniker och kombinationer, mot samma krav på funktion, informationsmodell, kompatibilitet, säkerhet, robusthet, rådighet och förvaltning.","Utvärdera kommunikationsalternativ"],["contract","Avtala funktioner och acceptanskriterier före val."]],"q":"Vad avgör om en teknik är lämplig?","answers":[["Att protokollet är en standard.","En standard är inte tillräcklig i sig; funktioner och kompatibilitet behöver verifieras."],["Att de avtalade och tillämpliga kraven kan verifieras i hela systemet.","Rätt. Valet ska bygga på behov, risker, kompatibilitet och verifiering."],["Att flera protokoll används samtidigt.","Inte i sig. En enskild teknik eller en kombination kan vara lämplig om hela lösningen uppfyller kraven."]]});
 
 // Maskinsäkerhet och produktansvar — pedagogiska sammanfattningar.
 window.FA.topics.push(...[
@@ -1249,16 +1249,9 @@ window.FA.cases.push({
       "Undersök marknaden och bedöm varför eventuella protokoll- eller kompatibilitetskrav behövs och är proportionerliga."
     ],
     [
-      "bacnet",
-      "Bedöm direkt integration, objekt, larm, trender och skrivfunktioner."
-    ],
-    [
-      "opcua",
-      "Undersök om alternativ integration kan uppfylla kraven, inklusive eventuella gateways och informationsmodeller."
-    ],
-    [
-      "mqtt",
-      "Bedöm kompletterande funktioner, driftsäkerhet, säkerhet och kostnader för en brokerbaserad lösning."
+      ["bacnet", "opcua", "mqtt"],
+      "Jämför direkt integration och relevanta alternativa lösningar, även andra tekniker eller kombinationer. Bedöm objekt, larm, trender, skrivfunktioner, eventuella gateways, driftsäkerhet, säkerhet, rådighet och kostnader mot samma behov.",
+      "Utvärdera kommunikationsalternativ"
     ],
     [
       "contract",
