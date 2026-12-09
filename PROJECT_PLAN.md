@@ -61,10 +61,10 @@ Kunskapsbasen är vägledande och inte ett komplett kravregister, certifieringss
 - Acceptans: användaren kan förstå varför krav är relevanta, vilka förutsättningar som avgör och hur funktionen kan verifieras utan att AI:n föreskriver en produkt.
 
 ### E5 – Ingångar och exporter
-- [ ] Uppdatera llms.txt och README.md med läsordning, direkta länkar och korta användningspromptar.
-- [ ] Integrera relevant metodik och friskrivning i generatorn för llms-full.txt och knowledge.json; metadata ska identifiera version och underlag där det är möjligt.
-- [ ] Regenerera exporter deterministiskt och kör node scripts/export-knowledge.cjs --check; kontrollera referensintegritet.
-- [ ] Beskriv nedladdning/bifogning för modeller som inte kan läsa länkar och hur ofullständig åtkomst redovisas.
+- [x] [llms.txt](llms.txt) och [README.md](README.md) anger läsordning och startpromptar för båda arbetslägena. Kursen har kvar en egen ingång.
+- [x] Generatorn samlar metodik, rapportmall, exempel och friskrivning från originalfilerna i llms-full.txt och knowledge.json med källsökvägar, länkar och innehållshashar.
+- [x] Exporterna är deterministiskt genererade och kontrolleras med node scripts/export-knowledge.cjs --check.
+- [x] Ingångarna anger hur textfilen kan bifogas och hur ofullständig åtkomst ska redovisas.
 - Acceptans: samma kunskapsdata används genom alla ingångar; genererade filer ändras inte manuellt.
 
 ### E6 – Webbgränssnitt

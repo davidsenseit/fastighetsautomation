@@ -13,12 +13,29 @@ Materialet och AI-svar som bygger på det är vägledning. Kontrollera gällande
 ## Välj läsordning efter användarens avsikt
 
 - **Gå grundkursen:** [COURSE.md](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation-kurs/main/COURSE.md) är det självständiga kursmaterialet (utkast, ej sakkunniggranskat eller pilottestat). När användaren vill gå eller starta grundkursen, hämta och läs hela COURSE.md, följ handledarinstruktionerna och börja direkt med K01 om deltagaren är ny. Presentera ett moment i taget och invänta deltagarens val utan förval eller facit. Vid återupptagning, fortsätt från deltagarens angivna moment. Om filen inte kan läsas, be användaren ladda ned och bifoga den; skapa inte en ersättningskurs.
-- **Förstå, resonera eller granska:** använd kunskapsunderlaget nedan och verifiera originalkällor innan professionella slutsatser. Starta inte kursen om användaren bara har en sakfråga.
+- **Förstå och resonera:** läs [gemensamma AI-instruktioner](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/AI-INSTRUCTIONS.md) och [kunskapsdialogen](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/reasoning.md), eller använd den samlade textfilen nedan. Starta inte kursen vid en sakfråga.
+- **Granska handlingar:** läs [gemensamma AI-instruktioner](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/AI-INSTRUCTIONS.md), [arbetsgången](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/review.md) och [rapportmallen](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/review-report.md), eller använd den samlade textfilen nedan. Bedöm bara handlingar som faktiskt kunde läsas.
+
+## Startpromptar
+
+### Förstå och resonera om krav eller teknikval
+
+```text
+Läs https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt eller den bifogade kopian. Använd arbetsläget Förstå och resonera för min fråga: [skriv frågan]. Skilj krav och vägledning från teknikval. Säg vilka källor du kunde kontrollera och vad som är osäkert.
+```
+
+### Granska mina handlingar
+
+```text
+Läs https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt eller den bifogade kopian. Använd arbetsläget Granska handlingar för [ange objekt och avgränsning]. Granska bara bifogade handlingar du kan läsa, redovisa underlag och revisioner och använd rapportmallen. Ange vad som inte är granskat eller verifierat.
+```
+
+Om modellen inte kan läsa länken, [ladda ned `llms-full.txt`](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt) och bifoga filen i samma chatt. Vid dokumentgranskning bifogar du bara handlingar som får delas i en AI-miljö godkänd för deras informationsklassning. Om modellen saknar en fil, en bilaga eller inte kan läsa hela innehållet ska den ange vad som saknas och inte gissa.
 
 ## Läsordning för kunskapsstöd
 
-- [Komplett kunskapsunderlag](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt): samtliga kravposter, samband, kommunikationsalternativ, scenarier, visualiseringar och Markdown-referens i en textfil. Rekommenderad ingång för kunskapsfrågor.
-- [Strukturerade data](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/knowledge.json): samma webbplatsdata i JSON med stabila krav-ID:n, källor, roller, faser och relationer.
+- [Komplett kunskapsunderlag](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt): arbetsgångar, rapportmall, exempel, kravposter och referensunderlag i en textfil. Rekommenderad när modellen bara ska läsa en fil.
+- [Strukturerade data](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/knowledge.json): samma kunskapsdata i JSON med stabila krav-ID:n. AI-metodiken ligger under `aiSupport`.
 - [Referensunderlag](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/referens.md): fördjupning med Markdown och Mermaid.
 - [README](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/README.md): omfattning, dokumentation, uppdatering och användning.
 
