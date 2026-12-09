@@ -1,0 +1,52 @@
+'use strict';
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const {chromium}=require('playwright');
+const url=pathToFileURL(path.join(__dirname,'../index.html')).href;
+const core=['oversikt','bibliotek','arkitektur','granssnitt','teknik','radighet','samband','samband/karta','samband/par','samband/livscykel','samband/roller','samband/beroenden','exempel','kurs','ai','om'];
+const withTabs=new Set(['arkitektur','granssnitt','teknik','radighet','samband','exempel']);
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ try{
+  const page=await browser.newPage();
+  const pageErrors=[];
+  page.on('pageerror',error=>pageErrors.push(error.message));
+  await page.goto(url);
+  const detailRoutes=await page.evaluate(()=>[
+   ...window.FA.topics.map(t=>'krav/'+t.id),
+   ...window.FA.cases.filter(c=>c.id).map(c=>'exempel/'+c.id)
+  ]);
+  for(const width of [1440,390,320]){
+   await page.setViewportSize({width,height:900});
+   const routes=width===320?core:[...core,...detailRoutes];
+   for(const route of routes){
+    pageErrors.length=0;
+    await page.goto(url+'#'+route);
+    await page.reload();
+    await page.locator('main h1').waitFor();
+    await page.evaluate(()=>document.fonts.ready);
+    const result=await page.evaluate(()=>{
+     const main=document.querySelector('main'),style=getComputedStyle(main),rect=main.getBoundingClientRect();
+     const left=rect.left+parseFloat(style.paddingLeft),right=rect.right-parseFloat(style.paddingRight);
+     const visible=el=>el.getClientRects().length>0;
+     const boxes=main.querySelectorAll(':scope > .card,:scope > .section,:scope > .detail,:scope > .home-architecture,:scope > .ai-mode-grid,:scope > #case-content,:scope > .detail > .card,:scope > .home-architecture > .card,:scope > #case-content > .card');
+     const misaligned=[...boxes].filter(visible).flatMap(el=>{
+      const r=el.getBoundingClientRect();
+      return Math.abs(r.left-left)>1||Math.abs(r.right-right)>1?[el.className||el.id]:[];
+     });
+     const heading=main.querySelector('h1');
+     const tabs=[...main.querySelectorAll(':scope > .subnav')].filter(visible);
+     return {overflow:document.documentElement.scrollWidth>innerWidth,misaligned,tabsBeforeHeading:tabs.length>0&&tabs.every(el=>el.getBoundingClientRect().bottom<=heading.getBoundingClientRect().top),headings:main.querySelectorAll('h1').length};
+    });
+    const label=width+' px / #'+route;
+    assert.equal(result.headings,1,label+' ska ha en huvudrubrik');
+    assert.equal(result.overflow,false,label+' har horisontell sidscroll');
+    assert.deepEqual(result.misaligned,[],label+' avvikande kortbredd');
+    if(withTabs.has(route.split('/')[0]))assert.equal(result.tabsBeforeHeading,true,label+' undermeny ska ligga före rubriken');
+    assert.deepEqual(pageErrors,[],label+' JavaScript-fel');
+   }
+   console.log(width+' px: '+routes.length+' vyer godkända');
+  }
+ }finally{await browser.close()}
+})().catch(error=>{console.error(error);process.exitCode=1});
