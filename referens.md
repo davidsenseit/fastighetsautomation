@@ -3,7 +3,7 @@
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 11 |
+| Revision | 12 |
 | Datum | 2026-12-09 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -45,6 +45,8 @@ flowchart TD
 ```
 
 ## 2. Övergripande kravstruktur
+
+Redaktionellt skiljs centrala kravkällor och metoder från tillämpningsberoende områden och fördjupande referenser. Indelningen beskriver närhet till fastighetsautomation, inte juridisk betydelse eller en komplett kravlista. Även en specialiserad referens kan vara avgörande i ett specifikt projekt.
 
 ```mermaid
 flowchart TD
@@ -175,6 +177,8 @@ Avgör vem som är tillverkare, installatör respektive integratör och om ändr
 
 ### 5.1 Maskinsäkerhet och produktansvar
 
+Utgångspunkten är vilka maskinfunktioner och gränssnitt FA faktiskt påverkar. Normal styrning och övervakning innebär inte automatiskt att FA utför en maskins säkerhetsfunktion. Specialiststandarderna nedan används som fördjupning där riskbedömning och systemgränser motiverar det.
+
 Maskinreglerna avser maskinens säkerhet. De kan beröra både fältutrustning (exempelvis aggregat, pumpar och fläktar), styrsystem och överordnad kommunikation när denna påverkar säkerhetsfunktioner. Anslutning till samma BMS innebär inte automatiskt att en sammansatt maskin uppstår.
 
 | Regelverk | Status och tillämpning |
@@ -215,13 +219,15 @@ Källor:
 
 ## 6. Systemdesign, kommunikation och informationsmodeller
 
+ISO 16484-serien behandlar BACS ur flera perspektiv. Del 1–3 är centrala referenser för projekt, utrustning och funktion, medan del 5–6 behandlar en specifik kommunikationsteknik och dess provning. Välj relevanta delar och utgåvor; det är inte en generell föreskrift om en viss arkitektur eller ett visst protokoll.
+
 | Standard/specifikation | Område |
 | --- | --- |
-| ISO 16484-1 | Projektspecifikation och genomförande. |
-| ISO 16484-2 | Hårdvara. |
-| ISO 16484-3 | Automationsfunktioner. |
+| [ISO 16484-1:2024](https://www.iso.org/standard/84890.html) | Projektspecifikation, genomförande och överlämning. |
+| [ISO 16484-2:2025](https://www.iso.org/standard/86354.html) | Hårdvara. |
+| [ISO 16484-3:2005](https://www.iso.org/standard/37205.html) | Automationsfunktioner. En [revision](https://www.iso.org/standard/91799.html) är under utveckling. |
 | SS-EN ISO 16484-5:2026 | BACnet – datakommunikationsprotokoll; svensk fastställelse av den internationella utgåvan från augusti 2026 (utgåva 8), som ersätter 2022-utgåvan. |
-| ISO 16484-6 | Provning av kommunikationsöverensstämmelse. |
+| [ISO 16484-6:2026](https://www.iso.org/standard/93006.html) | Provning av kommunikationsöverensstämmelse. |
 | IEC 61131-3 | Programmeringsspråk för programmerbara styrsystem. |
 | IEC 81346-serien | Strukturering och referensbeteckningar. |
 | Modbus Application Protocol | Registerbaserad kommunikation. |
@@ -664,3 +670,4 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 | 09 | 2026-12-08 | Öppenhet, förändringsförmåga, verifierbar rådighet och beståndsperspektiv. |
 | 10 | 2026-12-09 | AMA-systemet, projektspecifika beskrivningar och verifiering. |
 | 11 | 2026-12-09 | Samlad bedömning av relevanta kommunikationsalternativ. |
+| 12 | 2026-12-09 | Redaktionell relevans, samlad maskinsäkerhet och ISO 16484-serien. |

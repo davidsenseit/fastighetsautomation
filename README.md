@@ -82,7 +82,7 @@ Livscykel och rådighet omfattar fem dimensioner av öppenhet, illustrativa utby
 
 ### Informationsmodell
 
-Varje kravpost har ett stabilt ID och beskriver syfte, tillämplighet, adressat, typ, kravstatus, praktisk påverkan, alternativ, verifiering och källor. Samband refererar till krav-ID:n. Scenarier är fiktiva. Enstaka kravreferenser i scenariosteg har topicId; samlade utredningsmoment har title och topicIds för flera exempel på fördjupning. Visualiseringar anger möjliga beröringspunkter, inte formellt juridiskt ansvar.
+Varje kravpost har ett stabilt ID och beskriver syfte, tillämplighet, adressat, typ, kravstatus, praktisk påverkan, alternativ, verifiering och källor. Samband refererar till krav-ID:n. Redaktionell relevans anges med relevance (core, context, reference); parentId anger tematisk huvudpost för en fördjupning. Alla poster är sökbara och behåller sina direktlänkar. Relevans är inte kravstatus. Scenarier är fiktiva. Enstaka kravreferenser i scenariosteg har topicId; samlade utredningsmoment har title och topicIds för flera exempel på fördjupning. Visualiseringar anger möjliga beröringspunkter, inte formellt juridiskt ansvar.
 
 Innehållet bearbetas enligt den redaktionella principen i AGENTS.md: utgå från läsarens behov, integrera nya insikter i helheten och bevara nödvändiga sakliga nyanser.
 

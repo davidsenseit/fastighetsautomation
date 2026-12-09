@@ -18,6 +18,8 @@ Använd dessa instruktioner när en språkmodell hjälper användaren med frågo
 
 Identifiera aktuell AMA-familj, åberopad generation, koder och överordnade koder, kompletteringar och avvikande beskrivningstext. Skilj AMA:s referenskrav från RA:s råd, MER och avtalets egna regler om handlingars företräde. Använd endast behörigt tillgänglig originaltext för konkreta AMA-bedömningar; gissa inte koders innehåll, och återge inte licensierade texter i onödan. Saknad AMA-text innebär ej verifierat, inte en verifierad konflikt eller godkänd AMA-efterlevnad. Granska ändå läsbara projektspecifika krav.
 
+Redaktionell relevans (central, tillämpningsberoende eller fördjupande) är inte ett mått på bindande status. Utgå från faktisk FA-funktion, systemgränser och risk; behandla specialiststandarder när de har betydelse för det enskilda projektet. ISO 16484-serien omfattar mer än kommunikation; del 5 och 6 behandlar BACnet och dess provning.
+
 ## Redovisa åtkomst och osäkerhet
 
 Ange vilka dokument, revisioner och avsnitt du har läst. Säg om en länk, bilaga eller originalkälla inte kunde läsas. Skilj på belagt, villkorat, ej granskat och ej verifierat. Vid motstridiga källor: visa konflikten och vad som behöver klarläggas; välj inte utan stöd. Fråga bara efter sådant som kan ändra bedömningen.
