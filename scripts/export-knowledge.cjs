@@ -11,7 +11,16 @@ const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const sandbox = { window: {} };
 vm.runInNewContext(read('data.js'), sandbox, { filename: 'data.js', timeout: 1000 });
 const data = sandbox.window.FA;
-const ioMatch = read('app.js').match(/const fieldConnections=(\[[^\n]*\]);/);
+const websiteCode = read('app.js');
+const ioMatch = websiteCode.match(/const fieldConnections=(\[[^\n]*\]);/);
+const promptMatch = websiteCode.match(/^const aiStartPrompts=(\{[^\n]*\});$/m);
+if (!promptMatch) throw new Error('Webbplatsens AI-startpromptar saknas.');
+const startPrompts = JSON.parse(promptMatch[1]);
+for (const mode of ['reasoning', 'review']) {
+  if (!startPrompts[mode] || !['README.md', 'llms.txt'].every(file => read(file).includes(startPrompts[mode]))) {
+    throw new Error('AI-startprompten för ' + mode + ' skiljer sig mellan webbplatsen och dokumentationen.');
+  }
+}
 if (!ioMatch) throw new Error('Fältanslutningar saknas');
 const fieldConnections = JSON.parse(ioMatch[1]);
 const ids = new Map(data.topics.map(t => [t.id, t]));

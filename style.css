@@ -199,3 +199,7 @@ header nav a[aria-current=page]{box-shadow:inset 0 -2px var(--nav-accent)}
 .panel-content .card{padding:18px}
 @media(max-width:720px){.requirement-panel{width:100%;border-left:0}.panel-toolbar{padding:8px 12px;gap:6px}.panel-content{padding:18px 14px 32px}.panel-toolbar button,.panel-toolbar a{font-size:13px;padding:6px 8px}}
 @media(prefers-reduced-motion:reduce){.requirement-panel[open]{animation:none}}
+
+/* AI-ingången använder samma kort och kopieringskontroller som kursen. */
+.ai-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media(max-width:720px){.ai-mode-grid{grid-template-columns:minmax(0,1fr)}}

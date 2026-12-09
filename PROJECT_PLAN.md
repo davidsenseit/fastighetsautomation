@@ -68,9 +68,9 @@ Kunskapsbasen är vägledande och inte ett komplett kravregister, certifieringss
 - Acceptans: samma kunskapsdata används genom alla ingångar; genererade filer ändras inte manuellt.
 
 ### E6 – Webbgränssnitt
-- [ ] Lägg till Använd med AI i navigationen, med två tydliga arbetslägen: granska min dokumentation och förstå/resonera kring krav.
-- [ ] Kopierbara promptar, länkar och nedladdningsalternativ, synlig friskrivning och information om godkänd AI-miljö.
-- [ ] Behåll fast mörkt tema, befintlig navigationsprincip, responsivitet, tillgänglighet och stabila direktlänkar enligt AGENTS.md.
+- [x] [Använd med AI](https://davidsenseit.github.io/fastighetsautomation/#ai) i huvudmenyn med två arbetslägen. Om projektet nås från sidfoten; direktlänken är oförändrad.
+- [x] Kopierbara promptar från E5, länkar och nedladdningar, synlig friskrivning och information om godkänd AI-miljö.
+- [x] Fast mörkt tema, mobilmeny och befintliga direktlänkar behålls.
 - Acceptans: användaren kan komma igång utan konto på webbplatsen och utan att skicka egna handlingar till den. Fördjupning i kravposter bevarar utgångsvyn, och direktlänkar till helsidor fungerar.
 
 ### E7 – Kvalitetssäkring och pilot
