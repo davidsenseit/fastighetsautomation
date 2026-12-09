@@ -22,13 +22,24 @@ function topic(id) {
 const project = 'https://github.com/davidsenseit/fastighetsautomation';
 const site = 'https://davidsenseit.github.io/fastighetsautomation/';
 const raw = 'https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/';
+const disclaimerText = read('DISCLAIMER.md').replace(/\r\n/g, '\n');
+const disclaimerMatch = disclaimerText.match(/^## Kortversion\n\n([^\n]+)\n(?:\n|$)/m);
+if (!disclaimerMatch) throw new Error('DISCLAIMER.md saknar en kortversion på en rad.');
+const disclaimer = { summary: disclaimerMatch[1], url: raw + 'DISCLAIMER.md' };
+const disclaimerPage = project + '/blob/main/DISCLAIMER.md';
+for (const [file, link] of [['README.md', '](DISCLAIMER.md)'], ['llms.txt', '](' + disclaimer.url + ')'], ['app.js', JSON.stringify(disclaimerPage)]]) {
+  const view = read(file);
+  const summary = file === 'app.js' ? JSON.stringify(disclaimer.summary) : disclaimer.summary;
+  if (!view.includes(summary) || !view.includes(link)) throw new Error(file + ' saknar aktuell kortversion eller länk till DISCLAIMER.md.');
+}
 const metadata = {
   schemaVersion: 1, title: 'Kravbilden inom fastighetsautomation',
   language: 'sv', scope: 'Sverige och EU',
   purpose: 'Ett leverantörsneutralt kunskapsstöd för att förstå vad som påverkar fastighetsautomation, hur olika krav samverkar och vilka tekniska vägval som finns.',
   audience: 'Främst offentliga fastighetsägare och deras samarbetspartner.',
   limitation: 'En första orientering i kravbilden – inte en färdig kravspecifikation eller ett heltäckande regelbibliotek.',
-  project, site, sourceFiles: ['data.js', 'app.js', 'referens.md'],
+  project, site, sourceFiles: ['data.js', 'app.js', 'referens.md', 'DISCLAIMER.md'],
+  disclaimer,
   status: 'AI-genererat pedagogiskt underlag, inte juridisk rådgivning eller bindande kravspecifikation.',
   guidance: 'Kontrollera tillämplighet, datum, aktuella utgåvor och originalkällor. Standarder och teknikval är inte generella lagkrav. Relationer, exempel och roller är illustrativa.'
 };
@@ -54,6 +65,7 @@ const names = refs => refs.map(id => topic(id).name + ' ('+id+')').join('; ');
 const out = [
   '# '+metadata.title,
   '', metadata.purpose, metadata.audience, metadata.limitation, '', '> '+metadata.status, '> '+metadata.guidance, '',
+  '> '+metadata.disclaimer.summary, 'Ansvarsfriskrivning: '+metadata.disclaimer.url, '',
   'Projekt: '+project, 'Webbplats: '+site, 'Maskinläsbart innehåll: '+raw+'knowledge.json', '',
   'Denna fil genereras från webbplatsens data och referensunderlag. Använd den som orientering, inte som ersättning för författningar eller standardtexter.',
   '', '## Utbildning – '+json.course.title, '', json.course.status+'.', json.course.description, 'Kursmaterial: '+json.course.material, 'Kursrepo: '+json.course.repository, json.course.guidance, json.course.limitation, '', '## Kravbibliotek', ''

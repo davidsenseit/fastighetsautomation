@@ -39,10 +39,11 @@ Kunskapsbasen är vägledande och inte ett komplett kravregister, certifieringss
 ## 4. Etapper och acceptanskriterier
 
 ### E1 – Ansvarsfriskrivning och projektregler
-- [ ] Skapa DISCLAIMER.md som huvudkälla.
-- [ ] Synlig kortversion på webbplatsen, i README.md, llms.txt och genererade exporters metadata/text; länka till huvudkällan.
-- [ ] Uppdatera AGENTS.md med regler för bevarande och uppdatering.
-- [ ] Behåll LICENSE oförändrad.
+- [x] [DISCLAIMER.md](DISCLAIMER.md) är huvudkälla för friskrivning och användningsbegränsningar.
+- [x] Kortversion och länk finns på webbplatsen, i README.md, llms.txt och båda kunskapsexporterna.
+- [x] AGENTS.md beskriver hur friskrivningen ska hållas synkroniserad.
+- [x] LICENSE är oförändrad.
+- [ ] Juridisk granskning före bred professionell användning.
 - Acceptans: både människa och AI kan nå friskrivningen utan webbplatsbesök; begränsningar tydliga före användning. Dokumentera eventuell kvarstående juridisk granskningsbegränsning.
 
 ### E2 – Gemensamt AI-stöd

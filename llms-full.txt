@@ -7,6 +7,9 @@ En första orientering i kravbilden – inte en färdig kravspecifikation eller 
 > AI-genererat pedagogiskt underlag, inte juridisk rådgivning eller bindande kravspecifikation.
 > Kontrollera tillämplighet, datum, aktuella utgåvor och originalkällor. Standarder och teknikval är inte generella lagkrav. Relationer, exempel och roller är illustrativa.
 
+> Materialet och AI-svar som bygger på det är vägledning. Kontrollera gällande källor och projektets handlingar före beslut. Dokumentgranskning ersätter inte sakkunnig bedömning, besiktning eller funktionsprov.
+Ansvarsfriskrivning: https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/DISCLAIMER.md
+
 Projekt: https://github.com/davidsenseit/fastighetsautomation
 Webbplats: https://davidsenseit.github.io/fastighetsautomation/
 Maskinläsbart innehåll: https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/knowledge.json
