@@ -244,6 +244,8 @@ test('cloud architecture comparison includes separate cellular paths and limited
   for(const v of [a.title,a.summary,a.reach,a.risk,a.check,...a.path.flat()])assert(html.includes(v));
  }
  for(const v of ['Enhet ansluten till två nätverk','försöka nå andra enheter i OT-nätet','GSM','Certifikat','ingen direkt väg','Om en enhet tas över'])assert(html.includes(v));
+ const a=x.architectures.find(a=>a.id==='segmented');
+ for(const v of ['utanför OT-nätet','hämta','port','certifikat','API','ingen direkt väg'])assert(JSON.stringify(a).includes(v));
  assert.equal(x.questions.length,5);
  assert(!/pivoting|lateral movement|dual-homed/i.test(html));
  assert(app.includes("cloudArchitectureMarkup(x)+'<section"));
