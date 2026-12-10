@@ -2238,3 +2238,142 @@ const scenarioLearning = [
 ];
 if (scenarioLearning.length !== window.FA.cases.length) throw new Error('Scenariometadata saknas');
 window.FA.cases.forEach((scenario,i)=>Object.assign(scenario,scenarioLearning[i]));
+
+// Pedagogiska exempel på IT/OT-gränser och externa tjänster.
+window.FA.visuals.cloud = {
+  "title": "IT, OT och molntjänster",
+  "intro": "IT hanterar information och digitala arbetsprocesser. OT övervakar och styr fysiska processer. Båda behöver informationssäkerhet, men ett OT-avbrott kan också få konsekvenser för byggnadens funktion, drift och säkerhet.",
+  "it": {
+    "title": "IT – Information Technology",
+    "description": "Verksamhetssystem, arbetsstationer, dokumenthantering och rapportering. Fokus på säker och tillgänglig information."
+  },
+  "ot": {
+    "title": "OT – Operational Technology",
+    "description": "BMS, DUC/PLC, givare och styrd utrustning. Fokus på säker, tillförlitlig fysisk funktion."
+  },
+  "boundary": "Kontrollerad nätverksgräns – brandväggar, avgränsade trafikflöden och vid behov mellanliggande zon (DMZ) eller integrationsgateway.",
+  "principle": "Skilj på vem som initierar nätverksanslutningen, vilken information som går i varje riktning och vilka ändringar som är tillåtna. En utgående anslutning kan bära svar eller kommandon tillbaka. Utgående trafik är därför inte samma sak som enkelriktat informationsflöde eller en garanti för säkerhet.",
+  "note": "Principiellt exempel, inte en nätverksritning. IT och molntjänster är separata möjliga kommunikationsparter; molntrafik behöver inte gå genom verksamhetens IT-system. Ingen direkt internetexponering av OT förutsätts. Placering av gateway, zoner och ansvar bestäms genom riskbedömning, projektering och avtal.",
+  "modes": [
+    {
+      "id": "read",
+      "title": "Dataöverföring",
+      "external": "Molnbaserad analys",
+      "arrow": "↑",
+      "flow": "Mätvärden och driftinformation ut",
+      "initiation": "Exempel: en avgränsad integrationskomponent initierar anslutning utåt. Nätverkssvar kan komma tillbaka; tjänsten behöver inte få skrivrätt till OT.",
+      "authorization": "Begränsa dataurval, mottagare och identitet. Läsbehörighet till avtalade objekt; ingen automatisk rätt att ändra styrvärden.",
+      "failure": "Lokal drift fortsätter enligt avsedd funktion; analys och rapportering kan tillfälligt utebli.",
+      "verify": "Prova vilka uppgifter som kan läsas, att oavsedd skrivning nekas och vad som händer vid avbrott.",
+      "topicIds": [
+        "iec62443",
+        "nis2",
+        "iso27001",
+        "gdpr",
+        "bestallarkrav"
+      ]
+    },
+    {
+      "id": "write",
+      "title": "Extern optimering",
+      "external": "Molnbaserad energioptimering",
+      "arrow": "↕",
+      "flow": "Driftdata ut – börvärdesförslag tillbaka",
+      "initiation": "Exempel: en lokal integrationskomponent upprättar en anslutning utåt och hämtar förslag eller tar emot dem över etablerad kommunikation. Externa initiativ ska inte förutsättas.",
+      "authorization": "Avtala vilka värden som får påverkas. Lokala behörigheter, gränser, giltighetstid och förreglingar behöver verifieras; ett förslag kan också kräva mänskligt godkännande.",
+      "failure": "Vid kommunikationsbortfall eller ogiltigt förslag används en verifierad lokal reservstrategi enligt funktionskraven.",
+      "verify": "Prova avsedda läs- och skrivobjekt, nekad otillåten ändring, gränsvärden, giltighet, bortfall och återgång.",
+      "topicIds": [
+        "iec62443",
+        "nis2",
+        "cer",
+        "iso52120",
+        "epbd",
+        "ai",
+        "cra",
+        "bestallarkrav"
+      ]
+    },
+    {
+      "id": "remote",
+      "title": "Fjärrservice",
+      "external": "Extern servicepartner",
+      "arrow": "↕",
+      "flow": "Avgränsad fjärråtkomst för ett godkänt uppdrag",
+      "initiation": "Exempel: extern tekniker autentiseras via en kontrollerad åtkomsttjänst eller mellanliggande gateway. Åtkomstens nätverksväg bedöms separat från vad teknikern får göra.",
+      "authorization": "Avgränsa identitet, tid, åtkomliga system och uppdrag. Hantera autentisering, godkännande, loggning och återkallande av behörighet.",
+      "failure": "Service kan behöva pausa eller utföras på plats; OT ska hantera bortfallet enligt avtalad funktion.",
+      "verify": "Prova tillåten respektive nekad åtkomst, loggning, återkallande och avbrott tillsammans med IT/OT-ansvariga.",
+      "topicIds": [
+        "iec62443",
+        "nis2",
+        "iso27001",
+        "cer",
+        "contract",
+        "bestallarkrav"
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "NIST SP 800-82 Rev. 3 – Guide to Operational Technology Security",
+      "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+    ],
+    [
+      "CISA m.fl. – Primary Mitigations to Reduce Cyber Threats to Operational Technology",
+      "https://www.cisa.gov/sites/default/files/2025-05/fact-sheet-primary-mitigations-to-reduce-cyber-threats-to-operational-technology-508c.pdf"
+    ]
+  ]
+};
+window.FA.cases.push({
+  "id": "molnoptimering",
+  "title": "Molntjänst i en fastighetsägares OT-miljö",
+  "intro": "En fastighetsägare vill ansluta en extern energioptimeringstjänst. Leverantören behöver mätvärden och föreslår även att tjänsten ska kunna ändra vissa börvärden. Fastighetens funktion ska kunna upprätthållas vid avbrott.",
+  "steps": [
+    [
+      "bestallarkrav",
+      "Fastställ nyttan, vilka data och funktioner som faktiskt behöver vara tillgängliga."
+    ],
+    [
+      "iec62443",
+      "Kartlägg IT/OT-gränser, anslutningsinitiativ, trafikflöden, identiteter, behörigheter och lokala begränsningar."
+    ],
+    [
+      "nis2",
+      "Bedöm verksamhetens tillämpliga risk- och leverantörskrav."
+    ],
+    [
+      "gdpr",
+      "Kontrollera om uppgifterna innehåller personuppgifter och vilka data som får delas."
+    ],
+    [
+      "cer",
+      "Bedöm konsekvenser av avbrott, återställning och reservdrift."
+    ],
+    [
+      "ai",
+      "Om tjänsten använder AI, bedöm avsedd användning och tillämpliga skyldigheter."
+    ],
+    [
+      "contract",
+      "Avtala åtkomst, lokala gränser, support, återkallande och samordnad verifiering."
+    ]
+  ],
+  "type": "tradeoff",
+  "focus": "Energinytta, informationssäkerhet, lokal rådighet och robusthet behöver vägas tillsammans. Utgående anslutning och skrivrätt är olika frågor.",
+  "q": "Vilket integrationsupplägg skulle du utreda för att uppnå energieffektivisering?",
+  "answers": [
+    [
+      "Läsbehörighet och analys; driftpersonalen beslutar om ändringar.",
+      "Kan begränsa extern påverkan och ge lokal kontroll. Utred vilka data som behövs, arbetsbelastning och hur analysresultat omsätts i drift."
+    ],
+    [
+      "Börvärdesförslag från molnet; en lokal funktion eller operatör godkänner ändringar.",
+      "Kan förena automatiserad analys med lokal kontroll. Utred gränser, giltighet, åtkomst, ansvar och hur bortfall hanteras."
+    ],
+    [
+      "Avgränsad automatiserad skrivning genom ett kontrollerat integrationsgränssnitt.",
+      "Kan minska manuell hantering men ger tjänsten större påverkan. Utred behov, behörigheter, lokala förreglingar, reservstrategi och verifiering av tillåten respektive otillåten påverkan."
+    ]
+  ]
+});
