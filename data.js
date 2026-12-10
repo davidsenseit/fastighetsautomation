@@ -2367,36 +2367,36 @@ window.FA.visuals.cloud = {
     {
       "id": "segmented",
       "title": "3. Utgående anslutning via en avskild integrationsserver",
-      "summary": "En server placeras i en separat nätverkszon, med en avgränsad kommunikationsväg till BMS. Den behöver inte ha direkt åtkomst till DUC/PLC.",
+      "summary": "Molnleverantören har en lokal integrationsserver hos fastighetsägaren, men utanför OT-nätet. Servern startar själv anslutningen till molnet och kan både skicka driftdata och hämta exempelvis nya börvärdesförslag. Den får bara kommunicera med en bestämd tjänst på BMS-servern.",
       "path": [
         [
           "Molntjänst",
-          "Data ↑  ·  eventuella förslag ↓"
+          "Skickar driftdata ↑ · hämtar förslag ↓"
         ],
         [
           "Brandvägg",
           "Anslutning startas inifrån ↑"
         ],
         [
-          "Integrationsserver i separat zon",
-          "Certifikatskyddat gränssnitt ↕"
+          "Lokal integrationsserver – separat nät, utanför OT",
+          "Förbindelse med certifikat ↕"
         ],
         [
           "Brandvägg / begränsad nätverksväg",
-          "Endast avtalad BMS-tjänst ↕"
+          "Endast BMS-serverns adress och avtalad port ↕"
         ],
         [
-          "BMS",
-          "Lokal styrning via BMS enligt rättigheter ↕"
+          "BMS – API med begränsad läs- och skrivrätt",
+          "BMS förmedlar endast tillåtna ändringar inom OT ↕"
         ],
         [
-          "DUC/PLC – ingen direkt väg från integrationsservern",
+          "DUC/PLC och övriga OT-enheter – ingen direkt väg från integrationsservern",
           ""
         ]
       ],
-      "reach": "Endast en bestämd BMS-tjänst får nås direkt. Certifikat kan styrka identiteten hos en eller båda kommunikationsparterna och TLS skydda trafiken; rättigheter till data och kommandon bestäms separat.",
-      "risk": "Om servern tas över är den direkta nätverksräckvidden mindre än i exempel 2. BMS-gränssnittet kan fortfarande missbrukas inom tillgängliga rättigheter eller genom sårbarheter.",
-      "check": "Verifiera segmentering, certifikat och objekträttigheter, nekad direkt åtkomst till andra OT-enheter samt lokala gränser och reservdrift."
+      "reach": "Servern saknar direkt anslutning till OT-nätet. Brandväggen tillåter endast kommunikation till BMS-serverns bestämda nätverksadress och port. En krypterad förbindelse med certifikat kontrollerar identiteten. BMS erbjuder ett API (ett gränssnitt för informationsutbyte mellan program) där ett särskilt konto eller en systemidentitet bara får läsa och skriva avtalade värden, exempelvis läsa temperaturer och ändra vissa börvärden. Certifikatet i sig ger inga sådana behörigheter.",
+      "risk": "Om en obehörig tar kontroll över integrationsservern kan den inte direkt kontakta DUC/PLC eller andra OT-enheter när avgränsningen fungerar som avsett. Detta begränsar risken jämfört med exempel 2. BMS-gränssnittet kan fortfarande missbrukas inom tillåtna rättigheter eller genom säkerhetsbrister. Lokala driftgränser och skydd behövs därför fortfarande.",
+      "check": "Prova att servern bara når BMS på avtalad port och inte andra OT-enheter, att certifikat kontrolleras och att API:t nekar läsning och skrivning av andra värden. Prova även lokala styrgränser och fortsatt funktion när molntjänsten försvinner."
     },
     {
       "id": "oneway",
