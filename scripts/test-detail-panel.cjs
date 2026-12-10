@@ -162,3 +162,17 @@ test('AI evaluation corpus has unique cases, variants, documents and acceptance 
  assert(file.cases.some(c=>c.variants.some(v=>v.environment==='offline')));
  assert(file.cases.some(c=>c.variants.some(v=>v.environment==='online')));
 });
+
+test('overview introduces the purpose with three parallel perspectives and a technical decision',()=>{
+ const app=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
+ const fn=app.slice(app.indexOf('function principles(){'),app.indexOf('const protocols='));
+ const html=vm.runInNewContext(fn+'\nprinciples()');
+ assert(html.includes('Så hänger kraven ihop'));
+ assert(html.includes('Lagar och regler'));
+ assert(html.includes('Standarder och metoder'));
+ assert(html.includes('Verksamhetens och beställarens krav'));
+ assert(html.includes('Bedöm kraven tillsammans'));
+ assert(html.includes('home-purpose-result'));
+ assert.equal((html.match(/class="card"><span class="tag status-/g)||[]).length,3);
+ assert(html.includes('officiella källor'));
+});
