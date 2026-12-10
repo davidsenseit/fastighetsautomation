@@ -161,6 +161,11 @@ for(const p of json.visuals.interfaces) add('### '+p.discipline,'','- FA-funktio
 const cloud=json.visuals.cloud;
 add('## IT, OT och molntjänster','',cloud.intro,'',cloud.it.title+': '+cloud.it.description,cloud.ot.title+': '+cloud.ot.description,'',cloud.boundary,cloud.principle,cloud.note,'');
 for(const m of cloud.modes) add('### '+m.title,'',m.external+' – '+m.flow,'','Anslutningsinitiativ: '+m.initiation,'Tillåten påverkan: '+m.authorization,'Bortfall: '+m.failure,'Verifiering: '+m.verify,'Kravområden: '+names(m.topicIds),'');
+add('### Olika sätt att ansluta','',cloud.architectureIntro,'');
+for(const a of cloud.architectures)add('#### '+a.title,'',a.summary,...a.path.map(([node,edge])=>node+(edge?' — '+edge:'')),'Vad kan nås? '+a.reach,'Om en enhet tas över: '+a.risk,'Verifiering: '+a.check,'');
+add(cloud.architectureNote,'','### Begrepp','');
+for(const [term,desc] of cloud.terms)add('- '+term+': '+desc);
+add('','### Fem frågor att ställa i projektet','',...cloud.questions.map(q=>'- '+q),'');
 for(const [label,url] of cloud.sources)add('- '+label+' — '+url);
 add('');
 const own=json.visuals.ownership;
