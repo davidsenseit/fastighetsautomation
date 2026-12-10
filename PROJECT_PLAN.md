@@ -2,7 +2,7 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 14 |
+| Revision | 15 |
 | Datum | 2026-12-10 |
 | Status | Aktiv utvecklingsplan; acceptansverifiering och pilot återstår |
 | Omfattning | Sverige och EU |
@@ -21,7 +21,7 @@ Utbildningsspåret K1 är vilande. Kursmaterial och direktåtkomst bevaras, men 
 
 ## 2. Nuläge och avgränsning
 
-Webbplatsen, kravbiblioteket med 31 poster, systemvisualiseringarna, sju scenarier och de genererade exporterna llms-full.txt och knowledge.json finns på main. P1–P4 har levererats via PR #37–40; översikt och navigation har vidareutvecklats via PR #41–44. Kvarstående acceptanskriterier följs upp i P5. llms.txt är ingång för språkmodeller. Kravposter har stabila ID:n och källhänvisningar. Projektets utvecklingsprinciper finns i AGENTS.md.
+Webbplatsen, kravbiblioteket med 31 poster, systemvisualiseringarna, scenarierna och de genererade exporterna llms-full.txt och knowledge.json finns på main. P1–P4 har levererats via PR #37–40; översikt och navigation har vidareutvecklats via PR #41–44. Kvarstående acceptanskriterier följs upp i P5. llms.txt är ingång för språkmodeller. Kravposter har stabila ID:n och källhänvisningar. Projektets utvecklingsprinciper finns i AGENTS.md.
 
 Webbgränssnittet använder ett fast mörkt tema. Huvudnavigationen används för byte av kunskapsområde och en gemensam detaljpanel används för fördjupning i kravposter utan att nollställa utgångsvyn. Interna relaterade kravlänkar kan följas i panelen, medan befintliga direktlänkar och helsidor finns kvar. Navigationslogiken har isolerade automatiserade regressionstester; visuell och faktisk webbläsarverifiering återstår.
 
@@ -78,7 +78,7 @@ Nedan anges den aktiva ordningen för fortsatt utveckling. P1–P6 är styrande 
 - [x] Förbättra samtliga befintliga tillämpningsfrågor: varierad/slumpad svarsföljd som inte ändras under pågående scenario, inga förval, trovärdiga alternativ och saklig återkoppling. Skilj frågor med verifierbart svar från alternativa rimliga lösningar där förutsättningarna avgör.
 - [x] Lägg till regressionstester för svar–återkopplingskoppling och oförändrad ordning vid fördjupning; bevara navigations- och tillgänglighetskraven.
 - [ ] Pilot: verifiera att ny användare kan identifiera två relevanta kravperspektiv och en utredningsfråga i ett nytt fall. Kontrollera faktisk webbvisning på dator/mobil, panelen och scenarioåtergång.
-- Leverans: sju befintliga scenarier bearbetade, fyra kunskapsfrågor och tre villkorade vägval. Svarsföljd och val bevaras i webbplatsens session; utredningsgången visas vid aktiv fördjupning. Källposter och kurs förblir oförändrade. Isolerade regressionstester inkluderar samtliga scenarier.
+- Leverans: sju befintliga scenarier bearbetade, fyra kunskapsfrågor och tre villkorade vägval. Svarsföljd och val bevaras i webbplatsens session; utredningsgången visas vid aktiv fördjupning. Källposter och kurs förblir oförändrade. Isolerade regressionstester inkluderar samtliga scenarier. Komplettering: IT/OT och molntjänster under System och teknik, tre kommunikationsbehov samt ett tillämpningsscenario (totalt åtta scenarier i arbetsversionen). Konceptuell visualisering skiljer anslutningsinitiativ, informationsflöde och behörighet; faktisk webbverifiering och sakkunnig granskning återstår.
 - Acceptans: användaren kan i ett nytt fiktivt fall förklara minst två samverkande kravperspektiv och identifiera vad som behöver utredas. Ingen förutsägbar svarposition eller missvisande facit; detaljpanel och grundvy fungerar som tidigare. Den avgränsade svarsrättningen får genomföras tidigt medan övrig granskning pågår.
 
 ### P4 – Fördjupa AI-stödet i användarens egen miljö
