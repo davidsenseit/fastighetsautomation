@@ -236,3 +236,17 @@ header nav a[aria-current=page]{box-shadow:inset 0 -2px var(--nav-accent)}
 .home-system-devices .arch-icon{width:25px;height:25px;color:var(--muted)}
 .home-system-caption{font-size:13px;text-align:center;margin:12px auto 20px}
 @media(max-width:480px){.home-system-heading{gap:10px}.home-system-heading>.arch-icon{width:30px;height:30px;flex-basis:30px}.home-system-heading h3{font-size:18px}.home-system-link{font-size:13px}.home-system-devices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* IT och OT är separata kommunikationsparter; nätverksgränsen illustreras separat. */
+.cloud-diagram{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:850px;margin:16px auto}
+.cloud-peer{display:flex;flex-direction:column;min-width:0;gap:8px}
+.cloud-peer>.choice-node{flex:1}
+.cloud-external,.cloud-it{border-top:3px solid var(--standard-ink)}
+.cloud-arrow,.cloud-down{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:13px;padding:6px;min-width:0}
+.cloud-arrow{min-height:60px}
+.cloud-arrow span,.cloud-down span{font-size:24px;color:var(--accent);line-height:1}
+.cloud-boundary,.cloud-down,.cloud-ot{grid-column:1/-1}
+.cloud-boundary{border:1px solid var(--contract-ink);background:var(--paper)}
+.cloud-ot{border:1px solid var(--tech-ink);border-radius:10px;padding:16px;background:var(--bg);text-align:center}
+.cloud-diagram .choice-node p:last-child{margin-bottom:0}
+@media(max-width:480px){.cloud-diagram{gap:8px}.cloud-peer .choice-node{padding:10px;overflow-wrap:anywhere}.cloud-peer h3{font-size:15px}.cloud-arrow{min-height:96px;padding:4px}.cloud-ot{padding:12px}}
