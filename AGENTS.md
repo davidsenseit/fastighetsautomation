@@ -2,7 +2,7 @@
 
 ## Syfte
 
-Projektet är en leverantörsneutral pedagogisk kunskapsplattform om fastighetsautomation i Sverige och EU, främst för offentliga fastighetsägare och deras samarbetspartner. Beskriv verksamhets- och beställarkrav generellt, utan att lyfta enskilda organisationers anvisningar som generella krav. Prioritera förståelse och verifierbara källor före tekniska rekommendationer. En första orientering i kravbilden – inte en färdig kravspecifikation eller ett heltäckande regelbibliotek. Målet är att stödja välgrundade val, inte föreskriva en viss teknik.
+Projektets huvudsyfte är att skapa en sammanhängande förståelse för relevanta regelverk och standarder inom fastighetsautomation, deras syfte, tillämplighet, inbördes samband och konsekvenser för tekniska system över livscykeln. Plattformen är en öppen, svenskspråkig och leverantörsneutral vägvisare i Sverige och EU, främst för offentliga fastighetsägare och deras samarbetspartner. Beskriv verksamhets- och beställarkrav generellt, utan att lyfta enskilda organisationers anvisningar som generella krav. Prioritera förståelse och verifierbara källor före tekniska rekommendationer. En första orientering i kravbilden – inte en färdig kravspecifikation eller ett heltäckande regelbibliotek. Målet är att stödja välgrundade val, inte föreskriva en viss teknik.
 
 ## Arbeta med innehåll
 
@@ -10,7 +10,8 @@ Projektet är en leverantörsneutral pedagogisk kunskapsplattform om fastighetsa
 - Kontrollera originalkällor, aktuella utgåvor, övergångsregler och tillämplighet. Påstå inte att en viss standard är obligatorisk utan stöd.
 - Beskriv ansvar utifrån faktisk aktörsroll, lag och kontrakt. Visualiseringar och scenarier är pedagogiska exempel.
 - Behåll leverantörsneutralitet, AI-friskrivning och befintliga direktlänkar om inte uppdraget anger annat.
-- Kopiera inte licensierade standardtexter. Sammanfatta och länka till officiella källor.
+- Ge egna pedagogiska sammanfattningar och länka till officiella källor. Återge inte licensierade standarders fulltext. Skilj öppet orienteringsunderlag från originalkällor och redovisa när tillgång eller verifiering saknas.
+- Utforma AI-stödet så att användaren kan kombinera plattformens öppna underlag med egna relevanta referens- och verksamhetsdokument i lokal eller annan godkänd AI-miljö, där licensvillkor och informationssäkerhetskrav medger det.
 
 ## Systemgräns och urval
 
@@ -26,7 +27,7 @@ Projektet är en leverantörsneutral pedagogisk kunskapsplattform om fastighetsa
 
 ## Redaktionell princip
 
-- Utgå från läsarens kunskapsbehov och projektets syfte, inte från tidigare dialoger, granskningskommentarer eller enskilda frågor.
+- Utgå från läsarens kunskapsbehov och projektets syfte, inte från tidigare dialoger, granskningskommentarer eller enskilda frågor. Prioritera förståelse av samband framför omfattande specialistinnehåll. Stöd återkommande uppslag och progressiv fördjupning i befintlig struktur; användaren ska inte behöva läsa allt i ordning.
 - Integrera nya insikter i befintlig struktur och formulera den generella principen i första hand. Nämn en viss standard, teknik eller produkt när det tillför saklig förståelse, inte för att bemöta en tidigare invändning.
 - Skriv koncentrerat och neutralt. Undvik defensiva negationer, upprepade friskrivningar, överflödiga förtydliganden och spår av rättelsehistorik i det pedagogiska innehållet.
 - Förklara hellre vad som avgör tillämplighet, teknikval och verifiering än vad som inte krävs. Bevara uttryckliga rättsliga eller tekniska begränsningar när de behövs för korrekt förståelse, kravstatus, säkerhet eller en relevant jämförelse. Behåll AI-friskrivningen och tydliga avgränsningar.
