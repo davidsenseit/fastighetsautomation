@@ -3,7 +3,7 @@
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 19 |
+| Revision | 20 |
 | Datum | 2026-12-10 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -457,7 +457,7 @@ Samma behov kan lösas på olika sätt. Jämför vägen in och ut, vad en anslut
 | --- | --- |
 | 1. Anslutning utifrån | Avgörs av var anslutningen slutar och vilka andra system den lokala mottagaren når. Om den exponerade tjänsten eller ett konto tas över kan angriparen få åtkomst till det som tjänsten och kontot når. |
 | 2. Utgående anslutning med bred OT-åtkomst | Servern har i detta exempel nätverksåtkomst till många OT-enheter. Det är inte samma sak som att den har behörighet att styra dem. Om en obehörig tar kontroll över integrationsservern kan den användas för att försöka nå andra system. En utgående anslutning är inte i sig ett skydd mot detta. |
-| 3. Utgående anslutning via en avskild integrationsserver | Endast en bestämd BMS-tjänst får nås direkt. Certifikat kan styrka identiteten hos en eller båda kommunikationsparterna och TLS skydda trafiken; rättigheter till data och kommandon bestäms separat. Om servern tas över är den direkta nätverksräckvidden mindre än i exempel 2. BMS-gränssnittet kan fortfarande missbrukas inom tillgängliga rättigheter eller genom sårbarheter. |
+| 3. Utgående anslutning via en avskild integrationsserver | Servern hos fastighetsägaren initierar molnanslutningen och skickar respektive hämtar information.  Servern saknar direkt anslutning till OT-nätet. Brandväggen tillåter endast kommunikation till BMS-serverns bestämda nätverksadress och port. En krypterad förbindelse med certifikat kontrollerar identiteten. BMS erbjuder ett API (ett gränssnitt för informationsutbyte mellan program) där ett särskilt konto eller en systemidentitet bara får läsa och skriva avtalade värden, exempelvis läsa temperaturer och ändra vissa börvärden. Certifikatet i sig ger inga sådana behörigheter. Om en obehörig tar kontroll över integrationsservern kan den inte direkt kontakta DUC/PLC eller andra OT-enheter när avgränsningen fungerar som avsett. Detta begränsar risken jämfört med exempel 2. BMS-gränssnittet kan fortfarande missbrukas inom tillåtna rättigheter eller genom säkerhetsbrister. Lokala driftgränser och skydd behövs därför fortfarande. |
 | 4. Enkelriktad överföring | Ingen returtrafik genom den enkelriktade förbindelsen. Läsbehörighet via vanlig dubbelriktad kommunikation är inte samma sak. Denna väg begränsar möjligheten att påverka OT utifrån, men andra anslutningar, lokal utrustning och dataläckage måste fortfarande bedömas. |
 | 5. Leverantörens egen anslutning via mobilnät | Om utrustningen inte har någon anslutning till OT-nätet saknar den en direkt väg till övriga OT-enheter. Om den är ansluten både via mobilnätet och till OT-nätet finns en möjlig väg vidare. Om en obehörig tar kontroll över utrustningen kan den användas för att försöka nå andra enheter i OT-nätet, exempelvis BMS eller DUC/PLC. Det kan ske även om utrustningen inte är avsedd att förmedla trafik mellan näten. Vilka system som kan nås och påverkas beror på hur nätet och behörigheterna är utformade. |
 | 6. Gemensamt kontrollerad fjärrservice | Åtkomsten avgränsas till de system, funktioner och tider som uppdraget behöver. Även en kontrollerad åtkomsttjänst kan bli en angreppspunkt. Skillnaden är att åtkomsten kan avgränsas, övervakas och återkallas centralt. |
