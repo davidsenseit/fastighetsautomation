@@ -176,3 +176,19 @@ test('overview introduces the purpose with three parallel perspectives and a tec
  assert.equal((html.match(/class="card"><span class="tag status-/g)||[]).length,3);
  assert(html.includes('officiella källor'));
 });
+
+test('overview system graphic presents three layers, with communication as connections',()=>{
+ const app=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
+ const icons=app.slice(app.indexOf('const archIcons='),app.indexOf('function architectureMarkup()'));
+ const markup=app.slice(app.indexOf('function homeSystemMarkup(){'),app.indexOf('function overview(){'));
+ const html=vm.runInNewContext(icons+'\n'+markup+'\nhomeSystemMarkup()');
+ assert.equal((html.match(/class="card home-system-layer"/g)||[]).length,3);
+ assert.equal((html.match(/class="home-system-link"/g)||[]).length,2);
+ assert(html.includes('vanligtvis på en server'));
+ assert(html.includes('vanligtvis i apparatskåp'));
+ assert(html.includes('Nätverk – information och kommandon mellan systemen'));
+ assert(html.includes('Elektriska signaler eller digital kommunikation'));
+ assert(html.includes('href="#arkitektur"'));
+ assert(!html.includes('data-protocol'));
+ assert(!html.includes('undefined'));
+});
