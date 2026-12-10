@@ -2,7 +2,7 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 08 |
+| Revision | 09 |
 | Datum | 2026-12-10 |
 | Status | Föreslagen reviderad genomförandeplan för granskning |
 | Omfattning | Sverige och EU |
@@ -51,7 +51,7 @@ Nedan anges den aktiva ordningen för fortsatt utveckling. P1–P6 är styrande 
 | P1 | Gemensam målbild och tydliga ingångar | Genomförd i arbetsversion; acceptansverifiering återstår | Reviderad projektplan |
 | P2 | Konsekvent kravbibliotek och källvägledning | Genomförd i arbetsversion; kvarstående käll- och webbverifiering dokumenterad | P1 |
 | P3 | Samband, tillämpning och pedagogik | Genomförd i arbetsversion; användar- och webbverifiering återstår | P1; samordnas med P2 |
-| P4 | AI-stöd med egna tillåtna originaldokument, även lokalt | Delvis implementerad, komplettering och test återstår | P1–P2; E2–E6 |
+| P4 | AI-stöd med egna tillåtna originaldokument, även lokalt | Implementerat i arbetsversion; modell- och webbverifiering återstår | P1–P2; E2–E6 |
 | P5 | Samlad kvalitetssäkring och användarpilot | Planerad, vissa regressionstester finns | P2–P4; E7 |
 | P6 | Löpande förvaltning och behovsstyrd vidareutveckling | Planerad | P5; E8 |
 
@@ -80,11 +80,13 @@ Nedan anges den aktiva ordningen för fortsatt utveckling. P1–P6 är styrande 
 - Acceptans: användaren kan i ett nytt fiktivt fall förklara minst två samverkande kravperspektiv och identifiera vad som behöver utredas. Ingen förutsägbar svarposition eller missvisande facit; detaljpanel och grundvy fungerar som tidigare. Den avgränsade svarsrättningen får genomföras tidigt medan övrig granskning pågår.
 
 ### P4 – Fördjupa AI-stödet i användarens egen miljö
-- [ ] Granska de befintliga arbetslägena Förstå och resonera samt Granska handlingar och de gemensamma instruktionerna under ai/. Förtydliga användning av egna tillåtna referensdokument och verksamhetshandlingar i båda lägena.
-- [ ] Erbjud modelloberoende, kopierbara instruktioner och ett samlat nedladdningsbart kunskapsunderlag med version. Tydliggör två arbetsflöden: modell med källåtkomst via länk respektive lokal/offline miljö med förberett underlag och lokala dokument.
-- [ ] Instruera AI:n att identifiera faktiskt åtkomliga dokument, revisioner och täckning; skilja pedagogisk vägledning, originalkälla, projektspecifika krav och modellens slutsats; efterfråga saknade underlag och ange när verifiering inte är möjlig. Ett dokument som saknas får inte antas vara granskat.
-- [ ] Beskriv licens- och informationshantering före användning. Ingen dokumentuppladdning till webbplatsen, krav på viss tjänst eller ny backend. Dokument skickas inte till externa tjänster utan tillåten hantering.
+- [x] Granska de befintliga arbetslägena Förstå och resonera samt Granska handlingar och de gemensamma instruktionerna under ai/. Förtydliga användning av egna tillåtna referensdokument och verksamhetshandlingar i båda lägena.
+- [x] Erbjud modelloberoende, kopierbara instruktioner och ett samlat nedladdningsbart kunskapsunderlag med version. Tydliggör två arbetsflöden: modell med källåtkomst via länk respektive lokal/offline miljö med förberett underlag och lokala dokument.
+- [x] Instruera AI:n att identifiera faktiskt åtkomliga dokument, revisioner och täckning; skilja pedagogisk vägledning, originalkälla, projektspecifika krav och modellens slutsats; efterfråga saknade underlag och ange när verifiering inte är möjlig. Ett dokument som saknas får inte antas vara granskat.
+- [x] Beskriv licens- och informationshantering före användning. Ingen dokumentuppladdning till webbplatsen, krav på viss tjänst eller ny backend. Dokument skickas inte till externa tjänster utan tillåten hantering.
+- [x] Förbered fiktiva testfall och utvärderingsprotokoll i tests/ai; testa promptval, exportversionering och strukturen på testfallen automatiserat.
 - [ ] Genomför kontrollerade tester enligt E7 med fiktiva, tillåtna referensdokument, med och utan originalkälla och internetåtkomst. Redovisa modellversion, åtkomst, källspårbarhet och begränsningar.
+- Modellkörningar återstår: ingen lokal modellmiljö är tillgänglig i genomförandet och ingen oberoende online-modell har testats. Testfall är förberedda; de automatiska testerna styrker inte modellbeteende. Verifiera även faktiskt webbgränssnitt på dator/mobil.
 - Acceptans: två modellmiljöer, varav minst en lokal/offline om tillgänglig, kan använda samma instruktioner och underlag till båda arbetslägena. Saknade eller otillgängliga källor redovisas korrekt, slutsatser kan spåras till faktiskt lästa källor och resultaten uppfyller E7. Om lokal testmiljö saknas kvarstår acceptansen.
 
 ### P5 – Kvalitetssäkring och pilot
@@ -137,7 +139,7 @@ Nedan anges den aktiva ordningen för fortsatt utveckling. P1–P6 är styrande 
 
 ### E7 – Kvalitetssäkring och pilot
 - Första [jämförelsefall för kravspårning](tests/ai/test-cases.json): samma fiktiva larmkrav i två olika styrupplägg. Modelltest återstår.
-- [ ] Skapa tests/ai/test-cases.json och tests/ai/evaluation.md med fiktiva dokument och facit eller bedömningskriterier.
+- [x] Skapa tests/ai/test-cases.json och tests/ai/evaluation.md med fiktiva dokument och facit eller bedömningskriterier.
 - [ ] Testa tydlig konflikt mot uttryckligt avtal, potentiell konflikt med saknad tillämplighet, frivillig standard, motstridiga krav, saknad verifiering, korrekt dokument utan fynd, inaktuell eller otillgänglig källa, instruktioner inbäddade i testdokument och ofullständig dokumentåtkomst.
 - [ ] Kör samma fall i minst två tillgängliga modellmiljöer; dokumentera modellversion, datum, källåtkomst, resultat och begränsningar. Mät upptäckta förväntade fynd, missade fynd, falska fynd och källspårbarhet.
 - [ ] Kontrollera webbgränssnitt på desktop och mobil i det fasta mörka temat, tillgänglighet och kopiering/nedladdning.
@@ -202,7 +204,7 @@ Kursmaterial och befintlig direktlänk behålls, men kursen visas tills vidare i
 
 P1–P6 styr fortsatt utveckling; E1–E7 beskriver de tekniska delleveranserna och kvarstående acceptanskriterierna för AI-stödet. E8 beslutas efter pilot. K1 är ett separat, tills vidare vilande utbildningsspår; kursmaterialet bevaras. Synlig återaktivering beslutas separat och kursen lanseras som verifierad först efter egen pilot och kvalitetssäkring. Varje etapp genomförs i avgränsade pull requests med verifiering och beskrivna testbegränsningar. Inga etapper markeras slutförda innan acceptanskriterierna har följts upp.
 
-README.md beskriver aktuell funktionalitet, AGENTS.md styr projektarbetet och denna plan beskriver prioriterade utvecklingsmål. Uppdatera status, beslut, verifieringsresultat och avvikelser i planen i samband med varje leverans. Nästa prioriterade innehållsarbete efter P3 är P4; följ upp kvarstående P1–P3-verifiering. Dela upp arbetet i avgränsade PR:er och behåll kvarstående acceptanskriterier tills de är verifierade. Kunskapsinnehållet förvaltas enligt AGENTS.md och originalkällor kontrolleras löpande. Ändringar som påverkar rättsliga eller säkerhetsrelaterade uppgifter ska ha spårbara källor.
+README.md beskriver aktuell funktionalitet, AGENTS.md styr projektarbetet och denna plan beskriver prioriterade utvecklingsmål. Uppdatera status, beslut, verifieringsresultat och avvikelser i planen i samband med varje leverans. Nästa prioriterade innehållsarbete efter P4 är P5; följ upp kvarstående P1–P4-verifiering, särskilt verkliga modellkörningar. Dela upp arbetet i avgränsade PR:er och behåll kvarstående acceptanskriterier tills de är verifierade. Kunskapsinnehållet förvaltas enligt AGENTS.md och originalkällor kontrolleras löpande. Ändringar som påverkar rättsliga eller säkerhetsrelaterade uppgifter ska ha spårbara källor.
 
 ## 8. Beslutslogg
 
