@@ -99,6 +99,7 @@ const json = {
     map: data.visuals.map.map(([area,requirements,methods,note])=>({area,requirementIds:requirements.map(id=>topic(id).id),methodIds:methods.map(id=>topic(id).id),note})),
     ownership: {...data.visuals.ownership,topicIds:data.visuals.ownership.topicIds.map(id=>topic(id).id)},
     interfaces: data.visuals.interfaces.map(([discipline,functionality,signals,boundary,verification,refs])=>({discipline,functionality,signals,boundary,verification,topicIds:refs.map(id=>topic(id).id)})),
+    cloud: {...data.visuals.cloud,modes:data.visuals.cloud.modes.map(m=>({...m,topicIds:m.topicIds.map(id=>topic(id).id)}))},
     dependencies: data.visuals.dependencies.map(([scenario,chain,note,refs])=>({scenario,chain,note,topicIds:refs.map(id=>topic(id).id)}))
   }
 };
@@ -157,6 +158,11 @@ add('## Systemperspektiv', '');
 for(const p of json.visuals.perspectives) add('### '+p.title,'','- Överordnat: '+(p.levels.supervisory||'Grundvy'),'- Automation: '+(p.levels.automation||'Grundvy'),'- Fält: '+(p.levels.field||'Grundvy'),'- Kravkällor: '+names(p.topicIds),p.note,'');
 add('## Systemgränser och gränssnitt','');
 for(const p of json.visuals.interfaces) add('### '+p.discipline,'','- FA-funktion: '+p.functionality,'- Gränssnitt: '+p.signals,'- Systemgräns och ansvar: '+p.boundary,'- Verifiering: '+p.verification,'- Kravkällor: '+names(p.topicIds),'');
+const cloud=json.visuals.cloud;
+add('## IT, OT och molntjänster','',cloud.intro,'',cloud.it.title+': '+cloud.it.description,cloud.ot.title+': '+cloud.ot.description,'',cloud.boundary,cloud.principle,cloud.note,'');
+for(const m of cloud.modes) add('### '+m.title,'',m.external+' – '+m.flow,'','Anslutningsinitiativ: '+m.initiation,'Tillåten påverkan: '+m.authorization,'Bortfall: '+m.failure,'Verifiering: '+m.verify,'Kravområden: '+names(m.topicIds),'');
+for(const [label,url] of cloud.sources)add('- '+label+' — '+url);
+add('');
 const own=json.visuals.ownership;
 add('## Livscykel och teknisk rådighet','',own.intro,own.distinction,'');
 for(const m of own.models) add('### '+m.title,'',m.layers.join(' ↔ '),m.note,'');
