@@ -71,9 +71,9 @@ const aiSupport = {
 const metadata = {
   schemaVersion: 1, title: 'Kravbilden inom fastighetsautomation',
   language: 'sv', scope: 'Sverige och EU',
-  purpose: 'Ett leverantörsneutralt kunskapsstöd för att förstå vad som påverkar fastighetsautomation, hur olika krav samverkar och vilka tekniska vägval som finns.',
+  purpose: 'Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln.',
   audience: 'Främst offentliga fastighetsägare och deras samarbetspartner.',
-  limitation: 'En första orientering i kravbilden – inte en färdig kravspecifikation eller ett heltäckande regelbibliotek.',
+  limitation: 'Plattformen ger en första orientering och vägleder till officiella källor. Den ersätter inte originaldokument eller projektspecifik utredning. Licensierade standarders fulltext ingår inte.',
   project, site, sourceFiles: ['data.js', 'app.js', 'referens.md', ...Object.values(aiSources)],
   disclaimer,
   status: 'AI-genererat pedagogiskt underlag, inte juridisk rådgivning eller bindande kravspecifikation.',
@@ -109,7 +109,7 @@ const out = [
   '', '## Så väljer du arbetsläge', '',
   '- Förstå och resonera: följ gemensamma AI-instruktioner och kunskapsdialogen.',
   '- Granska handlingar: följ gemensamma AI-instruktioner, granskningsflödet och rapportmallen. Redovisa filer som inte kunde läsas.',
-  '- Gå grundkursen: använd den separata kursfilen som anges under Utbildning. Starta inte kursen vid en sakfråga.',
+  '- Gå grundkursen (vilande utbildningsspår): använd den separata kursfilen under Utbildning endast vid uttrycklig efterfrågan. Starta inte kursen vid en sakfråga.',
   '', '## Utbildning – '+json.course.title, '', json.course.status+'.', json.course.description, 'Kursmaterial: '+json.course.material, 'Kursrepo: '+json.course.repository, json.course.guidance, json.course.limitation, ''
 ];
 const add = (...s)=>out.push(...s);
