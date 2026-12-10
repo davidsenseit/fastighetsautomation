@@ -3,7 +3,7 @@
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 14 |
+| Revision | 15 |
 | Datum | 2026-12-10 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -663,6 +663,8 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 
 Källvägledningen för varje kravpost finns i data.js och återges i kravbiblioteket samt knowledge.json och llms-full.txt. Den anger källtyp, åtkomstvillkor på övergripande nivå, identifierad utgåva och källkontrollens begränsningar. En identifierad katalogpost eller öppen författning innebär inte att fulltext, aktuella ändringar eller projektspecifik tillämplighet är verifierade.
 
+Scenarierna på webbplatsen skiljer kunskapsfrågor från villkorade vägval: flera lösningar kan vara lämpliga när förutsättningar och avtalade funktioner avgör. Utredningsgången kopplar respektive fall till samverkande kravområden och kan öppnas för fördjupning. Svaren är pedagogiska resonemang, inte ett projektspecifikt godkännande.
+
 ## 13. Revisionshistorik
 
 | Revision | Datum | Ändring |
@@ -681,3 +683,4 @@ Källvägledningen för varje kravpost finns i data.js och återges i kravbiblio
 | 12 | 2026-12-09 | Redaktionell relevans, samlad maskinsäkerhet och ISO 16484-serien. |
 | 13 | 2026-12-10 | Samordnat syfte och avgränsning med kunskapsplattformen. |
 | 14 | 2026-12-10 | Källvägledning, direkta officiella hänvisningar och uppdaterad svensk CER-lag. |
+| 15 | 2026-12-10 | Samordnad scenariopedagogik och progressiv fördjupning. |
