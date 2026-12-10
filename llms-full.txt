@@ -208,9 +208,15 @@ Byggnaders energiprestanda
 - Alternativ: Interoperabiliteten kan tillgodoses genom olika kommunikationsprotokoll och informationsmodeller.
 - Relaterade krav: PBL · PBF · BFS (bfs); SS-EN ISO 52120-1 (iso52120); ISO 50001 (iso50001); SS-EN ISO 16484-5:2026 (bacnet)
 - Alternativa eller kompletterande metoder: SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt); SS-EN ISO 52120-1 (iso52120)
-- Originalkälla: https://eur-lex.europa.eu/eli/dir/2024/1275
+- Källingång: https://eur-lex.europa.eu/eli/dir/2024/1275
+- Källtyp: EU-direktiv och svensk vägledning
+- Tillgång: Offentlig författning
+- Identifierad utgåva/referens: (EU) 2024/1275; svenska regler BFS 2026:9 med ändringar
+- Källkontroll 2026-12-10: EUR-Lex direktåtkomst blockerades vid kontrollen; identiteten bekräftades i officiellt sökresultat. Se även Boverkets aktuella vägledning. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/epbd
 
+- Relaterad källa: Boverket – retroaktiva krav på styr- och reglersystem — https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/krav-pa-byggnadsverk-tomter-mm/retroaktiva/
+- Relaterad källa: Boverket – inspektion och styr- och reglersystem — https://www.boverket.se/sv/energideklaration/for-energiexperter/inspektion-av-uppvarmnings--och-luftkonditioneringssystem/
 ### PBL · PBF · BFS — bfs
 
 Byggnadens tekniska egenskaper
@@ -229,9 +235,15 @@ Byggnadens tekniska egenskaper
 - Alternativ: Tekniska lösningar kan variera om egenskapskraven uppfylls.
 - Relaterade krav: EPBD (epbd); AFS 2023:12 · Miljöbalken (afs); LSO · Brandskyddsföreskrifter (brand); SS-EN ISO 52120-1 (iso52120); Verksamhets- och beställarkrav (bestallarkrav)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Originalkälla: https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/byggregelsystemet/
+- Källingång: https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/byggregelsystemet/
+- Källtyp: Myndighetsvägledning och författningar
+- Tillgång: Öppen vägledning och offentlig författning
+- Identifierad utgåva/referens: PBL (2010:900), PBF (2011:338); relevanta BFS-utgåvor
+- Källkontroll 2026-12-10: Boverkets ingång identifierad; kontrollera respektive aktuell föreskrift och övergångsregel. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/bfs
 
+- Relaterad källa: PBL (2010:900) — https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/plan-och-bygglag-2010900_sfs-2010-900s/
+- Relaterad källa: PBF (2011:338) — https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/plan-och-byggforordning-2011338_sfs-2011-338/
 ### SS-EN ISO 52120-1 — iso52120
 
 Automationens energifunktioner
@@ -247,10 +259,14 @@ Automationens energifunktioner
 - Vem: Beställare, projektörer och förvaltare som använder standarden för kravställning.
 - Praktisk innebörd: Välj funktioner för behovsstyrning, återvinning, samordning och energiuppföljning utifrån byggnadens behov.
 - Verifiering: Jämför valda funktionsnivåer med projektering och verifiera dem i anläggningen.
-- Alternativ: Andra verifierade metoder kan användas om tillämpliga krav och avtal medger det.
+- Alternativ: Andra verifierade metoder kan användas om tillämpliga krav och avtal medger det. ISO 50001 kompletterar genom organisationens energiledning, inte som direkt ersättning.
 - Relaterade krav: EPBD (epbd); ISO 50001 (iso50001); SS-EN ISO 16484-5:2026 (bacnet); AFS 2023:12 · Miljöbalken (afs); ISO 16484-serien – BACS (bacs)
 - Alternativa eller kompletterande metoder: ISO 50001 (iso50001)
-- Originalkälla: https://www.iso.org/standard/65883.html
+- Källingång: https://www.iso.org/standard/65883.html
+- Källtyp: Standardkatalog
+- Tillgång: Öppen katalog / normalt licensierad fulltext
+- Identifierad utgåva/referens: ISO 52120-1:2021, rättad 2022-09
+- Källkontroll 2026-12-10: Kontrollera svensk fastställelse och avtalad utgåva. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iso52120
 
 ### IEC 62443 — iec62443
@@ -268,10 +284,14 @@ Industriell cybersäkerhet
 - Vem: Anläggningsägare, tjänsteleverantörer, integratörer och produktutvecklare enligt respektive del.
 - Praktisk innebörd: Separera nät, begränsa trafik och rättigheter, skydda loggar, testa återställning. Säkerhetsnivå härleds ur riskanalysen.
 - Verifiering: Granska riskbedömning (3-2), prova systemkrav (3-3) och bedöm komponenter och utvecklingsprocess (4-2/4-1).
-- Alternativ: Andra riskbaserade säkerhetsmetoder kan ge stöd; verifiera att samtliga krav täcks.
+- Alternativ: Andra riskbaserade OT-säkerhetsmetoder kan ge stöd. ISO/IEC 27001 kompletterar med organisatorisk informationssäkerhetsledning, inte som direkt ersättning.
 - Relaterade krav: NIS2 · Cybersäkerhetslagen (nis2); ISO/IEC 27001 (iso27001); CRA (cra); SS-EN ISO 16484-5:2026 (bacnet); CER (cer); Maskinförordningen (EU) 2023/1230 (maskinforordning); Verksamhets- och beställarkrav (bestallarkrav); AMA · RA · MER (ama); ISO 16484-serien – BACS (bacs); Maskinsäkerhet och produktansvar (maskinsakerhet)
 - Alternativa eller kompletterande metoder: ISO/IEC 27001 (iso27001)
-- Originalkälla: https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards
+- Källingång: https://www.isa.org/standards/isa-62443-series-of-standards
+- Källtyp: Utgivarens serieöversikt
+- Tillgång: Öppen översikt / normalt licensierade delstandarder
+- Identifierad utgåva/referens: IEC 62443-serien; utgåva varierar per del
+- Källkontroll 2026-12-10: Ny serieingång hos ISA identifierad; varje del och utgåva måste kontrolleras. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443
 
 ### Elsäkerhet · EMC · LVD — electric
@@ -292,9 +312,15 @@ Elektrisk säkerhet och produktkrav
 - Alternativ: Olika komponenter och konstruktioner är möjliga om säkerhet och överensstämmelse visas.
 - Relaterade krav: LSO · Brandskyddsföreskrifter (brand); CRA (cra); AB 04 · ABT 06 (contract); SS-EN 60204-1 (iec60204); Maskinförordningen (EU) 2023/1230 (maskinforordning); AMA · RA · MER (ama); Maskinsäkerhet och produktansvar (maskinsakerhet)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Originalkälla: https://www.elsakerhetsverket.se/yrkespersoner/
+- Källingång: https://www.elsakerhetsverket.se/yrkespersoner/
+- Källtyp: Myndighetsvägledning och författningar
+- Tillgång: Öppen vägledning och offentlig författning
+- Identifierad utgåva/referens: EMC- och LVD-regler; välj aktuell författning efter produkt och installation
+- Källkontroll 2026-12-10: Myndighetens ingång och specifika EMC-/produktregler identifierade. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/electric
 
+- Relaterad källa: Elsäkerhetsverket – regler om EMC — https://www.elsakerhetsverket.se/om-oss/lag-och-ratt/regler-efter-omrade/regler-EMC/
+- Relaterad källa: Elsäkerhetsverket – elsäkerhet för produkter — https://elsakerhetsverket.se/yrkespersoner/tillverka-och-salja-elprodukter/de-olika-produktkraven/elsakerhet-for-produkter
 ### AB 04 · ABT 06 — contract
 
 Entreprenadavtal och ansvar
@@ -313,9 +339,14 @@ Entreprenadavtal och ansvar
 - Alternativ: Entreprenadform och tekniska lösningar kan väljas innan avtal; bindande avtal kan inte ensidigt frångås.
 - Relaterade krav: SS-EN ISO 16484-5:2026 (bacnet); IEC 62443 (iec62443); LSO · Brandskyddsföreskrifter (brand); Elsäkerhet · EMC · LVD (electric); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou); AMA · RA · MER (ama); ISO 16484-serien – BACS (bacs); Maskinsäkerhet och produktansvar (maskinsakerhet)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Originalkälla: https://www.svenskbyggtjanst.se/
+- Källingång: https://foreningenbkk.se/
+- Källtyp: Utgivarens information och standardavtal
+- Tillgång: Öppen information / normalt licensierade avtalsvillkor
+- Identifierad utgåva/referens: AB 04 och ABT 06; revidering pågår
+- Källkontroll 2026-12-10: BKK:s information identifierad, daterad 2026-11-19. Kontrollera faktiskt åberopat avtal; fulltext ej granskad. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/contract
 
+- Relaterad källa: Byggherrarna – AB 04 och ABT 06 — https://www.byggherre.se/vara-fragor/affarsavtal/standardavtal/ab-04-och-abt-06
 ### Verksamhets- och beställarkrav — bestallarkrav
 
 Från verksamhetsbehov till verifierbara leveranskrav
@@ -334,7 +365,11 @@ Från verksamhetsbehov till verifierbara leveranskrav
 - Alternativ: Utgå från verifierbara funktionsbehov och motivera detaljkrav. Vid offentlig upphandling behöver krav vara proportionerliga; när tekniska specifikationer hänvisar till standarder enligt LOU ska hänvisningen följas av ”eller likvärdigt”. Bedöm likvärdighet mot de faktiska funktions- och kompatibilitetskraven.
 - Relaterade krav: AB 04 · ABT 06 (contract); PBL · PBF · BFS (bfs); EPBD (epbd); CER (cer); IEC 62443 (iec62443); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt); LOU – Offentlig upphandling (lou); AMA · RA · MER (ama); ISO 16484-serien – BACS (bacs)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Originalkälla: https://www.upphandlingsmyndigheten.se/inkopsprocessen/genomfor-upphandlingen/krav-pa-foremalet-for-upphandlingen
+- Källingång: https://www.upphandlingsmyndigheten.se/inkopsprocessen/genomfor-upphandlingen/krav-pa-foremalet-for-upphandlingen
+- Källtyp: Myndighetsvägledning och verksamhetens egna krav
+- Tillgång: Öppen vägledning / projektdokument enligt behörighet
+- Identifierad utgåva/referens: Projektspecifika anvisningar och kontrakt
+- Källkontroll 2026-12-10: Officiell vägledning är inte en originalkälla för den enskilda organisationens krav. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/bestallarkrav
 
 ### LOU – Offentlig upphandling — lou
@@ -355,7 +390,11 @@ Kravställning, konkurrens och likvärdighet
 - Alternativ: Funktions- och prestandakrav kan kombineras med standardhänvisningar. Hänvisningar enligt 9 kap. 4 § ska medge likvärdighet. Fabrikatshänvisningar som gynnar eller missgynnar leverantörer är begränsade enligt 9 kap. 6 §. Bedöm alternativa lösningar utifrån hur de uppfyller kraven.
 - Relaterade krav: Verksamhets- och beställarkrav (bestallarkrav); AB 04 · ABT 06 (contract); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt); AMA · RA · MER (ama)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Originalkälla: https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-20161145-om-offentlig-upphandling_sfs-2016-1145/
+- Källingång: https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-20161145-om-offentlig-upphandling_sfs-2016-1145/
+- Källtyp: Svensk författning
+- Tillgång: Offentlig författning
+- Identifierad utgåva/referens: SFS 2016:1145
+- Källkontroll 2026-12-10: Kontrollera aktuell lydelse och tillämpligt kapitel. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/lou
 
 ### AMA · RA · MER — ama
@@ -376,7 +415,11 @@ Tekniska beskrivningar och administrativa föreskrifter
 - Alternativ: AMA ersätter inte projektspecifik kravställning eller tillämplig lag. Val av systemarkitektur, protokoll, integrationsgränser och teknisk rådighet utgår från behov, regler och avtal.
 - Relaterade krav: AB 04 · ABT 06 (contract); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou); SS-EN ISO 16484-5:2026 (bacnet); IEC 62443 (iec62443); Elsäkerhet · EMC · LVD (electric); ISO 16484-serien – BACS (bacs)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Originalkälla: https://byggtjanst.se/kunskapsbank/guider/hur-gor-jag-en-teknisk-beskrivning
+- Källingång: https://byggtjanst.se/kunskapsbank/guider/hur-gor-jag-en-teknisk-beskrivning
+- Källtyp: Utgivarens vägledning och referensverk
+- Tillgång: Öppen vägledning/provläsning / normalt licensierade referensverk
+- Identifierad utgåva/referens: Exempel: AMA VVS & Kyla 25 och AMA EL 25; åberopad generation styr
+- Källkontroll 2026-12-10: Utgivarens vägledning och exempel identifierade; fullständiga kodtexter inte granskade. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/ama
 
 - Relaterad källa: Läsa tekniska beskrivningar — https://byggtjanst.se/kunskapsbank/guider/hur-laser-jag-en-teknisk-beskrivning
@@ -400,7 +443,11 @@ Systemdesign, funktion och projektgenomförande
 - Alternativ: Systemets funktion och verifiering är utgångspunkt. BACnet är ett teknikval, inte ett krav som följer av att andra delar av serien används.
 - Relaterade krav: SS-EN ISO 52120-1 (iso52120); Verksamhets- och beställarkrav (bestallarkrav); AB 04 · ABT 06 (contract); AMA · RA · MER (ama); IEC 62443 (iec62443); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Originalkälla: https://www.iso.org/standard/84890.html
+- Källingång: https://www.iso.org/standard/84890.html
+- Källtyp: Standardkatalog
+- Tillgång: Öppen katalog / normalt licensierade delstandarder
+- Identifierad utgåva/referens: ISO 16484-1:2024, -2:2025, -3:2005 (utkast till revision), -5:2026, -6:2026
+- Källkontroll 2026-12-10: Katalogposter för angivna delar identifierade; kontrollera svensk fastställelse och avtal. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/bacs
 
 - Relaterad källa: SS-EN ISO 16484-1:2024 — https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-12024/
@@ -426,7 +473,11 @@ Verksamhetens cybersäkerhet
 - Alternativ: ISO 27001 och IEC 62443 kan användas som stöd för att uppfylla tillämpliga lagkrav.
 - Relaterade krav: IEC 62443 (iec62443); ISO/IEC 27001 (iso27001); CRA (cra); CER (cer); Maskinförordningen (EU) 2023/1230 (maskinforordning)
 - Alternativa eller kompletterande metoder: ISO/IEC 27001 (iso27001); IEC 62443 (iec62443)
-- Originalkälla: https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/cybersakerhetslag-20251506_sfs-2025-1506/
+- Källingång: https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/cybersakerhetslag-20251506_sfs-2025-1506/
+- Källtyp: Svensk författning
+- Tillgång: Offentlig författning
+- Identifierad utgåva/referens: SFS 2025:1506
+- Källkontroll 2026-12-10: Kontrollera gällande lydelse och kompletterande föreskrifter. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/nis2
 
 ### CRA — cra
@@ -447,7 +498,11 @@ Cybersäkerhet i digitala produkter
 - Alternativ: Välj utvecklings- och verifieringsmetoder som täcker tillämpliga produktkrav.
 - Relaterade krav: IEC 62443 (iec62443); NIS2 · Cybersäkerhetslagen (nis2); Elsäkerhet · EMC · LVD (electric); Maskinförordningen (EU) 2023/1230 (maskinforordning)
 - Alternativa eller kompletterande metoder: IEC 62443 (iec62443)
-- Originalkälla: https://eur-lex.europa.eu/eli/reg/2024/2847
+- Källingång: https://eur-lex.europa.eu/eli/reg/2024/2847
+- Källtyp: EU-förordning
+- Tillgång: Offentlig författning
+- Identifierad utgåva/referens: (EU) 2024/2847
+- Källkontroll 2026-12-10: Direktlänk blockerad i kontrollverktyget; källidentitet bekräftad via officiellt sökresultat. Kontrollera konsoliderad lydelse och tillämpningsdatum. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/cra
 
 ### AI Act — ai
@@ -468,7 +523,11 @@ Säker och ansvarsfull AI
 - Alternativ: ISO 42001 och ISO 23894 kan stödja styrning och riskhantering; de ersätter inte förordningen.
 - Relaterade krav: IEC 62443 (iec62443); ISO/IEC 27001 (iso27001); GDPR (gdpr); CER (cer); Maskinförordningen (EU) 2023/1230 (maskinforordning)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Originalkälla: https://eur-lex.europa.eu/eli/reg/2024/1689
+- Källingång: https://eur-lex.europa.eu/eli/reg/2024/1689
+- Källtyp: EU-förordning
+- Tillgång: Offentlig författning
+- Identifierad utgåva/referens: (EU) 2024/1689
+- Källkontroll 2026-12-10: Direktlänk blockerad; officiellt sökresultat visar att rättsakten ändrats. Kontrollera aktuell konsoliderad lydelse och tidsfrister. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/ai
 
 ### GDPR — gdpr
@@ -489,7 +548,11 @@ Personuppgiftsskydd
 - Alternativ: Anpassa datainsamling och tekniska skydd efter ändamål och tillämpliga skyldigheter.
 - Relaterade krav: ISO/IEC 27001 (iso27001); AI Act (ai); IEC 62443 (iec62443)
 - Alternativa eller kompletterande metoder: ISO/IEC 27001 (iso27001)
-- Originalkälla: https://eur-lex.europa.eu/eli/reg/2016/679
+- Källingång: https://eur-lex.europa.eu/eli/reg/2016/679
+- Källtyp: EU-förordning
+- Tillgång: Offentlig författning
+- Identifierad utgåva/referens: (EU) 2016/679
+- Källkontroll 2026-12-10: Direktlänk blockerad; källidentitet bekräftad via officiellt sökresultat. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/gdpr
 
 ### AFS 2023:12 · Miljöbalken — afs
@@ -510,9 +573,14 @@ Inomhusmiljö och arbetsplatsens säkerhet
 - Alternativ: Olika ventilationslösningar kan användas om luftkvalitet och klimat uppfylls.
 - Relaterade krav: PBL · PBF · BFS (bfs); SS-EN ISO 52120-1 (iso52120); EPBD (epbd); LSO · Brandskyddsföreskrifter (brand)
 - Alternativa eller kompletterande metoder: SS-EN ISO 52120-1 (iso52120)
-- Originalkälla: https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-202312/
+- Källingång: https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-202312/
+- Källtyp: Myndighetsföreskrift och lag
+- Tillgång: Offentlig författning
+- Identifierad utgåva/referens: AFS 2023:12; miljöbalk (1998:808)
+- Källkontroll 2026-12-10: Kontrollera relevanta kapitel, ändringar och eventuella allmänna råd. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/afs
 
+- Relaterad källa: Miljöbalk (1998:808) — https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/miljobalk-1998808_sfs-1998-808/
 ### LSO · Brandskyddsföreskrifter — brand
 
 Brand- och personsäkerhet
@@ -531,7 +599,11 @@ Brand- och personsäkerhet
 - Alternativ: Val av brandskyddslösning styrs av verifierad projektering; säkerhetsfunktioner får inte väljas bort.
 - Relaterade krav: PBL · PBF · BFS (bfs); Elsäkerhet · EMC · LVD (electric); CER (cer); AB 04 · ABT 06 (contract); AFS 2023:12 · Miljöbalken (afs); Maskinsäkerhet och produktansvar (maskinsakerhet)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Originalkälla: https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/
+- Källingång: https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/
+- Källtyp: Myndighetsvägledning, lagar, föreskrifter och branschnormer
+- Tillgång: Offentlig författning; SBF-normer enligt utgivarens villkor
+- Identifierad utgåva/referens: LSO (2003:778), LBE (2010:1011), relevanta BFS, MSBFS och SBF-utgåvor
+- Källkontroll 2026-12-10: Källorna gäller skilda funktioner och ansvar; normernas fulltext har inte granskats. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/brand
 
 - Relaterad källa: Boverket – BFS 2024:7 — https://rinfo.boverket.se/BFS2024-7/pdf/BFS2024-7.pdf
@@ -539,28 +611,35 @@ Brand- och personsäkerhet
 - Relaterad källa: MSBFS 2020:1 — https://www.mcf.se/sv/regler/gallande-regler/msbfs-202012/
 - Relaterad källa: MSBFS 2023:2 — https://www.mcf.se/sv/regler/gallande-regler/msbfs-20232/
 - Relaterad källa: Brandskyddsföreningen – SBF 110 och SBF 120 — https://www.brandskyddsforeningen.se/normer-och-regelverk/enorm/regelverk-anvisningar-normer/
+- Relaterad källa: LSO (2003:778) — https://data.riksdagen.se/dokument/sfs-2003-778.html
 ### CER — cer
 
 Motståndskraft och kontinuitet
 
-- Typ: Direktiv och standard
+- Typ: Direktiv, lag och standard
 - Område: Kontinuitet
 - Berör: Verksamheten
-- Kravstatus: Direktiv + frivillig standard
+- Kravstatus: Direktiv / svensk lag från 2027 / frivillig standard
 - Redaktionell relevans: Beroende på system och verksamhet
-- Tillämplighet: CER genomförs nationellt och berör utsedda kritiska entiteter; ISO 22301 är frivillig om inte åberopad.
+- Tillämplighet: Bedöm vilka verksamhetsutövare som omfattas av den svenska lagen, tillämpliga datum och kompletterande regler. ISO 22301 är frivillig om inte åberopad.
 - Varför: Samhällsviktiga funktioner behöver tåla störningar.
-- Vad: CER avser berörda kritiska verksamheter; ISO 22301 ger stöd för kontinuitetsledning.
+- Vad: CER avser berörda kritiska verksamheter. Svensk lag (2026:2139) om motståndskraft hos kritiska verksamhetsutövare träder i kraft den 1 januari 2027. ISO 22301 ger stöd för kontinuitetsledning.
 - Vem: Berörda verksamheter respektive organisationer som tillämpar standarden.
 - Praktisk innebörd: Definiera reservdrift, lokal reglering, avbrottstolerans och prioriterade funktioner.
 - Verifiering: Kontrollerat bortfallsprov, återställningsövning och dokumenterade kontinuitetsmål.
 - Alternativ: Olika kontinuitetsmetoder kan tillgodose avbrotts- och återställningsbehov.
 - Relaterade krav: NIS2 · Cybersäkerhetslagen (nis2); IEC 62443 (iec62443); LSO · Brandskyddsföreskrifter (brand); AI Act (ai); Verksamhets- och beställarkrav (bestallarkrav)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Originalkälla: https://eur-lex.europa.eu/eli/dir/2022/2557
+- Källingång: https://eur-lex.europa.eu/eli/dir/2022/2557
+- Källtyp: EU-direktiv, svensk lag och standardkatalog
+- Tillgång: Offentlig författning / normalt licensierad standardfulltext
+- Identifierad utgåva/referens: (EU) 2022/2557; SFS 2026:2139; ISO 22301:2019
+- Källkontroll 2026-12-10: EU:s direktlänk blockerad; svensk lag kungjord 2026-12-04 och riksdagens beslutsinformation anger ikraftträdande 2027-01-01. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/cer
 
 - Relaterad källa: ISO 22301 – kontinuitetsledning — https://www.iso.org/standard/75106.html
+- Relaterad källa: Svensk författningssamling – lag (2026:2139) — https://www.svenskforfattningssamling.se/doc/20262139.html
+- Relaterad källa: Riksdagen – beslut om ikraftträdande — https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/en-ny-lag-for-okad-motstandskraft-hos-kritiska_he01f%C3%B6u4/
 ### Maskinsäkerhet och produktansvar — maskinsakerhet
 
 Gränssnitt, säkerhetsfunktioner och förändringar
@@ -579,7 +658,11 @@ Gränssnitt, säkerhetsfunktioner och förändringar
 - Alternativ: ISO 12100, ISO 13849 och IEC 62061 kan stödja olika delar av säkerhetsarbetet där relevanta. Val av metod och omfattning avgörs i riskbedömningen.
 - Relaterade krav: Maskindirektivet (2006/42/EG) (maskindirektiv); Maskinförordningen (EU) 2023/1230 (maskinforordning); AFS 2023:11 (afs311); SS-EN ISO 12100 (iso12100); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061); SS-EN 60204-1 (iec60204); SS-EN ISO 14118 (iso14118); LSO · Brandskyddsföreskrifter (brand); Elsäkerhet · EMC · LVD (electric); IEC 62443 (iec62443); AB 04 · ABT 06 (contract)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Originalkälla: https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/
+- Källingång: https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/
+- Källtyp: Myndighetsföreskrift och vägledning; kompletterande standarder
+- Tillgång: Offentlig författning / normalt licensierade standardfulltexter
+- Identifierad utgåva/referens: AFS 2023:4, AFS 2023:11, (EU) 2023/1230 samt relevanta standardutgåvor
+- Källkontroll 2026-12-10: Samlad huvudpost; kontrollera respektive fördjupningskälla och faktisk systemgräns. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/maskinsakerhet
 
 - Relaterad källa: Arbetsmiljöverket – den nya maskinförordningen — https://www.av.se/arbetsmiljoarbete-och-inspektioner/inspektioner-utredningar-och-kontroller/produktregler-och-marknadskontroll/produktregler/krav-pa-maskiner/den-nya-maskinforordningen/
@@ -598,10 +681,14 @@ Energiledningssystem
 - Vem: Organisationer som tillämpar standarden.
 - Praktisk innebörd: Automationssystemet levererar tillförlitliga energidata som underlag för beslut och uppföljning.
 - Verifiering: Kontrollera mätkvalitet, baslinjer, mål och dokumenterad uppföljning.
-- Alternativ: Alternativa ledningsmetoder måste bedömas mot tillämpliga krav.
+- Alternativ: Andra dokumenterade energiledningsmetoder kan vara lämpliga; ISO 52120-1 kompletterar arbetet med bedömning av själva automationsfunktionerna.
 - Relaterade krav: EPBD (epbd); SS-EN ISO 52120-1 (iso52120)
 - Alternativa eller kompletterande metoder: SS-EN ISO 52120-1 (iso52120)
-- Originalkälla: https://www.iso.org/
+- Källingång: https://www.iso.org/standard/69426.html
+- Källtyp: Standardkatalog
+- Tillgång: Öppen katalog / normalt licensierad fulltext
+- Identifierad utgåva/referens: ISO 50001:2018, Amd 1:2024
+- Källkontroll 2026-12-10: Katalogpost identifierad; kompletterande ändring behöver beaktas. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iso50001
 
 ### SS-EN ISO 16484-5:2026 — bacnet
@@ -613,6 +700,7 @@ BACnet – datakommunikation
 - Berör: Automationssystemet
 - Kravstatus: Frivillig standard / avtalskrav
 - Redaktionell relevans: Fördjupande referenser
+- Huvudområde: ISO 16484-serien – BACS
 - Tillämplighet: När BACnet valts för integration eller avtalats; ny utgåva kräver inte automatiskt uppgradering.
 - Varför: Möjliggöra standardiserat informationsutbyte mellan byggnadssystem.
 - Vad: BACnet-protokollet definierar kommunikationstjänster och objektorienterad information. Utgåva 8 publicerades 2026 och ersätter 2022-utgåvan.
@@ -622,9 +710,14 @@ BACnet – datakommunikation
 - Alternativ: OPC UA och MQTT med Sparkplug B kan utvärderas mot samma funktions- och kompatibilitetskrav.
 - Relaterade krav: IEC 62443 (iec62443); SS-EN ISO 52120-1 (iso52120); EPBD (epbd); AB 04 · ABT 06 (contract); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou); AMA · RA · MER (ama); ISO 16484-serien – BACS (bacs)
 - Alternativa eller kompletterande metoder: IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt)
-- Originalkälla: https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/
+- Källingång: https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/
+- Källtyp: Standardkatalog
+- Tillgång: Öppen katalog / normalt licensierad fulltext
+- Identifierad utgåva/referens: SS-EN ISO 16484-5:2026 (ISO utgåva 8)
+- Källkontroll 2026-12-10: SIS och ISO identifierar 2026-utgåvan; kontrollera även äldre utgåva i befintliga system och avtal. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/bacnet
 
+- Relaterad källa: ISO 16484-5:2026 — https://www.iso.org/standard/92057.html
 ### ISO/IEC 27001 — iso27001
 
 Informationssäkerhetsledning
@@ -640,10 +733,14 @@ Informationssäkerhetsledning
 - Vem: Organisationen inom definierat omfång.
 - Praktisk innebörd: Informationsklassning, riskägare, behörighetsrutiner och kontroll av leverantörer.
 - Verifiering: Dokumenterat ledningssystem, riskbehandling, kontroller och revision.
-- Alternativ: Andra dokumenterade ledningsmetoder kan stödja laguppfyllelse.
+- Alternativ: Andra dokumenterade ledningsmetoder kan stödja arbetet. IEC 62443 kompletterar med OT-specifika säkerhetsmetoder.
 - Relaterade krav: NIS2 · Cybersäkerhetslagen (nis2); IEC 62443 (iec62443); GDPR (gdpr); AI Act (ai)
 - Alternativa eller kompletterande metoder: IEC 62443 (iec62443)
-- Originalkälla: https://www.iso.org/standard/27001
+- Källingång: https://www.iso.org/standard/27001
+- Källtyp: Standardkatalog
+- Tillgång: Öppen katalog / normalt licensierad fulltext
+- Identifierad utgåva/referens: ISO/IEC 27001:2022 (ändring finns)
+- Källkontroll 2026-12-10: Kontrollera ändringen och avtalad utgåva. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iso27001
 
 ### IEC 62541 – OPC UA — opcua
@@ -664,7 +761,11 @@ Domänövergripande systemkommunikation
 - Alternativ: BACnet eller MQTT med Sparkplug B, efter verifiering mot funktionskrav.
 - Relaterade krav: SS-EN ISO 16484-5:2026 (bacnet); MQTT / Sparkplug B (mqtt); EPBD (epbd); IEC 62443 (iec62443); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou); ISO 16484-serien – BACS (bacs)
 - Alternativa eller kompletterande metoder: SS-EN ISO 16484-5:2026 (bacnet); MQTT / Sparkplug B (mqtt)
-- Originalkälla: https://reference.opcfoundation.org/
+- Källingång: https://reference.opcfoundation.org/
+- Källtyp: Utgivarens onlinereferens
+- Tillgång: Öppet läsbar OPC UA-specifikation / IEC-utgåvor enligt katalogvillkor
+- Identifierad utgåva/referens: IEC 62541-serien; OPC UA-delarnas versioner varierar
+- Källkontroll 2026-12-10: OPC Foundations officiella onlinereferens läsbar; kontrollera del, version och produktprofil. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/opcua
 
 ### MQTT / Sparkplug B — mqtt
@@ -685,9 +786,14 @@ Brokerbaserad systemkommunikation
 - Alternativ: BACnet eller OPC UA kan vara alternativ för överordnad kommunikation.
 - Relaterade krav: SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); EPBD (epbd); IEC 62443 (iec62443); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou); ISO 16484-serien – BACS (bacs)
 - Alternativa eller kompletterande metoder: SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua)
-- Originalkälla: https://sparkplug.eclipse.org/specification/
+- Källingång: https://sparkplug.eclipse.org/specification/
+- Källtyp: Utgivarnas specifikationer
+- Tillgång: Öppet läsbara specifikationer / användningsvillkor gäller
+- Identifierad utgåva/referens: MQTT 5.0 (2019); Sparkplug enligt utgivarens specifikationssida
+- Källkontroll 2026-12-10: OASIS och Eclipse identifierade; kontrollera avtalad protokoll- och profilversion. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/mqtt
 
+- Relaterad källa: OASIS – MQTT 5.0 — https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html
 ### Maskindirektivet (2006/42/EG) — maskindirektiv
 
 Maskinsäkerhet före övergången
@@ -707,7 +813,11 @@ Maskinsäkerhet före övergången
 - Alternativ: Standarder kan stödja riskbedömning och verifiering av tillämpliga maskinkrav.
 - Relaterade krav: Maskinsäkerhet och produktansvar (maskinsakerhet); Maskinförordningen (EU) 2023/1230 (maskinforordning); SS-EN ISO 12100 (iso12100); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061); SS-EN 60204-1 (iec60204); AFS 2023:11 (afs311)
 - Alternativa eller kompletterande metoder: SS-EN ISO 12100 (iso12100); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061)
-- Originalkälla: https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/
+- Källingång: https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/
+- Källtyp: Svensk myndighetsföreskrift
+- Tillgång: Offentlig författning
+- Identifierad utgåva/referens: 2006/42/EG; AFS 2023:4
+- Källkontroll 2026-12-10: Kontrollera tillämpligt regelverk och övergång till maskinförordningen. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/maskindirektiv
 
 **Tre frågor före en maskinändring**
@@ -737,7 +847,11 @@ Maskinsäkerhet, digital påverkan och produktansvar
 - Alternativ: ISO 12100, ISO 13849 och IEC 62061 kan stödja riskbedömning och säkerhetsfunktioner; IEC 62443 kan stödja cybersäkerhet.
 - Relaterade krav: Maskinsäkerhet och produktansvar (maskinsakerhet); Maskindirektivet (2006/42/EG) (maskindirektiv); SS-EN ISO 12100 (iso12100); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061); IEC 62443 (iec62443); CRA (cra); NIS2 · Cybersäkerhetslagen (nis2); AFS 2023:11 (afs311); AI Act (ai)
 - Alternativa eller kompletterande metoder: SS-EN ISO 12100 (iso12100); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061); IEC 62443 (iec62443)
-- Originalkälla: https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX%3A02023R1230-20260727
+- Källingång: https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX%3A02023R1230-20260727
+- Källtyp: EU-förordning och myndighetsvägledning
+- Tillgång: Offentlig författning
+- Identifierad utgåva/referens: (EU) 2023/1230; konsolidering 2026-07-27 identifierad
+- Källkontroll 2026-12-10: EUR-Lex direktlänk blockerad; konsolidering identifierad via officiellt sökresultat och ikraftträdande via Arbetsmiljöverket. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/maskinforordning
 
 **Tre frågor före en maskinändring**
@@ -767,7 +881,11 @@ Riskbedömning och riskreducering
 - Alternativ: Andra riskbedömningsmetoder kan vara lämpliga om tillämpliga krav uppfylls.
 - Relaterade krav: Maskinsäkerhet och produktansvar (maskinsakerhet); Maskindirektivet (2006/42/EG) (maskindirektiv); Maskinförordningen (EU) 2023/1230 (maskinforordning); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061)
 - Alternativa eller kompletterande metoder: SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061)
-- Originalkälla: https://committee.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/05/15/51528.html
+- Källingång: https://committee.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/05/15/51528.html
+- Källtyp: Standardkatalog
+- Tillgång: Öppen katalog / normalt licensierad fulltext
+- Identifierad utgåva/referens: ISO 12100:2010
+- Källkontroll 2026-12-10: Kontrollera eventuell ny utgåva, nationell fastställelse och avtal. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iso12100
 
 ### SS-EN ISO 13849-1 och -2 — iso13849
@@ -789,9 +907,14 @@ Säkerhetsrelaterade delar av styrsystem
 - Alternativ: IEC 62061 är en alternativ eller kompletterande metod inom sitt tillämpningsområde.
 - Relaterade krav: Maskinsäkerhet och produktansvar (maskinsakerhet); SS-EN ISO 12100 (iso12100); IEC 62061 (iec62061); Maskinförordningen (EU) 2023/1230 (maskinforordning); SS-EN ISO 14118 (iso14118)
 - Alternativa eller kompletterande metoder: SS-EN ISO 12100 (iso12100); IEC 62061 (iec62061)
-- Originalkälla: https://www.iso.org/standard/73481.html
+- Källingång: https://www.iso.org/standard/73481.html
+- Källtyp: Standardkatalog
+- Tillgång: Öppen katalog / normalt licensierad fulltext
+- Identifierad utgåva/referens: ISO 13849-1:2023; ISO 13849-2:2012 (revision pågår)
+- Källkontroll 2026-12-10: Båda katalogposter identifierade; kontrollera aktuella utgåvor. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iso13849
 
+- Relaterad källa: ISO 13849-2:2012 – validering — https://www.iso.org/standard/53640.html
 ### IEC 62061 — iec62061
 
 Funktionell säkerhet i maskinstyrning
@@ -811,7 +934,11 @@ Funktionell säkerhet i maskinstyrning
 - Alternativ: ISO 13849 kan vara en alternativ eller kompletterande metod; välj efter tillämpning.
 - Relaterade krav: Maskinsäkerhet och produktansvar (maskinsakerhet); SS-EN ISO 13849-1 och -2 (iso13849); SS-EN ISO 12100 (iso12100); Maskinförordningen (EU) 2023/1230 (maskinforordning)
 - Alternativa eller kompletterande metoder: SS-EN ISO 13849-1 och -2 (iso13849); SS-EN ISO 12100 (iso12100)
-- Originalkälla: https://webstore.iec.ch/en/publication/112847
+- Källingång: https://webstore.iec.ch/en/publication/112847
+- Källtyp: Standardkatalog
+- Tillgång: Öppen katalog / normalt licensierad fulltext
+- Identifierad utgåva/referens: IEC 62061:2021 + Amd 1:2024 + Amd 2:2026
+- Källkontroll 2026-12-10: Konsoliderad katalogpost identifierad; kontrollera avtalad utgåva. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec62061
 
 ### SS-EN 60204-1 — iec60204
@@ -833,7 +960,11 @@ Maskiners elektriska utrustning
 - Alternativ: Byggnadens elinstallationsregler och maskinstandarder kan behöva tillämpas parallellt.
 - Relaterade krav: Maskinsäkerhet och produktansvar (maskinsakerhet); Elsäkerhet · EMC · LVD (electric); Maskindirektivet (2006/42/EG) (maskindirektiv); Maskinförordningen (EU) 2023/1230 (maskinforordning)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Originalkälla: https://webstore.iec.ch/en/publication/71256
+- Källingång: https://webstore.iec.ch/en/publication/71256
+- Källtyp: Standardkatalog
+- Tillgång: Öppen katalog / normalt licensierad fulltext
+- Identifierad utgåva/referens: IEC 60204-1:2016 + Amd 1:2021
+- Källkontroll 2026-12-10: Kontrollera svensk fastställelse och avtalad utgåva. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec60204
 
 ### SS-EN ISO 14118 — iso14118
@@ -855,7 +986,11 @@ Förhindrande av oväntad start
 - Alternativ: Riskbedömningen avgör lämpliga lösningar. ISO 13849 eller IEC 62061 kan vara relevanta för säkerhetsfunktioner.
 - Relaterade krav: Maskinsäkerhet och produktansvar (maskinsakerhet); SS-EN ISO 12100 (iso12100); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061); AFS 2023:11 (afs311)
 - Alternativa eller kompletterande metoder: SS-EN ISO 12100 (iso12100); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061)
-- Originalkälla: https://www.iso.org/standard/66460.html
+- Källingång: https://www.iso.org/standard/66460.html
+- Källtyp: Standardkatalog
+- Tillgång: Öppen katalog / normalt licensierad fulltext
+- Identifierad utgåva/referens: ISO 14118:2017
+- Källkontroll 2026-12-10: Kontrollera svensk fastställelse och avtalad utgåva. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iso14118
 
 ### AFS 2023:11 — afs311
@@ -877,7 +1012,11 @@ Säker användning av arbetsutrustning
 - Alternativ: Välj riskreducerande åtgärder som uppfyller tillämpliga krav på säker användning.
 - Relaterade krav: Maskinsäkerhet och produktansvar (maskinsakerhet); Maskindirektivet (2006/42/EG) (maskindirektiv); Maskinförordningen (EU) 2023/1230 (maskinforordning); SS-EN ISO 12100 (iso12100); SS-EN ISO 14118 (iso14118)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Originalkälla: https://www.av.se/afs-202311/
+- Källingång: https://www.av.se/afs-202311/
+- Källtyp: Myndighetsföreskrift
+- Tillgång: Offentlig författning
+- Identifierad utgåva/referens: AFS 2023:11
+- Källkontroll 2026-12-10: Kontrollera gällande lydelse och relevanta kapitel. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/afs311
 
 ## Samband
@@ -1608,7 +1747,7 @@ Kravkällor: IEC 62443 (iec62443); Maskinsäkerhet och produktansvar (maskinsake
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 13 |
+| Revision | 14 |
 | Datum | 2026-12-10 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -2048,7 +2187,7 @@ Rekommenderade beställarkrav: separera analys från exekvering, begränsa verkt
 
 | Referens | Område |
 | --- | --- |
-| CER-direktivet (EU) 2022/2557 | Kritiska verksamheters motståndskraft; tillämplighet och svensk genomförandereglering måste kontrolleras. |
+| CER-direktivet (EU) 2022/2557 och lag (2026:2139) | Kritiska verksamheters motståndskraft. Den svenska lagen träder i kraft 1 januari 2027; kontrollera omfattning och kompletterande regler. |
 | ISO 22301 | Kontinuitetsledning. |
 | ISO 31000 | Generella principer för riskhantering. |
 | ISO 55001 | Tillgångsförvaltning. |
@@ -2251,13 +2390,22 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 - [EU-kommissionen – CRA rapporteringskrav](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting)
 - [AI Act – förordning (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689)
 - [CER – direktiv (EU) 2022/2557](https://eur-lex.europa.eu/eli/dir/2022/2557)
-- [ISA – IEC 62443-seriens struktur](https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards)
+- [SFS 2026:2139 – motståndskraft hos kritiska verksamhetsutövare](https://www.svenskforfattningssamling.se/doc/20262139.html)
+- [Riksdagens beslut om ikraftträdande](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/en-ny-lag-for-okad-motstandskraft-hos-kritiska_he01f%C3%B6u4/)
+- [Boverket – retroaktiva krav på styr- och reglersystem](https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/krav-pa-byggnadsverk-tomter-mm/retroaktiva/)
+- [ISO 50001:2018 – energiledning](https://www.iso.org/standard/69426.html)
+- [Byggandets Kontraktskommitté – AB 04 och ABT 06](https://foreningenbkk.se/)
+- [OASIS – MQTT 5.0](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html)
+- [ISO 13849-2:2012 – validering](https://www.iso.org/standard/53640.html)
+- [ISA – IEC 62443-seriens struktur](https://www.isa.org/standards/isa-62443-series-of-standards)
 - [ISO – ISO/IEC 27001](https://www.iso.org/standard/27001)
 - [SIS – SS-EN ISO 16484-5:2026](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/)
 - [ISO – ISO 16484-5:2026](https://www.iso.org/standard/92057.html)
 - [ISO – ISO 52120-1](https://www.iso.org/standard/65883.html)
 - [ISO – ISO/IEC 42001](https://www.iso.org/standard/42001)
 - [ISO – ISO/IEC 23894](https://www.iso.org/standard/77304.html)
+
+Källvägledningen för varje kravpost finns i data.js och återges i kravbiblioteket samt knowledge.json och llms-full.txt. Den anger källtyp, åtkomstvillkor på övergripande nivå, identifierad utgåva och källkontrollens begränsningar. En identifierad katalogpost eller öppen författning innebär inte att fulltext, aktuella ändringar eller projektspecifik tillämplighet är verifierade.
 
 ## 13. Revisionshistorik
 
@@ -2276,3 +2424,4 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 | 11 | 2026-12-09 | Samlad bedömning av relevanta kommunikationsalternativ. |
 | 12 | 2026-12-09 | Redaktionell relevans, samlad maskinsäkerhet och ISO 16484-serien. |
 | 13 | 2026-12-10 | Samordnat syfte och avgränsning med kunskapsplattformen. |
+| 14 | 2026-12-10 | Källvägledning, direkta officiella hänvisningar och uppdaterad svensk CER-lag. |
