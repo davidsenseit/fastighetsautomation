@@ -3,7 +3,7 @@
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 16 |
+| Revision | 17 |
 | Datum | 2026-12-10 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -426,6 +426,29 @@ flowchart TD
 
 Diagrammet är en principiell zonmodell, inte en färdig brandväggsdesign. Varje kommunikationsväg måste motiveras och verifieras.
 
+### IT, OT och molntjänster
+
+IT hanterar digitala arbetsprocesser och information, medan OT övervakar och styr fysisk funktion. Fastighetsautomation kan behöva utbyta information med IT-system och externa tjänster, men de är separata möjliga kommunikationsparter. Segmentering, kontrollerade trafikflöden och vid behov mellanliggande zoner (DMZ) eller gateways är exempel på riskbaserade säkerhetsåtgärder, inte en generell projekteringslösning.
+
+```mermaid
+flowchart TD
+    C["Extern molntjänst eller servicepartner"] <--> G["Kontrollerad nätverksgräns"]
+    I["IT-system"] <--> G
+    G <--> B["OT: BMS och integrationsfunktion"]
+    B <--> A["OT: DUC/PLC, lokal styrning"]
+    A <--> F["Fältutrustning"]
+```
+
+Pilarna visar möjliga informationsvägar, inte vem som initierar en anslutning. En anslutning som initieras inifrån kan bära data eller kommandon tillbaka. Utgående anslutning, informationsflödets riktning och applikationens läs-/skrivbehörigheter ska därför bedömas separat.
+
+| Kommunikationsbehov | Utredning och verifiering |
+| --- | --- |
+| Dataöverföring | Avgränsa datamängd, mottagare och läsbehörighet; verifiera att oavsedd skrivning nekas och att bortfall hanteras. |
+| Extern optimering | Skilj förslag från tillåten skrivning. Verifiera lokala gränser, giltighet, förreglingar, reservstrategi och återgång. |
+| Fjärrservice | Avgränsa godkänt uppdrag, identitet, tid, autentisering, loggning och återkallande; bedöm alternativa servicevägar. |
+
+Diagrammet är principiellt och förutsätter inte direkt internetexponering av OT. Bedöm tillämpliga krav på cybersäkerhet, kontinuitet, databehandling, produkt- och AI-krav samt avtal och faktisk systemgräns. Teknisk vägledning: [NIST SP 800-82 Rev. 3](https://csrc.nist.gov/pubs/sp/800/82/r3/final) och [CISA m.fl., Primary Mitigations to Reduce Cyber Threats to Operational Technology](https://www.cisa.gov/sites/default/files/2025-05/fact-sheet-primary-mitigations-to-reduce-cyber-threats-to-operational-technology-508c.pdf). Webbplatsens interaktiva fördjupning finns under System och teknik → IT, OT och molntjänster; tillämpningsscenario under Samband och tillämpning.
+
 ## 8. AI och automatiserad beslutsfunktion
 
 Detta avsnitt tillämpas om systemet innehåller AI-funktioner.
@@ -687,3 +710,4 @@ Scenarierna på webbplatsen skiljer kunskapsfrågor från villkorade vägval: fl
 | 14 | 2026-12-10 | Källvägledning, direkta officiella hänvisningar och uppdaterad svensk CER-lag. |
 | 15 | 2026-12-10 | Samordnad scenariopedagogik och progressiv fördjupning. |
 | 16 | 2026-12-10 | Samordnad förenklad systembild med översikten och hänvisning till teknisk fördjupning. |
+| 17 | 2026-12-10 | IT, OT, molntjänster och kommunikationsperspektiv. |
