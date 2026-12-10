@@ -2,7 +2,7 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 11 |
+| Revision | 12 |
 | Datum | 2026-12-10 |
 | Status | Föreslagen reviderad genomförandeplan för granskning |
 | Omfattning | Sverige och EU |
@@ -61,6 +61,7 @@ Nedan anges den aktiva ordningen för fortsatt utveckling. P1–P6 är styrande 
 - [x] Tydliggör skillnaden mellan pedagogisk orientering, officiell källa och projektspecifik utredning.
 - [ ] Verifiera nya användares förståelse och faktiskt webbgränssnitt på dator och mobil; dokumentera resultat.
 - Översikten har en kort introduktion och ett diagram som visar hur lagar/regler, standarder och beställarens krav tillsammans påverkar teknikval. Fördjupningsvägar visas före den förenklade systembilden med tre nivåer, typisk fysisk placering och kommunikation som förbindelser. Interaktiv arkitektur finns under System och teknik. Utvärdera begriplighet i P5.
+- Huvudmenyn prioriterar Översikt, Samband och tillämpning, System och teknik, Regelverk och standarder. AI-stödet är en kompletterande funktion utanför huvudmenyn.
 - Acceptans: en ny användare kan på översikten förklara vad plattformen är till för, vad den inte ersätter och vart den ska gå för nästa behov. AI-ingångarna återspeglar samma avgränsning; kursen exponeras inte i synliga ingångar.
 
 ### P2 – Granska kravbibliotek och källor
@@ -133,7 +134,7 @@ Nedan anges den aktiva ordningen för fortsatt utveckling. P1–P6 är styrande 
 - Acceptans: samma kunskapsdata används genom alla ingångar; genererade filer ändras inte manuellt.
 
 ### E6 – Webbgränssnitt
-- [x] [Använd med AI](https://davidsenseit.github.io/fastighetsautomation/#ai) i huvudmenyn med två arbetslägen. Om projektet nås från sidfoten; direktlänken är oförändrad.
+- [x] [Använd med AI](https://davidsenseit.github.io/fastighetsautomation/#ai) har två arbetslägen och finns kvar via översiktens länk samt direktlänk, men visas inte i huvudmenyn. AI-stödet utvecklas vidare tillsammans med kunskapsplattformen. Om projektet nås från sidfoten; direktlänken är oförändrad.
 - [x] Kopierbara promptar från E5, länkar och nedladdningar, synlig friskrivning och information om godkänd AI-miljö.
 - [x] Fast mörkt tema, mobilmeny och befintliga direktlänkar behålls.
 - Acceptans: användaren kan komma igång utan konto på webbplatsen och utan att skicka egna handlingar till den. Fördjupning i kravposter bevarar utgångsvyn, och direktlänkar till helsidor fungerar.
