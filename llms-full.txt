@@ -1,6 +1,6 @@
 # Kravbilden inom fastighetsautomation
 
-Underlagets versions-ID: sha256-6cae774393683e35
+Underlagets versions-ID: sha256-f537c8d9820e27a2
 
 Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln.
 Främst offentliga fastighetsägare och deras samarbetspartner.
@@ -1761,71 +1761,71 @@ Kravkällor: GDPR (gdpr); ISO/IEC 27001 (iso27001); Elsäkerhet · EMC · LVD (e
 
 ### Fastighetsägare / beställare
 
-Fastställer verksamhetsbehov, ambitionsnivå och avtalskrav.
+Fastställer verksamhetsbehov, tekniska krav och långsiktiga mål. Beslutar om vägval, ambitionsnivå och förutsättningar för förvaltning.
 
-Samverkan: Projektör, drift, säkerhetsfunktion och entreprenör.
+Samverkan: Projektörer, entreprenörer, systemintegratör, drift och förvaltning samt IT/OT.
 
-Underlag: Kravspecifikation, gränsdragning och acceptanskriterier.
+Underlag: Kravspecifikation, tekniska anvisningar, gränsdragning och acceptanskriterier.
 
 Kravkällor: AB 04 · ABT 06 (contract); EPBD (epbd); NIS2 · Cybersäkerhetslagen (nis2); CER (cer); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou)
 
 ### Projektör
 
-Översätter behov och risker till verifierbara tekniska lösningar.
+Omsätter behov, krav och risker till genomförbara och verifierbara tekniska lösningar. Samordnar funktioner, systemgränser och gränssnitt.
 
-Samverkan: Beställare, entreprenör, integratör och specialister.
+Samverkan: Beställare, övriga projektörer, entreprenörer, systemintegratör och specialister.
 
-Underlag: Systembeskrivning, driftkort, riskanalys och provningsplan.
+Underlag: Systembeskrivning, driftkort, ritningar, riskanalys och provningsunderlag.
 
 Kravkällor: PBL · PBF · BFS (bfs); SS-EN ISO 52120-1 (iso52120); Maskinsäkerhet och produktansvar (maskinsakerhet); IEC 62443 (iec62443); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou)
 
 ### Entreprenör
 
-Utför och kontrollerar kontrakterad leverans; projekterar där det ingår.
+Realiserar, kontrollerar och dokumenterar den avtalade leveransen, exempelvis genom installation, programmering och driftsättning. Projekterar när det ingår i uppdraget.
 
-Samverkan: Projektör, beställare och integratör.
+Samverkan: Beställare, projektörer, andra entreprenörer och systemintegratör.
 
-Underlag: Egenkontroll, provningsresultat och relationshandlingar.
+Underlag: Programkod enligt avtal, egenkontroller, provningsresultat och relationshandlingar.
 
 Kravkällor: AB 04 · ABT 06 (contract); Elsäkerhet · EMC · LVD (electric); Maskinsäkerhet och produktansvar (maskinsakerhet)
 
 ### Systemintegratör
 
-Samordnar integration, objekt, tjänster och avtalade funktioner.
+Stödjer, samordnar, genomför och verifierar integration av tekniska system enligt uppdrag. Bidrar till kompatibilitet, enhetlig informationsstruktur och avtalad funktion.
 
-Samverkan: Entreprenör, IT/OT och drift.
+Samverkan: Beställare, projektörer, entreprenörer, IT/OT samt drift och förvaltning.
 
-Underlag: Objektlista, gränssnitt, integrationstest och dokumenterade behörigheter.
+Underlag: Integrationsunderlag, objektlistor, systemdokumentation, dokumenterade behörigheter och integrationsprov.
 
 Kravkällor: SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt); IEC 62443 (iec62443); Verksamhets- och beställarkrav (bestallarkrav)
 
 ### Drift och förvaltning
 
-Följer upp funktion, energi och risker under användning.
+Upprätthåller systemens funktion och förvaltningsbarhet över tid. Följer upp drift, energi, risker, dokumentation, underhåll och förändringsbehov.
 
-Samverkan: Beställare, leverantörer och säkerhetsfunktion.
+Samverkan: Fastighetsägare, systemintegratör, IT/OT och serviceorganisationer.
 
-Underlag: Driftinstruktioner, avvikelsehantering och återställningsplaner.
+Underlag: Driftinstruktioner, underhållsplaner, systemdokumentation, avvikelsehantering och återställningsplaner.
 
 Kravkällor: ISO 50001 (iso50001); Maskinsäkerhet och produktansvar (maskinsakerhet); CER (cer); Verksamhets- och beställarkrav (bestallarkrav)
 
 ### Produkttillverkare
 
-Ansvarar för produktens tillämpliga krav i sin roll.
+Tillhandahåller produkter med definierade funktioner, egenskaper och gränssnitt. Ansvarar för tillämpliga produktkrav i sin roll och tillhandahåller dokumentation och produktstöd.
 
-Samverkan: Integratör och beställare.
+Samverkan: Projektörer, entreprenörer, systemintegratör och beställare.
 
-Underlag: Produktuppgifter, instruktioner, relevant överensstämmelsedokumentation.
+Underlag: Produktuppgifter, kommunikationsspecifikationer, instruktioner och relevant överensstämmelsedokumentation.
 
 Kravkällor: CRA (cra); Maskinsäkerhet och produktansvar (maskinsakerhet)
 
-### IT- och OT-säkerhetsfunktion
+### IT/OT-funktion
 
-Stödjer riskhantering, nätverksdesign och incidentberedskap.
+Stödjer teknisk infrastruktur, nätverkskommunikation, åtkomsthantering och cybersäkerhet. Samverkar kring riskhantering, förändringar och incidentberedskap.
 
-Samverkan: Verksamhetsansvariga, drift och integratör.
+Samverkan: Beställare, verksamhetsansvariga, entreprenörer, systemintegratör samt drift och förvaltning.
 
-Underlag: Säkerhetsarkitektur, åtkomstpolicy och verifiering.
+Underlag: Nätverks- och säkerhetsarkitektur, åtkomstpolicy, tekniska förutsättningar och verifiering.
 
 Kravkällor: NIS2 · Cybersäkerhetslagen (nis2); ISO/IEC 27001 (iso27001); IEC 62443 (iec62443)
 
