@@ -2,7 +2,7 @@
 window.FA = {
   course: {
     title: 'Grundkurs i fastighetsautomation',
-    status: 'Kursutkast – ej sakkunniggranskat eller pilottestat',
+    status: 'Vilande utbildningsspår – kursutkast, ej sakkunniggranskat eller pilottestat',
     description: 'Åtta scenariobaserade moduler för VVS- och EL-projektörer, projektledare, förvaltare, chefer och beställare. Inga förkunskaper eller programmering krävs.',
     repository: 'https://github.com/davidsenseit/fastighetsautomation-kurs',
     material: 'https://raw.githubusercontent.com/davidsenseit/fastighetsautomation-kurs/main/COURSE.md',
