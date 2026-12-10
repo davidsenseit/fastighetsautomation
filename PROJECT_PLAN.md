@@ -2,7 +2,7 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 09 |
+| Revision | 10 |
 | Datum | 2026-12-10 |
 | Status | Föreslagen reviderad genomförandeplan för granskning |
 | Omfattning | Sverige och EU |
@@ -59,7 +59,8 @@ Nedan anges den aktiva ordningen för fortsatt utveckling. P1–P6 är styrande 
 - [x] Samordna AGENTS.md, README.md, llms.txt, översikt, Om projektet och AI-ingångar så att samma huvudsyfte och avgränsning framgår.
 - [x] Förklara att webbplatsen kan användas som ett återkommande kunskapsstöd utan krav på att läsa allt i ordning. Gör vägen till kravbibliotek, system, samband och AI tydlig utan att lägga till parallell navigation.
 - [x] Tydliggör skillnaden mellan pedagogisk orientering, officiell källa och projektspecifik utredning.
-- [ ] Verifiera nya användares förståelse och faktiskt webbgränssnitt på dator och mobil; dokumentera resultat. Nästa innehållsetapp är P2.
+- [ ] Verifiera nya användares förståelse och faktiskt webbgränssnitt på dator och mobil; dokumentera resultat.
+- Översikten har en kort introduktion och ett diagram som visar hur lagar/regler, standarder och beställarens krav tillsammans påverkar teknikval. Fördjupningsvägar visas före systemarkitekturen. Utvärdera begriplighet i P5.
 - Acceptans: en ny användare kan på översikten förklara vad plattformen är till för, vad den inte ersätter och vart den ska gå för nästa behov. AI-ingångarna återspeglar samma avgränsning; kursen exponeras inte i synliga ingångar.
 
 ### P2 – Granska kravbibliotek och källor
