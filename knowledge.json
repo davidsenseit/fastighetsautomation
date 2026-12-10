@@ -1,7 +1,7 @@
 {
   "metadata": {
     "schemaVersion": 1,
-    "bundleVersion": "sha256-6cae774393683e35",
+    "bundleVersion": "sha256-f537c8d9820e27a2",
     "title": "Kravbilden inom fastighetsautomation",
     "language": "sv",
     "scope": "Sverige och EU",
@@ -2443,9 +2443,9 @@
     "roles": [
       {
         "role": "Fastighetsägare / beställare",
-        "tasks": "Fastställer verksamhetsbehov, ambitionsnivå och avtalskrav.",
-        "collaborates": "Projektör, drift, säkerhetsfunktion och entreprenör.",
-        "evidence": "Kravspecifikation, gränsdragning och acceptanskriterier.",
+        "tasks": "Fastställer verksamhetsbehov, tekniska krav och långsiktiga mål. Beslutar om vägval, ambitionsnivå och förutsättningar för förvaltning.",
+        "collaborates": "Projektörer, entreprenörer, systemintegratör, drift och förvaltning samt IT/OT.",
+        "evidence": "Kravspecifikation, tekniska anvisningar, gränsdragning och acceptanskriterier.",
         "topicIds": [
           "contract",
           "epbd",
@@ -2457,9 +2457,9 @@
       },
       {
         "role": "Projektör",
-        "tasks": "Översätter behov och risker till verifierbara tekniska lösningar.",
-        "collaborates": "Beställare, entreprenör, integratör och specialister.",
-        "evidence": "Systembeskrivning, driftkort, riskanalys och provningsplan.",
+        "tasks": "Omsätter behov, krav och risker till genomförbara och verifierbara tekniska lösningar. Samordnar funktioner, systemgränser och gränssnitt.",
+        "collaborates": "Beställare, övriga projektörer, entreprenörer, systemintegratör och specialister.",
+        "evidence": "Systembeskrivning, driftkort, ritningar, riskanalys och provningsunderlag.",
         "topicIds": [
           "bfs",
           "iso52120",
@@ -2471,9 +2471,9 @@
       },
       {
         "role": "Entreprenör",
-        "tasks": "Utför och kontrollerar kontrakterad leverans; projekterar där det ingår.",
-        "collaborates": "Projektör, beställare och integratör.",
-        "evidence": "Egenkontroll, provningsresultat och relationshandlingar.",
+        "tasks": "Realiserar, kontrollerar och dokumenterar den avtalade leveransen, exempelvis genom installation, programmering och driftsättning. Projekterar när det ingår i uppdraget.",
+        "collaborates": "Beställare, projektörer, andra entreprenörer och systemintegratör.",
+        "evidence": "Programkod enligt avtal, egenkontroller, provningsresultat och relationshandlingar.",
         "topicIds": [
           "contract",
           "electric",
@@ -2482,9 +2482,9 @@
       },
       {
         "role": "Systemintegratör",
-        "tasks": "Samordnar integration, objekt, tjänster och avtalade funktioner.",
-        "collaborates": "Entreprenör, IT/OT och drift.",
-        "evidence": "Objektlista, gränssnitt, integrationstest och dokumenterade behörigheter.",
+        "tasks": "Stödjer, samordnar, genomför och verifierar integration av tekniska system enligt uppdrag. Bidrar till kompatibilitet, enhetlig informationsstruktur och avtalad funktion.",
+        "collaborates": "Beställare, projektörer, entreprenörer, IT/OT samt drift och förvaltning.",
+        "evidence": "Integrationsunderlag, objektlistor, systemdokumentation, dokumenterade behörigheter och integrationsprov.",
         "topicIds": [
           "bacnet",
           "opcua",
@@ -2495,9 +2495,9 @@
       },
       {
         "role": "Drift och förvaltning",
-        "tasks": "Följer upp funktion, energi och risker under användning.",
-        "collaborates": "Beställare, leverantörer och säkerhetsfunktion.",
-        "evidence": "Driftinstruktioner, avvikelsehantering och återställningsplaner.",
+        "tasks": "Upprätthåller systemens funktion och förvaltningsbarhet över tid. Följer upp drift, energi, risker, dokumentation, underhåll och förändringsbehov.",
+        "collaborates": "Fastighetsägare, systemintegratör, IT/OT och serviceorganisationer.",
+        "evidence": "Driftinstruktioner, underhållsplaner, systemdokumentation, avvikelsehantering och återställningsplaner.",
         "topicIds": [
           "iso50001",
           "maskinsakerhet",
@@ -2507,19 +2507,19 @@
       },
       {
         "role": "Produkttillverkare",
-        "tasks": "Ansvarar för produktens tillämpliga krav i sin roll.",
-        "collaborates": "Integratör och beställare.",
-        "evidence": "Produktuppgifter, instruktioner, relevant överensstämmelsedokumentation.",
+        "tasks": "Tillhandahåller produkter med definierade funktioner, egenskaper och gränssnitt. Ansvarar för tillämpliga produktkrav i sin roll och tillhandahåller dokumentation och produktstöd.",
+        "collaborates": "Projektörer, entreprenörer, systemintegratör och beställare.",
+        "evidence": "Produktuppgifter, kommunikationsspecifikationer, instruktioner och relevant överensstämmelsedokumentation.",
         "topicIds": [
           "cra",
           "maskinsakerhet"
         ]
       },
       {
-        "role": "IT- och OT-säkerhetsfunktion",
-        "tasks": "Stödjer riskhantering, nätverksdesign och incidentberedskap.",
-        "collaborates": "Verksamhetsansvariga, drift och integratör.",
-        "evidence": "Säkerhetsarkitektur, åtkomstpolicy och verifiering.",
+        "role": "IT/OT-funktion",
+        "tasks": "Stödjer teknisk infrastruktur, nätverkskommunikation, åtkomsthantering och cybersäkerhet. Samverkar kring riskhantering, förändringar och incidentberedskap.",
+        "collaborates": "Beställare, verksamhetsansvariga, entreprenörer, systemintegratör samt drift och förvaltning.",
+        "evidence": "Nätverks- och säkerhetsarkitektur, åtkomstpolicy, tekniska förutsättningar och verifiering.",
         "topicIds": [
           "nis2",
           "iso27001",

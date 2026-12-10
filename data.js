@@ -898,9 +898,9 @@ window.FA.visuals = {
   "roles": [
     [
       "Fastighetsägare / beställare",
-      "Fastställer verksamhetsbehov, ambitionsnivå och avtalskrav.",
-      "Projektör, drift, säkerhetsfunktion och entreprenör.",
-      "Kravspecifikation, gränsdragning och acceptanskriterier.",
+      "Fastställer verksamhetsbehov, tekniska krav och långsiktiga mål. Beslutar om vägval, ambitionsnivå och förutsättningar för förvaltning.",
+      "Projektörer, entreprenörer, systemintegratör, drift och förvaltning samt IT/OT.",
+      "Kravspecifikation, tekniska anvisningar, gränsdragning och acceptanskriterier.",
       [
         "contract",
         "epbd",
@@ -910,9 +910,9 @@ window.FA.visuals = {
     ],
     [
       "Projektör",
-      "Översätter behov och risker till verifierbara tekniska lösningar.",
-      "Beställare, entreprenör, integratör och specialister.",
-      "Systembeskrivning, driftkort, riskanalys och provningsplan.",
+      "Omsätter behov, krav och risker till genomförbara och verifierbara tekniska lösningar. Samordnar funktioner, systemgränser och gränssnitt.",
+      "Beställare, övriga projektörer, entreprenörer, systemintegratör och specialister.",
+      "Systembeskrivning, driftkort, ritningar, riskanalys och provningsunderlag.",
       [
         "bfs",
         "iso52120",
@@ -922,9 +922,9 @@ window.FA.visuals = {
     ],
     [
       "Entreprenör",
-      "Utför och kontrollerar kontrakterad leverans; projekterar där det ingår.",
-      "Projektör, beställare och integratör.",
-      "Egenkontroll, provningsresultat och relationshandlingar.",
+      "Realiserar, kontrollerar och dokumenterar den avtalade leveransen, exempelvis genom installation, programmering och driftsättning. Projekterar när det ingår i uppdraget.",
+      "Beställare, projektörer, andra entreprenörer och systemintegratör.",
+      "Programkod enligt avtal, egenkontroller, provningsresultat och relationshandlingar.",
       [
         "contract",
         "electric",
@@ -933,9 +933,9 @@ window.FA.visuals = {
     ],
     [
       "Systemintegratör",
-      "Samordnar integration, objekt, tjänster och avtalade funktioner.",
-      "Entreprenör, IT/OT och drift.",
-      "Objektlista, gränssnitt, integrationstest och dokumenterade behörigheter.",
+      "Stödjer, samordnar, genomför och verifierar integration av tekniska system enligt uppdrag. Bidrar till kompatibilitet, enhetlig informationsstruktur och avtalad funktion.",
+      "Beställare, projektörer, entreprenörer, IT/OT samt drift och förvaltning.",
+      "Integrationsunderlag, objektlistor, systemdokumentation, dokumenterade behörigheter och integrationsprov.",
       [
         "bacnet",
         "opcua",
@@ -945,9 +945,9 @@ window.FA.visuals = {
     ],
     [
       "Drift och förvaltning",
-      "Följer upp funktion, energi och risker under användning.",
-      "Beställare, leverantörer och säkerhetsfunktion.",
-      "Driftinstruktioner, avvikelsehantering och återställningsplaner.",
+      "Upprätthåller systemens funktion och förvaltningsbarhet över tid. Följer upp drift, energi, risker, dokumentation, underhåll och förändringsbehov.",
+      "Fastighetsägare, systemintegratör, IT/OT och serviceorganisationer.",
+      "Driftinstruktioner, underhållsplaner, systemdokumentation, avvikelsehantering och återställningsplaner.",
       [
         "iso50001",
         "afs311",
@@ -956,9 +956,9 @@ window.FA.visuals = {
     ],
     [
       "Produkttillverkare",
-      "Ansvarar för produktens tillämpliga krav i sin roll.",
-      "Integratör och beställare.",
-      "Produktuppgifter, instruktioner, relevant överensstämmelsedokumentation.",
+      "Tillhandahåller produkter med definierade funktioner, egenskaper och gränssnitt. Ansvarar för tillämpliga produktkrav i sin roll och tillhandahåller dokumentation och produktstöd.",
+      "Projektörer, entreprenörer, systemintegratör och beställare.",
+      "Produktuppgifter, kommunikationsspecifikationer, instruktioner och relevant överensstämmelsedokumentation.",
       [
         "cra",
         "maskindirektiv",
@@ -966,10 +966,10 @@ window.FA.visuals = {
       ]
     ],
     [
-      "IT- och OT-säkerhetsfunktion",
-      "Stödjer riskhantering, nätverksdesign och incidentberedskap.",
-      "Verksamhetsansvariga, drift och integratör.",
-      "Säkerhetsarkitektur, åtkomstpolicy och verifiering.",
+      "IT/OT-funktion",
+      "Stödjer teknisk infrastruktur, nätverkskommunikation, åtkomsthantering och cybersäkerhet. Samverkar kring riskhantering, förändringar och incidentberedskap.",
+      "Beställare, verksamhetsansvariga, entreprenörer, systemintegratör samt drift och förvaltning.",
+      "Nätverks- och säkerhetsarkitektur, åtkomstpolicy, tekniska förutsättningar och verifiering.",
       [
         "nis2",
         "iso27001",

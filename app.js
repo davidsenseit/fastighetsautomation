@@ -61,7 +61,7 @@ function lifecycle(){
 }
 function responsibilities(){
  main.innerHTML=contextHeader('roller','Ansvar och samverkan','Välj en roll för att utforska uppgifter, samverkan och relevanta krav. Rollerna är exempel, inte juridiskt fastställda ansvar.');
- contextPicker(visuals.roles,'Roller',x=>'<h2>'+esc(x[0])+'</h2><h3>Typiska uppgifter</h3><p>'+esc(x[1])+'</p><div class="viz-arrow"><span aria-hidden="true">↕</span> Samverkar med</div><div class="choice-node">'+esc(x[2])+'</div><h3>Exempel på underlag</h3><p>'+esc(x[3])+'</p><h3>Berörda kravkällor</h3>'+topicLinks(x[4])+'<p class="muted">Ansvar avgörs av lag, faktisk aktörsroll, entreprenadform och kontrakt. Avtal kan inte upphäva lagstadgade skyldigheter.</p>');
+ contextPicker(visuals.roles,'Roller',x=>'<h2>'+esc(x[0])+'</h2><h3>Typiska uppgifter</h3><p>'+esc(x[1])+'</p><div class="viz-arrow"><span aria-hidden="true">↕</span> Samverkar med</div><div class="choice-node">'+esc(x[2])+'</div><h3>Exempel på underlag</h3><p>'+esc(x[3])+'</p><h3>Berörda kravkällor</h3>'+topicLinks(x[4])+'<p class="muted">Rollerna beskriver typiska funktioner; samma aktör kan ha flera roller. Ansvar avgörs av lag, faktisk aktörsroll, entreprenadform och kontrakt. Avtal kan inte upphäva lagstadgade skyldigheter.</p>');
 }
 function dependencies(){
  main.innerHTML=contextHeader('beroenden','Från signal till fysisk konsekvens','Följ ett fiktivt temperaturregleringssystem och jämför normal funktion med olika avvikelser.');
