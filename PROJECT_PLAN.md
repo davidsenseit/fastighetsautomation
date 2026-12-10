@@ -2,8 +2,8 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 03 |
-| Datum | 2026-12-08 |
+| Revision | 04 |
+| Datum | 2026-12-10 |
 | Status | Förslag till genomförandeplan |
 | Omfattning | Sverige och EU |
 
@@ -13,7 +13,7 @@ En öppen, leverantörsneutral och AI-anpassad kunskapsplattform som stödjer f�
 
 Plattformen ska kunna användas både direkt av människor och som kunskapsunderlag av användarens egen språkmodell. Användaren ska kunna hänvisa till repot eller en direktlänk och granska egna handlingar eller resonera kring krav, tillämplighet, systemarkitektur, teknisk rådighet och verifiering.
 
-Plattformen ska även fungera som ingång till en grundkurs i fastighetsautomation för personer utan tidigare kunskap inom FA, inklusive VVS- och EL-projektörer, projektledare, chefer inom beställarorganisationer, förvaltare och andra samverkande roller.
+På sikt kan plattformen även fungera som ingång till en grundkurs i fastighetsautomation för personer utan tidigare kunskap inom FA, inklusive VVS- och EL-projektörer, projektledare, chefer inom beställarorganisationer, förvaltare och andra samverkande roller.
 
 ## 2. Nuläge och avgränsning
 
@@ -87,12 +87,14 @@ Kunskapsbasen är vägledande och inte ett komplett kravregister, certifieringss
 - [ ] Utvärdera MCP enbart om faktisk nytta motiverar ytterligare drift och underhåll.
 - Acceptans: ingen parallell faktabas; alla gränssnitt återanvänder huvudkällor och samma granskningsprinciper.
 
-### K1 – Grundkurs i fastighetsautomation (parallellt utbildningsspår)
+### K1 – Grundkurs i fastighetsautomation (vilande utbildningsspår)
+
+Kursmaterial och befintlig direktlänk behålls, men kursen visas tills vidare inte i webbplatsens navigation eller översikt. Återaktivering kräver ett nytt beslut.
 
 - [ ] Fastställ kursmål, begreppskarta, målgrupp och avgränsning. Inga FA-förkunskaper krävs; kursen ska inte utbilda till programmerare, dimensionerare eller behörig specialist.
 - [ ] Inled kursprojekt enligt discovery-learning (version 0.2.0 vid planering). Skapa ett separat självständigt kursrepo efter beslut om namn och omfattning. Huvudrepot är kunskapskälla vid utveckling; kursen ska kunna genomföras utan tillgång till andra repor. Dokumentera källor, versioner och en rutin för att synkronisera relevant kunskap utan att skapa manuellt underhållna konkurrerande faktabaser.
 - [ ] Verifiera aktuella möjligheter för valda AI-miljöer med officiell dokumentation och verkliga tester; redovisa dokumenterat, testat och okänt separat. Textbaserad reservväg ska alltid fungera.
-- [ ] Utveckla modulmaterial, handledarinstruktioner, ordlista, visuella modeller, scenarier, övningar, återkoppling och kvalitetstester. Lägg till en kursingång på plattformen när kursen är tillgänglig. Kursutkastet finns i [kursrepot](https://github.com/davidsenseit/fastighetsautomation-kurs); gemensam ingång finns för utvärdering, med tydlig utkaststatus och direktlänk till kursmaterialet. Verifiering av modellbeteende och pilot återstår.
+- [ ] Utveckla modulmaterial, handledarinstruktioner, ordlista, visuella modeller, scenarier, övningar, återkoppling och kvalitetstester. Lägg till en kursingång på plattformen när kursen är tillgänglig. Kursutkastet finns i [kursrepot](https://github.com/davidsenseit/fastighetsautomation-kurs); direktlänk och AI-ingång finns kvar för uttrycklig efterfrågan, men den synliga webbplatsingången är pausad. Verifiering av modellbeteende och pilot återstår.
 - [ ] Pilottesta med personer utan FA-kunskap från minst två målgrupper; kontrollera förståelse, återkallning och överföring till nya fall. Dokumentera begränsningar.
 - Acceptans: deltagaren kan förklara FA:s syfte, följa en signal från givare till fysisk funktion och överordnat system, skilja styrning från reglering och övervakning, identifiera gränssnitt och samverkansbehov, resonera om krav och verifiering samt förklara betydelsen av livscykel och teknisk rådighet. Deltagaren kan genomföra kursen utan programmering, specialverktyg eller interaktiva widgets. Inget kursintyg ska framställas som yrkesbehörighet eller formell kompetensverifiering.
 
@@ -133,7 +135,7 @@ Kunskapsbasen är vägledande och inte ett komplett kravregister, certifieringss
 
 ## 6. Styrning och förvaltning
 
-E1–E7 utgör första versionen av AI-stödet. E8 beslutas efter pilot. K1 är ett separat utbildningsspår som kan planeras parallellt efter E1 och samordnas med E2–E6; kursen kan vara tillgänglig som märkt utkast för utvärdering och lanseras som verifierad först efter egen pilot och kvalitetssäkring. Varje etapp genomförs i avgränsade pull requests med verifiering och beskrivna testbegränsningar. Inga etapper markeras slutförda innan acceptanskriterierna har följts upp.
+E1–E7 utgör första versionen av AI-stödet. E8 beslutas efter pilot. K1 är ett separat, tills vidare vilande utbildningsspår; kursmaterialet bevaras. Synlig återaktivering beslutas separat och kursen lanseras som verifierad först efter egen pilot och kvalitetssäkring. Varje etapp genomförs i avgränsade pull requests med verifiering och beskrivna testbegränsningar. Inga etapper markeras slutförda innan acceptanskriterierna har följts upp.
 
 README.md beskriver aktuell funktionalitet, AGENTS.md styr projektarbetet och denna plan beskriver prioriterade utvecklingsmål. Uppdatera status, beslut och avvikelser i planen i samband med varje leverans. Kunskapsinnehållet förvaltas enligt AGENTS.md och originalkällor kontrolleras löpande. Ändringar som påverkar rättsliga eller säkerhetsrelaterade uppgifter ska ha spårbara källor.
 
@@ -144,3 +146,4 @@ README.md beskriver aktuell funktionalitet, AGENTS.md styr projektarbetet och de
 | 2026-12-08 | Föreslagen inriktning: användarens egen språkmodell, två arbetslägen, statiskt gränssnitt och friskrivning från första versionen. | För granskning |
 | 2026-12-08 | Utöka planeringen med en grundkurs för personer utan FA-förkunskaper. Föreslaget separat kursrepo och gemensam ingång via plattformen. | För granskning |
 | 2026-12-08 | Fast mörkt tema och gemensam kontextbevarande detaljpanel enligt AGENTS.md, med regressionstest i CI. | Beslutat och implementerat; webbläsarverifiering återstår. |
+| 2026-12-10 | Pausa utbildningsspåret i webbplatsens synliga presentation; bevara kursmaterial och direktåtkomst. | Beslutat |
