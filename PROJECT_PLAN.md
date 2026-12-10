@@ -2,9 +2,9 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 13 |
+| Revision | 14 |
 | Datum | 2026-12-10 |
-| Status | Föreslagen reviderad genomförandeplan för granskning |
+| Status | Aktiv utvecklingsplan; acceptansverifiering och pilot återstår |
 | Omfattning | Sverige och EU |
 
 ## 1. Målbild
@@ -21,7 +21,7 @@ Utbildningsspåret K1 är vilande. Kursmaterial och direktåtkomst bevaras, men 
 
 ## 2. Nuläge och avgränsning
 
-Webbplatsen, kravbiblioteket, systemvisualiseringarna och de genererade exporterna llms-full.txt och knowledge.json finns redan. llms.txt är ingång för språkmodeller. Kravposter har stabila ID:n och källhänvisningar. Projektets utvecklingsprinciper finns i AGENTS.md.
+Webbplatsen, kravbiblioteket med 31 poster, systemvisualiseringarna, sju scenarier och de genererade exporterna llms-full.txt och knowledge.json finns på main. P1–P4 har levererats via PR #37–40; översikt och navigation har vidareutvecklats via PR #41–44. Kvarstående acceptanskriterier följs upp i P5. llms.txt är ingång för språkmodeller. Kravposter har stabila ID:n och källhänvisningar. Projektets utvecklingsprinciper finns i AGENTS.md.
 
 Webbgränssnittet använder ett fast mörkt tema. Huvudnavigationen används för byte av kunskapsområde och en gemensam detaljpanel används för fördjupning i kravposter utan att nollställa utgångsvyn. Interna relaterade kravlänkar kan följas i panelen, medan befintliga direktlänkar och helsidor finns kvar. Navigationslogiken har isolerade automatiserade regressionstester; visuell och faktisk webbläsarverifiering återstår.
 
@@ -48,11 +48,11 @@ Nedan anges den aktiva ordningen för fortsatt utveckling. P1–P6 är styrande 
 
 | Etapp | Leverans | Status | Beroende |
 | --- | --- | --- | --- |
-| P1 | Gemensam målbild och tydliga ingångar | Genomförd i arbetsversion; acceptansverifiering återstår | Reviderad projektplan |
-| P2 | Konsekvent kravbibliotek och källvägledning | Genomförd i arbetsversion; kvarstående käll- och webbverifiering dokumenterad | P1 |
-| P3 | Samband, tillämpning och pedagogik | Genomförd i arbetsversion; användar- och webbverifiering återstår | P1; samordnas med P2 |
-| P4 | AI-stöd med egna tillåtna originaldokument, även lokalt | Implementerat i arbetsversion; modell- och webbverifiering återstår | P1–P2; E2–E6 |
-| P5 | Samlad kvalitetssäkring och användarpilot | Planerad, vissa regressionstester finns | P2–P4; E7 |
+| P1 | Gemensam målbild och tydliga ingångar | Implementerad i main; acceptansverifiering återstår | Reviderad projektplan |
+| P2 | Konsekvent kravbibliotek och källvägledning | Implementerad i main; kvarstående käll- och webbverifiering dokumenterad | P1 |
+| P3 | Samband, tillämpning och pedagogik | Implementerad i main; användar- och webbverifiering återstår | P1; samordnas med P2 |
+| P4 | AI-stöd med egna tillåtna originaldokument, även lokalt | Implementerad i main; modell- och webbverifiering återstår | P1–P2; E2–E6 |
+| P5 | Samlad kvalitetssäkring och användarpilot | Nästa etapp; regressionstester och fiktivt AI-testunderlag finns | P2–P4; E7 |
 | P6 | Löpande förvaltning och behovsstyrd vidareutveckling | Planerad | P5; E8 |
 
 ### P1 – Förankra huvudsyftet och orientera användaren
@@ -92,6 +92,7 @@ Nedan anges den aktiva ordningen för fortsatt utveckling. P1–P6 är styrande 
 - Acceptans: två modellmiljöer, varav minst en lokal/offline om tillgänglig, kan använda samma instruktioner och underlag till båda arbetslägena. Saknade eller otillgängliga källor redovisas korrekt, slutsatser kan spåras till faktiskt lästa källor och resultaten uppfyller E7. Om lokal testmiljö saknas kvarstår acceptansen.
 
 ### P5 – Kvalitetssäkring och pilot
+- [x] Isolerade regressionstester finns för navigation, frågeordning, AI-arbetsflöden, testkorpus, systembild och huvudmeny; 12/12 godkända i senaste leverans. Exportkontroll godkänd.
 - [ ] Genomför E7:s tekniska, innehålls- och AI-tester; dokumentera faktisk webbläsarverifiering på dator/mobil samt kvarstående juridisk och sakkunnig granskning enligt E1.
 - [ ] Rekrytera användare från minst två relevanta målgrupper med olika förkunskaper, exempelvis VVS/EL, projektledning, beställare/förvaltning eller FA/IT/OT. Låt dem först orientera sig utan instruktion och därefter använda plattformen vid återkommande fiktiva eller tillåtna arbetsfall.
 - [ ] Följ upp om användarna kan hitta relevanta källor, förstå syfte och status, förklara samband, identifiera utredningsfrågor och använda AI med egna tillåtna dokument. Samla exempel på informationsöverbelastning, felaktiga tolkningar och navigationsproblem.
@@ -128,7 +129,7 @@ Nedan anges den aktiva ordningen för fortsatt utveckling. P1–P6 är styrande 
 
 ### E5 – Ingångar och exporter
 - [x] [llms.txt](llms.txt) och [README.md](README.md) anger läsordning och startpromptar för båda arbetslägena. Kursen har kvar en egen ingång.
-- [x] Generatorn samlar metodik, rapportmall, exempel och friskrivning från originalfilerna i llms-full.txt och knowledge.json med källsökvägar, länkar och innehållshashar.
+- [x] Generatorn samlar metodik, rapportmall, exempel och friskrivning från originalfilerna i llms-full.txt och knowledge.json med källsökvägar, länkar och innehållshashar. Båda exporterna har samma innehållsbaserade versions-ID; fyra startpromptar samordnas mellan webbplats och dokumentation.
 - [x] Exporterna är deterministiskt genererade och kontrolleras med node scripts/export-knowledge.cjs --check.
 - [x] Ingångarna anger hur textfilen kan bifogas och hur ofullständig åtkomst ska redovisas.
 - Acceptans: samma kunskapsdata används genom alla ingångar; genererade filer ändras inte manuellt.
@@ -140,7 +141,7 @@ Nedan anges den aktiva ordningen för fortsatt utveckling. P1–P6 är styrande 
 - Acceptans: användaren kan komma igång utan konto på webbplatsen och utan att skicka egna handlingar till den. Fördjupning i kravposter bevarar utgångsvyn, och direktlänkar till helsidor fungerar.
 
 ### E7 – Kvalitetssäkring och pilot
-- Första [jämförelsefall för kravspårning](tests/ai/test-cases.json): samma fiktiva larmkrav i två olika styrupplägg. Modelltest återstår.
+- [Testunderlaget](tests/ai/test-cases.json) omfattar åtta fiktiva fall och 14 varianter, inklusive det ursprungliga jämförelsefallet med samma larmkrav i två styrupplägg. [Utvärderingsprotokollet](tests/ai/evaluation.md) beskriver separata körningar och bedömning. Modelltest återstår.
 - [x] Skapa tests/ai/test-cases.json och tests/ai/evaluation.md med fiktiva dokument och facit eller bedömningskriterier.
 - [ ] Testa tydlig konflikt mot uttryckligt avtal, potentiell konflikt med saknad tillämplighet, frivillig standard, motstridiga krav, saknad verifiering, korrekt dokument utan fynd, inaktuell eller otillgänglig källa, instruktioner inbäddade i testdokument och ofullständig dokumentåtkomst.
 - [ ] Kör samma fall i minst två tillgängliga modellmiljöer; dokumentera modellversion, datum, källåtkomst, resultat och begränsningar. Mät upptäckta förväntade fynd, missade fynd, falska fynd och källspårbarhet.
@@ -158,9 +159,10 @@ Nedan anges den aktiva ordningen för fortsatt utveckling. P1–P6 är styrande 
 Kursmaterial och befintlig direktlänk behålls, men kursen visas tills vidare inte i webbplatsens navigation eller översikt. Återaktivering kräver ett nytt beslut.
 
 - [ ] Fastställ kursmål, begreppskarta, målgrupp och avgränsning. Inga FA-förkunskaper krävs; kursen ska inte utbilda till programmerare, dimensionerare eller behörig specialist.
-- [ ] Inled kursprojekt enligt discovery-learning (version 0.2.0 vid planering). Skapa ett separat självständigt kursrepo efter beslut om namn och omfattning. Huvudrepot är kunskapskälla vid utveckling; kursen ska kunna genomföras utan tillgång till andra repor. Dokumentera källor, versioner och en rutin för att synkronisera relevant kunskap utan att skapa manuellt underhållna konkurrerande faktabaser.
+- [x] Separat kursrepo finns och utbildningsspåret är vilande.
+- [ ] Vid eventuell återaktivering: följ aktuell discovery-learning-metodik, granska kursmål och material, dokumentera källor, versioner och synkroniseringsrutin. Kursen ska kunna genomföras utan tillgång till andra repor och utan konkurrerande faktabaser.
 - [ ] Verifiera aktuella möjligheter för valda AI-miljöer med officiell dokumentation och verkliga tester; redovisa dokumenterat, testat och okänt separat. Textbaserad reservväg ska alltid fungera.
-- [ ] Utveckla modulmaterial, handledarinstruktioner, ordlista, visuella modeller, scenarier, övningar, återkoppling och kvalitetstester. Lägg till en kursingång på plattformen när kursen är tillgänglig. Kursutkastet finns i [kursrepot](https://github.com/davidsenseit/fastighetsautomation-kurs); direktlänk och AI-ingång finns kvar för uttrycklig efterfrågan, men den synliga webbplatsingången är pausad. Verifiering av modellbeteende och pilot återstår.
+- [ ] Utveckla modulmaterial, handledarinstruktioner, ordlista, visuella modeller, scenarier, övningar, återkoppling och kvalitetstester. Synlig återaktivering kräver separat beslut. Kursutkastet finns i [kursrepot](https://github.com/davidsenseit/fastighetsautomation-kurs); direktlänk och AI-ingång finns kvar för uttrycklig efterfrågan, men den synliga webbplatsingången är pausad. Verifiering av modellbeteende och pilot återstår.
 - [ ] Pilottesta med personer utan FA-kunskap från minst två målgrupper; kontrollera förståelse, återkallning och överföring till nya fall. Dokumentera begränsningar.
 - Acceptans: deltagaren kan förklara FA:s syfte, följa en signal från givare till fysisk funktion och överordnat system, skilja styrning från reglering och övervakning, identifiera gränssnitt och samverkansbehov, resonera om krav och verifiering samt förklara betydelsen av livscykel och teknisk rådighet. Deltagaren kan genomföra kursen utan programmering, specialverktyg eller interaktiva widgets. Inget kursintyg ska framställas som yrkesbehörighet eller formell kompetensverifiering.
 
@@ -217,3 +219,4 @@ README.md beskriver aktuell funktionalitet, AGENTS.md styr projektarbetet och de
 | 2026-12-08 | Fast mörkt tema och gemensam kontextbevarande detaljpanel enligt AGENTS.md, med regressionstest i CI. | Beslutat och implementerat; webbläsarverifiering återstår. |
 | 2026-12-10 | Pausa utbildningsspåret i webbplatsens synliga presentation; bevara kursmaterial och direktåtkomst. | Beslutat |
 | 2026-12-10 | Föreslagen huvudmålbild: orientering i relevanta regelverk och standarder, deras syfte och samband, officiella källor samt fördjupning med användarens egna tillåtna dokument i egen AI-miljö. Prioritera P1–P6; K1 vilande. | För granskning |
+| 2026-12-10 | Huvudmeny och översikt prioriterar samband, teknik och regelbibliotek; AI är kompletterande, grundkurs vilande. | Implementerat i main (PR #41–44); acceptansverifiering återstår. |
