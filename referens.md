@@ -3,7 +3,7 @@
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 15 |
+| Revision | 16 |
 | Datum | 2026-12-10 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -217,6 +217,8 @@ Källor:
 - [ISO 12100](https://committee.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/05/15/51528.html), [ISO 13849-1](https://www.iso.org/standard/73481.html), [ISO 13849-2](https://www.iso.org/standard/53640.html), [IEC 62061](https://webstore.iec.ch/en/publication/112847), [IEC 60204-1](https://webstore.iec.ch/en/publication/71256), [ISO 14118](https://www.iso.org/standard/66460.html).
 
 ## 6. Systemdesign, kommunikation och informationsmodeller
+
+Översiktens förenklade systembild visar typiska roller: BMS (överordnad övervakning och manövrering, ofta på server), DUC/PLC (lokal styrning och reglering, ofta i apparatskåp) och fältutrustning (givare och styrd utrustning i byggnaden). Nätverket och elektriska signaler eller digital kommunikation förbinder nivåerna; de är inte separata funktionsnivåer. System som utformats för självständig lokal drift kan fortsätta med tilldelade lokala funktioner även när kommunikationen med BMS försvinner. Placering, funktion och ansvar varierar med faktisk systemdesign. Den interaktiva systemarkitekturen på webbplatsen finns under System och teknik.
 
 ISO 16484-serien behandlar BACS ur flera perspektiv. Del 1–3 är centrala referenser för projekt, utrustning och funktion, medan del 5–6 behandlar en specifik kommunikationsteknik och dess provning. Välj relevanta delar och utgåvor; det är inte en generell föreskrift om en viss arkitektur eller ett visst protokoll.
 
@@ -684,3 +686,4 @@ Scenarierna på webbplatsen skiljer kunskapsfrågor från villkorade vägval: fl
 | 13 | 2026-12-10 | Samordnat syfte och avgränsning med kunskapsplattformen. |
 | 14 | 2026-12-10 | Källvägledning, direkta officiella hänvisningar och uppdaterad svensk CER-lag. |
 | 15 | 2026-12-10 | Samordnad scenariopedagogik och progressiv fördjupning. |
+| 16 | 2026-12-10 | Samordnad förenklad systembild med översikten och hänvisning till teknisk fördjupning. |
