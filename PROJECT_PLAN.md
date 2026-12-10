@@ -2,7 +2,7 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 07 |
+| Revision | 08 |
 | Datum | 2026-12-10 |
 | Status | Föreslagen reviderad genomförandeplan för granskning |
 | Omfattning | Sverige och EU |
@@ -50,7 +50,7 @@ Nedan anges den aktiva ordningen för fortsatt utveckling. P1–P6 är styrande 
 | --- | --- | --- | --- |
 | P1 | Gemensam målbild och tydliga ingångar | Genomförd i arbetsversion; acceptansverifiering återstår | Reviderad projektplan |
 | P2 | Konsekvent kravbibliotek och källvägledning | Genomförd i arbetsversion; kvarstående käll- och webbverifiering dokumenterad | P1 |
-| P3 | Samband, tillämpning och pedagogik | Planerad | P1; samordnas med P2 |
+| P3 | Samband, tillämpning och pedagogik | Genomförd i arbetsversion; användar- och webbverifiering återstår | P1; samordnas med P2 |
 | P4 | AI-stöd med egna tillåtna originaldokument, även lokalt | Delvis implementerad, komplettering och test återstår | P1–P2; E2–E6 |
 | P5 | Samlad kvalitetssäkring och användarpilot | Planerad, vissa regressionstester finns | P2–P4; E7 |
 | P6 | Löpande förvaltning och behovsstyrd vidareutveckling | Planerad | P5; E8 |
@@ -71,10 +71,12 @@ Nedan anges den aktiva ordningen för fortsatt utveckling. P1–P6 är styrande 
 - Acceptans: alla befintliga poster har granskats eller har dokumenterad kvarstående osäkerhet, officiell källa är identifierad, status och tillämplighet sammanblandas inte och licensierat innehåll återges inte som ersättning för originaldokumentet.
 
 ### P3 – Utveckla samband och pedagogisk tillgänglighet
-- [ ] Granska kravkarta, systemarkitektur, gränssnitt, livscykel och scenarier tillsammans: synliggör kompletterande krav, beroenden, målkonflikter och praktiska konsekvenser.
-- [ ] Använd befintliga visualiseringar och detaljpanelen för progressiv fördjupning. Ge en kort förklaring i sitt sammanhang och låt användaren aktivt välja vidare fördjupning; undvik mer text eller fler menyer utan tydlig nytta.
-- [ ] Förbättra samtliga befintliga tillämpningsfrågor: varierad/slumpad svarsföljd som inte ändras under pågående scenario, inga förval, trovärdiga alternativ och saklig återkoppling. Skilj frågor med verifierbart svar från alternativa rimliga lösningar där förutsättningarna avgör.
-- [ ] Lägg till regressionstester för svar–återkopplingskoppling och oförändrad ordning vid fördjupning; bevara navigations- och tillgänglighetskraven.
+- [x] Granska kravkarta, systemarkitektur, gränssnitt, livscykel och scenarier tillsammans: synliggör kompletterande krav, beroenden, målkonflikter och praktiska konsekvenser.
+- [x] Använd befintliga visualiseringar och detaljpanelen för progressiv fördjupning. Ge en kort förklaring i sitt sammanhang och låt användaren aktivt välja vidare fördjupning; undvik mer text eller fler menyer utan tydlig nytta.
+- [x] Förbättra samtliga befintliga tillämpningsfrågor: varierad/slumpad svarsföljd som inte ändras under pågående scenario, inga förval, trovärdiga alternativ och saklig återkoppling. Skilj frågor med verifierbart svar från alternativa rimliga lösningar där förutsättningarna avgör.
+- [x] Lägg till regressionstester för svar–återkopplingskoppling och oförändrad ordning vid fördjupning; bevara navigations- och tillgänglighetskraven.
+- [ ] Pilot: verifiera att ny användare kan identifiera två relevanta kravperspektiv och en utredningsfråga i ett nytt fall. Kontrollera faktisk webbvisning på dator/mobil, panelen och scenarioåtergång.
+- Leverans: sju befintliga scenarier bearbetade, fyra kunskapsfrågor och tre villkorade vägval. Svarsföljd och val bevaras i webbplatsens session; utredningsgången visas vid aktiv fördjupning. Källposter och kurs förblir oförändrade. Isolerade regressionstester inkluderar samtliga scenarier.
 - Acceptans: användaren kan i ett nytt fiktivt fall förklara minst två samverkande kravperspektiv och identifiera vad som behöver utredas. Ingen förutsägbar svarposition eller missvisande facit; detaljpanel och grundvy fungerar som tidigare. Den avgränsade svarsrättningen får genomföras tidigt medan övrig granskning pågår.
 
 ### P4 – Fördjupa AI-stödet i användarens egen miljö
@@ -200,7 +202,7 @@ Kursmaterial och befintlig direktlänk behålls, men kursen visas tills vidare i
 
 P1–P6 styr fortsatt utveckling; E1–E7 beskriver de tekniska delleveranserna och kvarstående acceptanskriterierna för AI-stödet. E8 beslutas efter pilot. K1 är ett separat, tills vidare vilande utbildningsspår; kursmaterialet bevaras. Synlig återaktivering beslutas separat och kursen lanseras som verifierad först efter egen pilot och kvalitetssäkring. Varje etapp genomförs i avgränsade pull requests med verifiering och beskrivna testbegränsningar. Inga etapper markeras slutförda innan acceptanskriterierna har följts upp.
 
-README.md beskriver aktuell funktionalitet, AGENTS.md styr projektarbetet och denna plan beskriver prioriterade utvecklingsmål. Uppdatera status, beslut, verifieringsresultat och avvikelser i planen i samband med varje leverans. Nästa prioriterade innehållsarbete efter P2 är P3; följ upp kvarstående P1- och P2-verifiering. Dela upp arbetet i avgränsade PR:er och behåll kvarstående acceptanskriterier tills de är verifierade. Kunskapsinnehållet förvaltas enligt AGENTS.md och originalkällor kontrolleras löpande. Ändringar som påverkar rättsliga eller säkerhetsrelaterade uppgifter ska ha spårbara källor.
+README.md beskriver aktuell funktionalitet, AGENTS.md styr projektarbetet och denna plan beskriver prioriterade utvecklingsmål. Uppdatera status, beslut, verifieringsresultat och avvikelser i planen i samband med varje leverans. Nästa prioriterade innehållsarbete efter P3 är P4; följ upp kvarstående P1–P3-verifiering. Dela upp arbetet i avgränsade PR:er och behåll kvarstående acceptanskriterier tills de är verifierade. Kunskapsinnehållet förvaltas enligt AGENTS.md och originalkällor kontrolleras löpande. Ändringar som påverkar rättsliga eller säkerhetsrelaterade uppgifter ska ha spårbara källor.
 
 ## 8. Beslutslogg
 

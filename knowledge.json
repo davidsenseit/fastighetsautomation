@@ -1760,19 +1760,21 @@
           "description": "Tilldela ansvar och dokumentera samordnat prov."
         }
       ],
-      "question": "En energibesparingsfunktion sänker flödet under den projekterade miniminivån. Hur bör du hantera det?",
+      "questionType": "knowledge",
+      "focus": "Energioptimering möter krav på inomhusmiljö och verifierad funktion. Undersök hur de kan uppfyllas tillsammans.",
+      "question": "Hur bör den upptäckta avvikelsen från projekterad miniminivå hanteras?",
       "answers": [
         {
-          "text": "Acceptera eftersom energimålet uppnås.",
-          "feedback": "Nej. Tillämpliga ventilations- och hälsokrav behöver fortfarande uppfyllas."
+          "text": "Behåll funktionen och följ upp energibesparingen samt eventuella klagomål.",
+          "feedback": "Uppföljning är värdefull, men klagomål och energidata visar inte att projekterad miniminivå eller tillämpliga hälsokrav är uppfyllda."
         },
         {
-          "text": "Begränsa funktionen och verifiera luftkvalitet och energiprestanda.",
-          "feedback": "Rätt. Optimera inom verifierade verksamhets- och säkerhetsgränser."
+          "text": "Begränsa funktionen till verifierade gränser och utred om projekteringen behöver ändras.",
+          "feedback": "Detta hanterar både den avtalade funktionen och energimålet. Verifiera luftflöde, inomhusmiljö och energiprestanda innan eventuella ändringar beslutas."
         },
         {
-          "text": "Avaktivera all automation permanent.",
-          "feedback": "Inte nödvändigt. Utforma och prova funktionen så att kraven uppfylls tillsammans."
+          "text": "Ändra till konstant flöde vid projekterad nivå och följ upp energianvändningen.",
+          "feedback": "Det kan vara en tillfällig åtgärd, men utesluter inte att behovsstyrningen kan fungera inom verifierade gränser. Utred orsaken och avsedd funktion."
         }
       ]
     },
@@ -1802,19 +1804,21 @@
           "description": "Avtala ändringsrutin, ansvar och provning."
         }
       ],
-      "question": "Vilken åtkomst bör leverantören få?",
+      "questionType": "tradeoff",
+      "focus": "Servicebehov, behörighet, spårbarhet och kontinuitet behöver vägas tillsammans.",
+      "question": "Vilket arbetssätt skulle du utreda för leverantörens serviceuppdrag?",
       "answers": [
         {
-          "text": "Permanent administratörsåtkomst till hela nätet.",
-          "feedback": "Nej. Det ökar angreppsytan utan att vara nödvändigt."
+          "text": "Tidsbegränsad fjärråtkomst genom en kontrollerad anslutning.",
+          "feedback": "Kan passa när snabb service behövs. Utred avgränsad behörighet, godkännande, loggning och återställning."
         },
         {
-          "text": "Avgränsad åtkomst för ett godkänt uppdrag, med loggning och återställning.",
-          "feedback": "Rätt. Det förenar servicebehov med riskbaserad åtkomst."
+          "text": "Service på plats med tillfällig lokal behörighet.",
+          "feedback": "Kan minska beroendet av fjärråtkomst. Utred inställelsetid, fysisk åtkomst, behörighet och kontinuitet."
         },
         {
-          "text": "Ingen åtkomst i något läge.",
-          "feedback": "Inte alltid lämpligt. Risken ska hanteras utifrån det faktiska servicebehovet."
+          "text": "Fjärrservice genom en utsedd intern operatör som förmedlar ändringar.",
+          "feedback": "Kan ge lokal kontroll men kräver kompetens, tydligt ansvar och verifiering av ändringen. Bedöm också tillgänglighet vid kritiska driftfall."
         }
       ]
     },
@@ -1844,19 +1848,21 @@
           "description": "Prova bortfall och återgång till normal reglering."
         }
       ],
-      "question": "Vad bör hända när analysservern försvinner?",
+      "questionType": "knowledge",
+      "focus": "Energifunktionens nytta behöver förenas med lokal reglering, inomhusmiljö och robusthet vid bortfall.",
+      "question": "Hur bör bortfall av analysservern hanteras utifrån scenariots krav på fortsatt funktion?",
       "answers": [
         {
-          "text": "All lokal reglering stoppas.",
-          "feedback": "Nej. Det skapar ett onödigt beroende av analystjänsten."
+          "text": "Frys senast mottagna börvärde och larma tills servern återkommer.",
+          "feedback": "Det kan vara en del av en reservstrategi under definierad tid, men behöver bedömas mot värdets giltighet och lokala gränser."
         },
         {
-          "text": "Lokala styrsystem fortsätter enligt en verifierad reservstrategi.",
-          "feedback": "Rätt. Kritisk styrning ska fungera enligt definierade förutsättningar."
+          "text": "Återgå till en verifierad lokal reservstrategi med definierade gränser och larm.",
+          "feedback": "Det uppfyller scenariots mål om fortsatt lokal funktion. Prova både bortfall och återgång med hänsyn till klimat, energi och säkerhet."
         },
         {
-          "text": "Senaste AI-värde ska alltid hållas obegränsat.",
-          "feedback": "Inte generellt. Värdets giltighet och reservstrategi måste bedömas."
+          "text": "Stoppa analysfunktionens styrning och invänta att en operatör återstartar regleringen.",
+          "feedback": "Manuell kontroll kan ingå i en reservstrategi, men om den lokala regleringen inte fortsätter enligt avsikt kan verksamheten påverkas."
         }
       ]
     },
@@ -1883,19 +1889,21 @@
           "description": "Avtala funktioner och acceptanskriterier före val."
         }
       ],
-      "question": "Vad avgör om en teknik är lämplig?",
+      "questionType": "tradeoff",
+      "focus": "Interoperabilitet, systemfunktion, säkerhet och långsiktig förvaltning är gemensamma bedömningsgrunder.",
+      "question": "Vilken integrationsprincip skulle du vilja utreda först?",
       "answers": [
         {
-          "text": "Att protokollet är en standard.",
-          "feedback": "En standard är inte tillräcklig i sig; funktioner och kompatibilitet behöver verifieras."
+          "text": "Ett gemensamt protokoll mellan nya system och överordnat system.",
+          "feedback": "Kan förenkla vissa gränssnitt och förvaltning. Utred produktstöd, objekt och tjänster, säkerhet samt kompatibilitet."
         },
         {
-          "text": "Att de avtalade och tillämpliga kraven kan verifieras i hela systemet.",
-          "feedback": "Rätt. Valet ska bygga på behov, risker, kompatibilitet och verifiering."
+          "text": "En förmedlande gateway mellan system med olika protokoll.",
+          "feedback": "Kan behålla befintlig teknik. Utred informationsförlust, felhantering, tillgänglighet, skrivfunktioner och ansvar för gatewayen."
         },
         {
-          "text": "Att flera protokoll används samtidigt.",
-          "feedback": "Inte i sig. En enskild teknik eller en kombination kan vara lämplig om hela lösningen uppfyller kraven."
+          "text": "En kombination av direkt integration och separata dataflöden.",
+          "feedback": "Kan passa skilda funktionsbehov. Utred vilken information och styrning som går via respektive väg, beroenden, kompetens och verifiering."
         }
       ]
     },
@@ -1921,19 +1929,21 @@
           "description": "Samordna ansvar, dokumentation och riskbedömning före idrifttagning."
         }
       ],
-      "question": "Vad avgör om styrbytet medför nytt tillverkaransvar enligt maskinförordningen?",
+      "questionType": "knowledge",
+      "focus": "Maskinsäkerhet, digital påverkan och arbetssäkerhet möts när en befintlig styrfunktion förändras.",
+      "question": "Vilket underlag behövs för att bedöma om styrbytet kan medföra nytt tillverkaransvar enligt maskinförordningen?",
       "answers": [
         {
-          "text": "Att DUC har bytts till ett annat fabrikat.",
-          "feedback": "Inte i sig. Det är ändringens art och säkerhetspåverkan enligt artikel 3.16 som ska bedömas."
+          "text": "Komponentförteckning, CE-märkningar och provning av den nya DUC:en.",
+          "feedback": "Viktigt underlag, men komponenternas överensstämmelse avgör inte i sig om maskinen har ändrats väsentligt."
         },
         {
-          "text": "En bedömning av ändringen mot kriterierna för väsentlig ändring.",
-          "feedback": "Rätt. Utred nya eller ökade risker och om ytterligare åtgärder av de slag som anges i artikel 3.16 krävs. Om artikel 18 är tillämplig kan ansvar som tillverkare uppstå."
+          "text": "Jämförelse av ändringen före och efter mot kriterierna i artikel 3.16.",
+          "feedback": "Bedöm ändringens art, nya eller ökade risker och vilka åtgärder som krävs. Artikel 18 kan bli relevant om kriterierna är uppfyllda; sakkunnig kontroll behövs."
         },
         {
-          "text": "Att samtliga nya komponenter är CE-märkta.",
-          "feedback": "Det räcker inte. Komponenternas CE-märkning fastställer inte säkerheten för hela maskinen efter ändringen."
+          "text": "En jämförelse av driftfunktionerna och kontroll av att aggregatets kapacitet är oförändrad.",
+          "feedback": "Funktion och kapacitet är relevanta men oförändrad normaldrift utesluter inte påverkan på skydd eller andra risker."
         }
       ]
     },
@@ -1964,19 +1974,21 @@
           "description": "Ange i upphandlingsdokumenten hur krav och likvärdighet ska visas och hur leveransen senare ska provas."
         }
       ],
-      "question": "Hur bör beställaren hantera kompatibilitetskravet?",
+      "questionType": "knowledge",
+      "focus": "Beställarens behov av kompatibilitet behöver möta upphandlingens regler och verifierbar funktion.",
+      "question": "Vilket underlag bör beställaren ta fram för ett proportionerligt kompatibilitetskrav?",
       "answers": [
         {
-          "text": "Kräva samma fabrikat enbart för att det redan används.",
-          "feedback": "Inte tillräckligt. Utred objektiva behov och om kompatibilitet kan uppnås utan sådan begränsning."
+          "text": "En lista över befintliga fabrikat, reservdelar och serviceavtal som utgångspunkt för samma fabrikat.",
+          "feedback": "Det kan bidra till behovsanalysen, men befintligt fabrikat är inte i sig tillräckligt för att begränsa konkurrensen."
         },
         {
-          "text": "Acceptera alla standardiserade protokoll utan ytterligare bedömning.",
-          "feedback": "Inte tillräckligt. De är inte automatiskt likvärdiga vad gäller funktion, integration, säkerhet eller kostnad."
+          "text": "En lista över standardiserade protokoll som kan accepteras utan särskilt funktionstest.",
+          "feedback": "Standardiserad kommunikation talar för möjlig integration, men säger inte att alternativen faktiskt är likvärdiga."
         },
         {
-          "text": "Motivera och beskriva kompatibilitet och funktion, samt bedöma likvärdighet enligt tillämpliga regler.",
-          "feedback": "Rätt. Kraven ska vara tydliga och proportionerliga; alternativ behöver bedömas mot kraven. En befintlig miljö kan motivera kompatibilitetskrav, men inte automatiskt ett visst fabrikat."
+          "text": "Funktions- och kompatibilitetskrav som motiveras av behov och prövas mot likvärdiga lösningar.",
+          "feedback": "Det ger underlag för en saklig bedömning. Beskriv och verifiera nödvändiga funktioner, säkerhet och förvaltningsbehov enligt tillämpliga regler."
         }
       ]
     },
@@ -2010,19 +2022,21 @@
           "description": "Jämför livscykelkostnad och förvaltningsbehov på gemensamma grunder."
         }
       ],
-      "question": "Efter några år behöver regleringen anpassas och styrutrustningen ersättas. Vad avgör möjligheten?",
+      "questionType": "tradeoff",
+      "focus": "Interoperabilitet är inte samma sak som rådighet; kostnad, förändringsbarhet, kompetens och säkerhet behöver värderas tillsammans.",
+      "question": "Vilket förvaltningsupplägg skulle du utreda inför en framtida ändring?",
       "answers": [
         {
-          "text": "Att båda kommunicerar med BMS.",
-          "feedback": "Informationsutbyte ger inte i sig tillgång till intern applikationslogik."
+          "text": "Beställarens egen styrning med tillgång till redigerbara program och dokumentation.",
+          "feedback": "Kan ge hög ändringsfrihet och möjlighet till delutbyte. Utred kompetens, verktyg, avtal, återställning och ansvar för ändrad funktion."
         },
         {
-          "text": "Avtalade rättigheter, teknik, kompetens och verifierad säkerhet.",
-          "feedback": "Rätt. Bedöm förändrings- och utbytesmöjlighet tillsammans med kostnad och verksamhetsrisk."
+          "text": "Separat fabriksstyrning med avtalad service och dokumenterat informationsgränssnitt.",
+          "feedback": "Kan ge tydlig produktservice och ansvar. Utred tillgång till ändringar, reservdelar, supporttid och funktion vid leverantörsbyte."
         },
         {
-          "text": "Att direktstyrning alltid är bättre.",
-          "feedback": "Inte generellt. Separat styrning kan ge ändamålsenlig produktservice och tydliga ansvarsgränser."
+          "text": "En kombination där viss styrning hanteras av aggregatet och övrig funktion av fastighetsägaren.",
+          "feedback": "Kan fördela rådighet efter behov. Utred gränssnitt, ändringsansvar, säkerhet och hur hela systemet verifieras."
         }
       ]
     }

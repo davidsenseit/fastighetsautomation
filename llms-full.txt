@@ -1160,6 +1160,8 @@ Protokoll, datapunktstruktur och tillämpliga läs- och skrivfunktioner behöver
 
 Ett aggregat ansluts till ett befintligt BMS i en lokalbyggnad. Målet är energieffektiv ventilation utan att förlora kontroll över klimat och säkerhet.
 
+Samverkande perspektiv: Energioptimering möter krav på inomhusmiljö och verifierad funktion. Undersök hur de kan uppfyllas tillsammans.
+
 1. PBL · PBF · BFS — Fastställ projekterade luftflöden och byggnadens funktionskrav.
 2. AFS 2023:12 · Miljöbalken — Kontrollera arbetsmiljö och luftkvalitet vid olika belastningar.
 3. EPBD — Bedöm om regler om BACS är tillämpliga på byggnaden.
@@ -1171,15 +1173,17 @@ Ett aggregat ansluts till ett befintligt BMS i en lokalbyggnad. Målet är energ
 9. AMA · RA · MER — Ange relevant AMA-utgåva och samordna tekniska beskrivningar, systemgränser och verifierbara funktionskrav.
 10. AB 04 · ABT 06 — Tilldela ansvar och dokumentera samordnat prov.
 
-**Fråga:** En energibesparingsfunktion sänker flödet under den projekterade miniminivån. Hur bör du hantera det?
+**Kunskapsfråga:** Hur bör den upptäckta avvikelsen från projekterad miniminivå hanteras?
 
-- Acceptera eftersom energimålet uppnås. — Nej. Tillämpliga ventilations- och hälsokrav behöver fortfarande uppfyllas.
-- Begränsa funktionen och verifiera luftkvalitet och energiprestanda. — Rätt. Optimera inom verifierade verksamhets- och säkerhetsgränser.
-- Avaktivera all automation permanent. — Inte nödvändigt. Utforma och prova funktionen så att kraven uppfylls tillsammans.
+- Behåll funktionen och följ upp energibesparingen samt eventuella klagomål. — Uppföljning är värdefull, men klagomål och energidata visar inte att projekterad miniminivå eller tillämpliga hälsokrav är uppfyllda.
+- Begränsa funktionen till verifierade gränser och utred om projekteringen behöver ändras. — Detta hanterar både den avtalade funktionen och energimålet. Verifiera luftflöde, inomhusmiljö och energiprestanda innan eventuella ändringar beslutas.
+- Ändra till konstant flöde vid projekterad nivå och följ upp energianvändningen. — Det kan vara en tillfällig åtgärd, men utesluter inte att behovsstyrningen kan fungera inom verifierade gränser. Utred orsaken och avsedd funktion.
 
 ### Fjärråtkomst för leverantör
 
 En integratör behöver ändra ett styrprogram på distans, men anläggningen har kritiska funktioner.
+
+Samverkande perspektiv: Servicebehov, behörighet, spårbarhet och kontinuitet behöver vägas tillsammans.
 
 1. NIS2 · Cybersäkerhetslagen — Bedöm verksamhetsrisker och leverantörsansvar.
 2. ISO/IEC 27001 — Fastställ behörighetsprocess och spårbarhet.
@@ -1187,15 +1191,17 @@ En integratör behöver ändra ett styrprogram på distans, men anläggningen ha
 4. CER — Säkerställ återställning och lokal drift vid fel.
 5. AB 04 · ABT 06 — Avtala ändringsrutin, ansvar och provning.
 
-**Fråga:** Vilken åtkomst bör leverantören få?
+**Vägval (flera möjliga alternativ):** Vilket arbetssätt skulle du utreda för leverantörens serviceuppdrag?
 
-- Permanent administratörsåtkomst till hela nätet. — Nej. Det ökar angreppsytan utan att vara nödvändigt.
-- Avgränsad åtkomst för ett godkänt uppdrag, med loggning och återställning. — Rätt. Det förenar servicebehov med riskbaserad åtkomst.
-- Ingen åtkomst i något läge. — Inte alltid lämpligt. Risken ska hanteras utifrån det faktiska servicebehovet.
+- Tidsbegränsad fjärråtkomst genom en kontrollerad anslutning. — Kan passa när snabb service behövs. Utred avgränsad behörighet, godkännande, loggning och återställning.
+- Service på plats med tillfällig lokal behörighet. — Kan minska beroendet av fjärråtkomst. Utred inställelsetid, fysisk åtkomst, behörighet och kontinuitet.
+- Fjärrservice genom en utsedd intern operatör som förmedlar ändringar. — Kan ge lokal kontroll men kräver kompetens, tydligt ansvar och verifiering av ändringen. Bedöm också tillgänglighet vid kritiska driftfall.
 
 ### AI-baserad energioptimering
 
 En analysfunktion föreslår nya börvärden. Byggnaden måste fortsätta fungera när analysservern är otillgänglig.
+
+Samverkande perspektiv: Energifunktionens nytta behöver förenas med lokal reglering, inomhusmiljö och robusthet vid bortfall.
 
 1. AI Act — Definiera avsedd användning och bedöm riskklass.
 2. SS-EN ISO 52120-1 — Verifiera att energifunktionen är relevant.
@@ -1203,59 +1209,67 @@ En analysfunktion föreslår nya börvärden. Byggnaden måste fortsätta funger
 4. IEC 62443 — Avgränsa skrivåtkomst och lokala gränser.
 5. CER — Prova bortfall och återgång till normal reglering.
 
-**Fråga:** Vad bör hända när analysservern försvinner?
+**Kunskapsfråga:** Hur bör bortfall av analysservern hanteras utifrån scenariots krav på fortsatt funktion?
 
-- All lokal reglering stoppas. — Nej. Det skapar ett onödigt beroende av analystjänsten.
-- Lokala styrsystem fortsätter enligt en verifierad reservstrategi. — Rätt. Kritisk styrning ska fungera enligt definierade förutsättningar.
-- Senaste AI-värde ska alltid hållas obegränsat. — Inte generellt. Värdets giltighet och reservstrategi måste bedömas.
+- Frys senast mottagna börvärde och larma tills servern återkommer. — Det kan vara en del av en reservstrategi under definierad tid, men behöver bedömas mot värdets giltighet och lokala gränser.
+- Återgå till en verifierad lokal reservstrategi med definierade gränser och larm. — Det uppfyller scenariots mål om fortsatt lokal funktion. Prova både bortfall och återgång med hänsyn till klimat, energi och säkerhet.
+- Stoppa analysfunktionens styrning och invänta att en operatör återstartar regleringen. — Manuell kontroll kan ingå i en reservstrategi, men om den lokala regleringen inte fortsätter enligt avsikt kan verksamheten påverkas.
 
 ### Val av överordnad kommunikation
 
 En ny byggnad behöver integreras med ett överordnat system. Inget specifikt protokoll är ännu avtalat.
 
+Samverkande perspektiv: Interoperabilitet, systemfunktion, säkerhet och långsiktig förvaltning är gemensamma bedömningsgrunder.
+
 1. EPBD — Bedöm tillämpliga krav på interoperabilitet.
 2. Utvärdera kommunikationsalternativ — Jämför relevanta lösningar, även andra tekniker och kombinationer, mot samma krav på funktion, informationsmodell, kompatibilitet, säkerhet, robusthet, rådighet och förvaltning. (Exempel för fördjupning: SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt))
 3. AB 04 · ABT 06 — Avtala funktioner och acceptanskriterier före val.
 
-**Fråga:** Vad avgör om en teknik är lämplig?
+**Vägval (flera möjliga alternativ):** Vilken integrationsprincip skulle du vilja utreda först?
 
-- Att protokollet är en standard. — En standard är inte tillräcklig i sig; funktioner och kompatibilitet behöver verifieras.
-- Att de avtalade och tillämpliga kraven kan verifieras i hela systemet. — Rätt. Valet ska bygga på behov, risker, kompatibilitet och verifiering.
-- Att flera protokoll används samtidigt. — Inte i sig. En enskild teknik eller en kombination kan vara lämplig om hela lösningen uppfyller kraven.
+- Ett gemensamt protokoll mellan nya system och överordnat system. — Kan förenkla vissa gränssnitt och förvaltning. Utred produktstöd, objekt och tjänster, säkerhet samt kompatibilitet.
+- En förmedlande gateway mellan system med olika protokoll. — Kan behålla befintlig teknik. Utred informationsförlust, felhantering, tillgänglighet, skrivfunktioner och ansvar för gatewayen.
+- En kombination av direkt integration och separata dataflöden. — Kan passa skilda funktionsbehov. Utred vilken information och styrning som går via respektive väg, beroenden, kompetens och verifiering.
 
 ### Styrbyte i äldre ventilationsaggregat
 
 Ett befintligt aggregat får ny DUC och BMS-anslutning. Projektet ska efter den 20 januari 2027 ändra styrningen; det är ännu inte känt om säkerhetsfunktionerna påverkas.
+
+Samverkande perspektiv: Maskinsäkerhet, digital påverkan och arbetssäkerhet möts när en befintlig styrfunktion förändras.
 
 1. Maskinsäkerhet och produktansvar — Fastställ maskinens gräns, dokumentation, tillämpliga regler och om risker eller skyddsfunktioner påverkas. Välj relevanta risk- och verifieringsmetoder.
 2. IEC 62443 — Bedöm risker från fjärråtkomst, skrivning och kommunikationsbortfall.
 3. AFS 2023:11 — Säkerställ säker drift, service och återstart även om ändringen inte medför nytt tillverkaransvar.
 4. AB 04 · ABT 06 — Samordna ansvar, dokumentation och riskbedömning före idrifttagning.
 
-**Fråga:** Vad avgör om styrbytet medför nytt tillverkaransvar enligt maskinförordningen?
+**Kunskapsfråga:** Vilket underlag behövs för att bedöma om styrbytet kan medföra nytt tillverkaransvar enligt maskinförordningen?
 
-- Att DUC har bytts till ett annat fabrikat. — Inte i sig. Det är ändringens art och säkerhetspåverkan enligt artikel 3.16 som ska bedömas.
-- En bedömning av ändringen mot kriterierna för väsentlig ändring. — Rätt. Utred nya eller ökade risker och om ytterligare åtgärder av de slag som anges i artikel 3.16 krävs. Om artikel 18 är tillämplig kan ansvar som tillverkare uppstå.
-- Att samtliga nya komponenter är CE-märkta. — Det räcker inte. Komponenternas CE-märkning fastställer inte säkerheten för hela maskinen efter ändringen.
+- Komponentförteckning, CE-märkningar och provning av den nya DUC:en. — Viktigt underlag, men komponenternas överensstämmelse avgör inte i sig om maskinen har ändrats väsentligt.
+- Jämförelse av ändringen före och efter mot kriterierna i artikel 3.16. — Bedöm ändringens art, nya eller ökade risker och vilka åtgärder som krävs. Artikel 18 kan bli relevant om kriterierna är uppfyllda; sakkunnig kontroll behövs.
+- En jämförelse av driftfunktionerna och kontroll av att aggregatets kapacitet är oförändrad. — Funktion och kapacitet är relevanta men oförändrad normaldrift utesluter inte påverkan på skydd eller andra risker.
 
 ### Upphandling till befintligt överordnat system
 
 En kommun ska ansluta nya DUC/PLC till sitt befintliga BMS. Det stöder BACnet. Beställaren vill behålla enhetlig larmhantering, historik, lokal drift och säker åtkomst utan onödig leverantörsinlåsning.
+
+Samverkande perspektiv: Beställarens behov av kompatibilitet behöver möta upphandlingens regler och verifierbar funktion.
 
 1. Verksamhets- och beställarkrav — Identifiera funktioner, befintliga gränssnitt, risker och förvaltningsbehov.
 2. LOU – Offentlig upphandling — Undersök marknaden och bedöm varför eventuella protokoll- eller kompatibilitetskrav behövs och är proportionerliga.
 3. Utvärdera kommunikationsalternativ — Jämför direkt integration och relevanta alternativa lösningar, även andra tekniker eller kombinationer. Bedöm objekt, larm, trender, skrivfunktioner, eventuella gateways, driftsäkerhet, säkerhet, rådighet och kostnader mot samma behov. (Exempel för fördjupning: SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt))
 4. AB 04 · ABT 06 — Ange i upphandlingsdokumenten hur krav och likvärdighet ska visas och hur leveransen senare ska provas.
 
-**Fråga:** Hur bör beställaren hantera kompatibilitetskravet?
+**Kunskapsfråga:** Vilket underlag bör beställaren ta fram för ett proportionerligt kompatibilitetskrav?
 
-- Kräva samma fabrikat enbart för att det redan används. — Inte tillräckligt. Utred objektiva behov och om kompatibilitet kan uppnås utan sådan begränsning.
-- Acceptera alla standardiserade protokoll utan ytterligare bedömning. — Inte tillräckligt. De är inte automatiskt likvärdiga vad gäller funktion, integration, säkerhet eller kostnad.
-- Motivera och beskriva kompatibilitet och funktion, samt bedöma likvärdighet enligt tillämpliga regler. — Rätt. Kraven ska vara tydliga och proportionerliga; alternativ behöver bedömas mot kraven. En befintlig miljö kan motivera kompatibilitetskrav, men inte automatiskt ett visst fabrikat.
+- En lista över befintliga fabrikat, reservdelar och serviceavtal som utgångspunkt för samma fabrikat. — Det kan bidra till behovsanalysen, men befintligt fabrikat är inte i sig tillräckligt för att begränsa konkurrensen.
+- En lista över standardiserade protokoll som kan accepteras utan särskilt funktionstest. — Standardiserad kommunikation talar för möjlig integration, men säger inte att alternativen faktiskt är likvärdiga.
+- Funktions- och kompatibilitetskrav som motiveras av behov och prövas mot likvärdiga lösningar. — Det ger underlag för en saklig bedömning. Beskriv och verifiera nödvändiga funktioner, säkerhet och förvaltningsbehov enligt tillämpliga regler.
 
 ### Två ventilationsaggregat – samma funktion, olika rådighet
 
 En fastighetsägare jämför två fiktiva aggregat med motsvarande projekterad funktion. A styrs av beställarens DUC/PLC med redigerbara projektfiler och avtalad ändringsrätt. B har separat fabriksstyrning med avtalat informationsgränssnitt och leverantörsservice. Båda kan vara lämpliga beroende på förvaltningsbehov.
+
+Samverkande perspektiv: Interoperabilitet är inte samma sak som rådighet; kostnad, förändringsbarhet, kompetens och säkerhet behöver värderas tillsammans.
 
 1. Verksamhets- och beställarkrav — Jämför faktisk tillgång till program, information, verktyg och serviceaktörer.
 2. AB 04 · ABT 06 — Avtala leveranser, support, ändringsrätt och verifiering av återställning.
@@ -1264,11 +1278,11 @@ En fastighetsägare jämför två fiktiva aggregat med motsvarande projekterad f
 5. Maskinsäkerhet och produktansvar — Bedöm säkerhet och ansvar när styrningen förändras.
 6. LOU – Offentlig upphandling — Jämför livscykelkostnad och förvaltningsbehov på gemensamma grunder.
 
-**Fråga:** Efter några år behöver regleringen anpassas och styrutrustningen ersättas. Vad avgör möjligheten?
+**Vägval (flera möjliga alternativ):** Vilket förvaltningsupplägg skulle du utreda inför en framtida ändring?
 
-- Att båda kommunicerar med BMS. — Informationsutbyte ger inte i sig tillgång till intern applikationslogik.
-- Avtalade rättigheter, teknik, kompetens och verifierad säkerhet. — Rätt. Bedöm förändrings- och utbytesmöjlighet tillsammans med kostnad och verksamhetsrisk.
-- Att direktstyrning alltid är bättre. — Inte generellt. Separat styrning kan ge ändamålsenlig produktservice och tydliga ansvarsgränser.
+- Beställarens egen styrning med tillgång till redigerbara program och dokumentation. — Kan ge hög ändringsfrihet och möjlighet till delutbyte. Utred kompetens, verktyg, avtal, återställning och ansvar för ändrad funktion.
+- Separat fabriksstyrning med avtalad service och dokumenterat informationsgränssnitt. — Kan ge tydlig produktservice och ansvar. Utred tillgång till ändringar, reservdelar, supporttid och funktion vid leverantörsbyte.
+- En kombination där viss styrning hanteras av aggregatet och övrig funktion av fastighetsägaren. — Kan fördela rådighet efter behov. Utred gränssnitt, ändringsansvar, säkerhet och hur hela systemet verifieras.
 
 ## Systemperspektiv
 
@@ -1747,7 +1761,7 @@ Kravkällor: IEC 62443 (iec62443); Maskinsäkerhet och produktansvar (maskinsake
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 14 |
+| Revision | 15 |
 | Datum | 2026-12-10 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -2407,6 +2421,8 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 
 Källvägledningen för varje kravpost finns i data.js och återges i kravbiblioteket samt knowledge.json och llms-full.txt. Den anger källtyp, åtkomstvillkor på övergripande nivå, identifierad utgåva och källkontrollens begränsningar. En identifierad katalogpost eller öppen författning innebär inte att fulltext, aktuella ändringar eller projektspecifik tillämplighet är verifierade.
 
+Scenarierna på webbplatsen skiljer kunskapsfrågor från villkorade vägval: flera lösningar kan vara lämpliga när förutsättningar och avtalade funktioner avgör. Utredningsgången kopplar respektive fall till samverkande kravområden och kan öppnas för fördjupning. Svaren är pedagogiska resonemang, inte ett projektspecifikt godkännande.
+
 ## 13. Revisionshistorik
 
 | Revision | Datum | Ändring |
@@ -2425,3 +2441,4 @@ Källvägledningen för varje kravpost finns i data.js och återges i kravbiblio
 | 12 | 2026-12-09 | Redaktionell relevans, samlad maskinsäkerhet och ISO 16484-serien. |
 | 13 | 2026-12-10 | Samordnat syfte och avgränsning med kunskapsplattformen. |
 | 14 | 2026-12-10 | Källvägledning, direkta officiella hänvisningar och uppdaterad svensk CER-lag. |
+| 15 | 2026-12-10 | Samordnad scenariopedagogik och progressiv fördjupning. |

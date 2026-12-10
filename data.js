@@ -2099,3 +2099,142 @@ for (const t of window.FA.topics) {
   t.sourceInfo = sourceGuidance[t.id];
   if (additionalOfficialReferences[t.id]) t.references = [...(t.references || []), ...additionalOfficialReferences[t.id]];
 }
+
+// Pedagogisk tillämpning: kunskapsfrågor och villkorade vägval hålls isär.
+const scenarioLearning = [
+  {
+    "type": "knowledge",
+    "focus": "Energioptimering möter krav på inomhusmiljö och verifierad funktion. Undersök hur de kan uppfyllas tillsammans.",
+    "q": "Hur bör den upptäckta avvikelsen från projekterad miniminivå hanteras?",
+    "answers": [
+      [
+        "Behåll funktionen och följ upp energibesparingen samt eventuella klagomål.",
+        "Uppföljning är värdefull, men klagomål och energidata visar inte att projekterad miniminivå eller tillämpliga hälsokrav är uppfyllda."
+      ],
+      [
+        "Begränsa funktionen till verifierade gränser och utred om projekteringen behöver ändras.",
+        "Detta hanterar både den avtalade funktionen och energimålet. Verifiera luftflöde, inomhusmiljö och energiprestanda innan eventuella ändringar beslutas."
+      ],
+      [
+        "Ändra till konstant flöde vid projekterad nivå och följ upp energianvändningen.",
+        "Det kan vara en tillfällig åtgärd, men utesluter inte att behovsstyrningen kan fungera inom verifierade gränser. Utred orsaken och avsedd funktion."
+      ]
+    ]
+  },
+  {
+    "type": "tradeoff",
+    "focus": "Servicebehov, behörighet, spårbarhet och kontinuitet behöver vägas tillsammans.",
+    "q": "Vilket arbetssätt skulle du utreda för leverantörens serviceuppdrag?",
+    "answers": [
+      [
+        "Tidsbegränsad fjärråtkomst genom en kontrollerad anslutning.",
+        "Kan passa när snabb service behövs. Utred avgränsad behörighet, godkännande, loggning och återställning."
+      ],
+      [
+        "Service på plats med tillfällig lokal behörighet.",
+        "Kan minska beroendet av fjärråtkomst. Utred inställelsetid, fysisk åtkomst, behörighet och kontinuitet."
+      ],
+      [
+        "Fjärrservice genom en utsedd intern operatör som förmedlar ändringar.",
+        "Kan ge lokal kontroll men kräver kompetens, tydligt ansvar och verifiering av ändringen. Bedöm också tillgänglighet vid kritiska driftfall."
+      ]
+    ]
+  },
+  {
+    "type": "knowledge",
+    "focus": "Energifunktionens nytta behöver förenas med lokal reglering, inomhusmiljö och robusthet vid bortfall.",
+    "q": "Hur bör bortfall av analysservern hanteras utifrån scenariots krav på fortsatt funktion?",
+    "answers": [
+      [
+        "Frys senast mottagna börvärde och larma tills servern återkommer.",
+        "Det kan vara en del av en reservstrategi under definierad tid, men behöver bedömas mot värdets giltighet och lokala gränser."
+      ],
+      [
+        "Återgå till en verifierad lokal reservstrategi med definierade gränser och larm.",
+        "Det uppfyller scenariots mål om fortsatt lokal funktion. Prova både bortfall och återgång med hänsyn till klimat, energi och säkerhet."
+      ],
+      [
+        "Stoppa analysfunktionens styrning och invänta att en operatör återstartar regleringen.",
+        "Manuell kontroll kan ingå i en reservstrategi, men om den lokala regleringen inte fortsätter enligt avsikt kan verksamheten påverkas."
+      ]
+    ]
+  },
+  {
+    "type": "tradeoff",
+    "focus": "Interoperabilitet, systemfunktion, säkerhet och långsiktig förvaltning är gemensamma bedömningsgrunder.",
+    "q": "Vilken integrationsprincip skulle du vilja utreda först?",
+    "answers": [
+      [
+        "Ett gemensamt protokoll mellan nya system och överordnat system.",
+        "Kan förenkla vissa gränssnitt och förvaltning. Utred produktstöd, objekt och tjänster, säkerhet samt kompatibilitet."
+      ],
+      [
+        "En förmedlande gateway mellan system med olika protokoll.",
+        "Kan behålla befintlig teknik. Utred informationsförlust, felhantering, tillgänglighet, skrivfunktioner och ansvar för gatewayen."
+      ],
+      [
+        "En kombination av direkt integration och separata dataflöden.",
+        "Kan passa skilda funktionsbehov. Utred vilken information och styrning som går via respektive väg, beroenden, kompetens och verifiering."
+      ]
+    ]
+  },
+  {
+    "type": "knowledge",
+    "focus": "Maskinsäkerhet, digital påverkan och arbetssäkerhet möts när en befintlig styrfunktion förändras.",
+    "q": "Vilket underlag behövs för att bedöma om styrbytet kan medföra nytt tillverkaransvar enligt maskinförordningen?",
+    "answers": [
+      [
+        "Komponentförteckning, CE-märkningar och provning av den nya DUC:en.",
+        "Viktigt underlag, men komponenternas överensstämmelse avgör inte i sig om maskinen har ändrats väsentligt."
+      ],
+      [
+        "Jämförelse av ändringen före och efter mot kriterierna i artikel 3.16.",
+        "Bedöm ändringens art, nya eller ökade risker och vilka åtgärder som krävs. Artikel 18 kan bli relevant om kriterierna är uppfyllda; sakkunnig kontroll behövs."
+      ],
+      [
+        "En jämförelse av driftfunktionerna och kontroll av att aggregatets kapacitet är oförändrad.",
+        "Funktion och kapacitet är relevanta men oförändrad normaldrift utesluter inte påverkan på skydd eller andra risker."
+      ]
+    ]
+  },
+  {
+    "type": "knowledge",
+    "focus": "Beställarens behov av kompatibilitet behöver möta upphandlingens regler och verifierbar funktion.",
+    "q": "Vilket underlag bör beställaren ta fram för ett proportionerligt kompatibilitetskrav?",
+    "answers": [
+      [
+        "En lista över befintliga fabrikat, reservdelar och serviceavtal som utgångspunkt för samma fabrikat.",
+        "Det kan bidra till behovsanalysen, men befintligt fabrikat är inte i sig tillräckligt för att begränsa konkurrensen."
+      ],
+      [
+        "En lista över standardiserade protokoll som kan accepteras utan särskilt funktionstest.",
+        "Standardiserad kommunikation talar för möjlig integration, men säger inte att alternativen faktiskt är likvärdiga."
+      ],
+      [
+        "Funktions- och kompatibilitetskrav som motiveras av behov och prövas mot likvärdiga lösningar.",
+        "Det ger underlag för en saklig bedömning. Beskriv och verifiera nödvändiga funktioner, säkerhet och förvaltningsbehov enligt tillämpliga regler."
+      ]
+    ]
+  },
+  {
+    "type": "tradeoff",
+    "focus": "Interoperabilitet är inte samma sak som rådighet; kostnad, förändringsbarhet, kompetens och säkerhet behöver värderas tillsammans.",
+    "q": "Vilket förvaltningsupplägg skulle du utreda inför en framtida ändring?",
+    "answers": [
+      [
+        "Beställarens egen styrning med tillgång till redigerbara program och dokumentation.",
+        "Kan ge hög ändringsfrihet och möjlighet till delutbyte. Utred kompetens, verktyg, avtal, återställning och ansvar för ändrad funktion."
+      ],
+      [
+        "Separat fabriksstyrning med avtalad service och dokumenterat informationsgränssnitt.",
+        "Kan ge tydlig produktservice och ansvar. Utred tillgång till ändringar, reservdelar, supporttid och funktion vid leverantörsbyte."
+      ],
+      [
+        "En kombination där viss styrning hanteras av aggregatet och övrig funktion av fastighetsägaren.",
+        "Kan fördela rådighet efter behov. Utred gränssnitt, ändringsansvar, säkerhet och hur hela systemet verifieras."
+      ]
+    ]
+  }
+];
+if (scenarioLearning.length !== window.FA.cases.length) throw new Error('Scenariometadata saknas');
+window.FA.cases.forEach((scenario,i)=>Object.assign(scenario,scenarioLearning[i]));
