@@ -3,7 +3,7 @@
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 13 |
+| Revision | 14 |
 | Datum | 2026-12-10 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -443,7 +443,7 @@ Rekommenderade beställarkrav: separera analys från exekvering, begränsa verkt
 
 | Referens | Område |
 | --- | --- |
-| CER-direktivet (EU) 2022/2557 | Kritiska verksamheters motståndskraft; tillämplighet och svensk genomförandereglering måste kontrolleras. |
+| CER-direktivet (EU) 2022/2557 och lag (2026:2139) | Kritiska verksamheters motståndskraft. Den svenska lagen träder i kraft 1 januari 2027; kontrollera omfattning och kompletterande regler. |
 | ISO 22301 | Kontinuitetsledning. |
 | ISO 31000 | Generella principer för riskhantering. |
 | ISO 55001 | Tillgångsförvaltning. |
@@ -646,13 +646,22 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 - [EU-kommissionen – CRA rapporteringskrav](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting)
 - [AI Act – förordning (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689)
 - [CER – direktiv (EU) 2022/2557](https://eur-lex.europa.eu/eli/dir/2022/2557)
-- [ISA – IEC 62443-seriens struktur](https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards)
+- [SFS 2026:2139 – motståndskraft hos kritiska verksamhetsutövare](https://www.svenskforfattningssamling.se/doc/20262139.html)
+- [Riksdagens beslut om ikraftträdande](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/en-ny-lag-for-okad-motstandskraft-hos-kritiska_he01f%C3%B6u4/)
+- [Boverket – retroaktiva krav på styr- och reglersystem](https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/krav-pa-byggnadsverk-tomter-mm/retroaktiva/)
+- [ISO 50001:2018 – energiledning](https://www.iso.org/standard/69426.html)
+- [Byggandets Kontraktskommitté – AB 04 och ABT 06](https://foreningenbkk.se/)
+- [OASIS – MQTT 5.0](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html)
+- [ISO 13849-2:2012 – validering](https://www.iso.org/standard/53640.html)
+- [ISA – IEC 62443-seriens struktur](https://www.isa.org/standards/isa-62443-series-of-standards)
 - [ISO – ISO/IEC 27001](https://www.iso.org/standard/27001)
 - [SIS – SS-EN ISO 16484-5:2026](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/)
 - [ISO – ISO 16484-5:2026](https://www.iso.org/standard/92057.html)
 - [ISO – ISO 52120-1](https://www.iso.org/standard/65883.html)
 - [ISO – ISO/IEC 42001](https://www.iso.org/standard/42001)
 - [ISO – ISO/IEC 23894](https://www.iso.org/standard/77304.html)
+
+Källvägledningen för varje kravpost finns i data.js och återges i kravbiblioteket samt knowledge.json och llms-full.txt. Den anger källtyp, åtkomstvillkor på övergripande nivå, identifierad utgåva och källkontrollens begränsningar. En identifierad katalogpost eller öppen författning innebär inte att fulltext, aktuella ändringar eller projektspecifik tillämplighet är verifierade.
 
 ## 13. Revisionshistorik
 
@@ -671,3 +680,4 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 | 11 | 2026-12-09 | Samlad bedömning av relevanta kommunikationsalternativ. |
 | 12 | 2026-12-09 | Redaktionell relevans, samlad maskinsäkerhet och ISO 16484-serien. |
 | 13 | 2026-12-10 | Samordnat syfte och avgränsning med kunskapsplattformen. |
+| 14 | 2026-12-10 | Källvägledning, direkta officiella hänvisningar och uppdaterad svensk CER-lag. |
