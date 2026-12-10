@@ -1,8 +1,10 @@
 # Kravbilden inom fastighetsautomation
 
-Leverantörsneutral, svenskspråkig kunskapsplattform för att förstå lagar, regelverk, standarder, teknikval och deras samverkan inom fastighetsautomation i Sverige och EU. Plattformen riktar sig främst till offentliga fastighetsägare, exempelvis kommuner och regioner, samt deras samarbetspartner. Biblioteket behandlar relevanta delar av regelverken, inte hela författningsmassan.
+En öppen, svenskspråkig och leverantörsneutral kunskapsplattform för fastighetsautomation i Sverige och EU, främst för offentliga fastighetsägare och deras samarbetspartner.
 
-Målet är att förstå vilka krav som behöver uppfyllas, vilka standarder och metoder som kan ge stöd, vilka krav som behöver formuleras i den egna verksamheten och vilka tekniska lösningar som är möjliga. Kunskapen ska stödja välgrundade beslut, inte föreskriva en viss teknisk lösning. Plattformen är en första orientering, inte en färdig kravspecifikation.
+Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln. Kunskapen ska stödja välgrundade beslut om kravställning, systemutformning och förvaltning utan att föreskriva en viss teknik.
+
+Plattformen ger en första orientering och vägleder till officiella källor. Den ersätter inte originaldokument eller projektspecifik utredning. Biblioteket innehåller egna pedagogiska sammanfattningar, inte licensierade standarders fulltext. Använd det för återkommande uppslag och fördjupning utifrån din aktuella frågeställning.
 
 [Öppna webbplatsen](https://davidsenseit.github.io/fastighetsautomation/)
 
@@ -14,13 +16,16 @@ Plattformen behandlar krav som påverkar fastighetsautomationens funktion, konst
 - Regelverk och standarder: sökbart bibliotek inklusive LOU och verksamhets- och beställarkrav, med kravstatus, tillämplighet, praktisk innebörd, alternativ, ansvar, verifiering och källor.
 - System och teknik: interaktiv systemarkitektur, valbara kravperspektiv, gränssnitt mot angränsande teknikdiscipliner, livscykel och teknisk rådighet, lokal och distribuerad I/O, fältkommunikation och jämförelse av kommunikationsexempel (BACnet, OPC UA och MQTT/Sparkplug B).
 - Samband och tillämpning: kravkarta, enskilda samband, livscykel, ansvarsfördelning, funktionella beroenden och praktiska scenarier.
+- Använd med AI: kopierbara instruktioner och öppet kunskapsunderlag för fördjupning och dokumentgranskning i användarens egen AI-miljö.
 - Om projektet: AI-friskrivning och öppen granskning.
 
 ## Använd projektet med en språkmodell
 
 Materialet och AI-svar som bygger på det är vägledning. Kontrollera gällande källor och projektets handlingar före beslut. Dokumentgranskning ersätter inte sakkunnig bedömning, besiktning eller funktionsprov. [Läs hela ansvarsfriskrivningen](DISCLAIMER.md).
 
-För att använda projektet som kunskapskälla i till exempel ChatGPT, ge modellen en direktlänk till läsbart innehåll. En länk till GitHub-repot räcker inte alltid, eftersom modeller har olika möjligheter att läsa filer och webbsidor.
+Kombinera plattformens öppna underlag med egna relevanta referensdokument och verksamhetshandlingar i en lokal eller annan godkänd AI-miljö, förutsatt att licensvillkor, informationsklassning och organisationens regler medger det.
+
+För att använda projektet som kunskapskälla, ge modellen en direktlänk till läsbart innehåll. En länk till GitHub-repot räcker inte alltid, eftersom modeller har olika möjligheter att läsa filer och webbsidor.
 
 | Fil | Användning |
 | --- | --- |
