@@ -3,15 +3,14 @@
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 12 |
-| Datum | 2026-12-09 |
+| Revision | 13 |
+| Datum | 2026-12-10 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
 
 ## 1. Syfte och omfattning
 
-Ett leverantörsneutralt kunskapsstöd för att förstå vad som påverkar fastighetsautomation, hur olika krav samverkar och vilka tekniska vägval som finns. Målet är att förstå vilka krav som behöver uppfyllas, vilka standarder och metoder som kan ge stöd, vilka krav som behöver formuleras i den egna verksamheten och vilka tekniska lösningar som är möjliga. Kunskapen ska stödja välgrundade beslut, inte föreskriva en viss teknisk lösning.
-
+Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln. Plattformen ger en första orientering och vägleder till officiella källor. Den ersätter inte originaldokument eller projektspecifik utredning. Biblioteket består av egna pedagogiska sammanfattningar och officiella källhänvisningar, inte licensierade standarders fulltext. Kunskapen ska stödja välgrundade beslut, inte föreskriva en viss teknik.
 
 Dokumentet beskriver de regelverk, standarder och avtalskrav som kan påverka projektering, installation, integration, driftsättning, förvaltning och avveckling av fastighetsautomation (FA). Det omfattar fältutrustning, DUC/PLC, nätverk, överordnade system (BMS), datahantering och eventuella AI-funktioner.
 
@@ -671,3 +670,4 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 | 10 | 2026-12-09 | AMA-systemet, projektspecifika beskrivningar och verifiering. |
 | 11 | 2026-12-09 | Samlad bedömning av relevanta kommunikationsalternativ. |
 | 12 | 2026-12-09 | Redaktionell relevans, samlad maskinsäkerhet och ISO 16484-serien. |
+| 13 | 2026-12-10 | Samordnat syfte och avgränsning med kunskapsplattformen. |

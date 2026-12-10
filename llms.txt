@@ -1,8 +1,8 @@
 # Kravbilden inom fastighetsautomation
 
-> Svenskspråkig, leverantörsneutral kunskapsplattform om krav, standarder, systemarkitektur och teknikval inom fastighetsautomation i Sverige och EU, främst för offentliga fastighetsägare och deras samarbetspartner. Behandlar relevanta delar av regelverken, inte hela författningsmassan.
+> Öppen, svenskspråkig och leverantörsneutral kunskapsplattform för fastighetsautomation i Sverige och EU, främst för offentliga fastighetsägare och deras samarbetspartner.
 
-En första orientering i kravbilden – inte en färdig kravspecifikation eller ett heltäckande regelbibliotek. Målet är att förstå vilka krav som behöver uppfyllas, vilka standarder och metoder som kan ge stöd, vilka krav som behöver formuleras i den egna verksamheten och vilka tekniska lösningar som är möjliga. Kunskapen ska stödja välgrundade beslut, inte föreskriva en viss teknisk lösning.
+Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln. Plattformen ger en första orientering och vägleder till officiella källor. Den ersätter inte originaldokument eller projektspecifik utredning. Biblioteket innehåller egna pedagogiska sammanfattningar, inte licensierade standarders fulltext. Kunskapen ska stödja välgrundade beslut, inte föreskriva en viss teknisk lösning.
 
 Plattformen behandlar krav som påverkar fastighetsautomationens funktion, konstruktion, integration, säkerhet och förvaltning. Angränsande tekniska system beskrivs genom relevanta gränssnitt, ansvar och funktionsberoenden. Direkt styrning och integration kan kombineras; skilj interoperabilitet från teknisk rådighet under livscykeln.
 
@@ -12,9 +12,11 @@ Materialet och AI-svar som bygger på det är vägledning. Kontrollera gällande
 
 ## Välj läsordning efter användarens avsikt
 
-- **Gå grundkursen:** [COURSE.md](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation-kurs/main/COURSE.md) är det självständiga kursmaterialet (utkast, ej sakkunniggranskat eller pilottestat). När användaren vill gå eller starta grundkursen, hämta och läs hela COURSE.md, följ handledarinstruktionerna och börja direkt med K01 om deltagaren är ny. Presentera ett moment i taget och invänta deltagarens val utan förval eller facit. Vid återupptagning, fortsätt från deltagarens angivna moment. Om filen inte kan läsas, be användaren ladda ned och bifoga den; skapa inte en ersättningskurs.
+- **Gå grundkursen (vilande utbildningsspår, endast vid uttrycklig efterfrågan):** [COURSE.md](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation-kurs/main/COURSE.md) är det självständiga kursmaterialet (utkast, ej sakkunniggranskat eller pilottestat). När användaren vill gå eller starta grundkursen, hämta och läs hela COURSE.md, följ handledarinstruktionerna och börja direkt med K01 om deltagaren är ny. Presentera ett moment i taget och invänta deltagarens val utan förval eller facit. Vid återupptagning, fortsätt från deltagarens angivna moment. Om filen inte kan läsas, be användaren ladda ned och bifoga den; skapa inte en ersättningskurs.
 - **Förstå och resonera:** läs [gemensamma AI-instruktioner](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/AI-INSTRUCTIONS.md) och [kunskapsdialogen](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/reasoning.md), eller använd den samlade textfilen nedan. Starta inte kursen vid en sakfråga.
 - **Granska handlingar:** läs [gemensamma AI-instruktioner](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/AI-INSTRUCTIONS.md), [arbetsgången](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/review.md) och [rapportmallen](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/review-report.md), eller använd den samlade textfilen nedan. Bedöm bara handlingar som faktiskt kunde läsas.
+
+Kombinera plattformens öppna underlag med egna relevanta referensdokument och verksamhetshandlingar i en lokal eller annan godkänd AI-miljö, förutsatt att licensvillkor, informationsklassning och organisationens regler medger det.
 
 ## Startpromptar
 

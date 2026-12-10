@@ -2,7 +2,7 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 05 |
+| Revision | 06 |
 | Datum | 2026-12-10 |
 | Status | Föreslagen reviderad genomförandeplan för granskning |
 | Omfattning | Sverige och EU |
@@ -48,7 +48,7 @@ Nedan anges den aktiva ordningen för fortsatt utveckling. P1–P6 är styrande 
 
 | Etapp | Leverans | Status | Beroende |
 | --- | --- | --- | --- |
-| P1 | Gemensam målbild och tydliga ingångar | Planerad | Reviderad projektplan |
+| P1 | Gemensam målbild och tydliga ingångar | Genomförd i arbetsversion; acceptansverifiering återstår | Reviderad projektplan |
 | P2 | Konsekvent kravbibliotek och källvägledning | Planerad | P1 |
 | P3 | Samband, tillämpning och pedagogik | Planerad | P1; samordnas med P2 |
 | P4 | AI-stöd med egna tillåtna originaldokument, även lokalt | Delvis implementerad, komplettering och test återstår | P1–P2; E2–E6 |
@@ -56,9 +56,10 @@ Nedan anges den aktiva ordningen för fortsatt utveckling. P1–P6 är styrande 
 | P6 | Löpande förvaltning och behovsstyrd vidareutveckling | Planerad | P5; E8 |
 
 ### P1 – Förankra huvudsyftet och orientera användaren
-- [ ] Samordna AGENTS.md, README.md, llms.txt, översikt, Om projektet och AI-ingångar så att samma huvudsyfte och avgränsning framgår.
-- [ ] Förklara att webbplatsen kan användas som ett återkommande kunskapsstöd utan krav på att läsa allt i ordning. Gör vägen till kravbibliotek, system, samband och AI tydlig utan att lägga till parallell navigation.
-- [ ] Tydliggör skillnaden mellan pedagogisk orientering, officiell källa och projektspecifik utredning.
+- [x] Samordna AGENTS.md, README.md, llms.txt, översikt, Om projektet och AI-ingångar så att samma huvudsyfte och avgränsning framgår.
+- [x] Förklara att webbplatsen kan användas som ett återkommande kunskapsstöd utan krav på att läsa allt i ordning. Gör vägen till kravbibliotek, system, samband och AI tydlig utan att lägga till parallell navigation.
+- [x] Tydliggör skillnaden mellan pedagogisk orientering, officiell källa och projektspecifik utredning.
+- [ ] Verifiera nya användares förståelse och faktiskt webbgränssnitt på dator och mobil; dokumentera resultat. Nästa innehållsetapp är P2.
 - Acceptans: en ny användare kan på översikten förklara vad plattformen är till för, vad den inte ersätter och vart den ska gå för nästa behov. AI-ingångarna återspeglar samma avgränsning; kursen exponeras inte i synliga ingångar.
 
 ### P2 – Granska kravbibliotek och källor
@@ -198,7 +199,7 @@ Kursmaterial och befintlig direktlänk behålls, men kursen visas tills vidare i
 
 P1–P6 styr fortsatt utveckling; E1–E7 beskriver de tekniska delleveranserna och kvarstående acceptanskriterierna för AI-stödet. E8 beslutas efter pilot. K1 är ett separat, tills vidare vilande utbildningsspår; kursmaterialet bevaras. Synlig återaktivering beslutas separat och kursen lanseras som verifierad först efter egen pilot och kvalitetssäkring. Varje etapp genomförs i avgränsade pull requests med verifiering och beskrivna testbegränsningar. Inga etapper markeras slutförda innan acceptanskriterierna har följts upp.
 
-README.md beskriver aktuell funktionalitet, AGENTS.md styr projektarbetet och denna plan beskriver prioriterade utvecklingsmål. Uppdatera status, beslut, verifieringsresultat och avvikelser i planen i samband med varje leverans. Nästa prioriterade arbetsuppgift är P1; dela upp arbetet i avgränsade PR:er och behåll kvarstående acceptanskriterier tills de är verifierade. Kunskapsinnehållet förvaltas enligt AGENTS.md och originalkällor kontrolleras löpande. Ändringar som påverkar rättsliga eller säkerhetsrelaterade uppgifter ska ha spårbara källor.
+README.md beskriver aktuell funktionalitet, AGENTS.md styr projektarbetet och denna plan beskriver prioriterade utvecklingsmål. Uppdatera status, beslut, verifieringsresultat och avvikelser i planen i samband med varje leverans. Nästa prioriterade innehållsarbete efter P1 är P2; följ upp kvarstående P1-verifiering. Dela upp arbetet i avgränsade PR:er och behåll kvarstående acceptanskriterier tills de är verifierade. Kunskapsinnehållet förvaltas enligt AGENTS.md och originalkällor kontrolleras löpande. Ändringar som påverkar rättsliga eller säkerhetsrelaterade uppgifter ska ha spårbara källor.
 
 ## 8. Beslutslogg
 
