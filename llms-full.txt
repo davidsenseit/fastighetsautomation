@@ -1,6 +1,6 @@
 # Kravbilden inom fastighetsautomation
 
-Underlagets versions-ID: sha256-eb1a240dc07c5a52
+Underlagets versions-ID: sha256-8226cce715a8875d
 
 Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln.
 Främst offentliga fastighetsägare och deras samarbetspartner.
@@ -1532,7 +1532,7 @@ Brandvägg — Anslutningen startas inifrån ↑
 Integrationsserver i OT-nätet — Kan nå flera system ↕
 BMS, DUC/PLC och andra OT-enheter
 Vad kan nås? Servern har i detta exempel nätverksåtkomst till många OT-enheter. Det är inte samma sak som att den har behörighet att styra dem.
-Om en enhet tas över: Tas integrationsservern över kan den bli en språngbräda till andra system. En utgående anslutning är inte i sig ett skydd mot detta.
+Om en enhet tas över: Om en obehörig tar kontroll över integrationsservern kan den användas för att försöka nå andra system. En utgående anslutning är inte i sig ett skydd mot detta.
 Verifiering: Kontrollera vilka nätverksmål servern faktiskt når och vilka funktioner molntjänsten kan påverka.
 
 #### 3. Utgående anslutning via en avskild integrationsserver
@@ -1561,23 +1561,23 @@ Verifiering: Verifiera verklig enkelriktning och utred service, datakvalitet och
 #### 5. Leverantörens egen anslutning via mobilnät
 
 En leverantör installerar ett GSM-, 4G- eller 5G-modem för fjärrservice. Kommunikationsvägen kan ligga utanför fastighetsägarens ordinarie brandvägg och åtkomstkontroll.
-Leverantörens fjärrservice — Mobilnät / eventuell VPN ↕
+Leverantörens fjärrservice — Mobilnät / eventuell skyddad anslutning ↕
 Mobilrouter eller modem — Separat väg förbi ordinarie brandvägg ↕
 Leverantörens utrustning — Om även ansluten till OT: möjlig väg vidare ↕
 OT-nät – BMS och andra enheter
-Vad kan nås? Är utrustningen avskild från OT kan den sakna direkt väg till övriga OT-enheter. Är den ansluten både till mobilvägen och OT är den dubbelansluten (dual-homed).
-Om en enhet tas över: Om utrustningen eller fjärråtkomsten tas över kan utrustningen användas som språngbräda (pivoting) för att försöka nå andra enheter i OT (lateral movement). Det kan ske även utan avsiktligt aktiverad nätverksrouting. Bred åtkomst är inte automatisk; faktisk räckvidd, tjänster och behörigheter avgör.
-Verifiering: Inventera även modem, privata APN och VPN. Verifiera nätverksgränser, åtkomst och möjlighet att spärra eller koppla bort vägen. Även avskild utrustning kan påverka byggnadens funktion.
+Vad kan nås? Om utrustningen inte har någon anslutning till OT-nätet saknar den en direkt väg till övriga OT-enheter. Om den är ansluten både via mobilnätet och till OT-nätet finns en möjlig väg vidare.
+Om en enhet tas över: Om en obehörig tar kontroll över utrustningen kan den användas för att försöka nå andra enheter i OT-nätet, exempelvis BMS eller DUC/PLC. Det kan ske även om utrustningen inte är avsedd att förmedla trafik mellan näten. Vilka system som kan nås och påverkas beror på hur nätet och behörigheterna är utformade.
+Verifiering: Kartlägg även modem och separata anslutningar, inklusive privata mobilnät och skyddade fjärranslutningar. Verifiera nätverksgränser, åtkomst och möjlighet att spärra eller koppla bort vägen. Även avskild utrustning kan påverka byggnadens funktion.
 
 #### 6. Gemensamt kontrollerad fjärrservice
 
-Leverantören får serviceåtkomst via en av fastighetsägaren förvaltad tjänst. En godkänd hoppserver kan vara en av flera möjliga lösningar.
+Leverantören får serviceåtkomst via en av fastighetsägaren förvaltad tjänst. Anslutningen kan exempelvis gå via en särskild server som kontrollerar åtkomsten.
 Leverantörens tekniker — Identifiering och godkänt uppdrag ↓
-Kontrollerad fjärråtkomst / hoppserver — Avgränsad väg ↕
+Kontrollerad fjärråtkomst — Avgränsad väg ↕
 Utpekad OT-utrustning
 Vad kan nås? Åtkomsten avgränsas till de system, funktioner och tider som uppdraget behöver.
 Om en enhet tas över: Även en kontrollerad åtkomsttjänst kan bli en angreppspunkt. Skillnaden är att åtkomsten kan avgränsas, övervakas och återkallas centralt.
-Verifiering: Verifiera flerfaktorsautentisering för användare, godkännande, loggning, behörigheter, återkallande och bortfall.
+Verifiering: Kontrollera säker inloggning med flera steg, godkännande, loggning, behörigheter, möjlighet att stänga åtkomsten och vad som händer vid avbrott.
 
 Exemplen kan kombineras. De visar olika kommunikationsvägar och möjliga konsekvenser, inte en säkerhetsklassning eller färdig projekteringslösning. Bedöm hela lösningen utifrån funktion, risk, tillämpliga krav och avtal.
 
@@ -1586,7 +1586,7 @@ Exemplen kan kombineras. De visar olika kommunikationsvägar och möjliga konsek
 - Brandvägg: En kontrollpunkt som tillåter eller stoppar nätverkstrafik enligt regler. Den bedömer inte automatiskt om ett styrkommando är lämpligt.
 - Segmentering och DMZ: Att dela upp nätet i separata områden med kontrollerade förbindelser. En DMZ är en mellanliggande zon, exempelvis för en integration.
 - Certifikat och behörighet: Certifikatet hjälper till att styrka identitet. Behörigheten avgör vad en part får läsa eller ändra. Kryptering, identitet och rättigheter är olika skydd.
-- Dubbelansluten enhet (dual-homed): En enhet med tillgång till två nät. En angripare kan under vissa förutsättningar använda den som språngbräda (pivoting) för att förflytta sig mellan system (lateral movement). En hoppserver är däremot en avsiktlig, kontrollerad mellanpunkt.
+- Enhet ansluten till två nätverk: En enhet som har kontakt med exempelvis mobilnätet och OT-nätet samtidigt. Om en obehörig tar kontroll över enheten kan den bli en väg vidare till andra system. Det betyder inte att alla andra system automatiskt blir tillgängliga.
 - Konsekvensområde: Vilka system och funktioner som kan påverkas om en enhet eller ett konto tas över.
 
 ### Fem frågor att ställa i projektet
@@ -1930,7 +1930,7 @@ Kravkällor: IEC 62443 (iec62443); Maskinsäkerhet och produktansvar (maskinsake
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 18 |
+| Revision | 19 |
 | Datum | 2026-12-10 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -2383,10 +2383,10 @@ Samma behov kan lösas på olika sätt. Jämför vägen in och ut, vad en anslut
 | Princip | Nätverksräckvidd och möjlig påverkan |
 | --- | --- |
 | 1. Anslutning utifrån | Avgörs av var anslutningen slutar och vilka andra system den lokala mottagaren når. Om den exponerade tjänsten eller ett konto tas över kan angriparen få åtkomst till det som tjänsten och kontot når. |
-| 2. Utgående anslutning med bred OT-åtkomst | Servern har i detta exempel nätverksåtkomst till många OT-enheter. Det är inte samma sak som att den har behörighet att styra dem. Tas integrationsservern över kan den bli en språngbräda till andra system. En utgående anslutning är inte i sig ett skydd mot detta. |
+| 2. Utgående anslutning med bred OT-åtkomst | Servern har i detta exempel nätverksåtkomst till många OT-enheter. Det är inte samma sak som att den har behörighet att styra dem. Om en obehörig tar kontroll över integrationsservern kan den användas för att försöka nå andra system. En utgående anslutning är inte i sig ett skydd mot detta. |
 | 3. Utgående anslutning via en avskild integrationsserver | Endast en bestämd BMS-tjänst får nås direkt. Certifikat kan styrka identiteten hos en eller båda kommunikationsparterna och TLS skydda trafiken; rättigheter till data och kommandon bestäms separat. Om servern tas över är den direkta nätverksräckvidden mindre än i exempel 2. BMS-gränssnittet kan fortfarande missbrukas inom tillgängliga rättigheter eller genom sårbarheter. |
 | 4. Enkelriktad överföring | Ingen returtrafik genom den enkelriktade förbindelsen. Läsbehörighet via vanlig dubbelriktad kommunikation är inte samma sak. Denna väg begränsar möjligheten att påverka OT utifrån, men andra anslutningar, lokal utrustning och dataläckage måste fortfarande bedömas. |
-| 5. Leverantörens egen anslutning via mobilnät | Är utrustningen avskild från OT kan den sakna direkt väg till övriga OT-enheter. Är den ansluten både till mobilvägen och OT är den dubbelansluten (dual-homed). Om utrustningen eller fjärråtkomsten tas över kan utrustningen användas som språngbräda (pivoting) för att försöka nå andra enheter i OT (lateral movement). Det kan ske även utan avsiktligt aktiverad nätverksrouting. Bred åtkomst är inte automatisk; faktisk räckvidd, tjänster och behörigheter avgör. |
+| 5. Leverantörens egen anslutning via mobilnät | Om utrustningen inte har någon anslutning till OT-nätet saknar den en direkt väg till övriga OT-enheter. Om den är ansluten både via mobilnätet och till OT-nätet finns en möjlig väg vidare. Om en obehörig tar kontroll över utrustningen kan den användas för att försöka nå andra enheter i OT-nätet, exempelvis BMS eller DUC/PLC. Det kan ske även om utrustningen inte är avsedd att förmedla trafik mellan näten. Vilka system som kan nås och påverkas beror på hur nätet och behörigheterna är utformade. |
 | 6. Gemensamt kontrollerad fjärrservice | Åtkomsten avgränsas till de system, funktioner och tider som uppdraget behöver. Även en kontrollerad åtkomsttjänst kan bli en angreppspunkt. Skillnaden är att åtkomsten kan avgränsas, övervakas och återkallas centralt. |
 
 Exemplen kan kombineras. De visar olika kommunikationsvägar och möjliga konsekvenser, inte en säkerhetsklassning eller färdig projekteringslösning. Bedöm hela lösningen utifrån funktion, risk, tillämpliga krav och avtal.
