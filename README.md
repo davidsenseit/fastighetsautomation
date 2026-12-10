@@ -15,7 +15,7 @@ Plattformen behandlar krav som påverkar fastighetsautomationens funktion, konst
 - Översikt: syfte, fyra vägledande frågor, tekniska nivåer och skillnaden mellan lagkrav, standarder, avtalskrav och teknikval.
 - Regelverk och standarder: sökbart bibliotek inklusive LOU och verksamhets- och beställarkrav, med kravstatus, tillämplighet, praktisk innebörd, alternativ, ansvar, verifiering och källor.
 - System och teknik: interaktiv systemarkitektur, valbara kravperspektiv, gränssnitt mot angränsande teknikdiscipliner, livscykel och teknisk rådighet, lokal och distribuerad I/O, fältkommunikation och jämförelse av kommunikationsexempel (BACnet, OPC UA och MQTT/Sparkplug B).
-- Samband och tillämpning: kravkarta, enskilda samband, livscykel, ansvarsfördelning, funktionella beroenden och praktiska scenarier.
+- Samband och tillämpning: kravkarta, enskilda samband, livscykel, ansvarsfördelning, funktionella beroenden och praktiska scenarier med kunskapsfrågor och villkorade vägval; utredningsgång öppnas vid behov.
 - Använd med AI: kopierbara instruktioner och öppet kunskapsunderlag för fördjupning och dokumentgranskning i användarens egen AI-miljö.
 - Om projektet: AI-friskrivning och öppen granskning.
 
