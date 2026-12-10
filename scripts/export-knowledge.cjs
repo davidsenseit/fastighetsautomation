@@ -16,7 +16,7 @@ const ioMatch = websiteCode.match(/const fieldConnections=(\[[^\n]*\]);/);
 const promptMatch = websiteCode.match(/^const aiStartPrompts=(\{[^\n]*\});$/m);
 if (!promptMatch) throw new Error('Webbplatsens AI-startpromptar saknas.');
 const startPrompts = JSON.parse(promptMatch[1]);
-for (const mode of ['reasoning', 'review']) {
+for (const mode of ['reasoning', 'review', 'offlineReasoning', 'offlineReview']) {
   if (!startPrompts[mode] || !['README.md', 'llms.txt'].every(file => read(file).includes(startPrompts[mode]))) {
     throw new Error('AI-startprompten för ' + mode + ' skiljer sig mellan webbplatsen och dokumentationen.');
   }
@@ -66,10 +66,12 @@ const aiSupport = {
     reasoning: { label: 'Förstå och resonera', sources: ['instructions', 'reasoning'] },
     review: { label: 'Granska handlingar', sources: ['instructions', 'review', 'report'] }
   },
+  startPrompts,
   sources: Object.fromEntries(Object.entries(aiSources).map(([id, source]) => [id, bundleSource(source)]))
 };
+const bundleVersion='sha256-'+createHash('sha256').update(JSON.stringify(['data.js','app.js','referens.md','scripts/export-knowledge.cjs',...Object.values(aiSources)].map(name=>[name,read(name).replace(/\r\n/g,'\n')]))).digest('hex').slice(0,16);
 const metadata = {
-  schemaVersion: 1, title: 'Kravbilden inom fastighetsautomation',
+  schemaVersion: 1, bundleVersion, title: 'Kravbilden inom fastighetsautomation',
   language: 'sv', scope: 'Sverige och EU',
   purpose: 'Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln.',
   audience: 'Främst offentliga fastighetsägare och deras samarbetspartner.',
@@ -103,13 +105,14 @@ const json = {
 const names = refs => refs.map(id => topic(id).name + ' ('+id+')').join('; ');
 const out = [
   '# '+metadata.title,
-  '', metadata.purpose, metadata.audience, metadata.limitation, '', '> '+metadata.status, '> '+metadata.guidance, '',
+  '', 'Underlagets versions-ID: '+metadata.bundleVersion, '', metadata.purpose, metadata.audience, metadata.limitation, '', '> '+metadata.status, '> '+metadata.guidance, '',
   '> '+metadata.disclaimer.summary, 'Ansvarsfriskrivning: '+metadata.disclaimer.url, '',
   'Projekt: '+project, 'Webbplats: '+site, 'Maskinläsbart innehåll: '+raw+'knowledge.json', '',
   'Denna fil genereras från webbplatsens data, AI-metodiken och referensunderlaget. Den ersätter inte originalkällor.',
   '', '## Så väljer du arbetsläge', '',
   '- Förstå och resonera: följ gemensamma AI-instruktioner och kunskapsdialogen.',
   '- Granska handlingar: följ gemensamma AI-instruktioner, granskningsflödet och rapportmallen. Redovisa filer som inte kunde läsas.',
+  '- Välj online eller offline enligt faktisk källåtkomst; se gemensamma AI-instruktioner. Vid offline: använd endast de lokalt tillgängliga dokumenten.',
   '- Gå grundkursen (vilande utbildningsspår): använd den separata kursfilen under Utbildning endast vid uttrycklig efterfrågan. Starta inte kursen vid en sakfråga.',
   '', '## Utbildning – '+json.course.title, '', json.course.status+'.', json.course.description, 'Kursmaterial: '+json.course.material, 'Kursrepo: '+json.course.repository, json.course.guidance, json.course.limitation, ''
 ];
