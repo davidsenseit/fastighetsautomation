@@ -250,3 +250,12 @@ header nav a[aria-current=page]{box-shadow:inset 0 -2px var(--nav-accent)}
 .cloud-ot{border:1px solid var(--tech-ink);border-radius:10px;padding:16px;background:var(--bg);text-align:center}
 .cloud-diagram .choice-node p:last-child{margin-bottom:0}
 @media(max-width:480px){.cloud-diagram{gap:8px}.cloud-peer .choice-node{padding:10px;overflow-wrap:anywhere}.cloud-peer h3{font-size:15px}.cloud-arrow{min-height:96px;padding:4px}.cloud-ot{padding:12px}}
+
+/* Jämförbara anslutningsprinciper: läs ett exempel i taget. */
+.cloud-case{margin:10px 0;overflow-wrap:anywhere}
+.cloud-case summary{padding:4px 0;font-size:1.06rem}
+.cloud-case-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}
+.cloud-path{display:grid;gap:6px;min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg)}
+.cloud-path .choice-node{border:1px solid var(--line);font-weight:650;padding:10px}
+.cloud-path-edge{text-align:center;font-size:13px;color:var(--muted);padding:4px;line-height:1.5}
+@media(max-width:700px){.cloud-case-layout{grid-template-columns:minmax(0,1fr);gap:12px}}

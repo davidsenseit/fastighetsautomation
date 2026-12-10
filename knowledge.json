@@ -1,7 +1,7 @@
 {
   "metadata": {
     "schemaVersion": 1,
-    "bundleVersion": "sha256-4eb763f0892e03f6",
+    "bundleVersion": "sha256-eb1a240dc07c5a52",
     "title": "Kravbilden inom fastighetsautomation",
     "language": "sv",
     "scope": "Sverige och EU",
@@ -2058,7 +2058,7 @@
         },
         {
           "topicId": "iec62443",
-          "description": "Kartlägg IT/OT-gränser, anslutningsinitiativ, trafikflöden, identiteter, behörigheter och lokala begränsningar."
+          "description": "Kartlägg IT/OT-gränser, anslutningsinitiativ, trafikflöden, nätverksräckvidd, identiteter, behörigheter och lokala begränsningar. Jämför bred OT-åtkomst med en avskild integrationszon; inventera även separata servicevägar via mobilnät."
         },
         {
           "topicId": "nis2",
@@ -2082,7 +2082,7 @@
         }
       ],
       "questionType": "tradeoff",
-      "focus": "Energinytta, informationssäkerhet, lokal rådighet och robusthet behöver vägas tillsammans. Utgående anslutning och skrivrätt är olika frågor.",
+      "focus": "Energinytta, informationssäkerhet, lokal rådighet och robusthet behöver vägas tillsammans. Utgående anslutning, nätverksräckvidd och skrivrätt är olika frågor. Bedöm konsekvensen av att integrationsservern eller en separat serviceväg tas över.",
       "question": "Vilket integrationsupplägg skulle du utreda för att uppnå energieffektivisering?",
       "answers": [
         {
@@ -3050,7 +3050,196 @@
           ]
         }
       ],
+      "architectureIntro": "Samma behov kan lösas på olika sätt. Jämför vägen in och ut, vad en ansluten enhet kan nå och vad som kan hända om den tas över. Pilarna visar exempel på informationsvägar; de är inte i sig bevis på behörighet eller angrepp.",
+      "architectures": [
+        {
+          "id": "inbound",
+          "title": "1. Anslutning utifrån",
+          "summary": "En extern tjänst eller tekniker begär kontakt med en lokal tjänst.",
+          "path": [
+            [
+              "Extern tjänst",
+              "Startar anslutningen ↓"
+            ],
+            [
+              "Brandvägg / åtkomsttjänst",
+              "Tillåten kommunikation ↕"
+            ],
+            [
+              "Lokal server eller utrustning",
+              ""
+            ]
+          ],
+          "reach": "Avgörs av var anslutningen slutar och vilka andra system den lokala mottagaren når.",
+          "risk": "Om den exponerade tjänsten eller ett konto tas över kan angriparen få åtkomst till det som tjänsten och kontot når.",
+          "check": "Begränsa mottagare, identiteter, behörigheter och nätverksvägar. Direkt exponering av OT bör undvikas."
+        },
+        {
+          "id": "outbound",
+          "title": "2. Utgående anslutning med bred OT-åtkomst",
+          "summary": "En lokal integrationsserver kontaktar molnet. Brandväggen behöver inte tillåta nya anslutningar utifrån för att kommandon ska kunna komma tillbaka i den etablerade anslutningen.",
+          "path": [
+            [
+              "Molntjänst",
+              "Driftdata ↑  ·  svar eller kommandon ↓"
+            ],
+            [
+              "Brandvägg",
+              "Anslutningen startas inifrån ↑"
+            ],
+            [
+              "Integrationsserver i OT-nätet",
+              "Kan nå flera system ↕"
+            ],
+            [
+              "BMS, DUC/PLC och andra OT-enheter",
+              ""
+            ]
+          ],
+          "reach": "Servern har i detta exempel nätverksåtkomst till många OT-enheter. Det är inte samma sak som att den har behörighet att styra dem.",
+          "risk": "Tas integrationsservern över kan den bli en språngbräda till andra system. En utgående anslutning är inte i sig ett skydd mot detta.",
+          "check": "Kontrollera vilka nätverksmål servern faktiskt når och vilka funktioner molntjänsten kan påverka."
+        },
+        {
+          "id": "segmented",
+          "title": "3. Utgående anslutning via en avskild integrationsserver",
+          "summary": "En server placeras i en separat nätverkszon, med en avgränsad kommunikationsväg till BMS. Den behöver inte ha direkt åtkomst till DUC/PLC.",
+          "path": [
+            [
+              "Molntjänst",
+              "Data ↑  ·  eventuella förslag ↓"
+            ],
+            [
+              "Brandvägg",
+              "Anslutning startas inifrån ↑"
+            ],
+            [
+              "Integrationsserver i separat zon",
+              "Certifikatskyddat gränssnitt ↕"
+            ],
+            [
+              "Brandvägg / begränsad nätverksväg",
+              "Endast avtalad BMS-tjänst ↕"
+            ],
+            [
+              "BMS",
+              "Lokal styrning via BMS enligt rättigheter ↕"
+            ],
+            [
+              "DUC/PLC – ingen direkt väg från integrationsservern",
+              ""
+            ]
+          ],
+          "reach": "Endast en bestämd BMS-tjänst får nås direkt. Certifikat kan styrka identiteten hos en eller båda kommunikationsparterna och TLS skydda trafiken; rättigheter till data och kommandon bestäms separat.",
+          "risk": "Om servern tas över är den direkta nätverksräckvidden mindre än i exempel 2. BMS-gränssnittet kan fortfarande missbrukas inom tillgängliga rättigheter eller genom sårbarheter.",
+          "check": "Verifiera segmentering, certifikat och objekträttigheter, nekad direkt åtkomst till andra OT-enheter samt lokala gränser och reservdrift."
+        },
+        {
+          "id": "oneway",
+          "title": "4. Enkelriktad överföring",
+          "summary": "När behovet bara är att föra ut mätvärden kan en verifierad enkelriktad överföring användas, exempelvis via en datadiod.",
+          "path": [
+            [
+              "Extern analys",
+              "Endast data upp ↑"
+            ],
+            [
+              "Enkelriktad gateway / datadiod",
+              "Ingen returväg genom denna förbindelse ↑"
+            ],
+            [
+              "OT – datakälla",
+              ""
+            ]
+          ],
+          "reach": "Ingen returtrafik genom den enkelriktade förbindelsen. Läsbehörighet via vanlig dubbelriktad kommunikation är inte samma sak.",
+          "risk": "Denna väg begränsar möjligheten att påverka OT utifrån, men andra anslutningar, lokal utrustning och dataläckage måste fortfarande bedömas.",
+          "check": "Verifiera verklig enkelriktning och utred service, datakvalitet och avbrott."
+        },
+        {
+          "id": "cellular",
+          "title": "5. Leverantörens egen anslutning via mobilnät",
+          "summary": "En leverantör installerar ett GSM-, 4G- eller 5G-modem för fjärrservice. Kommunikationsvägen kan ligga utanför fastighetsägarens ordinarie brandvägg och åtkomstkontroll.",
+          "path": [
+            [
+              "Leverantörens fjärrservice",
+              "Mobilnät / eventuell VPN ↕"
+            ],
+            [
+              "Mobilrouter eller modem",
+              "Separat väg förbi ordinarie brandvägg ↕"
+            ],
+            [
+              "Leverantörens utrustning",
+              "Om även ansluten till OT: möjlig väg vidare ↕"
+            ],
+            [
+              "OT-nät – BMS och andra enheter",
+              ""
+            ]
+          ],
+          "reach": "Är utrustningen avskild från OT kan den sakna direkt väg till övriga OT-enheter. Är den ansluten både till mobilvägen och OT är den dubbelansluten (dual-homed).",
+          "risk": "Om utrustningen eller fjärråtkomsten tas över kan utrustningen användas som språngbräda (pivoting) för att försöka nå andra enheter i OT (lateral movement). Det kan ske även utan avsiktligt aktiverad nätverksrouting. Bred åtkomst är inte automatisk; faktisk räckvidd, tjänster och behörigheter avgör.",
+          "check": "Inventera även modem, privata APN och VPN. Verifiera nätverksgränser, åtkomst och möjlighet att spärra eller koppla bort vägen. Även avskild utrustning kan påverka byggnadens funktion."
+        },
+        {
+          "id": "managed",
+          "title": "6. Gemensamt kontrollerad fjärrservice",
+          "summary": "Leverantören får serviceåtkomst via en av fastighetsägaren förvaltad tjänst. En godkänd hoppserver kan vara en av flera möjliga lösningar.",
+          "path": [
+            [
+              "Leverantörens tekniker",
+              "Identifiering och godkänt uppdrag ↓"
+            ],
+            [
+              "Kontrollerad fjärråtkomst / hoppserver",
+              "Avgränsad väg ↕"
+            ],
+            [
+              "Utpekad OT-utrustning",
+              ""
+            ]
+          ],
+          "reach": "Åtkomsten avgränsas till de system, funktioner och tider som uppdraget behöver.",
+          "risk": "Även en kontrollerad åtkomsttjänst kan bli en angreppspunkt. Skillnaden är att åtkomsten kan avgränsas, övervakas och återkallas centralt.",
+          "check": "Verifiera flerfaktorsautentisering för användare, godkännande, loggning, behörigheter, återkallande och bortfall."
+        }
+      ],
+      "terms": [
+        [
+          "Brandvägg",
+          "En kontrollpunkt som tillåter eller stoppar nätverkstrafik enligt regler. Den bedömer inte automatiskt om ett styrkommando är lämpligt."
+        ],
+        [
+          "Segmentering och DMZ",
+          "Att dela upp nätet i separata områden med kontrollerade förbindelser. En DMZ är en mellanliggande zon, exempelvis för en integration."
+        ],
+        [
+          "Certifikat och behörighet",
+          "Certifikatet hjälper till att styrka identitet. Behörigheten avgör vad en part får läsa eller ändra. Kryptering, identitet och rättigheter är olika skydd."
+        ],
+        [
+          "Dubbelansluten enhet (dual-homed)",
+          "En enhet med tillgång till två nät. En angripare kan under vissa förutsättningar använda den som språngbräda (pivoting) för att förflytta sig mellan system (lateral movement). En hoppserver är däremot en avsiktlig, kontrollerad mellanpunkt."
+        ],
+        [
+          "Konsekvensområde",
+          "Vilka system och funktioner som kan påverkas om en enhet eller ett konto tas över."
+        ]
+      ],
+      "questions": [
+        "Vem startar anslutningen – och kan svar eller kommandon komma tillbaka?",
+        "Vilka nätverk och enheter går faktiskt att nå, även via mobilnät eller andra separata vägar?",
+        "Vem får läsa eller ändra vad, och hur kontrolleras identiteten?",
+        "Vad kan påverkas om en enhet tas över eller kommunikationen försvinner?",
+        "Vem ansvarar för att övervaka, begränsa, prova och återkalla åtkomsten?"
+      ],
+      "architectureNote": "Exemplen kan kombineras. De visar olika kommunikationsvägar och möjliga konsekvenser, inte en säkerhetsklassning eller färdig projekteringslösning. Bedöm hela lösningen utifrån funktion, risk, tillämpliga krav och avtal.",
       "sources": [
+        [
+          "MITRE ATT&CK for ICS – Lateral Movement",
+          "https://attack.mitre.org/tactics/TA0109/"
+        ],
         [
           "NIST SP 800-82 Rev. 3 – Guide to Operational Technology Security",
           "https://csrc.nist.gov/pubs/sp/800/82/r3/final"

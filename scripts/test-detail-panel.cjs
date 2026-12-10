@@ -230,3 +230,20 @@ test('cloud visualization and scenario distinguish traffic, permissions and netw
  assert(app.includes("else if(page==='it-ot')cloudPage()"));
  assert(app.includes('href="#exempel/molnoptimering"'));
 });
+
+test('cloud architecture comparison includes separate cellular paths and limited BMS reach',()=>{
+ const app=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
+ const sandbox={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../data.js'),'utf8'),sandbox);
+ const x=sandbox.window.FA.visuals.cloud;
+ const code=app.slice(app.indexOf('function cloudArchitectureMarkup('),app.indexOf('function cloudPage()'));
+ const render=vm.runInNewContext("const esc=String;const topicLinks=ids=>ids.join(',');\n"+code+'\ncloudArchitectureMarkup',sandbox);
+ const html=render(x);
+ assert.equal(x.architectures.length,6);
+ assert.equal(new Set(x.architectures.map(a=>a.id)).size,6);
+ for(const a of x.architectures){
+  for(const v of [a.title,a.summary,a.reach,a.risk,a.check,...a.path.flat()])assert(html.includes(v));
+ }
+ for(const v of ['pivoting','lateral movement','GSM','Certifikat','ingen direkt väg','Om en enhet tas över'])assert(html.includes(v));
+ assert.equal(x.questions.length,5);
+ assert(app.includes("cloudArchitectureMarkup(x)+'<section"));
+});
