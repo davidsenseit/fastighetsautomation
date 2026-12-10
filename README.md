@@ -14,7 +14,6 @@ Plattformen behandlar krav som påverkar fastighetsautomationens funktion, konst
 - Regelverk och standarder: sökbart bibliotek inklusive LOU och verksamhets- och beställarkrav, med kravstatus, tillämplighet, praktisk innebörd, alternativ, ansvar, verifiering och källor.
 - System och teknik: interaktiv systemarkitektur, valbara kravperspektiv, gränssnitt mot angränsande teknikdiscipliner, livscykel och teknisk rådighet, lokal och distribuerad I/O, fältkommunikation och jämförelse av kommunikationsexempel (BACnet, OPC UA och MQTT/Sparkplug B).
 - Samband och tillämpning: kravkarta, enskilda samband, livscykel, ansvarsfördelning, funktionella beroenden och praktiska scenarier.
-- Grundkurs: scenariobaserat kursutkast för nybörjare som genomförs med deltagarens egen språkmodell.
 - Om projektet: AI-friskrivning och öppen granskning.
 
 ## Använd projektet med en språkmodell
@@ -46,7 +45,9 @@ Läs https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ll
 
 Om modellen inte kan läsa länken, [ladda ned `llms-full.txt`](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt) och bifoga filen i samma chatt. Vid dokumentgranskning bifogar du bara handlingar som får delas i en AI-miljö godkänd för deras informationsklassning. Om modellen saknar en fil, en bilaga eller inte kan läsa hela innehållet ska den ange vad som saknas och inte gissa.
 
-### Gå grundkursen
+### Gå grundkursen (vilande utbildningsspår)
+
+Kursen visas tills vidare inte i webbplatsens navigation eller översikt. Materialet och AI-ingången bevaras för uttrycklig efterfrågan.
 
 Kursen förvaltas i ett [separat kursrepo](https://github.com/davidsenseit/fastighetsautomation-kurs) och är ett första utkast, ännu inte sakkunniggranskat eller pilottestat. Börja med följande prompt i en språkmodell som kan läsa GitHub:
 
