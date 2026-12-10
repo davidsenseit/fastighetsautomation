@@ -218,3 +218,21 @@ header nav a[aria-current=page]{box-shadow:inset 0 -2px var(--nav-accent)}
 .home-purpose .home-purpose-result p{max-width:780px}
 .home-hero p:not(.eyebrow){max-width:850px}
 @media(max-width:720px){.home-purpose .home-purpose-inputs{grid-template-columns:1fr;gap:10px}.home-purpose-connector{height:24px;margin-top:4px}.home-purpose-connector svg{display:none}.home-purpose .home-purpose-result{align-items:flex-start;text-align:left;padding:15px}}
+
+/* Enkel systembild för översikten; kommunikation är en förbindelse, inte ett lager. */
+.home-system>p{max-width:850px}
+.home-system-stack{max-width:850px;margin:0 auto}
+.home-system-layer{padding:clamp(16px,2vw,24px)}
+.home-system-heading{display:flex;align-items:flex-start;gap:16px}
+.home-system-heading>.arch-icon{width:38px;height:38px;flex:0 0 38px;color:var(--accent);margin-top:6px}
+.home-system-heading>div{min-width:0}
+.home-system-heading h3{font-size:20px;line-height:1.3;margin:4px 0 8px}
+.home-system-heading p:last-child{margin:0}
+.home-system-level{font-size:13px;margin:0}
+.home-system-link{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;color:var(--muted);font-size:14px;text-align:center}
+.home-system-link>span:first-child{font-size:22px;line-height:1.2;color:var(--accent);flex:none}
+.home-system-devices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.home-system-devices>div{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 4px;font-size:13px;text-align:center;overflow-wrap:anywhere}
+.home-system-devices .arch-icon{width:25px;height:25px;color:var(--muted)}
+.home-system-caption{font-size:13px;text-align:center;margin:12px auto 20px}
+@media(max-width:480px){.home-system-heading{gap:10px}.home-system-heading>.arch-icon{width:30px;height:30px;flex-basis:30px}.home-system-heading h3{font-size:18px}.home-system-link{font-size:13px}.home-system-devices{grid-template-columns:repeat(2,minmax(0,1fr))}}
