@@ -11,7 +11,7 @@ Projektets huvudsyfte är att skapa en sammanhängande förståelse för relevan
 - Beskriv ansvar utifrån faktisk aktörsroll, lag och kontrakt. Visualiseringar och scenarier är pedagogiska exempel.
 - Behåll leverantörsneutralitet, AI-friskrivning och befintliga direktlänkar om inte uppdraget anger annat.
 - För varje kravpost: underhåll sourceInfo med källtyp, övergripande åtkomst, identifierad utgåva eller referens, datum för källkontroll och begränsningar. Källidentifiering innebär inte fulltextgranskning eller verifierad tillämplighet. Ge egna pedagogiska sammanfattningar och länka till officiella källor. Återge inte licensierade standarders fulltext. Skilj öppet orienteringsunderlag från originalkällor och redovisa när tillgång eller verifiering saknas.
-- Utforma AI-stödet så att användaren kan kombinera plattformens öppna underlag med egna relevanta referens- och verksamhetsdokument i lokal eller annan godkänd AI-miljö, där licensvillkor och informationssäkerhetskrav medger det.
+- Håll online- och offlinepromptarna synkroniserade med README.md, llms.txt och genererade exporter. Offlineinstruktionerna får inte kräva internet; redovisa faktisk dokumenttäckning, utgåvor och version på kunskapsunderlaget. Utforma AI-stödet så att användaren kan kombinera plattformens öppna underlag med egna relevanta referens- och verksamhetsdokument i lokal eller annan godkänd AI-miljö, där licensvillkor och informationssäkerhetskrav medger det.
 
 ## Systemgräns och urval
 
