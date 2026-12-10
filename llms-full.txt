@@ -1,6 +1,6 @@
 # Kravbilden inom fastighetsautomation
 
-Underlagets versions-ID: sha256-dd47747d4fbf43d8
+Underlagets versions-ID: sha256-4eb763f0892e03f6
 
 Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln.
 Främst offentliga fastighetsägare och deras samarbetspartner.
@@ -1301,6 +1301,26 @@ Samverkande perspektiv: Interoperabilitet är inte samma sak som rådighet; kost
 - Separat fabriksstyrning med avtalad service och dokumenterat informationsgränssnitt. — Kan ge tydlig produktservice och ansvar. Utred tillgång till ändringar, reservdelar, supporttid och funktion vid leverantörsbyte.
 - En kombination där viss styrning hanteras av aggregatet och övrig funktion av fastighetsägaren. — Kan fördela rådighet efter behov. Utred gränssnitt, ändringsansvar, säkerhet och hur hela systemet verifieras.
 
+### Molntjänst i en fastighetsägares OT-miljö
+
+En fastighetsägare vill ansluta en extern energioptimeringstjänst. Leverantören behöver mätvärden och föreslår även att tjänsten ska kunna ändra vissa börvärden. Fastighetens funktion ska kunna upprätthållas vid avbrott.
+
+Samverkande perspektiv: Energinytta, informationssäkerhet, lokal rådighet och robusthet behöver vägas tillsammans. Utgående anslutning och skrivrätt är olika frågor.
+
+1. Verksamhets- och beställarkrav — Fastställ nyttan, vilka data och funktioner som faktiskt behöver vara tillgängliga.
+2. IEC 62443 — Kartlägg IT/OT-gränser, anslutningsinitiativ, trafikflöden, identiteter, behörigheter och lokala begränsningar.
+3. NIS2 · Cybersäkerhetslagen — Bedöm verksamhetens tillämpliga risk- och leverantörskrav.
+4. GDPR — Kontrollera om uppgifterna innehåller personuppgifter och vilka data som får delas.
+5. CER — Bedöm konsekvenser av avbrott, återställning och reservdrift.
+6. AI Act — Om tjänsten använder AI, bedöm avsedd användning och tillämpliga skyldigheter.
+7. AB 04 · ABT 06 — Avtala åtkomst, lokala gränser, support, återkallande och samordnad verifiering.
+
+**Vägval (flera möjliga alternativ):** Vilket integrationsupplägg skulle du utreda för att uppnå energieffektivisering?
+
+- Läsbehörighet och analys; driftpersonalen beslutar om ändringar. — Kan begränsa extern påverkan och ge lokal kontroll. Utred vilka data som behövs, arbetsbelastning och hur analysresultat omsätts i drift.
+- Börvärdesförslag från molnet; en lokal funktion eller operatör godkänner ändringar. — Kan förena automatiserad analys med lokal kontroll. Utred gränser, giltighet, åtkomst, ansvar och hur bortfall hanteras.
+- Avgränsad automatiserad skrivning genom ett kontrollerat integrationsgränssnitt. — Kan minska manuell hantering men ger tjänsten större påverkan. Utred behov, behörigheter, lokala förreglingar, reservstrategi och verifiering av tillåten respektive otillåten påverkan.
+
 ## Systemperspektiv
 
 ### Systemarkitektur
@@ -1448,6 +1468,50 @@ Exempel på projektspecifika krav; omfattningen styrs av behov, risker och kontr
 - Systemgräns och ansvar: Samordna informationssäkerhet, nätverksansvar och FA:s styrfunktioner; fördela ansvar efter systemgräns och avtal.
 - Verifiering: Prova kommunikation, behörigheter, nätbortfall och återställning enligt riskbedömning.
 - Kravkällor: IEC 62443 (iec62443); NIS2 · Cybersäkerhetslagen (nis2); ISO/IEC 27001 (iso27001); AB 04 · ABT 06 (contract)
+
+## IT, OT och molntjänster
+
+IT hanterar information och digitala arbetsprocesser. OT övervakar och styr fysiska processer. Båda behöver informationssäkerhet, men ett OT-avbrott kan också få konsekvenser för byggnadens funktion, drift och säkerhet.
+
+IT – Information Technology: Verksamhetssystem, arbetsstationer, dokumenthantering och rapportering. Fokus på säker och tillgänglig information.
+OT – Operational Technology: BMS, DUC/PLC, givare och styrd utrustning. Fokus på säker, tillförlitlig fysisk funktion.
+
+Kontrollerad nätverksgräns – brandväggar, avgränsade trafikflöden och vid behov mellanliggande zon (DMZ) eller integrationsgateway.
+Skilj på vem som initierar nätverksanslutningen, vilken information som går i varje riktning och vilka ändringar som är tillåtna. En utgående anslutning kan bära svar eller kommandon tillbaka. Utgående trafik är därför inte samma sak som enkelriktat informationsflöde eller en garanti för säkerhet.
+Principiellt exempel, inte en nätverksritning. IT och molntjänster är separata möjliga kommunikationsparter; molntrafik behöver inte gå genom verksamhetens IT-system. Ingen direkt internetexponering av OT förutsätts. Placering av gateway, zoner och ansvar bestäms genom riskbedömning, projektering och avtal.
+
+### Dataöverföring
+
+Molnbaserad analys – Mätvärden och driftinformation ut
+
+Anslutningsinitiativ: Exempel: en avgränsad integrationskomponent initierar anslutning utåt. Nätverkssvar kan komma tillbaka; tjänsten behöver inte få skrivrätt till OT.
+Tillåten påverkan: Begränsa dataurval, mottagare och identitet. Läsbehörighet till avtalade objekt; ingen automatisk rätt att ändra styrvärden.
+Bortfall: Lokal drift fortsätter enligt avsedd funktion; analys och rapportering kan tillfälligt utebli.
+Verifiering: Prova vilka uppgifter som kan läsas, att oavsedd skrivning nekas och vad som händer vid avbrott.
+Kravområden: IEC 62443 (iec62443); NIS2 · Cybersäkerhetslagen (nis2); ISO/IEC 27001 (iso27001); GDPR (gdpr); Verksamhets- och beställarkrav (bestallarkrav)
+
+### Extern optimering
+
+Molnbaserad energioptimering – Driftdata ut – börvärdesförslag tillbaka
+
+Anslutningsinitiativ: Exempel: en lokal integrationskomponent upprättar en anslutning utåt och hämtar förslag eller tar emot dem över etablerad kommunikation. Externa initiativ ska inte förutsättas.
+Tillåten påverkan: Avtala vilka värden som får påverkas. Lokala behörigheter, gränser, giltighetstid och förreglingar behöver verifieras; ett förslag kan också kräva mänskligt godkännande.
+Bortfall: Vid kommunikationsbortfall eller ogiltigt förslag används en verifierad lokal reservstrategi enligt funktionskraven.
+Verifiering: Prova avsedda läs- och skrivobjekt, nekad otillåten ändring, gränsvärden, giltighet, bortfall och återgång.
+Kravområden: IEC 62443 (iec62443); NIS2 · Cybersäkerhetslagen (nis2); CER (cer); SS-EN ISO 52120-1 (iso52120); EPBD (epbd); AI Act (ai); CRA (cra); Verksamhets- och beställarkrav (bestallarkrav)
+
+### Fjärrservice
+
+Extern servicepartner – Avgränsad fjärråtkomst för ett godkänt uppdrag
+
+Anslutningsinitiativ: Exempel: extern tekniker autentiseras via en kontrollerad åtkomsttjänst eller mellanliggande gateway. Åtkomstens nätverksväg bedöms separat från vad teknikern får göra.
+Tillåten påverkan: Avgränsa identitet, tid, åtkomliga system och uppdrag. Hantera autentisering, godkännande, loggning och återkallande av behörighet.
+Bortfall: Service kan behöva pausa eller utföras på plats; OT ska hantera bortfallet enligt avtalad funktion.
+Verifiering: Prova tillåten respektive nekad åtkomst, loggning, återkallande och avbrott tillsammans med IT/OT-ansvariga.
+Kravområden: IEC 62443 (iec62443); NIS2 · Cybersäkerhetslagen (nis2); ISO/IEC 27001 (iso27001); CER (cer); AB 04 · ABT 06 (contract); Verksamhets- och beställarkrav (bestallarkrav)
+
+- NIST SP 800-82 Rev. 3 – Guide to Operational Technology Security — https://csrc.nist.gov/pubs/sp/800/82/r3/final
+- CISA m.fl. – Primary Mitigations to Reduce Cyber Threats to Operational Technology — https://www.cisa.gov/sites/default/files/2025-05/fact-sheet-primary-mitigations-to-reduce-cyber-threats-to-operational-technology-508c.pdf
 
 ## Livscykel och teknisk rådighet
 
@@ -1778,7 +1842,7 @@ Kravkällor: IEC 62443 (iec62443); Maskinsäkerhet och produktansvar (maskinsake
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 16 |
+| Revision | 17 |
 | Datum | 2026-12-10 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -2201,6 +2265,29 @@ flowchart TD
 
 Diagrammet är en principiell zonmodell, inte en färdig brandväggsdesign. Varje kommunikationsväg måste motiveras och verifieras.
 
+### IT, OT och molntjänster
+
+IT hanterar digitala arbetsprocesser och information, medan OT övervakar och styr fysisk funktion. Fastighetsautomation kan behöva utbyta information med IT-system och externa tjänster, men de är separata möjliga kommunikationsparter. Segmentering, kontrollerade trafikflöden och vid behov mellanliggande zoner (DMZ) eller gateways är exempel på riskbaserade säkerhetsåtgärder, inte en generell projekteringslösning.
+
+```mermaid
+flowchart TD
+    C["Extern molntjänst eller servicepartner"] <--> G["Kontrollerad nätverksgräns"]
+    I["IT-system"] <--> G
+    G <--> B["OT: BMS och integrationsfunktion"]
+    B <--> A["OT: DUC/PLC, lokal styrning"]
+    A <--> F["Fältutrustning"]
+```
+
+Pilarna visar möjliga informationsvägar, inte vem som initierar en anslutning. En anslutning som initieras inifrån kan bära data eller kommandon tillbaka. Utgående anslutning, informationsflödets riktning och applikationens läs-/skrivbehörigheter ska därför bedömas separat.
+
+| Kommunikationsbehov | Utredning och verifiering |
+| --- | --- |
+| Dataöverföring | Avgränsa datamängd, mottagare och läsbehörighet; verifiera att oavsedd skrivning nekas och att bortfall hanteras. |
+| Extern optimering | Skilj förslag från tillåten skrivning. Verifiera lokala gränser, giltighet, förreglingar, reservstrategi och återgång. |
+| Fjärrservice | Avgränsa godkänt uppdrag, identitet, tid, autentisering, loggning och återkallande; bedöm alternativa servicevägar. |
+
+Diagrammet är principiellt och förutsätter inte direkt internetexponering av OT. Bedöm tillämpliga krav på cybersäkerhet, kontinuitet, databehandling, produkt- och AI-krav samt avtal och faktisk systemgräns. Teknisk vägledning: [NIST SP 800-82 Rev. 3](https://csrc.nist.gov/pubs/sp/800/82/r3/final) och [CISA m.fl., Primary Mitigations to Reduce Cyber Threats to Operational Technology](https://www.cisa.gov/sites/default/files/2025-05/fact-sheet-primary-mitigations-to-reduce-cyber-threats-to-operational-technology-508c.pdf). Webbplatsens interaktiva fördjupning finns under System och teknik → IT, OT och molntjänster; tillämpningsscenario under Samband och tillämpning.
+
 ## 8. AI och automatiserad beslutsfunktion
 
 Detta avsnitt tillämpas om systemet innehåller AI-funktioner.
@@ -2462,3 +2549,4 @@ Scenarierna på webbplatsen skiljer kunskapsfrågor från villkorade vägval: fl
 | 14 | 2026-12-10 | Källvägledning, direkta officiella hänvisningar och uppdaterad svensk CER-lag. |
 | 15 | 2026-12-10 | Samordnad scenariopedagogik och progressiv fördjupning. |
 | 16 | 2026-12-10 | Samordnad förenklad systembild med översikten och hänvisning till teknisk fördjupning. |
+| 17 | 2026-12-10 | IT, OT, molntjänster och kommunikationsperspektiv. |
