@@ -128,3 +128,37 @@ test('scenario alternatives stay unselected initially, keep their feedback and p
  }
  assert.equal(orders.size,6);
 });
+
+test('AI workflow selects the matching copy prompt and offline prompts require no internet',()=>{
+ const app=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
+ const code=app.slice(app.indexOf('const aiStartPrompts='),app.indexOf('function aiPage()'));
+ const api=vm.runInNewContext("const esc=String;\n"+code+'\n({aiStartPrompts,aiWorkflow,aiModeMarkup})');
+ for(const env of ['online','offline']){
+  const flow=api.aiWorkflow(env),markup=api.aiModeMarkup(env);
+  assert.equal(flow.keys.length,2);
+  for(const k of flow.keys)assert(markup.includes(api.aiStartPrompts[k]));
+  assert.equal((markup.match(/id="copy-ai-\w+-prompt"/g)||[]).length,2);
+ }
+ for(const key of api.aiWorkflow('offline').keys){
+  assert(api.aiStartPrompts[key].includes('utan internetåtkomst'));
+  assert(!api.aiStartPrompts[key].includes('https://'));
+ }
+});
+test('AI evaluation corpus has unique cases, variants, documents and acceptance criteria',()=>{
+ const file=JSON.parse(fs.readFileSync(path.join(__dirname,'../tests/ai/test-cases.json'),'utf8'));
+ const ids=new Set();
+ for(const c of file.cases){
+  assert(!ids.has(c.id));ids.add(c.id);assert(c.variants.length>0);assert(c.commonExpected.length>0);
+  const variants=new Set();
+  for(const v of c.variants){
+   assert(!variants.has(v.id));variants.add(v.id);assert(v.expected.length>0);
+   const docs=[...c.commonDocuments,...v.documents];
+   assert.equal(new Set(docs.map(d=>d.id)).size,docs.length);
+   assert(docs.every(d=>d.revision&&d.section&&d.status&&d.text));
+  }
+ }
+ assert(file.cases.some(c=>c.mode==='reasoning'));
+ assert(file.cases.some(c=>c.mode==='review'));
+ assert(file.cases.some(c=>c.variants.some(v=>v.environment==='offline')));
+ assert(file.cases.some(c=>c.variants.some(v=>v.environment==='online')));
+});

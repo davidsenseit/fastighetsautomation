@@ -6,7 +6,9 @@ Använd med [arbetsgången för dokumentgranskning](review.md). Fyll i det som k
 
 - Objekt, systemgräns, skede och granskningsdatum: [fyll i]
 - Fråga och avgränsning: [vad ingår och vad ingår inte?]
+- AI-miljö och källåtkomst: [modell/version om känd, online/offline, underlagets versions-ID om läst]
 - Granskade handlingar: [ID, titel, datum, revision, status och lästa avsnitt]
+- Tillgängligt men inte granskat, inklusive begränsad dokument-/sökåtkomst: [avsnitt och konsekvens]
 - Underlag som saknas eller inte var åtkomligt: [vad och vilken bedömning påverkas?]
 
 ## Kravspårning

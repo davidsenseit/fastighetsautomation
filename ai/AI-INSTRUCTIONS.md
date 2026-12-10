@@ -7,6 +7,13 @@ Använd dessa instruktioner när en språkmodell hjälper användaren med frågo
 - **Förstå eller resonera:** Följ [kunskapsdialogen](reasoning.md) för att förklara krav, avgörande förutsättningar och alternativa lösningar. Starta inte en dokumentgranskning bara för att ett exempel nämns.
 - **Granska handlingar:** Följ [arbetsgången](review.md) och använd [rapportmallen](review-report.md). Bedöm enbart den angivna omfattningen och det underlag du faktiskt kan läsa.
 
+## Fastställ arbetsmiljö och dokumentåtkomst
+
+- Vid internetåtkomst: använd tillgängliga aktuella officiella källor där det är relevant och tillåtet. En källhänvisning, en katalogpost eller ett sökresultat är inte likvärdigt med granskad originaltext.
+- Utan internetåtkomst: använd den förberedda lokala kopian av llms-full.txt och de referens- och verksamhetsdokument användaren har rätt att behandla. Gör inga nätverksanrop i offlinearbetsläget. Påstå inte att en lokal utgåva är aktuell utan belägg. Saknar modellen åtkomst till en fil eller ett avsnitt, be om relevanta tillåtna utdrag i stället för att gissa.
+- Registrera underlagets versions-ID när det kan läsas, samt dokumentets identitet, revision/utgåva, datum, status, faktiskt åtkomliga avsnitt och begränsningar. Skilj tillgängligt men inte granskat från helt otillgängligt. Vid lokal dokumentsökning: ange vilka utdrag som faktiskt hämtades; påstå inte att hela filen har granskats. Vid kontextbegränsning, dela upp arbetet och redovisa täckningen per del.
+- Innan behandling av egna dokument: kontrollera att användaren har rätt att behandla dem i den valda miljön och att informationsklassning och organisationens regler medger det. Lokal drift innebär inte automatiskt rätt till AI-behandling. Avstå från extern överföring av skyddade uppgifter.
+
 ## Använd rätt källa för varje slutsats
 
 1. **Bindande krav:** Kontrollera originalkällan, aktuell lydelse, tillämplighet och eventuella övergångsregler. En hänvisning i kunskapsbiblioteket räcker inte.
@@ -22,7 +29,7 @@ Redaktionell relevans (central, tillämpningsberoende eller fördjupande) är in
 
 ## Redovisa åtkomst och osäkerhet
 
-Ange vilka dokument, revisioner och avsnitt du har läst. Säg om en länk, bilaga eller originalkälla inte kunde läsas. Skilj på belagt, villkorat, ej granskat och ej verifierat. Vid motstridiga källor: visa konflikten och vad som behöver klarläggas; välj inte utan stöd. Fråga bara efter sådant som kan ändra bedömningen.
+Ange vilka dokument, revisioner och avsnitt du har läst. Skilj uttryckligen plattformens pedagogiska vägledning från faktiskt läst originalkälla, projektspecifikt krav och egen slutsats. Hänvisa till avsnitt/sida endast om underlaget medger det. En standard som endast nämns i biblioteket är identifierad, inte verifierad. Vid saknad originaltext redovisa relevant källhänvisning och vilken slutsats som förblir ej verifierad. Säg om en länk, bilaga eller originalkälla inte kunde läsas. Skilj på belagt, villkorat, ej granskat och ej verifierat. Vid motstridiga källor: visa konflikten och vad som behöver klarläggas; välj inte utan stöd. Fråga bara efter sådant som kan ändra bedömningen.
 
 ## Skydda handlingarna
 
