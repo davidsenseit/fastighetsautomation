@@ -2,7 +2,7 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 06 |
+| Revision | 07 |
 | Datum | 2026-12-10 |
 | Status | Föreslagen reviderad genomförandeplan för granskning |
 | Omfattning | Sverige och EU |
@@ -49,7 +49,7 @@ Nedan anges den aktiva ordningen för fortsatt utveckling. P1–P6 är styrande 
 | Etapp | Leverans | Status | Beroende |
 | --- | --- | --- | --- |
 | P1 | Gemensam målbild och tydliga ingångar | Genomförd i arbetsversion; acceptansverifiering återstår | Reviderad projektplan |
-| P2 | Konsekvent kravbibliotek och källvägledning | Planerad | P1 |
+| P2 | Konsekvent kravbibliotek och källvägledning | Genomförd i arbetsversion; kvarstående käll- och webbverifiering dokumenterad | P1 |
 | P3 | Samband, tillämpning och pedagogik | Planerad | P1; samordnas med P2 |
 | P4 | AI-stöd med egna tillåtna originaldokument, även lokalt | Delvis implementerad, komplettering och test återstår | P1–P2; E2–E6 |
 | P5 | Samlad kvalitetssäkring och användarpilot | Planerad, vissa regressionstester finns | P2–P4; E7 |
@@ -63,10 +63,11 @@ Nedan anges den aktiva ordningen för fortsatt utveckling. P1–P6 är styrande 
 - Acceptans: en ny användare kan på översikten förklara vad plattformen är till för, vad den inte ersätter och vart den ska gå för nästa behov. AI-ingångarna återspeglar samma avgränsning; kursen exponeras inte i synliga ingångar.
 
 ### P2 – Granska kravbibliotek och källor
-- [ ] Inventera befintliga kravposter, prioritera kärnområden framför kompletterande referenser och identifiera eventuella överlapp, luckor och oproportionerlig detaljnivå.
-- [ ] Granska varje post mot befintlig informationsmodell: syfte, tillämplighet, kravstatus, berörd aktör, praktisk betydelse, samband, verifiering och officiell källa.
-- [ ] Tydliggör källans typ, åtkomst (öppen, licens-/betalåtkomst eller ej verifierad), relevant utgåva/datum när verifierat, källhänvisning och osäkerhet. Hänvisa till officiella källor även när deras fulltext inte kan läsas.
-- [ ] Samordna data.js, referens.md och genererade exporter. Behåll stabila ID:n, direktlänkar och sökbarhet; utöka inte biblioteket utan tydlig relevans för FA.
+- [x] Inventera befintliga kravposter, prioritera kärnområden framför kompletterande referenser och identifiera eventuella överlapp, luckor och oproportionerlig detaljnivå.
+- [x] Granska varje post mot befintlig informationsmodell: syfte, tillämplighet, kravstatus, berörd aktör, praktisk betydelse, samband, verifiering och officiell källa.
+- [x] Tydliggör källans typ, åtkomst (öppen, licens-/betalåtkomst eller ej verifierad), relevant utgåva/datum när verifierat, källhänvisning och osäkerhet. Hänvisa till officiella källor även när deras fulltext inte kan läsas.
+- [x] Samordna data.js, referens.md och genererade exporter. Behåll stabila ID:n, direktlänkar och sökbarhet; utöka inte biblioteket utan tydlig relevans för FA.
+- Inventering 2026-12-10: 31 av 31 poster granskade redaktionellt; alla huvudkällor kontrollerade eller sökta via officiella ingångar och relaterade källor kontrollerade. Källidentitet och kataloguppgifter är inte fulltextgranskning. EUR-Lex direktåtkomst blockerades i flera fall, officiella sökresultat användes; kontrollera aktuella lydelser och licensierade fulltexter vid konkret tillämpning. Ingen utökning av antalet poster. Källvägledning och CER-uppdatering införda; faktisk webbverifiering och sakkunnig genomgång återstår.
 - Acceptans: alla befintliga poster har granskats eller har dokumenterad kvarstående osäkerhet, officiell källa är identifierad, status och tillämplighet sammanblandas inte och licensierat innehåll återges inte som ersättning för originaldokumentet.
 
 ### P3 – Utveckla samband och pedagogisk tillgänglighet
@@ -199,7 +200,7 @@ Kursmaterial och befintlig direktlänk behålls, men kursen visas tills vidare i
 
 P1–P6 styr fortsatt utveckling; E1–E7 beskriver de tekniska delleveranserna och kvarstående acceptanskriterierna för AI-stödet. E8 beslutas efter pilot. K1 är ett separat, tills vidare vilande utbildningsspår; kursmaterialet bevaras. Synlig återaktivering beslutas separat och kursen lanseras som verifierad först efter egen pilot och kvalitetssäkring. Varje etapp genomförs i avgränsade pull requests med verifiering och beskrivna testbegränsningar. Inga etapper markeras slutförda innan acceptanskriterierna har följts upp.
 
-README.md beskriver aktuell funktionalitet, AGENTS.md styr projektarbetet och denna plan beskriver prioriterade utvecklingsmål. Uppdatera status, beslut, verifieringsresultat och avvikelser i planen i samband med varje leverans. Nästa prioriterade innehållsarbete efter P1 är P2; följ upp kvarstående P1-verifiering. Dela upp arbetet i avgränsade PR:er och behåll kvarstående acceptanskriterier tills de är verifierade. Kunskapsinnehållet förvaltas enligt AGENTS.md och originalkällor kontrolleras löpande. Ändringar som påverkar rättsliga eller säkerhetsrelaterade uppgifter ska ha spårbara källor.
+README.md beskriver aktuell funktionalitet, AGENTS.md styr projektarbetet och denna plan beskriver prioriterade utvecklingsmål. Uppdatera status, beslut, verifieringsresultat och avvikelser i planen i samband med varje leverans. Nästa prioriterade innehållsarbete efter P2 är P3; följ upp kvarstående P1- och P2-verifiering. Dela upp arbetet i avgränsade PR:er och behåll kvarstående acceptanskriterier tills de är verifierade. Kunskapsinnehållet förvaltas enligt AGENTS.md och originalkällor kontrolleras löpande. Ändringar som påverkar rättsliga eller säkerhetsrelaterade uppgifter ska ha spårbara källor.
 
 ## 8. Beslutslogg
 

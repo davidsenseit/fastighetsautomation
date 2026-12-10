@@ -1767,3 +1767,335 @@ const machineCase=window.FA.cases.find(c=>c.id==='styrbyte');
 machineCase.steps.splice(0,3,['maskinsakerhet','Fastställ maskinens gräns, dokumentation, tillämpliga regler och om risker eller skyddsfunktioner påverkas. Välj relevanta risk- och verifieringsmetoder.']);
 window.FA.cases.find(c=>c.id==='radighet-aggregat').steps=window.FA.cases.find(c=>c.id==='radighet-aggregat').steps.map(s=>s[0]==='maskinforordning'?['maskinsakerhet',s[1]]:s);
 window.FA.cases[0].steps.splice(3,0,['bacs','Beskriv automationsfunktioner, utrustning, systemgränser och underlag för överlämning.']);
+
+// Källvägledning: identifierade officiella ingångar, inte verifiering av fulltext eller projektspecifik tillämplighet.
+const sourceGuidance = {
+  "epbd": {
+    "kind": "EU-direktiv och svensk vägledning",
+    "access": "Offentlig författning",
+    "edition": "(EU) 2024/1275; svenska regler BFS 2026:9 med ändringar",
+    "checked": "2026-12-10",
+    "note": "EUR-Lex direktåtkomst blockerades vid kontrollen; identiteten bekräftades i officiellt sökresultat. Se även Boverkets aktuella vägledning."
+  },
+  "bfs": {
+    "kind": "Myndighetsvägledning och författningar",
+    "access": "Öppen vägledning och offentlig författning",
+    "edition": "PBL (2010:900), PBF (2011:338); relevanta BFS-utgåvor",
+    "checked": "2026-12-10",
+    "note": "Boverkets ingång identifierad; kontrollera respektive aktuell föreskrift och övergångsregel."
+  },
+  "iso52120": {
+    "kind": "Standardkatalog",
+    "access": "Öppen katalog / normalt licensierad fulltext",
+    "edition": "ISO 52120-1:2021, rättad 2022-09",
+    "checked": "2026-12-10",
+    "note": "Kontrollera svensk fastställelse och avtalad utgåva."
+  },
+  "iso50001": {
+    "kind": "Standardkatalog",
+    "access": "Öppen katalog / normalt licensierad fulltext",
+    "edition": "ISO 50001:2018, Amd 1:2024",
+    "checked": "2026-12-10",
+    "note": "Katalogpost identifierad; kompletterande ändring behöver beaktas."
+  },
+  "bacnet": {
+    "kind": "Standardkatalog",
+    "access": "Öppen katalog / normalt licensierad fulltext",
+    "edition": "SS-EN ISO 16484-5:2026 (ISO utgåva 8)",
+    "checked": "2026-12-10",
+    "note": "SIS och ISO identifierar 2026-utgåvan; kontrollera även äldre utgåva i befintliga system och avtal."
+  },
+  "iec62443": {
+    "kind": "Utgivarens serieöversikt",
+    "access": "Öppen översikt / normalt licensierade delstandarder",
+    "edition": "IEC 62443-serien; utgåva varierar per del",
+    "checked": "2026-12-10",
+    "note": "Ny serieingång hos ISA identifierad; varje del och utgåva måste kontrolleras."
+  },
+  "nis2": {
+    "kind": "Svensk författning",
+    "access": "Offentlig författning",
+    "edition": "SFS 2025:1506",
+    "checked": "2026-12-10",
+    "note": "Kontrollera gällande lydelse och kompletterande föreskrifter."
+  },
+  "iso27001": {
+    "kind": "Standardkatalog",
+    "access": "Öppen katalog / normalt licensierad fulltext",
+    "edition": "ISO/IEC 27001:2022 (ändring finns)",
+    "checked": "2026-12-10",
+    "note": "Kontrollera ändringen och avtalad utgåva."
+  },
+  "cra": {
+    "kind": "EU-förordning",
+    "access": "Offentlig författning",
+    "edition": "(EU) 2024/2847",
+    "checked": "2026-12-10",
+    "note": "Direktlänk blockerad i kontrollverktyget; källidentitet bekräftad via officiellt sökresultat. Kontrollera konsoliderad lydelse och tillämpningsdatum."
+  },
+  "ai": {
+    "kind": "EU-förordning",
+    "access": "Offentlig författning",
+    "edition": "(EU) 2024/1689",
+    "checked": "2026-12-10",
+    "note": "Direktlänk blockerad; officiellt sökresultat visar att rättsakten ändrats. Kontrollera aktuell konsoliderad lydelse och tidsfrister."
+  },
+  "gdpr": {
+    "kind": "EU-förordning",
+    "access": "Offentlig författning",
+    "edition": "(EU) 2016/679",
+    "checked": "2026-12-10",
+    "note": "Direktlänk blockerad; källidentitet bekräftad via officiellt sökresultat."
+  },
+  "afs": {
+    "kind": "Myndighetsföreskrift och lag",
+    "access": "Offentlig författning",
+    "edition": "AFS 2023:12; miljöbalk (1998:808)",
+    "checked": "2026-12-10",
+    "note": "Kontrollera relevanta kapitel, ändringar och eventuella allmänna råd."
+  },
+  "brand": {
+    "kind": "Myndighetsvägledning, lagar, föreskrifter och branschnormer",
+    "access": "Offentlig författning; SBF-normer enligt utgivarens villkor",
+    "edition": "LSO (2003:778), LBE (2010:1011), relevanta BFS, MSBFS och SBF-utgåvor",
+    "checked": "2026-12-10",
+    "note": "Källorna gäller skilda funktioner och ansvar; normernas fulltext har inte granskats."
+  },
+  "electric": {
+    "kind": "Myndighetsvägledning och författningar",
+    "access": "Öppen vägledning och offentlig författning",
+    "edition": "EMC- och LVD-regler; välj aktuell författning efter produkt och installation",
+    "checked": "2026-12-10",
+    "note": "Myndighetens ingång och specifika EMC-/produktregler identifierade."
+  },
+  "cer": {
+    "kind": "EU-direktiv, svensk lag och standardkatalog",
+    "access": "Offentlig författning / normalt licensierad standardfulltext",
+    "edition": "(EU) 2022/2557; SFS 2026:2139; ISO 22301:2019",
+    "checked": "2026-12-10",
+    "note": "EU:s direktlänk blockerad; svensk lag kungjord 2026-12-04 och riksdagens beslutsinformation anger ikraftträdande 2027-01-01."
+  },
+  "contract": {
+    "kind": "Utgivarens information och standardavtal",
+    "access": "Öppen information / normalt licensierade avtalsvillkor",
+    "edition": "AB 04 och ABT 06; revidering pågår",
+    "checked": "2026-12-10",
+    "note": "BKK:s information identifierad, daterad 2026-11-19. Kontrollera faktiskt åberopat avtal; fulltext ej granskad."
+  },
+  "opcua": {
+    "kind": "Utgivarens onlinereferens",
+    "access": "Öppet läsbar OPC UA-specifikation / IEC-utgåvor enligt katalogvillkor",
+    "edition": "IEC 62541-serien; OPC UA-delarnas versioner varierar",
+    "checked": "2026-12-10",
+    "note": "OPC Foundations officiella onlinereferens läsbar; kontrollera del, version och produktprofil."
+  },
+  "mqtt": {
+    "kind": "Utgivarnas specifikationer",
+    "access": "Öppet läsbara specifikationer / användningsvillkor gäller",
+    "edition": "MQTT 5.0 (2019); Sparkplug enligt utgivarens specifikationssida",
+    "checked": "2026-12-10",
+    "note": "OASIS och Eclipse identifierade; kontrollera avtalad protokoll- och profilversion."
+  },
+  "maskindirektiv": {
+    "kind": "Svensk myndighetsföreskrift",
+    "access": "Offentlig författning",
+    "edition": "2006/42/EG; AFS 2023:4",
+    "checked": "2026-12-10",
+    "note": "Kontrollera tillämpligt regelverk och övergång till maskinförordningen."
+  },
+  "maskinforordning": {
+    "kind": "EU-förordning och myndighetsvägledning",
+    "access": "Offentlig författning",
+    "edition": "(EU) 2023/1230; konsolidering 2026-07-27 identifierad",
+    "checked": "2026-12-10",
+    "note": "EUR-Lex direktlänk blockerad; konsolidering identifierad via officiellt sökresultat och ikraftträdande via Arbetsmiljöverket."
+  },
+  "iso12100": {
+    "kind": "Standardkatalog",
+    "access": "Öppen katalog / normalt licensierad fulltext",
+    "edition": "ISO 12100:2010",
+    "checked": "2026-12-10",
+    "note": "Kontrollera eventuell ny utgåva, nationell fastställelse och avtal."
+  },
+  "iso13849": {
+    "kind": "Standardkatalog",
+    "access": "Öppen katalog / normalt licensierad fulltext",
+    "edition": "ISO 13849-1:2023; ISO 13849-2:2012 (revision pågår)",
+    "checked": "2026-12-10",
+    "note": "Båda katalogposter identifierade; kontrollera aktuella utgåvor."
+  },
+  "iec62061": {
+    "kind": "Standardkatalog",
+    "access": "Öppen katalog / normalt licensierad fulltext",
+    "edition": "IEC 62061:2021 + Amd 1:2024 + Amd 2:2026",
+    "checked": "2026-12-10",
+    "note": "Konsoliderad katalogpost identifierad; kontrollera avtalad utgåva."
+  },
+  "iec60204": {
+    "kind": "Standardkatalog",
+    "access": "Öppen katalog / normalt licensierad fulltext",
+    "edition": "IEC 60204-1:2016 + Amd 1:2021",
+    "checked": "2026-12-10",
+    "note": "Kontrollera svensk fastställelse och avtalad utgåva."
+  },
+  "iso14118": {
+    "kind": "Standardkatalog",
+    "access": "Öppen katalog / normalt licensierad fulltext",
+    "edition": "ISO 14118:2017",
+    "checked": "2026-12-10",
+    "note": "Kontrollera svensk fastställelse och avtalad utgåva."
+  },
+  "afs311": {
+    "kind": "Myndighetsföreskrift",
+    "access": "Offentlig författning",
+    "edition": "AFS 2023:11",
+    "checked": "2026-12-10",
+    "note": "Kontrollera gällande lydelse och relevanta kapitel."
+  },
+  "bestallarkrav": {
+    "kind": "Myndighetsvägledning och verksamhetens egna krav",
+    "access": "Öppen vägledning / projektdokument enligt behörighet",
+    "edition": "Projektspecifika anvisningar och kontrakt",
+    "checked": "2026-12-10",
+    "note": "Officiell vägledning är inte en originalkälla för den enskilda organisationens krav."
+  },
+  "lou": {
+    "kind": "Svensk författning",
+    "access": "Offentlig författning",
+    "edition": "SFS 2016:1145",
+    "checked": "2026-12-10",
+    "note": "Kontrollera aktuell lydelse och tillämpligt kapitel."
+  },
+  "ama": {
+    "kind": "Utgivarens vägledning och referensverk",
+    "access": "Öppen vägledning/provläsning / normalt licensierade referensverk",
+    "edition": "Exempel: AMA VVS & Kyla 25 och AMA EL 25; åberopad generation styr",
+    "checked": "2026-12-10",
+    "note": "Utgivarens vägledning och exempel identifierade; fullständiga kodtexter inte granskade."
+  },
+  "bacs": {
+    "kind": "Standardkatalog",
+    "access": "Öppen katalog / normalt licensierade delstandarder",
+    "edition": "ISO 16484-1:2024, -2:2025, -3:2005 (utkast till revision), -5:2026, -6:2026",
+    "checked": "2026-12-10",
+    "note": "Katalogposter för angivna delar identifierade; kontrollera svensk fastställelse och avtal."
+  },
+  "maskinsakerhet": {
+    "kind": "Myndighetsföreskrift och vägledning; kompletterande standarder",
+    "access": "Offentlig författning / normalt licensierade standardfulltexter",
+    "edition": "AFS 2023:4, AFS 2023:11, (EU) 2023/1230 samt relevanta standardutgåvor",
+    "checked": "2026-12-10",
+    "note": "Samlad huvudpost; kontrollera respektive fördjupningskälla och faktisk systemgräns."
+  }
+};
+const reviewedTopicUpdates = {
+  "iso50001": {
+    "source": "https://www.iso.org/standard/69426.html",
+    "alternatives": "Andra dokumenterade energiledningsmetoder kan vara lämpliga; ISO 52120-1 kompletterar arbetet med bedömning av själva automationsfunktionerna."
+  },
+  "iso52120": {
+    "alternatives": "Andra verifierade metoder kan användas om tillämpliga krav och avtal medger det. ISO 50001 kompletterar genom organisationens energiledning, inte som direkt ersättning."
+  },
+  "iec62443": {
+    "source": "https://www.isa.org/standards/isa-62443-series-of-standards",
+    "alternatives": "Andra riskbaserade OT-säkerhetsmetoder kan ge stöd. ISO/IEC 27001 kompletterar med organisatorisk informationssäkerhetsledning, inte som direkt ersättning."
+  },
+  "iso27001": {
+    "alternatives": "Andra dokumenterade ledningsmetoder kan stödja arbetet. IEC 62443 kompletterar med OT-specifika säkerhetsmetoder."
+  },
+  "contract": {
+    "source": "https://foreningenbkk.se/"
+  },
+  "bacnet": {
+    "parentId": "bacs"
+  },
+  "cer": {
+    "type": "Direktiv, lag och standard",
+    "status": "Direktiv / svensk lag från 2027 / frivillig standard",
+    "what": "CER avser berörda kritiska verksamheter. Svensk lag (2026:2139) om motståndskraft hos kritiska verksamhetsutövare träder i kraft den 1 januari 2027. ISO 22301 ger stöd för kontinuitetsledning.",
+    "applies": "Bedöm vilka verksamhetsutövare som omfattas av den svenska lagen, tillämpliga datum och kompletterande regler. ISO 22301 är frivillig om inte åberopad."
+  }
+};
+const additionalOfficialReferences = {
+  "epbd": [
+    [
+      "Boverket – retroaktiva krav på styr- och reglersystem",
+      "https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/krav-pa-byggnadsverk-tomter-mm/retroaktiva/"
+    ],
+    [
+      "Boverket – inspektion och styr- och reglersystem",
+      "https://www.boverket.se/sv/energideklaration/for-energiexperter/inspektion-av-uppvarmnings--och-luftkonditioneringssystem/"
+    ]
+  ],
+  "bfs": [
+    [
+      "PBL (2010:900)",
+      "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/plan-och-bygglag-2010900_sfs-2010-900s/"
+    ],
+    [
+      "PBF (2011:338)",
+      "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/plan-och-byggforordning-2011338_sfs-2011-338/"
+    ]
+  ],
+  "afs": [
+    [
+      "Miljöbalk (1998:808)",
+      "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/miljobalk-1998808_sfs-1998-808/"
+    ]
+  ],
+  "brand": [
+    [
+      "LSO (2003:778)",
+      "https://data.riksdagen.se/dokument/sfs-2003-778.html"
+    ]
+  ],
+  "electric": [
+    [
+      "Elsäkerhetsverket – regler om EMC",
+      "https://www.elsakerhetsverket.se/om-oss/lag-och-ratt/regler-efter-omrade/regler-EMC/"
+    ],
+    [
+      "Elsäkerhetsverket – elsäkerhet för produkter",
+      "https://elsakerhetsverket.se/yrkespersoner/tillverka-och-salja-elprodukter/de-olika-produktkraven/elsakerhet-for-produkter"
+    ]
+  ],
+  "cer": [
+    [
+      "Svensk författningssamling – lag (2026:2139)",
+      "https://www.svenskforfattningssamling.se/doc/20262139.html"
+    ],
+    [
+      "Riksdagen – beslut om ikraftträdande",
+      "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/en-ny-lag-for-okad-motstandskraft-hos-kritiska_he01f%C3%B6u4/"
+    ]
+  ],
+  "contract": [
+    [
+      "Byggherrarna – AB 04 och ABT 06",
+      "https://www.byggherre.se/vara-fragor/affarsavtal/standardavtal/ab-04-och-abt-06"
+    ]
+  ],
+  "mqtt": [
+    [
+      "OASIS – MQTT 5.0",
+      "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html"
+    ]
+  ],
+  "iso13849": [
+    [
+      "ISO 13849-2:2012 – validering",
+      "https://www.iso.org/standard/53640.html"
+    ]
+  ],
+  "bacnet": [
+    [
+      "ISO 16484-5:2026",
+      "https://www.iso.org/standard/92057.html"
+    ]
+  ]
+};
+for (const t of window.FA.topics) {
+  Object.assign(t, reviewedTopicUpdates[t.id] || {});
+  t.sourceInfo = sourceGuidance[t.id];
+  if (additionalOfficialReferences[t.id]) t.references = [...(t.references || []), ...additionalOfficialReferences[t.id]];
+}
