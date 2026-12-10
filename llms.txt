@@ -12,9 +12,9 @@ Materialet och AI-svar som bygger på det är vägledning. Kontrollera gällande
 
 ## Välj läsordning efter användarens avsikt
 
-- **Gå grundkursen (vilande utbildningsspår, endast vid uttrycklig efterfrågan):** [COURSE.md](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation-kurs/main/COURSE.md) är det självständiga kursmaterialet (utkast, ej sakkunniggranskat eller pilottestat). När användaren vill gå eller starta grundkursen, hämta och läs hela COURSE.md, följ handledarinstruktionerna och börja direkt med K01 om deltagaren är ny. Presentera ett moment i taget och invänta deltagarens val utan förval eller facit. Vid återupptagning, fortsätt från deltagarens angivna moment. Om filen inte kan läsas, be användaren ladda ned och bifoga den; skapa inte en ersättningskurs.
 - **Förstå och resonera:** läs [gemensamma AI-instruktioner](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/AI-INSTRUCTIONS.md) och [kunskapsdialogen](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/reasoning.md), eller använd den samlade textfilen nedan. Starta inte kursen vid en sakfråga.
 - **Granska handlingar:** läs [gemensamma AI-instruktioner](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/AI-INSTRUCTIONS.md), [arbetsgången](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/review.md) och [rapportmallen](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/review-report.md), eller använd den samlade textfilen nedan. Bedöm bara handlingar som faktiskt kunde läsas.
+- **Gå grundkursen (vilande utbildningsspår, endast vid uttrycklig efterfrågan):** [COURSE.md](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation-kurs/main/COURSE.md) är det självständiga kursmaterialet (utkast, ej sakkunniggranskat eller pilottestat). När användaren vill gå eller starta grundkursen, hämta och läs hela COURSE.md, följ handledarinstruktionerna och börja direkt med K01 om deltagaren är ny. Presentera ett moment i taget och invänta deltagarens val utan förval eller facit. Vid återupptagning, fortsätt från deltagarens angivna moment. Om filen inte kan läsas, be användaren ladda ned och bifoga den; skapa inte en ersättningskurs.
 
 Kombinera plattformens öppna underlag med egna relevanta referensdokument och verksamhetshandlingar i en lokal eller annan godkänd AI-miljö, förutsatt att licensvillkor, informationsklassning och organisationens regler medger det.
 
@@ -51,6 +51,8 @@ Använd den lokalt tillgängliga filen llms-full.txt och de tillåtna handlingar
 ```
 
 ## Läsordning för kunskapsstöd
+
+Webbplatsens huvudnavigation och översikt följer ordningen Översikt, Samband och tillämpning, System och teknik, Regelverk och standarder. AI-stödet nås via översikten eller direktlänken #ai, inte huvudmenyn. Kursen är vilande och startas endast på uttrycklig begäran.
 
 - [Komplett kunskapsunderlag](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt): arbetsgångar, rapportmall, exempel, kravposter och referensunderlag i en textfil. Rekommenderad när modellen bara ska läsa en fil.
 - [Strukturerade data](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/knowledge.json): samma kunskapsdata i JSON med stabila krav-ID:n. AI-metodiken ligger under `aiSupport`.

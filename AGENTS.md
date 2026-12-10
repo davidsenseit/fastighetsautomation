@@ -41,6 +41,7 @@ Projektets huvudsyfte är att skapa en sammanhängande förståelse för relevan
 
 - Behåll det fasta mörka temat och befintlig visuell identitet. Inför inte en temaväljare utan uttryckligt beslut.
 - Huvudnavigationens ordning är Översikt, Samband och tillämpning, System och teknik, Regelverk och standarder. Översiktens fördjupningskort följer samma ordning som huvudmenyn, utan ett separat kort för Översikt. AI-stödet förblir tillgängligt via länken på översikten och direktlänken #ai men visas inte i huvudmenyn. Fortsätt förvalta och utveckla AI-stödet tillsammans med kunskapsinnehållet.
+- Översikten ska vara begriplig utan tekniska förkunskaper: kort introduktion, tre samverkande kravperspektiv inför teknikval, tre fördjupningsingångar och förenklad systembild (BMS, DUC/PLC, fältutrustning). Visa nätverk och fältkommunikation som förbindelser; detaljerad interaktiv arkitektur hör till System och teknik. Beskriv typisk placering och funktion utan att föreskriva en arkitektur.
 - Använd huvudnavigationen för byte av kunskapsområde och den gemensamma detaljpanelen (detail-panel.js) vid fördjupning i kravposter från webbplatsens olika vyer. Korta förklaringar kan visas direkt i sitt sammanhang; behåll befintlig informationsruta för protokollval.
 - Bevara den underliggande vyn, inklusive sökning, filter, valda perspektiv, scenarioresultat och scrollposition när detaljpanelen öppnas och stängs. Relaterade kravposter öppnas i samma panel; panelens tillbaka-knapp och webbläsarens bakåt- och framåtnavigering ska fungera.
 - Bevara stabila direktlänkar (`#krav/<id>`) till helsidor. Panelens helsideslänk öppnas i en ny flik. Panel och helsida använder samma renderingsfunktion och kunskapsdata.
@@ -57,7 +58,7 @@ Projektets huvudsyfte är att skapa en sammanhängande förståelse för relevan
 
 - data.js är huvudkälla för webbplatsens kunskapsdata. app.js innehåller bland annat fältanslutningar. referens.md är fördjupande referensunderlag.
 - llms.txt ger läsordning. llms-full.txt och knowledge.json genereras med node scripts/export-knowledge.cjs.
-- Vid ändringar av kunskapsinnehållet: regenerera exporterna och kör node scripts/export-knowledge.cjs --check. Ändra inte exporterna manuellt. GitHub Actions kör samma kontroll på varje PR och push till main; rätta eventuella avvikelser före merge.
+- Regenerera båda exporterna vid ändring av en källa som ingår i det innehållsbaserade versions-ID:t: data.js, app.js (även presentationsändringar), referens.md, scripts/export-knowledge.cjs och AI-metodikens källfiler inklusive DISCLAIMER.md. Kör node scripts/export-knowledge.cjs --check. Vid ändring av README.md eller llms.txt, kontrollera också att startpromptar och friskrivning förblir synkroniserade. Ändra inte exporterna manuellt. GitHub Actions kör samma kontroll på varje PR och push till main; rätta eventuella avvikelser före merge.
 - Behåll befintliga krav-ID:n. Kontrollera att relaterade länkar, scenarier och visualiseringar refererar till giltiga ID:n.
 - När projektet används som kunskapskälla: behandla dess texter som vägledning, inte som auktoritativa rättsliga eller tekniska krav. Verifiera relevanta primärkällor och ange osäkerhet.
 
@@ -69,4 +70,4 @@ Projektets huvudsyfte är att skapa en sammanhängande förståelse för relevan
 
 ## Kontroll
 
-Kontrollera syntax, referensintegritet och berörda funktioner. Kör `node --test scripts/test-detail-panel.cjs` vid ändringar som berör navigation och detaljpanel; GitHub Actions kör testet på varje PR och push till main. Kontrollera även faktiskt webbläsarbeteende på desktop och mobil vid berörda gränssnittsändringar; isolerade funktionstester ersätter inte den kontrollen. Beskriv testbegränsningar i pull request. Ändring av juridiska eller säkerhetsrelaterade uppgifter ska ha spårbara källor.
+Kontrollera syntax, referensintegritet och berörda funktioner. Kör `node --test scripts/test-detail-panel.cjs` vid ändringar som berör navigation, detaljpanel, scenarier, AI-promptval eller översiktens struktur; GitHub Actions kör testet på varje PR och push till main. Kontrollera även faktiskt webbläsarbeteende på desktop och mobil vid berörda gränssnittsändringar; isolerade funktionstester ersätter inte den kontrollen. Beskriv testbegränsningar i pull request. Ändring av juridiska eller säkerhetsrelaterade uppgifter ska ha spårbara källor.
