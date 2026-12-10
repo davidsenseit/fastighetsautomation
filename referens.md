@@ -3,7 +3,7 @@
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 17 |
+| Revision | 18 |
 | Datum | 2026-12-10 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -448,6 +448,25 @@ Pilarna visar möjliga informationsvägar, inte vem som initierar en anslutning.
 | Fjärrservice | Avgränsa godkänt uppdrag, identitet, tid, autentisering, loggning och återkallande; bedöm alternativa servicevägar. |
 
 Diagrammet är principiellt och förutsätter inte direkt internetexponering av OT. Bedöm tillämpliga krav på cybersäkerhet, kontinuitet, databehandling, produkt- och AI-krav samt avtal och faktisk systemgräns. Teknisk vägledning: [NIST SP 800-82 Rev. 3](https://csrc.nist.gov/pubs/sp/800/82/r3/final) och [CISA m.fl., Primary Mitigations to Reduce Cyber Threats to Operational Technology](https://www.cisa.gov/sites/default/files/2025-05/fact-sheet-primary-mitigations-to-reduce-cyber-threats-to-operational-technology-508c.pdf). Webbplatsens interaktiva fördjupning finns under System och teknik → IT, OT och molntjänster; tillämpningsscenario under Samband och tillämpning.
+
+#### Jämför anslutningsprinciper
+
+Samma behov kan lösas på olika sätt. Jämför vägen in och ut, vad en ansluten enhet kan nå och vad som kan hända om den tas över. Pilarna visar exempel på informationsvägar; de är inte i sig bevis på behörighet eller angrepp.
+
+| Princip | Nätverksräckvidd och möjlig påverkan |
+| --- | --- |
+| 1. Anslutning utifrån | Avgörs av var anslutningen slutar och vilka andra system den lokala mottagaren når. Om den exponerade tjänsten eller ett konto tas över kan angriparen få åtkomst till det som tjänsten och kontot når. |
+| 2. Utgående anslutning med bred OT-åtkomst | Servern har i detta exempel nätverksåtkomst till många OT-enheter. Det är inte samma sak som att den har behörighet att styra dem. Tas integrationsservern över kan den bli en språngbräda till andra system. En utgående anslutning är inte i sig ett skydd mot detta. |
+| 3. Utgående anslutning via en avskild integrationsserver | Endast en bestämd BMS-tjänst får nås direkt. Certifikat kan styrka identiteten hos en eller båda kommunikationsparterna och TLS skydda trafiken; rättigheter till data och kommandon bestäms separat. Om servern tas över är den direkta nätverksräckvidden mindre än i exempel 2. BMS-gränssnittet kan fortfarande missbrukas inom tillgängliga rättigheter eller genom sårbarheter. |
+| 4. Enkelriktad överföring | Ingen returtrafik genom den enkelriktade förbindelsen. Läsbehörighet via vanlig dubbelriktad kommunikation är inte samma sak. Denna väg begränsar möjligheten att påverka OT utifrån, men andra anslutningar, lokal utrustning och dataläckage måste fortfarande bedömas. |
+| 5. Leverantörens egen anslutning via mobilnät | Är utrustningen avskild från OT kan den sakna direkt väg till övriga OT-enheter. Är den ansluten både till mobilvägen och OT är den dubbelansluten (dual-homed). Om utrustningen eller fjärråtkomsten tas över kan utrustningen användas som språngbräda (pivoting) för att försöka nå andra enheter i OT (lateral movement). Det kan ske även utan avsiktligt aktiverad nätverksrouting. Bred åtkomst är inte automatisk; faktisk räckvidd, tjänster och behörigheter avgör. |
+| 6. Gemensamt kontrollerad fjärrservice | Åtkomsten avgränsas till de system, funktioner och tider som uppdraget behöver. Även en kontrollerad åtkomsttjänst kan bli en angreppspunkt. Skillnaden är att åtkomsten kan avgränsas, övervakas och återkallas centralt. |
+
+Exemplen kan kombineras. De visar olika kommunikationsvägar och möjliga konsekvenser, inte en säkerhetsklassning eller färdig projekteringslösning. Bedöm hela lösningen utifrån funktion, risk, tillämpliga krav och avtal.
+
+Vem startar anslutningen – och kan svar eller kommandon komma tillbaka? Vilka nätverk och enheter går faktiskt att nå, även via mobilnät eller andra separata vägar? Vem får läsa eller ändra vad, och hur kontrolleras identiteten? Vad kan påverkas om en enhet tas över eller kommunikationen försvinner? Vem ansvarar för att övervaka, begränsa, prova och återkalla åtkomsten?
+
+Begrepp och hotbild: [MITRE ATT&CK for ICS – Lateral Movement](https://attack.mitre.org/tactics/TA0109/).
 
 ## 8. AI och automatiserad beslutsfunktion
 
