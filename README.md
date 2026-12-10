@@ -12,12 +12,14 @@ Plattformen behandlar krav som påverkar fastighetsautomationens funktion, konst
 
 ## Kunskapsplattformen
 
-- Översikt: syfte, fyra vägledande frågor, tekniska nivåer och skillnaden mellan lagkrav, standarder, avtalskrav och teknikval.
-- Regelverk och standarder: sökbart bibliotek inklusive LOU och verksamhets- och beställarkrav, med kravstatus, tillämplighet, praktisk innebörd, alternativ, ansvar, verifiering och källor.
-- System och teknik: interaktiv systemarkitektur, valbara kravperspektiv, gränssnitt mot angränsande teknikdiscipliner, livscykel och teknisk rådighet, lokal och distribuerad I/O, fältkommunikation och jämförelse av kommunikationsexempel (BACnet, OPC UA och MQTT/Sparkplug B).
-- Samband och tillämpning: kravkarta, enskilda samband, livscykel, ansvarsfördelning, funktionella beroenden och praktiska scenarier med kunskapsfrågor och villkorade vägval; utredningsgång öppnas vid behov.
-- Använd med AI (via översikten och direktlänken `#ai`): kopierbara instruktioner och öppet kunskapsunderlag för fördjupning och dokumentgranskning i användarens egen AI-miljö.
-- Om projektet: AI-friskrivning och öppen granskning.
+Huvudmenyn och fördjupningskorten på översikten följer den pedagogiska ordningen nedan. Användaren kan gå direkt till det område som behövs.
+
+- [Översikt](https://davidsenseit.github.io/fastighetsautomation/#oversikt): enkel introduktion, tre samverkande kravperspektiv inför teknikval och en förenklad systembild med BMS, DUC/PLC, fältutrustning och kommunikation mellan nivåerna.
+- [Samband och tillämpning](https://davidsenseit.github.io/fastighetsautomation/#samband): kravkarta, enskilda samband, livscykel, ansvar, funktionella beroenden och praktiska scenarier. Kunskapsfrågor skiljs från villkorade vägval; svarsalternativen slumpas utan förval och utredningsgången öppnas vid behov.
+- [System och teknik](https://davidsenseit.github.io/fastighetsautomation/#arkitektur): interaktiv systemarkitektur med valbara kravperspektiv, systemgränser, livscykel och teknisk rådighet, lokal/distribuerad I/O samt kommunikationsalternativ.
+- [Regelverk och standarder](https://davidsenseit.github.io/fastighetsautomation/#bibliotek): sökbart kravbibliotek med syfte, tillämplighet, kravstatus, samband, officiella källor och uppgifter om åtkomst och utgåva. Praktisk tillämpning, ansvar och verifiering öppnas vid behov.
+- [Använd med AI](https://davidsenseit.github.io/fastighetsautomation/#ai): kompletterande funktion utanför huvudmenyn; nås från översikten eller direktlänken. Två arbetslägen med startpromptar för online- respektive offlineanvändning.
+- Om projektet: syfte, avgränsning, friskrivning och öppen granskning (via sidfoten).
 
 ## Använd projektet med en språkmodell
 
@@ -93,8 +95,13 @@ Om modellen inte hittar kursen via repolänken, ge den direktlänken till COURSE
 | referens.md | Primärt fördjupande kunskapsunderlag med Mermaid. |
 | llms.txt | Index för språkmodeller. |
 | llms-full.txt | Genererad samlad lästext. |
-| knowledge.json | Genererad maskinläsbar export, schemaVersion 1. |
-| scripts/test-detail-panel.cjs | Isolerade regressionstester för kravpanel och navigation. |
+| knowledge.json | Genererad maskinläsbar export, schemaVersion 1, med gemensamt innehållsbaserat versions-ID som TXT-exporten. |
+| scripts/test-detail-panel.cjs | Regressionstester för navigation, kravpanel, scenarier, AI-promptval, testfall och översikt. |
+| ai/AI-INSTRUCTIONS.md, ai/reasoning.md, ai/review.md | Gemensamma AI-principer och två arbetslägen. |
+| ai/review-report.md, ai/examples.md | Rapportmall och fiktiva exempel. |
+| tests/ai/test-cases.json, tests/ai/evaluation.md | Fiktiva testfall och utvärderingsprotokoll för modellkörningar. |
+| DISCLAIMER.md | Huvudkälla för användningsbegränsningar och friskrivning. |
+| PROJECT_PLAN.md | Prioriterade etapper, status, acceptanskriterier och beslut. |
 | .github/workflows/navigation-check.yml | Automatisk syntaxkontroll och navigationsregressionstest i GitHub Actions. |
 | scripts/export-knowledge.cjs | Deterministisk generator och kontroll av exportsynkronisering. |
 | .github/workflows/knowledge-sync.yml | Automatisk synkroniseringskontroll i GitHub Actions. |
@@ -104,19 +111,19 @@ Livscykel och rådighet omfattar fem dimensioner av öppenhet, illustrativa utby
 
 ### Informationsmodell
 
-Varje kravpost har källvägledning (källtyp, åtkomst, identifierad utgåva, datum och kontrollens begränsningar) samt ett stabilt ID och beskriver syfte, tillämplighet, adressat, typ, kravstatus, praktisk påverkan, alternativ, verifiering och källor. Samband refererar till krav-ID:n. Redaktionell relevans anges med relevance (core, context, reference); parentId anger tematisk huvudpost för en fördjupning. Alla poster är sökbara och behåller sina direktlänkar. Relevans är inte kravstatus. Scenarier är fiktiva. Enstaka kravreferenser i scenariosteg har topicId; samlade utredningsmoment har title och topicIds för flera exempel på fördjupning. Visualiseringar anger möjliga beröringspunkter, inte formellt juridiskt ansvar.
+Varje kravpost har källvägledning (källtyp, åtkomst, identifierad utgåva, datum och kontrollens begränsningar) samt ett stabilt ID och beskriver syfte, tillämplighet, adressat, typ, kravstatus, praktisk påverkan, alternativ, verifiering och källor. Samband refererar till krav-ID:n. Redaktionell relevans anges med relevance (core, context, reference); parentId anger tematisk huvudpost för en fördjupning. Alla poster är sökbara och behåller sina direktlänkar. Relevans är inte kravstatus. Scenarier är fiktiva. I exporten skiljer questionType mellan knowledge (bäst underbyggt svar) och tradeoff (villkorat vägval); focus beskriver samverkande perspektiv. AI-promptar ligger under aiSupport.startPrompts och versions-ID under metadata.bundleVersion. Enstaka kravreferenser i scenariosteg har topicId; samlade utredningsmoment har title och topicIds för flera exempel på fördjupning. Visualiseringar anger möjliga beröringspunkter, inte formellt juridiskt ansvar.
 
 Innehållet bearbetas enligt den redaktionella principen i AGENTS.md: utgå från läsarens behov, integrera nya insikter i helheten och bevara nödvändiga sakliga nyanser.
 
 ## Projektplan
 
-[Projektplan – AI-stöd och kvalitetssäkring](PROJECT_PLAN.md) beskriver föreslagna etapper, leveranser, risker och acceptanskriterier för fortsatt utveckling. Planerade funktioner ska inte betraktas som tillgängliga förrän de har implementerats och verifierats.
+[Projektplan – Fastighetsautomation](PROJECT_PLAN.md) beskriver den aktiva utvecklingsordningen P1–P6 och tidigare tekniska delleveranser E1–E8. P1–P4 är implementerade i main; acceptansverifiering, faktiska modellkörningar, sakkunnig/juridisk granskning och användarpilot kvarstår enligt P5. K1 är ett vilande utbildningsspår. Implementerad funktion är inte detsamma som verifierad acceptans.
 
 ## Utveckling och publicering
 
-Öppna index.html direkt eller servera katalogen statiskt. Ingen byggprocess, backend eller externa JavaScript-beroenden behövs för webbplatsen. Webbplatsen använder ett fast mörkt tema. Interna kravlänkar öppnar en detaljpanel utan att nollställa den aktuella vyn. Befintliga direktlänkar (`#krav/<id>`) fungerar fortfarande som helsidor. Panelens helsideslänk öppnas i en ny flik så att utgångsvyn bevaras. Kör `node --test scripts/test-detail-panel.cjs` för att testa panelens navigationslogik. GitHub Pages publicerar från main och rotkatalogen.
+Öppna index.html direkt eller servera katalogen statiskt. Ingen byggprocess, backend eller externa JavaScript-beroenden behövs för webbplatsen. Webbplatsen använder ett fast mörkt tema. Interna kravlänkar öppnar en detaljpanel utan att nollställa den aktuella vyn. Befintliga direktlänkar (`#krav/<id>`) fungerar fortfarande som helsidor. Panelens helsideslänk öppnas i en ny flik så att utgångsvyn bevaras. Kör `node --test scripts/test-detail-panel.cjs` för att testa navigation, scenarioordning, AI-promptval, testkorpus och översiktens struktur. Isolerade regressionstester ersätter inte faktisk webbläsarverifiering eller modelltester. GitHub Pages publicerar från main och rotkatalogen.
 
-När kunskapsinnehållet, AI-metodiken under `ai/` eller `DISCLAIMER.md` ändras:
+När en källa som ingår i exportens innehållsbaserade versions-ID ändras (även presentationsändringar i app.js), regenerera exporterna. Det gäller data.js, app.js, referens.md, exportgeneratorn och AI-metodikens källfiler inklusive DISCLAIMER.md:
 
 ```bash
 node scripts/export-knowledge.cjs
