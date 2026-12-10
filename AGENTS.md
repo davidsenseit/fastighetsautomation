@@ -60,7 +60,7 @@ Projektet är en leverantörsneutral pedagogisk kunskapsplattform om fastighetsa
 
 ## Utbildningsspår
 
-- Huvudrepot är gemensam ingång. Kursen förvaltas självständigt i https://github.com/davidsenseit/fastighetsautomation-kurs; kopiera inte kursinnehållet till huvudrepot.
+- Utbildningsspåret är tills vidare vilande i webbplatsens presentation. Visa inga kursingångar i huvudnavigationen, på översikten eller i reservtexten; behåll befintlig direktlänk och AI-ingång vid uttrycklig efterfrågan. Kursen förvaltas självständigt i https://github.com/davidsenseit/fastighetsautomation-kurs; kopiera inte kursinnehållet till huvudrepot.
 - Vid uttrycklig önskan att gå kursen, hämta och läs hela COURSE.md, följ dess handledarinstruktioner och börja med K01 eller återuppta angivet moment. Visa ett moment i taget, utan förval eller facit före deltagarens val. Vid utebliven åtkomst, be deltagaren bifoga kursfilen i stället för att skapa ersättningsinnehåll.
 - Håll kurshänvisning och status synkroniserade i README.md, llms.txt, data.js, webbplatsen och genererade exporter. Sakkunniggranskning och pilot krävs innan kursen kan beskrivas som verifierad.
 
