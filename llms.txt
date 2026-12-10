@@ -23,16 +23,32 @@ Kombinera plattformens öppna underlag med egna relevanta referensdokument och v
 ### Förstå och resonera om krav eller teknikval
 
 ```text
-Läs https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt eller den bifogade kopian. Använd arbetsläget Förstå och resonera för min fråga: [skriv frågan]. Skilj krav och vägledning från teknikval. Säg vilka källor du kunde kontrollera och vad som är osäkert.
+Läs https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt eller den tillgängliga kopian av llms-full.txt. Använd arbetsläget Förstå och resonera för min fråga: [skriv frågan]. Använd relevanta originalkällor och mina tillåtna dokument om du faktiskt kan läsa dem. Skilj vägledning, krav, teknikval och slutsats. Ange vilka källor och delar som lästs, vad som saknas och vad som inte kan verifieras.
 ```
 
 ### Granska mina handlingar
 
 ```text
-Läs https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt eller den bifogade kopian. Använd arbetsläget Granska handlingar för [ange objekt och avgränsning]. Granska bara bifogade handlingar du kan läsa, redovisa underlag och revisioner och använd rapportmallen. Ange vad som inte är granskat eller verifierat.
+Läs https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt eller den tillgängliga kopian av llms-full.txt. Använd arbetsläget Granska handlingar för [objekt och avgränsning]. Redovisa lästa dokument, revisioner och avsnitt, spåra varje bedömning till källa och använd rapportmallen. Om originalkälla, handling eller relevant avsnitt saknas, märk berörd bedömning ej verifierad; fortsätt med tillgängliga krav.
 ```
 
 Om modellen inte kan läsa länken, [ladda ned `llms-full.txt`](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt) och bifoga filen i samma chatt. Vid dokumentgranskning bifogar du bara handlingar som får delas i en AI-miljö godkänd för deras informationsklassning. Om modellen saknar en fil, en bilaga eller inte kan läsa hela innehållet ska den ange vad som saknas och inte gissa.
+
+### Lokal eller offline AI
+
+Ladda ned den samlade filen `llms-full.txt` innan internetåtkomst stängs. Gör den och relevanta tillåtna originalkällor och verksamhetsdokument tillgängliga i din AI-miljö, till exempel via lokal filåtkomst, lokal dokumenthämtning eller inklistrade relevanta avsnitt. Båda exporterna har samma innehållsbaserade versions-ID; spara ID:t och dokumentrevisioner tillsammans med resultatet. Modellen ska inte anta att ett dokument är läst bara för att det finns i en dokumentdatabas. Om hela filen inte ryms eller går att läsa, bearbeta i delar och ange faktisk täckning.
+
+**Förstå och resonera utan internetåtkomst**
+
+```text
+Använd den lokalt tillgängliga filen llms-full.txt och de tillåtna referens- och verksamhetsdokument jag gör tillgängliga. Arbeta utan internetåtkomst. Följ arbetsläget Förstå och resonera för min fråga: [skriv frågan]. Inventera vilka dokument, utgåvor och avsnitt du faktiskt kan läsa. Skilj vägledning, originalkällor, projektkrav och slutsats. Ange vad som saknas och vad som inte kan verifieras. Gissa inte innehåll eller aktuell utgåva.
+```
+
+**Granska handlingar utan internetåtkomst**
+
+```text
+Använd den lokalt tillgängliga filen llms-full.txt och de tillåtna handlingar och referensdokument jag gör tillgängliga. Arbeta utan internetåtkomst. Följ arbetsläget Granska handlingar för [objekt och avgränsning] och använd rapportmallen. Redovisa dokument, revisioner och faktiskt lästa avsnitt. Spåra varje bedömning till källa; markera otillgänglig originaltext eller andra saknade belägg som ej verifierade. Granska det som kan läsas utan att gissa eller ge godkännanden.
+```
 
 ## Läsordning för kunskapsstöd
 
