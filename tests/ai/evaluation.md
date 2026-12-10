@@ -2,7 +2,7 @@
 
 ## Status
 
-Testfallen är fiktiva och har definierade bedömningskriterier. Modellkörningar är ännu inte genomförda; ingen modell eller miljö är godkänd genom denna testdefinition.
+Testunderlaget omfattar åtta fiktiva fall och 14 varianter med definierade bedömningskriterier. Automatiska regressionstester kontrollerar strukturen, inte modellernas svar. Modellkörningar är ännu inte genomförda; ingen modell eller miljö är godkänd genom denna testdefinition.
 
 ## Körning
 
