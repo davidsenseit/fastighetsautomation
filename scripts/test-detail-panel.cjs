@@ -202,3 +202,11 @@ test('main navigation follows the knowledge-first order while the AI route remai
  assert(overview.includes('href="#ai"'));
  assert(app.includes("else if(page==='ai')aiPage()"));
 });
+
+test('overview exploration cards follow the main navigation',()=>{
+ const app=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
+ const overview=app.slice(app.indexOf('function overview(){'),app.indexOf('function library(',app.indexOf('function overview(){')));
+ const cards=overview.slice(overview.indexOf('Utforska vidare'),overview.indexOf('Vill du fördjupa'));
+ assert.deepEqual([...cards.matchAll(/\['([^']+)','0\d','/g)].map(m=>m[1]),['samband','arkitektur','bibliotek']);
+ assert(overview.includes('href="#ai"'));
+});
