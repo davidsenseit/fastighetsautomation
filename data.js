@@ -2361,42 +2361,42 @@ window.FA.visuals.cloud = {
         ]
       ],
       "reach": "Servern har i detta exempel nätverksåtkomst till många OT-enheter. Det är inte samma sak som att den har behörighet att styra dem.",
-      "risk": "Tas integrationsservern över kan den bli en språngbräda till andra system. En utgående anslutning är inte i sig ett skydd mot detta.",
+      "risk": "Om en obehörig tar kontroll över integrationsservern kan den användas för att försöka nå andra system. En utgående anslutning är inte i sig ett skydd mot detta.",
       "check": "Kontrollera vilka nätverksmål servern faktiskt når och vilka funktioner molntjänsten kan påverka."
     },
     {
       "id": "segmented",
       "title": "3. Utgående anslutning via en avskild integrationsserver",
-      "summary": "En server placeras i en separat nätverkszon, med en avgränsad kommunikationsväg till BMS. Den behöver inte ha direkt åtkomst till DUC/PLC.",
+      "summary": "Molnleverantören har en lokal integrationsserver hos fastighetsägaren, men utanför OT-nätet. Servern startar själv anslutningen till molnet och kan både skicka driftdata och hämta exempelvis nya börvärdesförslag. Den får bara kommunicera med en bestämd tjänst på BMS-servern.",
       "path": [
         [
           "Molntjänst",
-          "Data ↑  ·  eventuella förslag ↓"
+          "Skickar driftdata ↑ · hämtar förslag ↓"
         ],
         [
           "Brandvägg",
           "Anslutning startas inifrån ↑"
         ],
         [
-          "Integrationsserver i separat zon",
-          "Certifikatskyddat gränssnitt ↕"
+          "Lokal integrationsserver – separat nät, utanför OT",
+          "Förbindelse med certifikat ↕"
         ],
         [
           "Brandvägg / begränsad nätverksväg",
-          "Endast avtalad BMS-tjänst ↕"
+          "Endast BMS-serverns adress och avtalad port ↕"
         ],
         [
-          "BMS",
-          "Lokal styrning via BMS enligt rättigheter ↕"
+          "BMS – API med begränsad läs- och skrivrätt",
+          "BMS förmedlar endast tillåtna ändringar inom OT ↕"
         ],
         [
-          "DUC/PLC – ingen direkt väg från integrationsservern",
+          "DUC/PLC och övriga OT-enheter – ingen direkt väg från integrationsservern",
           ""
         ]
       ],
-      "reach": "Endast en bestämd BMS-tjänst får nås direkt. Certifikat kan styrka identiteten hos en eller båda kommunikationsparterna och TLS skydda trafiken; rättigheter till data och kommandon bestäms separat.",
-      "risk": "Om servern tas över är den direkta nätverksräckvidden mindre än i exempel 2. BMS-gränssnittet kan fortfarande missbrukas inom tillgängliga rättigheter eller genom sårbarheter.",
-      "check": "Verifiera segmentering, certifikat och objekträttigheter, nekad direkt åtkomst till andra OT-enheter samt lokala gränser och reservdrift."
+      "reach": "Servern saknar direkt anslutning till OT-nätet. Brandväggen tillåter endast kommunikation till BMS-serverns bestämda nätverksadress och port. En krypterad förbindelse med certifikat kontrollerar identiteten. BMS erbjuder ett API (ett gränssnitt för informationsutbyte mellan program) där ett särskilt konto eller en systemidentitet bara får läsa och skriva avtalade värden, exempelvis läsa temperaturer och ändra vissa börvärden. Certifikatet i sig ger inga sådana behörigheter.",
+      "risk": "Om en obehörig tar kontroll över integrationsservern kan den inte direkt kontakta DUC/PLC eller andra OT-enheter när avgränsningen fungerar som avsett. Detta begränsar risken jämfört med exempel 2. BMS-gränssnittet kan fortfarande missbrukas inom tillåtna rättigheter eller genom säkerhetsbrister. Lokala driftgränser och skydd behövs därför fortfarande.",
+      "check": "Prova att servern bara når BMS på avtalad port och inte andra OT-enheter, att certifikat kontrolleras och att API:t nekar läsning och skrivning av andra värden. Prova även lokala styrgränser och fortsatt funktion när molntjänsten försvinner."
     },
     {
       "id": "oneway",
@@ -2427,7 +2427,7 @@ window.FA.visuals.cloud = {
       "path": [
         [
           "Leverantörens fjärrservice",
-          "Mobilnät / eventuell VPN ↕"
+          "Mobilnät / eventuell skyddad anslutning ↕"
         ],
         [
           "Mobilrouter eller modem",
@@ -2442,21 +2442,21 @@ window.FA.visuals.cloud = {
           ""
         ]
       ],
-      "reach": "Är utrustningen avskild från OT kan den sakna direkt väg till övriga OT-enheter. Är den ansluten både till mobilvägen och OT är den dubbelansluten (dual-homed).",
-      "risk": "Om utrustningen eller fjärråtkomsten tas över kan utrustningen användas som språngbräda (pivoting) för att försöka nå andra enheter i OT (lateral movement). Det kan ske även utan avsiktligt aktiverad nätverksrouting. Bred åtkomst är inte automatisk; faktisk räckvidd, tjänster och behörigheter avgör.",
-      "check": "Inventera även modem, privata APN och VPN. Verifiera nätverksgränser, åtkomst och möjlighet att spärra eller koppla bort vägen. Även avskild utrustning kan påverka byggnadens funktion."
+      "reach": "Om utrustningen inte har någon anslutning till OT-nätet saknar den en direkt väg till övriga OT-enheter. Om den är ansluten både via mobilnätet och till OT-nätet finns en möjlig väg vidare.",
+      "risk": "Om en obehörig tar kontroll över utrustningen kan den användas för att försöka nå andra enheter i OT-nätet, exempelvis BMS eller DUC/PLC. Det kan ske även om utrustningen inte är avsedd att förmedla trafik mellan näten. Vilka system som kan nås och påverkas beror på hur nätet och behörigheterna är utformade.",
+      "check": "Kartlägg även modem och separata anslutningar, inklusive privata mobilnät och skyddade fjärranslutningar. Verifiera nätverksgränser, åtkomst och möjlighet att spärra eller koppla bort vägen. Även avskild utrustning kan påverka byggnadens funktion."
     },
     {
       "id": "managed",
       "title": "6. Gemensamt kontrollerad fjärrservice",
-      "summary": "Leverantören får serviceåtkomst via en av fastighetsägaren förvaltad tjänst. En godkänd hoppserver kan vara en av flera möjliga lösningar.",
+      "summary": "Leverantören får serviceåtkomst via en av fastighetsägaren förvaltad tjänst. Anslutningen kan exempelvis gå via en särskild server som kontrollerar åtkomsten.",
       "path": [
         [
           "Leverantörens tekniker",
           "Identifiering och godkänt uppdrag ↓"
         ],
         [
-          "Kontrollerad fjärråtkomst / hoppserver",
+          "Kontrollerad fjärråtkomst",
           "Avgränsad väg ↕"
         ],
         [
@@ -2466,7 +2466,7 @@ window.FA.visuals.cloud = {
       ],
       "reach": "Åtkomsten avgränsas till de system, funktioner och tider som uppdraget behöver.",
       "risk": "Även en kontrollerad åtkomsttjänst kan bli en angreppspunkt. Skillnaden är att åtkomsten kan avgränsas, övervakas och återkallas centralt.",
-      "check": "Verifiera flerfaktorsautentisering för användare, godkännande, loggning, behörigheter, återkallande och bortfall."
+      "check": "Kontrollera säker inloggning med flera steg, godkännande, loggning, behörigheter, möjlighet att stänga åtkomsten och vad som händer vid avbrott."
     }
   ],
   "terms": [
@@ -2483,8 +2483,8 @@ window.FA.visuals.cloud = {
       "Certifikatet hjälper till att styrka identitet. Behörigheten avgör vad en part får läsa eller ändra. Kryptering, identitet och rättigheter är olika skydd."
     ],
     [
-      "Dubbelansluten enhet (dual-homed)",
-      "En enhet med tillgång till två nät. En angripare kan under vissa förutsättningar använda den som språngbräda (pivoting) för att förflytta sig mellan system (lateral movement). En hoppserver är däremot en avsiktlig, kontrollerad mellanpunkt."
+      "Enhet ansluten till två nätverk",
+      "En enhet som har kontakt med exempelvis mobilnätet och OT-nätet samtidigt. Om en obehörig tar kontroll över enheten kan den bli en väg vidare till andra system. Det betyder inte att alla andra system automatiskt blir tillgängliga."
     ],
     [
       "Konsekvensområde",
