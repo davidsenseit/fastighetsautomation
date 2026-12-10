@@ -29,7 +29,7 @@ function topic(id) {
   if (!ids.has(id)) throw new Error('Okänt krav-ID: ' + id);
   return ids.get(id);
 }
-for(const t of data.topics){if(!data.relevanceLevels.some(l=>l[0]===t.relevance))throw new Error('Saknad relevans: '+t.id);if(t.parentId)topic(t.parentId);for(const ref of [...t.links,...t.alternativeIds])topic(ref);}
+for(const t of data.topics){const s=t.sourceInfo;if(!s||!['kind','access','edition','checked','note'].every(key=>typeof s[key]==='string'&&s[key].trim()))throw new Error('Ofullständig källvägledning: '+t.id);if(!data.relevanceLevels.some(l=>l[0]===t.relevance))throw new Error('Saknad relevans: '+t.id);if(t.parentId)topic(t.parentId);for(const ref of [...t.links,...t.alternativeIds])topic(ref);}
 const project = 'https://github.com/davidsenseit/fastighetsautomation';
 const site = 'https://davidsenseit.github.io/fastighetsautomation/';
 const raw = 'https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/';
@@ -128,7 +128,7 @@ for (const t of [...json.topics].sort((a,b)=>data.relevanceLevels.findIndex(x=>x
     '- Praktisk innebörd: '+t.practice, '- Verifiering: '+t.verify,
     '- Alternativ: '+t.alternatives, '- Relaterade krav: '+names(t.links),
     '- Alternativa eller kompletterande metoder: '+(names(t.alternativeIds)||'Inga angivna'),
-    '- Originalkälla: '+t.source, '- Fördjupning: '+t.url, '');
+    '- Källingång: '+t.source, '- Källtyp: '+t.sourceInfo.kind, '- Tillgång: '+t.sourceInfo.access, '- Identifierad utgåva/referens: '+t.sourceInfo.edition, '- Källkontroll '+t.sourceInfo.checked+': '+t.sourceInfo.note+' Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.', '- Fördjupning: '+t.url, '');
   if(t.references) for(const [label,url] of t.references) add('- Relaterad källa: '+label+' — '+url);
   if(t.guide) {
     add('**'+t.guide.title+'**','');
