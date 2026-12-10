@@ -68,6 +68,11 @@ Projektets huvudsyfte är att skapa en sammanhängande förståelse för relevan
 - Vid uttrycklig önskan att gå kursen, hämta och läs hela COURSE.md, följ dess handledarinstruktioner och börja med K01 eller återuppta angivet moment. Visa ett moment i taget, utan förval eller facit före deltagarens val. Vid utebliven åtkomst, be deltagaren bifoga kursfilen i stället för att skapa ersättningsinnehåll.
 - Håll kurshänvisning och status synkroniserade i README.md, llms.txt, data.js, webbplatsen och genererade exporter. Sakkunniggranskning och pilot krävs innan kursen kan beskrivas som verifierad.
 
+## Webbplatsens version
+
+- Uppdatera alltid webbplatsens version i varje PR eller direkt ändring till main, även vid dokumentations- och stödfilsändringar. Kör `node scripts/site-version.cjs --update` som sista steg före färdig PR och committa index.html. Versionen visas i sidfoten som år-månad-dag timme:minut UTC och måste vara strikt nyare än versionen på main. Om flera uppdateringar sker samma minut, vänta till nästa minut.
+- Kör `node scripts/site-version.cjs --check` och `node --test scripts/test-site-version.cjs`. GitHub Actions jämför med basgrenens version vid PR och föregående version vid push till main. Rätta en underkänd kontroll före merge. Webbversionen är separat från AI-exportens innehållsbaserade versions-ID.
+
 ## Kontroll
 
 Kontrollera syntax, referensintegritet och berörda funktioner. Kör `node --test scripts/test-detail-panel.cjs` vid ändringar som berör navigation, detaljpanel, scenarier, AI-promptval eller översiktens struktur; GitHub Actions kör testet på varje PR och push till main. Kontrollera även faktiskt webbläsarbeteende på desktop och mobil vid berörda gränssnittsändringar; isolerade funktionstester ersätter inte den kontrollen. Beskriv testbegränsningar i pull request. Ändring av juridiska eller säkerhetsrelaterade uppgifter ska ha spårbara källor.

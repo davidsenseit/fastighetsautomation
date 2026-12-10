@@ -132,6 +132,10 @@ node scripts/export-knowledge.cjs --check
 
 GitHub Actions kör synkroniseringskontrollen och separata navigationsregressionstester på varje pull request och push till main. Rätta navigationsregressioner före merge. Om synkroniseringskontrollen påvisar en avvikelse, regenerera exporterna och uppdatera PR:n. Versionshantera de genererade filerna i samma PR som källändringen. Ändra inte genererade filer för hand. Generatorn behöver Node.js, men inga externa beroenden.
 
+### Webbplatsens version
+
+Sidfoten visar webbversionen som år-månad-dag timme:minut UTC. Uppdatera den i varje PR med `node scripts/site-version.cjs --update` (sista steget före färdig PR) och committa index.html. Kör `node scripts/site-version.cjs --check`. GitHub Actions-jobbet Verify website version kontrollerar format och att versionen är strikt nyare än basgrenens respektive föregående version. En manuell körning kontrollerar formatet. Webbversionen är tidpunkten för ändringen, inte tidpunkten för publiceringen, och är separat från kunskapsexportens innehållsbaserade ID. För att automatiskt blockera merge vid underkänd kontroll behöver jobbet vara ett obligatoriskt statuskrav i main-grenens regler.
+
 ## Om innehållet och granskning
 
 Materialet är en AI-genererad pedagogisk tolkning som syftar till att skapa förståelse för lagar, regelverk och standarder inom fastighetsautomation, deras samverkan och praktiska betydelse. Innehållet kan innehålla felaktigheter eller förenklingar och ersätter inte originalkällor, formella kravställningar eller sakkunniga bedömningar.
