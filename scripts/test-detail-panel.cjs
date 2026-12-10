@@ -91,3 +91,40 @@ test('fallback when native dialog is unavailable keeps ordinary navigation',()=>
  assert(!h.click(h.anchor('#krav/nis2')).defaultPrevented);
  h.navigate('#krav/nis2');assert.deepEqual(h.routes,['#bibliotek','#krav/nis2']);
 });
+
+test('scenario alternatives stay unselected initially, keep their feedback and preserve order and selection',()=>{
+ const app=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
+ const data=fs.readFileSync(path.join(__dirname,'../data.js'),'utf8');
+ const sandbox={window:{}};
+ vm.runInNewContext(data,sandbox);
+ const chunk=app.slice(app.indexOf('const scenarioStates = new Map();'),app.indexOf('function examples(caseId)'));
+ vm.runInNewContext("const esc=String; const byId=id=>window.FA.topics.find(t=>t.id===id); const link=t=>t.name;\n"+chunk+'\nthis.api={scenarioState,selectScenarioAnswer,scenarioMarkup}',sandbox);
+ const {scenarioState,selectScenarioAnswer,scenarioMarkup}=sandbox.api;
+ const cases=sandbox.window.FA.cases;
+ assert.equal(cases.length,7);
+ for (const c of cases){
+  const state=scenarioState(c,()=>0);
+  const initial=Array.from(state.order);
+  assert.deepEqual([...initial].sort((a,b)=>a-b),[0,1,2]);
+  assert.equal(state.selected,null);
+  const markup=scenarioMarkup(c,state);
+  assert.equal((markup.match(/data-answer="\d+" aria-pressed="false"/g)||[]).length,3);
+  assert(markup.includes(c.type==='tradeoff'?'Utforska ett vägval':'Testa din förståelse'));
+  assert(markup.includes('<details class="card section" id="scenario-steps">'));
+  for(const i of initial){
+   assert.equal(selectScenarioAnswer(c,i),c.answers[i][1]);
+   assert.equal(scenarioState(c,()=>0.9),state);
+   assert.deepEqual(Array.from(state.order),initial);
+   const after=scenarioMarkup(c,state);
+   assert(after.includes('data-answer="'+i+'" aria-pressed="true"'));
+   assert(after.includes(c.answers[i][1]));
+  }
+  assert.equal(selectScenarioAnswer(c,99),null);
+ }
+ const orders=new Set();
+ for(const x of [0.1,0.5,0.9])for(const y of [0.1,0.9]){
+  let i=0;const clone={answers:cases[0].answers};
+  orders.add(Array.from(scenarioState(clone,()=>[x,y][i++]).order).join(','));
+ }
+ assert.equal(orders.size,6);
+});
