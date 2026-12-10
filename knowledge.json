@@ -1,7 +1,7 @@
 {
   "metadata": {
     "schemaVersion": 1,
-    "bundleVersion": "sha256-ad6a0175535cc9da",
+    "bundleVersion": "sha256-dd47747d4fbf43d8",
     "title": "Kravbilden inom fastighetsautomation",
     "language": "sv",
     "scope": "Sverige och EU",
@@ -30,7 +30,7 @@
   },
   "course": {
     "title": "Grundkurs i fastighetsautomation",
-    "status": "Kursutkast – ej sakkunniggranskat eller pilottestat",
+    "status": "Vilande utbildningsspår – kursutkast, ej sakkunniggranskat eller pilottestat",
     "description": "Åtta scenariobaserade moduler för VVS- och EL-projektörer, projektledare, förvaltare, chefer och beställare. Inga förkunskaper eller programmering krävs.",
     "repository": "https://github.com/davidsenseit/fastighetsautomation-kurs",
     "material": "https://raw.githubusercontent.com/davidsenseit/fastighetsautomation-kurs/main/COURSE.md",
