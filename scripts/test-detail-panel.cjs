@@ -101,7 +101,7 @@ test('scenario alternatives stay unselected initially, keep their feedback and p
  vm.runInNewContext("const esc=String; const byId=id=>window.FA.topics.find(t=>t.id===id); const link=t=>t.name;\n"+chunk+'\nthis.api={scenarioState,selectScenarioAnswer,scenarioMarkup}',sandbox);
  const {scenarioState,selectScenarioAnswer,scenarioMarkup}=sandbox.api;
  const cases=sandbox.window.FA.cases;
- assert.equal(cases.length,7);
+ assert.equal(cases.length,8);
  for (const c of cases){
   const state=scenarioState(c,()=>0);
   const initial=Array.from(state.order);
@@ -209,4 +209,24 @@ test('overview exploration cards follow the main navigation',()=>{
  const cards=overview.slice(overview.indexOf('Utforska vidare'),overview.indexOf('Vill du fördjupa'));
  assert.deepEqual([...cards.matchAll(/\['([^']+)','0\d','/g)].map(m=>m[1]),['samband','arkitektur','bibliotek']);
  assert(overview.includes('href="#ai"'));
+});
+
+test('cloud visualization and scenario distinguish traffic, permissions and network initiation',()=>{
+ const app=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
+ const data=fs.readFileSync(path.join(__dirname,'../data.js'),'utf8');
+ const sandbox={window:{}};vm.runInNewContext(data,sandbox);
+ const code=app.slice(app.indexOf('function cloudModeMarkup('),app.indexOf('function cloudPage()'));
+ const render=vm.runInNewContext("const esc=String;const topicLinks=ids=>ids.join(',');\n"+code+'\ncloudModeMarkup',sandbox);
+ const x=sandbox.window.FA.visuals.cloud;
+ assert.equal(x.modes.length,3);
+ const ids=new Set(sandbox.window.FA.topics.map(t=>t.id));
+ for(const m of x.modes){
+  const html=render(x,m);
+  for(const part of [m.title,m.flow,m.initiation,m.authorization,m.failure,m.verify,'Kontrollerad nätverksgräns','OT-nät','IT-nät','Separat, behovsstyrt IT-utbyte'])assert(html.includes(part));
+  assert(m.topicIds.every(id=>ids.has(id)));
+ }
+ assert(x.principle.includes('Utgående trafik är därför inte samma sak'));
+ assert.equal(sandbox.window.FA.cases.filter(c=>c.id==='molnoptimering').length,1);
+ assert(app.includes("else if(page==='it-ot')cloudPage()"));
+ assert(app.includes('href="#exempel/molnoptimering"'));
 });
