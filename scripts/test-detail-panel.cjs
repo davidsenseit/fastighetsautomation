@@ -192,3 +192,13 @@ test('overview system graphic presents three layers, with communication as conne
  assert(!html.includes('data-protocol'));
  assert(!html.includes('undefined'));
 });
+
+test('main navigation follows the knowledge-first order while the AI route remains reachable',()=>{
+ const index=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+ const app=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
+ const nav=index.match(/<nav id="main-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
+ assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['#oversikt','#samband','#arkitektur','#bibliotek']);
+ const overview=app.slice(app.indexOf('function overview(){'),app.indexOf('function library(',app.indexOf('function overview(){')));
+ assert(overview.includes('href="#ai"'));
+ assert(app.includes("else if(page==='ai')aiPage()"));
+});
