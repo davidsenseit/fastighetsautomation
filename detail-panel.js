@@ -128,4 +128,10 @@ function initRequirementPanel({main,renderPage,renderDetail,hasTopic,onNavigate}
  const initial= supported?drawerState():null;
  renderBase(initial?initial.baseHash:location.hash);
  if(initial)show(initial);
+
+ // In-place choices keep focus and scroll. A subsequent drawer must return to this URL.
+ return function pushViewHash(hash){
+  history.pushState(null,'',hash);
+  renderedHash=hash;
+ };
 }

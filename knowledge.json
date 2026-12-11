@@ -1,7 +1,7 @@
 {
   "metadata": {
     "schemaVersion": 1,
-    "bundleVersion": "sha256-4bf44004f7c39fad",
+    "bundleVersion": "sha256-32450d2f731e2315",
     "title": "Kravbilden inom fastighetsautomation",
     "language": "sv",
     "scope": "Sverige och EU",
@@ -1717,7 +1717,8 @@
   ],
   "cases": [
     {
-      "id": null,
+      "id": "nytt-luftbehandlingsaggregat",
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#exempel/nytt-luftbehandlingsaggregat",
       "title": "Nytt luftbehandlingsaggregat",
       "intro": "Ett aggregat ansluts till ett befintligt BMS i en lokalbyggnad. Målet är energieffektiv ventilation utan att förlora kontroll över klimat och säkerhet. Vid funktionsprovningen sjunker luftflödet under den projekterade miniminivån när energioptimeringen aktiveras.",
       "steps": [
@@ -1786,7 +1787,8 @@
       ]
     },
     {
-      "id": null,
+      "id": "fjarratkomst",
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#exempel/fjarratkomst",
       "title": "Fjärråtkomst för leverantör",
       "intro": "En integratör behöver ändra ett styrprogram på distans, men anläggningen har kritiska funktioner.",
       "steps": [
@@ -1830,7 +1832,8 @@
       ]
     },
     {
-      "id": null,
+      "id": "ai-energioptimering",
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#exempel/ai-energioptimering",
       "title": "AI-baserad energioptimering",
       "intro": "En analysfunktion föreslår nya börvärden. Byggnaden måste fortsätta fungera när analysservern är otillgänglig.",
       "steps": [
@@ -1874,7 +1877,8 @@
       ]
     },
     {
-      "id": null,
+      "id": "overordnad-kommunikation",
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#exempel/overordnad-kommunikation",
       "title": "Val av överordnad kommunikation",
       "intro": "En ny byggnad behöver integreras med ett överordnat system. Inget specifikt protokoll är ännu avtalat.",
       "steps": [
@@ -1916,6 +1920,7 @@
     },
     {
       "id": "styrbyte",
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#exempel/styrbyte",
       "title": "Styrbyte i äldre ventilationsaggregat",
       "intro": "Ett befintligt aggregat får ny DUC och BMS-anslutning. Projektet ska efter den 20 januari 2027 ändra styrningen; det är ännu inte känt om säkerhetsfunktionerna påverkas.",
       "steps": [
@@ -1956,6 +1961,7 @@
     },
     {
       "id": "offentlig-upphandling",
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#exempel/offentlig-upphandling",
       "title": "Upphandling till befintligt överordnat system",
       "intro": "En kommun ska ansluta nya DUC/PLC till sitt befintliga BMS. Det stöder BACnet. Beställaren vill behålla enhetlig larmhantering, historik, lokal drift och säker åtkomst utan onödig leverantörsinlåsning.",
       "steps": [
@@ -2001,6 +2007,7 @@
     },
     {
       "id": "radighet-aggregat",
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#exempel/radighet-aggregat",
       "title": "Två ventilationsaggregat – samma funktion, olika rådighet",
       "intro": "En fastighetsägare jämför två fiktiva aggregat med motsvarande projekterad funktion. A styrs av beställarens DUC/PLC med redigerbara projektfiler och avtalad ändringsrätt. B har separat fabriksstyrning med avtalat informationsgränssnitt och leverantörsservice. Båda kan vara lämpliga beroende på förvaltningsbehov.",
       "steps": [
@@ -2049,6 +2056,7 @@
     },
     {
       "id": "molnoptimering",
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#exempel/molnoptimering",
       "title": "Molntjänst i en fastighetsägares OT-miljö",
       "intro": "En fastighetsägare vill ansluta en extern energioptimeringstjänst. Leverantören behöver mätvärden och föreslår även att tjänsten ska kunna ändra vissa börvärden. Fastighetens funktion ska kunna upprätthållas vid avbrott.",
       "steps": [

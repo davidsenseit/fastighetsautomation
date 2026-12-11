@@ -1,6 +1,6 @@
 # Kravbilden inom fastighetsautomation
 
-Underlagets versions-ID: sha256-4bf44004f7c39fad
+Underlagets versions-ID: sha256-32450d2f731e2315
 
 Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln.
 Främst offentliga fastighetsägare och deras samarbetspartner.
@@ -1175,6 +1175,8 @@ Protokoll, datapunktstruktur och tillämpliga läs- och skrivfunktioner behöver
 
 ### Nytt luftbehandlingsaggregat
 
+https://davidsenseit.github.io/fastighetsautomation/#exempel/nytt-luftbehandlingsaggregat
+
 Ett aggregat ansluts till ett befintligt BMS i en lokalbyggnad. Målet är energieffektiv ventilation utan att förlora kontroll över klimat och säkerhet. Vid funktionsprovningen sjunker luftflödet under den projekterade miniminivån när energioptimeringen aktiveras.
 
 Samverkande perspektiv: Energioptimering möter krav på inomhusmiljö och verifierad funktion. Undersök hur de kan uppfyllas tillsammans.
@@ -1198,6 +1200,8 @@ Samverkande perspektiv: Energioptimering möter krav på inomhusmiljö och verif
 
 ### Fjärråtkomst för leverantör
 
+https://davidsenseit.github.io/fastighetsautomation/#exempel/fjarratkomst
+
 En integratör behöver ändra ett styrprogram på distans, men anläggningen har kritiska funktioner.
 
 Samverkande perspektiv: Servicebehov, behörighet, spårbarhet och kontinuitet behöver vägas tillsammans.
@@ -1215,6 +1219,8 @@ Samverkande perspektiv: Servicebehov, behörighet, spårbarhet och kontinuitet b
 - Fjärrservice genom en utsedd intern operatör som förmedlar ändringar. — Kan ge lokal kontroll men kräver kompetens, tydligt ansvar och verifiering av ändringen. Bedöm också tillgänglighet vid kritiska driftfall.
 
 ### AI-baserad energioptimering
+
+https://davidsenseit.github.io/fastighetsautomation/#exempel/ai-energioptimering
 
 En analysfunktion föreslår nya börvärden. Byggnaden måste fortsätta fungera när analysservern är otillgänglig.
 
@@ -1234,6 +1240,8 @@ Samverkande perspektiv: Energifunktionens nytta behöver förenas med lokal regl
 
 ### Val av överordnad kommunikation
 
+https://davidsenseit.github.io/fastighetsautomation/#exempel/overordnad-kommunikation
+
 En ny byggnad behöver integreras med ett överordnat system. Inget specifikt protokoll är ännu avtalat.
 
 Samverkande perspektiv: Interoperabilitet, systemfunktion, säkerhet och långsiktig förvaltning är gemensamma bedömningsgrunder.
@@ -1249,6 +1257,8 @@ Samverkande perspektiv: Interoperabilitet, systemfunktion, säkerhet och långsi
 - En kombination av direkt integration och separata dataflöden. — Kan passa skilda funktionsbehov. Utred vilken information och styrning som går via respektive väg, beroenden, kompetens och verifiering.
 
 ### Styrbyte i äldre ventilationsaggregat
+
+https://davidsenseit.github.io/fastighetsautomation/#exempel/styrbyte
 
 Ett befintligt aggregat får ny DUC och BMS-anslutning. Projektet ska efter den 20 januari 2027 ändra styrningen; det är ännu inte känt om säkerhetsfunktionerna påverkas.
 
@@ -1267,6 +1277,8 @@ Samverkande perspektiv: Maskinsäkerhet, digital påverkan och arbetssäkerhet m
 
 ### Upphandling till befintligt överordnat system
 
+https://davidsenseit.github.io/fastighetsautomation/#exempel/offentlig-upphandling
+
 En kommun ska ansluta nya DUC/PLC till sitt befintliga BMS. Det stöder BACnet. Beställaren vill behålla enhetlig larmhantering, historik, lokal drift och säker åtkomst utan onödig leverantörsinlåsning.
 
 Samverkande perspektiv: Beställarens behov av kompatibilitet behöver möta upphandlingens regler och verifierbar funktion.
@@ -1283,6 +1295,8 @@ Samverkande perspektiv: Beställarens behov av kompatibilitet behöver möta upp
 - Funktions- och kompatibilitetskrav som motiveras av behov och prövas mot likvärdiga lösningar. — Det ger underlag för en saklig bedömning. Beskriv och verifiera nödvändiga funktioner, säkerhet och förvaltningsbehov enligt tillämpliga regler.
 
 ### Två ventilationsaggregat – samma funktion, olika rådighet
+
+https://davidsenseit.github.io/fastighetsautomation/#exempel/radighet-aggregat
 
 En fastighetsägare jämför två fiktiva aggregat med motsvarande projekterad funktion. A styrs av beställarens DUC/PLC med redigerbara projektfiler och avtalad ändringsrätt. B har separat fabriksstyrning med avtalat informationsgränssnitt och leverantörsservice. Båda kan vara lämpliga beroende på förvaltningsbehov.
 
@@ -1302,6 +1316,8 @@ Samverkande perspektiv: Interoperabilitet är inte samma sak som rådighet; kost
 - En kombination där viss styrning hanteras av aggregatet och övrig funktion av fastighetsägaren. — Kan fördela rådighet efter behov. Utred gränssnitt, ändringsansvar, säkerhet och hur hela systemet verifieras.
 
 ### Molntjänst i en fastighetsägares OT-miljö
+
+https://davidsenseit.github.io/fastighetsautomation/#exempel/molnoptimering
 
 En fastighetsägare vill ansluta en extern energioptimeringstjänst. Leverantören behöver mätvärden och föreslår även att tjänsten ska kunna ändra vissa börvärden. Fastighetens funktion ska kunna upprätthållas vid avbrott.
 

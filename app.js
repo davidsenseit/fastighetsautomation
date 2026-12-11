@@ -212,7 +212,17 @@ function examples(caseId){
   const state=scenarioState(c);document.querySelector('#case-content').innerHTML=scenarioMarkup(c,state);
   document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{const feedback=selectScenarioAnswer(c,+b.dataset.answer);if(feedback===null)return;document.querySelectorAll('[data-answer]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelector('.feedback').textContent=feedback;}));
  }
- document.querySelectorAll('[data-case]').forEach(b=>b.addEventListener('click',()=>select(+b.dataset.case)));picker.addEventListener('change',()=>select(+picker.value));select(Math.max(0,cases.findIndex(c=>c.id&&c.id===caseId)));
+ function choose(i){
+  const scenario=cases[i];
+  if(!scenario)return;
+  const hash='#exempel/'+scenario.id;
+  if(location.hash===hash)return;
+  pushViewHash(hash);
+  select(i);
+ }
+ document.querySelectorAll('[data-case]').forEach(b=>b.addEventListener('click',()=>choose(+b.dataset.case)));
+ picker.addEventListener('change',()=>choose(+picker.value));
+ select(Math.max(0,cases.findIndex(c=>c.id===caseId)));
 }
 function coursePage(){
  main.innerHTML=intro('Utbildning',esc(course.title),esc(course.description))+'<div class="detail"><section class="card"><h2>Gå kursen med din egen språkmodell</h2><p>'+esc(course.status)+'.</p><p>Öppna kursmaterialet i en språkmodell som kan läsa länkar och be den följa instruktionerna. Kursen genomförs ett moment i taget och startar med K01.</p><p><strong>Exempel på prompt</strong></p><div class="course-prompt"><div class="course-prompt-toolbar"><span class="muted">Kopiera till din AI</span><button id="copy-course-prompt" type="button">Kopiera</button></div><pre><code id="course-prompt-text">'+esc(course.prompt)+'</code></pre><p id="course-copy-status" class="course-copy-status" role="status" aria-live="polite"></p></div><p><a href="'+esc(course.material)+'">Öppna COURSE.md →</a></p><p>Om modellen inte kan läsa länkar, ladda ned kursfilen och bifoga den i chatten.</p><p><a href="'+esc(course.repository)+'">Kursrepo och dokumentation →</a></p></section><div class="notice">'+esc(course.limitation)+'</div></div>';
@@ -276,5 +286,5 @@ function setMenu(open){menu.setAttribute('aria-expanded',String(open));nav.class
 menu.hidden=false;nav.classList.add('menu-enhanced');menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
 nav.addEventListener('click',e=>{if(e.target.closest('a')){setMenu(false);if(window.matchMedia('(max-width: 720px)').matches)main.focus({preventScroll:true});}});
 document.querySelector('header').addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){setMenu(false);if(window.matchMedia('(max-width: 720px)').matches)menu.focus();}});
-initRequirementPanel({main,renderPage:route,renderDetail:id=>detailMarkup(byId(id),true),hasTopic:id=>!!byId(id),onNavigate:()=>setMenu(false)});
+const pushViewHash=initRequirementPanel({main,renderPage:route,renderDetail:id=>detailMarkup(byId(id),true),hasTopic:id=>!!byId(id),onNavigate:()=>setMenu(false)});
 document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();main.focus()});
