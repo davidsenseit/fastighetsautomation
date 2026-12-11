@@ -1,7 +1,7 @@
 {
   "metadata": {
     "schemaVersion": 1,
-    "bundleVersion": "sha256-d891c3df35a65ab8",
+    "bundleVersion": "sha256-4bf44004f7c39fad",
     "title": "Kravbilden inom fastighetsautomation",
     "language": "sv",
     "scope": "Sverige och EU",
@@ -1719,7 +1719,7 @@
     {
       "id": null,
       "title": "Nytt luftbehandlingsaggregat",
-      "intro": "Ett aggregat ansluts till ett befintligt BMS i en lokalbyggnad. Målet är energieffektiv ventilation utan att förlora kontroll över klimat och säkerhet.",
+      "intro": "Ett aggregat ansluts till ett befintligt BMS i en lokalbyggnad. Målet är energieffektiv ventilation utan att förlora kontroll över klimat och säkerhet. Vid funktionsprovningen sjunker luftflödet under den projekterade miniminivån när energioptimeringen aktiveras.",
       "steps": [
         {
           "topicId": "bfs",
