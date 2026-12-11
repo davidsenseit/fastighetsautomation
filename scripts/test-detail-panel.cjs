@@ -277,3 +277,25 @@ test('scenario links are unique, exported and retain published addresses',()=>{
   assert(txt.includes(c.url));
  }
 });
+
+test('relations read from source to target in both exports and use known topics',()=>{
+ const read=name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8');
+ const sandbox={window:{}};
+ vm.runInNewContext(read('data.js'),sandbox);
+ const {topics,relations}=JSON.parse(read('knowledge.json'));
+ const names=new Map(topics.map(t=>[t.id,t.name]));
+ const text=read('llms-full.txt');
+ assert.equal(relations.length,sandbox.window.FA.relations.length);
+ for(const [i,r] of relations.entries()){
+  const {from,to,kind,description,direction}=r;
+  assert(names.has(from)&&names.has(to)&&from!==to);
+  assert(['directed','symmetric'].includes(direction));
+  assert.deepEqual(Array.from(sandbox.window.FA.relations[i]),[from,to,kind,description,direction]);
+  assert(text.includes((direction==='directed'?'→':'↔')+' '+names.get(from)+' '+kind+' '+names.get(to)+'. '+description));
+ }
+ for(const [from,to] of [['iec62443','nis2'],['iso27001','nis2'],['iso52120','epbd'],['bacnet','epbd'],['opcua','epbd'],['mqtt','epbd']]){
+  assert(relations.some(r=>r.from===from&&r.to===to&&r.direction==='directed'),from+' → '+to);
+  assert(!relations.some(r=>r.from===to&&r.to===from));
+ }
+ assert(relations.some(r=>r.from==='bacnet'&&r.to==='opcua'&&r.direction==='symmetric'));
+});

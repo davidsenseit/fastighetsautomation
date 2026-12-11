@@ -94,7 +94,11 @@ const json = {
   relevanceLevels: data.relevanceLevels.map(([id,title,description])=>({id,title,description})),
   aiSupport,
   topics: data.topics.map(t => ({ ...t, url: site + '#krav/' + t.id })),
-  relations: data.relations.map(([from,to,kind,description]) => ({from:topic(from).id,to:topic(to).id,kind,description})),
+  relations: data.relations.map(([from,to,kind,description,direction]) => {
+    if(from===to||!['directed','symmetric'].includes(direction)||!kind?.trim()||!description?.trim())
+      throw new Error('Ogiltigt samband: '+from+' / '+to);
+    return {from:topic(from).id,to:topic(to).id,kind,description,direction};
+  }),
   cases: data.cases.map(c => ({id:c.id,url:site+'#exempel/'+c.id,title:c.title,intro:c.intro,steps:c.steps.map(([id,description,title])=>Array.isArray(id)?({title,topicIds:id.map(ref=>topic(ref).id),description}):({topicId:topic(id).id,description})),questionType:c.type,focus:c.focus,question:c.q,answers:c.answers.map(([text,feedback])=>({text,feedback}))})),
   protocols: data.protocols,
   fieldConnections,
@@ -148,7 +152,11 @@ for (const t of [...json.topics].sort((a,b)=>data.relevanceLevels.findIndex(x=>x
   }
 }
 add('## Samband', '');
-for(const r of json.relations) add('- '+topic(r.from).name+' ↔ '+topic(r.to).name+' ('+r.kind+'): '+r.description);
+add('Enkelpilen (→) visar läsriktning. Dubbelpilen (↔) markerar jämförelse eller gemensam bedömning. Pilarna anger inga formella juridiska beroenden.', '');
+for(const r of json.relations) {
+  const marker=r.direction==='directed'?'→':'↔';
+  add('- '+marker+' '+topic(r.from).name+' '+r.kind+' '+topic(r.to).name+'. '+r.description);
+}
 add('', '## Kommunikationsprotokoll och fältanslutningar', '');
 for(const p of json.protocols) add('### '+p.name,'',p.standard,'','- Typisk roll: '+p.level,'- Styrka: '+p.strength,'- Begränsning: '+p.limit,'- Källa: '+p.source,'');
 for(const p of fieldConnections) add('### '+p.name,'',p.desc,'','Exempel: '+p.example,'',p.note,'');
