@@ -210,6 +210,19 @@ P1–P6 styr fortsatt utveckling; E1–E7 beskriver de tekniska delleveranserna 
 
 README.md beskriver aktuell funktionalitet, AGENTS.md styr projektarbetet och denna plan beskriver prioriterade utvecklingsmål. Uppdatera status, beslut, verifieringsresultat och avvikelser i planen i samband med varje leverans. Nästa prioriterade innehållsarbete efter P4 är P5; följ upp kvarstående P1–P4-verifiering, särskilt verkliga modellkörningar. Dela upp arbetet i avgränsade PR:er och behåll kvarstående acceptanskriterier tills de är verifierade. Kunskapsinnehållet förvaltas enligt AGENTS.md och originalkällor kontrolleras löpande. Ändringar som påverkar rättsliga eller säkerhetsrelaterade uppgifter ska ha spårbara källor.
 
+### Helhetsgranskning 2026-12-11
+
+[Granskningsöversikt #53](https://github.com/davidsenseit/fastighetsautomation/issues/53) samlar 16 uppgifter i fyra [milstolpar](https://github.com/davidsenseit/fastighetsautomation/milestones). De kompletterar P1–P6 och bevarar pilotkraven i P5.
+
+| Etapp | Mål | Koppling |
+| --- | --- | --- |
+| 1. Kvalitetssäkring | Rätta scenariounderlag, länkar, sökning och samband | P2, P3, P5 |
+| 2. Pedagogisk utveckling | Följ ett behov till verifierad funktion och dokumentation | P3 |
+| 3. Kunskapsutveckling | Samla förvaltningsperspektivet och bedöm kunskapsluckor | P2, P6 |
+| 4. Användarupplevelse och AI | Utvärdera ingångar och förbered återanvändning i AI-stöd | P3, P4, P5 |
+
+Följ prioritet och beroenden i respektive ärende. Dokumentera utredningsbeslut där och koppla varje ändring till en avgränsad PR. Bedöm helheten igen innan översikten stängs.
+
 ## 8. Beslutslogg
 
 | Datum | Beslut/förslag | Status |
