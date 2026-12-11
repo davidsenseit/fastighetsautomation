@@ -126,6 +126,25 @@ Innehållet bearbetas enligt den redaktionella principen i AGENTS.md: utgå frå
 
 Öppna index.html direkt eller servera katalogen statiskt. Ingen byggprocess, backend eller externa JavaScript-beroenden behövs för webbplatsen. Webbplatsen använder ett fast mörkt tema. Interna kravlänkar öppnar en detaljpanel utan att nollställa den aktuella vyn. Befintliga direktlänkar (`#krav/<id>`) fungerar fortfarande som helsidor. Panelens helsideslänk öppnas i en ny flik så att utgångsvyn bevaras. När du väljer ett scenario kan du dela adressen `#exempel/<id>`, exempelvis [Fjärråtkomst för leverantör](https://davidsenseit.github.io/fastighetsautomation/#exempel/fjarratkomst). Länken öppnar scenariot utan att dela ditt svar. `#exempel` och okända scenario-id visar första scenariot. Behåll publicerade id vid namnbyten och omsortering.
 
+### Dela en visualisering
+
+Välj en vy och kopiera adressen från webbläsaren. När en kravpanel är öppen pekar adressen på kravposten. Stäng panelen för att dela visualiseringen med dina val.
+
+| Vy | Exempel på adress efter webbplatsens basadress |
+| --- | --- |
+| Kravkarta | `#samband/karta?val=energi` |
+| Enskilda samband | `#samband/par?val=iec62443.nis2` |
+| Livscykel | `#samband/livscykel?val=forvaltning` |
+| Ansvar | `#samband/roller?val=systemintegrator` |
+| Funktionella beroenden | `#samband/beroenden?val=kommunikationsbortfall` |
+| Systemgränser | `#granssnitt?val=ventilation` |
+| Systemarkitektur | `#arkitektur?perspektiv=cyber&teknik=field-bacnet` |
+| IT, OT och systemmiljöer | `#it-ot?placering=hybrid&val=write` |
+
+Varje okänt val får sin standardvy. Övriga giltiga val behålls. För enskilda samband sorteras de två posternas id alfabetiskt i adressen, oberoende av sambandets läsriktning. Prefixet `field-` skiljer fältprotokoll från överordnad kommunikation. Bevara publicerade id vid omsortering och namnbyte.
+
+### Test och publicering
+
 Kör `node --test scripts/test-detail-panel.cjs` för att testa navigation, scenarioordning, AI-promptval, testkorpus och översiktens struktur. Isolerade regressionstester ersätter inte faktisk webbläsarverifiering eller modelltester. GitHub Pages publicerar från main och rotkatalogen.
 
 När en källa som ingår i exportens innehållsbaserade versions-ID ändras (även presentationsändringar i app.js), regenerera exporterna. Det gäller data.js, app.js, referens.md, exportgeneratorn och AI-metodikens källfiler inklusive DISCLAIMER.md:
