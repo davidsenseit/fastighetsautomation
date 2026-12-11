@@ -426,7 +426,20 @@ flowchart TD
 
 Diagrammet är en principiell zonmodell, inte en färdig brandväggsdesign. Varje kommunikationsväg måste motiveras och verifieras.
 
-### IT, OT och molntjänster
+### IT, OT och systemmiljöer
+
+Skilj funktion från placering. IT och OT beskriver vad systemen gör; moln, interna servrar och edge beskriver var beräkning och lagring sker. En BMS-server kan exempelvis köras på en intern virtualiseringsplattform och ändå funktionellt tillhöra OT.
+
+| Miljö | Funktion |
+| --- | --- |
+| Moln | Externa applikationer, lagring och beräkning för IT- eller OT-relaterade funktioner. |
+| IT | Arbetsstationer, verksamhetssystem och fastighetsförvaltning. |
+| Intern servermiljö | Applikationer, databaser, virtualisering och integrationer; kan omfatta IT- och OT-zoner. |
+| Nätverksinfrastruktur | Förbindelser och avgränsningar, exempelvis switchar, routrar, brandväggar och gateways. |
+| OT | Överordnat BMS/SCADA, DUC/PLC, integrerad styrning, I/O och fältutrustning. |
+| Edge | Databehandling nära den fysiska processen, exempelvis i en lokal gateway eller styrenhet. |
+
+Energioptimering, dataanalys och AI-tjänster kan placeras i molnet, i en intern servermiljö, nära processen (edge) eller fördelas i en hybridlösning, beroende på kapacitet och funktionskrav. Bedöm robusthet, externa beroenden, teknisk rådighet, risk och förvaltningsansvar. Placeringen avgör inte i sig systemets säkerhetszon eller kommunikationsväg.
 
 IT hanterar digitala arbetsprocesser och information, medan OT övervakar och styr fysisk funktion. Fastighetsautomation kan behöva utbyta information med IT-system och externa tjänster, men de är separata möjliga kommunikationsparter. Segmentering, kontrollerade trafikflöden och vid behov mellanliggande zoner (DMZ) eller gateways är exempel på riskbaserade säkerhetsåtgärder, inte en generell projekteringslösning.
 
@@ -447,7 +460,7 @@ Pilarna visar möjliga informationsvägar, inte vem som initierar en anslutning.
 | Extern optimering | Skilj förslag från tillåten skrivning. Verifiera lokala gränser, giltighet, förreglingar, reservstrategi och återgång. |
 | Fjärrservice | Avgränsa godkänt uppdrag, identitet, tid, autentisering, loggning och återkallande; bedöm alternativa servicevägar. |
 
-Diagrammet är principiellt och förutsätter inte direkt internetexponering av OT. Bedöm tillämpliga krav på cybersäkerhet, kontinuitet, databehandling, produkt- och AI-krav samt avtal och faktisk systemgräns. Teknisk vägledning: [NIST SP 800-82 Rev. 3](https://csrc.nist.gov/pubs/sp/800/82/r3/final) och [CISA m.fl., Primary Mitigations to Reduce Cyber Threats to Operational Technology](https://www.cisa.gov/sites/default/files/2025-05/fact-sheet-primary-mitigations-to-reduce-cyber-threats-to-operational-technology-508c.pdf). Webbplatsens interaktiva fördjupning finns under System och teknik → IT, OT och molntjänster; tillämpningsscenario under Samband och tillämpning.
+Diagrammet är principiellt och förutsätter inte direkt internetexponering av OT. Bedöm tillämpliga krav på cybersäkerhet, kontinuitet, databehandling, produkt- och AI-krav samt avtal och faktisk systemgräns. Teknisk vägledning: [NIST SP 800-82 Rev. 3](https://csrc.nist.gov/pubs/sp/800/82/r3/final) och [CISA m.fl., Primary Mitigations to Reduce Cyber Threats to Operational Technology](https://www.cisa.gov/sites/default/files/2025-05/fact-sheet-primary-mitigations-to-reduce-cyber-threats-to-operational-technology-508c.pdf). Webbplatsens interaktiva fördjupning finns under System och teknik → IT, OT och systemmiljöer; tillämpningsscenario under Samband och tillämpning.
 
 #### Jämför anslutningsprinciper
 

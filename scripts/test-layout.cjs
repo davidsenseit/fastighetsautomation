@@ -4,10 +4,10 @@ const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const {chromium}=require('playwright');
 const url=pathToFileURL(path.join(__dirname,'../index.html')).href;
-const core=['oversikt','bibliotek','arkitektur','granssnitt','teknik','radighet','samband','samband/karta','samband/par','samband/livscykel','samband/roller','samband/beroenden','exempel','kurs','ai','om'];
-const withTabs=new Set(['arkitektur','granssnitt','teknik','radighet','samband','exempel']);
+const core=['oversikt','bibliotek','arkitektur','granssnitt','teknik','it-ot','radighet','samband','samband/karta','samband/par','samband/livscykel','samband/roller','samband/beroenden','exempel','kurs','ai','om'];
+const withTabs=new Set(['arkitektur','granssnitt','teknik','it-ot','radighet','samband','exempel']);
 (async()=>{
- const browser=await chromium.launch({headless:true});
+ const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  try{
   const page=await browser.newPage();
   const pageErrors=[];
@@ -46,6 +46,19 @@ const withTabs=new Set(['arkitektur','granssnitt','teknik','radighet','samband',
     if(withTabs.has(route.split('/')[0]))assert.equal(result.tabsBeforeHeading,true,label+' undermeny ska ligga före rubriken');
     assert.deepEqual(pageErrors,[],label+' JavaScript-fel');
    }
+   await page.goto(url+'#it-ot');
+   for(const [mode,locations] of [['cloud',['cloud','cloud','cloud']],['local',['server','server','server']],['edge',['edge','edge','edge']],['hybrid',['server','cloud','edge']]]){
+    const button=page.locator('[data-placement="'+mode+'"]');
+    await button.click();
+    assert.equal(await button.getAttribute('aria-pressed'),'true');
+    for(const [i,label] of ['Energioptimering','Dataanalys','AI-tjänster'].entries()){
+     assert.equal(await page.locator('#placement-result .zone-'+locations[i]+' .system-tile').filter({hasText:label}).count(),1);
+     assert.equal(await page.locator('#placement-result .system-tile').filter({hasText:label}).count(),1);
+    }
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+   }
+   for(const item of await page.locator('.cloud-case summary').all()){await item.click();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);await item.click()}
+   assert.deepEqual(pageErrors,[]);
    await page.goto(url+'#bibliotek');
    const library=page.locator('#results');
    await library.waitFor();

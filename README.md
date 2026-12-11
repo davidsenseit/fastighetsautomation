@@ -16,7 +16,7 @@ Huvudmenyn och fördjupningskorten på översikten följer den pedagogiska ordni
 
 - [Översikt](https://davidsenseit.github.io/fastighetsautomation/#oversikt): enkel introduktion, tre samverkande kravperspektiv inför teknikval och en förenklad systembild med BMS, DUC/PLC, fältutrustning och kommunikation mellan nivåerna.
 - [Samband och tillämpning](https://davidsenseit.github.io/fastighetsautomation/#samband): kravkarta, enskilda samband, livscykel, ansvar, funktionella beroenden och praktiska scenarier. Kunskapsfrågor skiljs från villkorade vägval; svarsalternativen slumpas utan förval och utredningsgången öppnas vid behov.
-- [System och teknik](https://davidsenseit.github.io/fastighetsautomation/#arkitektur): interaktiv systemarkitektur med valbara kravperspektiv, systemgränser, livscykel och teknisk rådighet, lokal/distribuerad I/O, kommunikationsalternativ samt IT, OT och molntjänster med tre valbara kommunikationsbehov och sex jämförbara anslutningsprinciper, inklusive fjärrservice via mobilnät.
+- [System och teknik](https://davidsenseit.github.io/fastighetsautomation/#arkitektur): interaktiv systemarkitektur med valbara kravperspektiv, systemgränser, livscykel och teknisk rådighet, lokal/distribuerad I/O, kommunikationsalternativ samt IT, OT och systemmiljöer med fyra valbara placeringar för analysfunktioner, tre valbara kommunikationsbehov och sex jämförbara anslutningsprinciper, inklusive fjärrservice via mobilnät.
 - [Regelverk och standarder](https://davidsenseit.github.io/fastighetsautomation/#bibliotek): sökbart kravbibliotek med syfte, tillämplighet, kravstatus, samband, officiella källor och uppgifter om åtkomst och utgåva. Praktisk tillämpning, ansvar och verifiering öppnas vid behov.
 - [Använd med AI](https://davidsenseit.github.io/fastighetsautomation/#ai): kompletterande funktion utanför huvudmenyn; nås från översikten eller direktlänken. Två arbetslägen med startpromptar för online- respektive offlineanvändning.
 - Om projektet: syfte, avgränsning, friskrivning och öppen granskning (via sidfoten).
@@ -87,7 +87,8 @@ Om modellen inte hittar kursen via repolänken, ge den direktlänken till COURSE
 | Fil | Funktion |
 | --- | --- |
 | index.html | Navigation och dokumentstruktur. |
-| style.css | Nordic Industrial, responsiv design och statusfärger. |
+| style.css | Nordic Industrial, responsiv design, systemillustrationer och statusfärger. |
+| DESIGN_STANDARD.md | Gemensam grafisk standard för pedagogiska illustrationer. |
 | fonts.css / FONT-LICENSES.txt | Lokalt inbäddade typsnitt och licenser. |
 | app.js | Navigation, interaktioner, fältanslutningar och visualisering. |
 | detail-panel.js | Gemensam kravpanel, historik och återgång till utgångsvyn. |

@@ -159,7 +159,12 @@ for(const p of json.visuals.perspectives) add('### '+p.title,'','- Överordnat: 
 add('## Systemgränser och gränssnitt','');
 for(const p of json.visuals.interfaces) add('### '+p.discipline,'','- FA-funktion: '+p.functionality,'- Gränssnitt: '+p.signals,'- Systemgräns och ansvar: '+p.boundary,'- Verifiering: '+p.verification,'- Kravkällor: '+names(p.topicIds),'');
 const cloud=json.visuals.cloud;
-add('## IT, OT och molntjänster','',cloud.intro,'',cloud.it.title+': '+cloud.it.description,cloud.ot.title+': '+cloud.ot.description,'',cloud.boundary,cloud.principle,cloud.note,'');
+add('## IT, OT och systemmiljöer','',cloud.intro,'',cloud.it.title+': '+cloud.it.description,cloud.ot.title+': '+cloud.ot.description,'',cloud.boundary,cloud.principle,cloud.note,'');
+add('### Systemmiljöns uppbyggnad','',cloud.environmentIntro,'');
+for(const [id,title,description,components] of cloud.environments)add('- '+title+': '+description+(components?' Exempel: '+components.join(', ')+'.':''));
+add('','### Alternativa placeringar','');
+for(const [id,title,locations,description] of cloud.placements)add('- '+title+': '+cloud.placementFunctions.map((f,i)=>f+' – '+cloud.environments.find(e=>e[0]===locations[i])[1]).join('; ')+'. '+description);
+add(cloud.placementNote,'');
 for(const m of cloud.modes) add('### '+m.title,'',m.external+' – '+m.flow,'','Anslutningsinitiativ: '+m.initiation,'Tillåten påverkan: '+m.authorization,'Bortfall: '+m.failure,'Verifiering: '+m.verify,'Kravområden: '+names(m.topicIds),'');
 add('### Olika sätt att ansluta','',cloud.architectureIntro,'');
 for(const a of cloud.architectures)add('#### '+a.title,'',a.summary,...a.path.map(([node,edge])=>node+(edge?' — '+edge:'')),'Vad kan nås? '+a.reach,'Om en enhet tas över: '+a.risk,'Verifiering: '+a.check,'');

@@ -259,3 +259,43 @@ header nav a[aria-current=page]{box-shadow:inset 0 -2px var(--nav-accent)}
 .cloud-path .choice-node{border:1px solid var(--line);font-weight:650;padding:10px}
 .cloud-path-edge{text-align:center;font-size:13px;color:var(--muted);padding:4px;line-height:1.5}
 @media(max-width:700px){.cloud-case-layout{grid-template-columns:minmax(0,1fr);gap:12px}}
+
+/* Shared technical illustration language. Colors denote function, not compliance. */
+:root{--zone-cloud:#c0a8f0;--zone-it:#91bdf4;--zone-network:#e4bd78;--zone-ot:#79d4b8}
+.system-visual{max-width:900px;margin:16px auto 0;display:grid;gap:12px}
+.system-zone,.system-estate{min-width:0;border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vw,20px);display:grid;gap:10px}
+.system-estate{background:var(--bg);gap:14px}
+.system-zone{--role:var(--zone-it);border-color:color-mix(in srgb,var(--role) 55%,var(--line));background:color-mix(in srgb,var(--role) 7%,var(--paper))}
+.zone-cloud,.cloud-external{--role:var(--zone-cloud)}
+.zone-network,.cloud-boundary{--role:var(--zone-network)}
+.zone-ot,.zone-edge,.cloud-ot{--role:var(--zone-ot)}
+.zone-it,.zone-server,.cloud-it{--role:var(--zone-it)}
+.system-zone-heading{display:flex;align-items:center;gap:10px;min-width:0}
+.system-zone-heading h3{margin:0;font-size:18px;line-height:1.3}
+.system-zone-heading .arch-icon{color:var(--role,var(--muted));flex:none;width:30px;height:30px}
+.system-zone p,.system-placement-note p{margin:0;line-height:1.5}
+.system-zone p{font-size:14px}
+.system-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px}
+.system-tile{display:grid;justify-items:center;align-content:center;gap:6px;min-width:0;text-align:center;padding:12px 8px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-size:13px;overflow-wrap:anywhere}
+.system-tile .arch-icon{color:var(--role,var(--zone-ot))}
+.system-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.system-ot-stack{display:grid;gap:7px}
+.system-connector,.system-boundary-label{display:flex;justify-content:center;align-items:center;gap:8px;text-align:center;color:var(--muted);font-size:13px;padding:5px}
+.system-connector span{font-size:21px;color:var(--zone-ot)}
+.system-boundary-label{border-block:1px dashed var(--line)}
+.system-placement-note{border:1px solid var(--line);padding:14px;border-radius:10px;background:var(--soft)}
+.placement-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.placement-options button{min-width:0;min-height:44px;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:inherit;font-weight:650;cursor:pointer;overflow-wrap:anywhere}
+.placement-options button[aria-pressed=true]{border-color:var(--accent);background:var(--arch-btn-active)}
+.placement-options button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* Harmonize existing diagrams without changing the semantic status palette. */
+.home-system-layer,.architecture .arch-layer,.architecture .arch-field{border:1px solid color-mix(in srgb,var(--zone-ot) 45%,var(--line));background:color-mix(in srgb,var(--zone-ot) 6%,var(--paper));border-radius:14px}
+.home-system-heading>.arch-icon,.architecture .arch-layer>.arch-icon{color:var(--zone-ot)}
+.architecture .arch-field{padding:16px}
+.arch-devices>div,.home-system-devices>div{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 5px}
+.arch-devices .arch-icon,.home-system-devices .arch-icon{color:var(--zone-ot)}
+.choice-node{border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.cloud-diagram .cloud-external,.cloud-diagram .cloud-it,.cloud-diagram .cloud-boundary,.cloud-diagram .cloud-ot{border:1px solid color-mix(in srgb,var(--role) 55%,var(--line));background:color-mix(in srgb,var(--role) 7%,var(--paper));border-radius:12px}
+.cloud-path .choice-node{background:var(--paper);border-radius:10px}
+.viz-flow .choice-node,.viz-map .choice-node{padding:16px}
+@media(max-width:600px){.system-pair{grid-template-columns:1fr}.placement-options{grid-template-columns:repeat(2,minmax(0,1fr))}.system-zone-heading h3{font-size:16px}}
