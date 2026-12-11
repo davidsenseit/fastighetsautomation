@@ -47,6 +47,8 @@ const withTabs=new Set(['arkitektur','granssnitt','teknik','it-ot','radighet','s
     assert.deepEqual(pageErrors,[],label+' JavaScript-fel');
    }
    await page.goto(url+'#it-ot');
+   assert.equal(await page.locator('[data-placement]').first().getAttribute('data-placement'),'local');
+   assert.equal(await page.locator('[data-placement="local"]').getAttribute('aria-pressed'),'true');
    for(const [mode,locations] of [['cloud',['cloud','cloud','cloud']],['local',['server','server','server']],['edge',['edge','edge','edge']],['hybrid',['server','cloud','edge']]]){
     const button=page.locator('[data-placement="'+mode+'"]');
     await button.click();

@@ -133,7 +133,7 @@ function placementMarkup(x,p){
 function bindPlacement(x){
  const buttons=[...document.querySelectorAll('[data-placement]')],target=document.querySelector('#placement-result');
  function select(id){const p=x.placements.find(v=>v[0]===id);if(!p)return;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.placement===id)));target.innerHTML=placementMarkup(x,p)}
- buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset.placement)));select('hybrid');
+ buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset.placement)));select(x.placements[0][0]);
 }
 function technology(){
  const rows=[['Arkitektur','Objekt och tjänster','Klient/server och PubSub','Brokerbaserad PubSub'],['Informationsmodell','Fastighetsspecifika objekt','Flexibel modell; domänmodell behövs','Sparkplug-mätvärden; domänmodell behövs'],['Läsning och styrning','Objekt och skrivtjänster','Variabler och metoder','Meddelanden och kommandon; kvittenslogik behövs'],['Larm och kvittering','Standardiserade tjänster','Alarms & Conditions','Kompletterande applikationsfunktion'],['Historik','Standardiserade trendobjekt','Historical Access','Kompletterande lagring och åtkomst'],['Tidkanaler','Schedule och Calendar','Scheduler enligt IEC 62541-24','Kompletterande funktion'],['Säkerhet','BACnet/SC eller riskbaserade nätåtgärder','Säkerhetsprofiler, certifikat och rättigheter','TLS, brokerbehörigheter och applikationsskydd'],['Verifiering','Produktprofil, PICS och funktionstest','Profiler, modeller och funktionstest','Topic/payload, sessionsstatus och funktionstest']];
