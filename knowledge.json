@@ -1,7 +1,7 @@
 {
   "metadata": {
     "schemaVersion": 1,
-    "bundleVersion": "sha256-32450d2f731e2315",
+    "bundleVersion": "sha256-b1f58106caded9f8",
     "title": "Kravbilden inom fastighetsautomation",
     "language": "sv",
     "scope": "Sverige och EU",
@@ -1457,262 +1457,305 @@
   ],
   "relations": [
     {
-      "from": "nis2",
-      "to": "iec62443",
-      "kind": "bidrar till",
-      "description": "IEC 62443 ger riskbaserade tekniska och organisatoriska OT-kontroller som kan stödja verksamhetens säkerhetsarbete. Det är inte en automatisk garanti för laguppfyllelse."
+      "from": "iec62443",
+      "to": "nis2",
+      "kind": "kan stödja säkerhetsarbetet enligt",
+      "description": "IEC 62443 ger riskbaserade tekniska och organisatoriska OT-kontroller som kan stödja verksamhetens säkerhetsarbete. Det är inte en automatisk garanti för laguppfyllelse.",
+      "direction": "directed"
     },
     {
-      "from": "nis2",
-      "to": "iso27001",
-      "kind": "organiserar",
-      "description": "Ledningssystemet kan samla riskägare, policyer och uppföljning för att stödja lagkrav."
+      "from": "iso27001",
+      "to": "nis2",
+      "kind": "kan stödja ledningsarbetet enligt",
+      "description": "Ledningssystemet kan samla riskägare, policyer och uppföljning för att stödja lagkrav.",
+      "direction": "directed"
     },
     {
-      "from": "cra",
-      "to": "iec62443",
-      "kind": "kompletterar",
-      "description": "Produktutveckling och komponentkrav i 62443 kan stödja CRA-arbetet; produktens rättsliga krav bedöms separat."
+      "from": "iec62443",
+      "to": "cra",
+      "kind": "kan stödja arbetet med produktkraven i",
+      "description": "Produktutveckling och komponentkrav i 62443 kan stödja CRA-arbetet; produktens rättsliga krav bedöms separat.",
+      "direction": "directed"
     },
     {
-      "from": "epbd",
-      "to": "iso52120",
-      "kind": "konkretiserar",
-      "description": "EPBD beskriver vilka förmågor som eftersträvas. ISO 52120-1 hjälper beställaren välja och bedöma automationsfunktioner."
+      "from": "iso52120",
+      "to": "epbd",
+      "kind": "kan konkretisera automationsfunktioner i",
+      "description": "EPBD beskriver vilka förmågor som eftersträvas. ISO 52120-1 hjälper beställaren välja och bedöma automationsfunktioner.",
+      "direction": "directed"
     },
     {
-      "from": "epbd",
-      "to": "bacnet",
-      "kind": "möjliggör",
-      "description": "BACnet är ett exempel på standardiserad kommunikation som kan stödja samverkan mellan tekniker och fabrikat."
+      "from": "bacnet",
+      "to": "epbd",
+      "kind": "kan stödja målet om interoperabilitet i",
+      "description": "BACnet är ett exempel på standardiserad kommunikation som kan stödja samverkan mellan tekniker och fabrikat.",
+      "direction": "directed"
     },
     {
       "from": "iso52120",
       "to": "iso50001",
-      "kind": "ger underlag",
-      "description": "Verifierade energifunktioner och mätdata kan stödja energiledning och uppföljning."
+      "kind": "kan ge underlag för energiledning enligt",
+      "description": "Verifierade energifunktioner och mätdata kan stödja energiledning och uppföljning.",
+      "direction": "directed"
     },
     {
       "from": "iso52120",
       "to": "afs",
-      "kind": "målkonflikt",
-      "description": "Minskade luftflöden kan spara energi, men måste respektera byggnadens och verksamhetens luftkvalitetskrav."
+      "kind": "behöver vägas samman med",
+      "description": "Minskade luftflöden kan spara energi, men måste respektera byggnadens och verksamhetens luftkvalitetskrav.",
+      "direction": "symmetric"
     },
     {
       "from": "bacnet",
       "to": "iec62443",
-      "kind": "målkonflikt",
-      "description": "Interoperabilitet kräver informationsutbyte; cybersäkerhet kräver att bara avsedda flöden tillåts."
+      "kind": "behöver vägas samman med",
+      "description": "Interoperabilitet kräver informationsutbyte; cybersäkerhet kräver att bara avsedda flöden tillåts.",
+      "direction": "symmetric"
     },
     {
       "from": "ai",
       "to": "cer",
-      "kind": "målkonflikt",
-      "description": "Optimering ska inte göra kritisk drift beroende av att en AI-tjänst fungerar."
+      "kind": "kan behöva bedömas tillsammans med",
+      "description": "Optimering ska inte göra kritisk drift beroende av att en AI-tjänst fungerar.",
+      "direction": "symmetric"
     },
     {
       "from": "bfs",
       "to": "brand",
-      "kind": "samordnar",
-      "description": "Byggnadens brandskyddsprojektering bestämmer hur berörda automationsfunktioner agerar."
+      "kind": "behöver samordnas med",
+      "description": "Byggnadens brandskyddsprojektering bestämmer hur berörda automationsfunktioner agerar.",
+      "direction": "symmetric"
     },
     {
       "from": "nis2",
       "to": "cer",
-      "kind": "kompletterar",
-      "description": "Cyberrisker och andra störningar behöver hanteras samordnat där respektive regelverk gäller."
+      "kind": "kan behöva samordnas med",
+      "description": "Cyberrisker och andra störningar behöver hanteras samordnat där respektive regelverk gäller.",
+      "direction": "symmetric"
     },
     {
       "from": "contract",
       "to": "bacnet",
-      "kind": "verifierar",
-      "description": "Avtalet preciserar vilka BACnet-funktioner som ska levereras och provas."
+      "kind": "kan ge avtalsramen för integration enligt",
+      "description": "Avtalet preciserar vilka BACnet-funktioner som ska levereras och provas.",
+      "direction": "directed"
     },
     {
-      "from": "epbd",
-      "to": "opcua",
-      "kind": "möjlig lösning",
-      "description": "OPC UA kan stödja interoperabilitet om gemensamma informationsmodeller och funktioner avtalas och provas."
+      "from": "opcua",
+      "to": "epbd",
+      "kind": "kan stödja målet om interoperabilitet i",
+      "description": "OPC UA kan stödja interoperabilitet om gemensamma informationsmodeller och funktioner avtalas och provas.",
+      "direction": "directed"
     },
     {
-      "from": "epbd",
-      "to": "mqtt",
-      "kind": "möjlig lösning",
-      "description": "MQTT med Sparkplug och kompletterande applikationsfunktioner kan stödja interoperabilitet; transporten ensam räcker inte."
-    },
-    {
-      "from": "bacnet",
-      "to": "opcua",
-      "kind": "teknikalternativ",
-      "description": "Båda kan användas mot BMS. Jämför profiler, semantik och krav på larm, historik och styrning."
+      "from": "mqtt",
+      "to": "epbd",
+      "kind": "kan stödja målet om interoperabilitet i",
+      "description": "MQTT med Sparkplug och kompletterande applikationsfunktioner kan stödja interoperabilitet; transporten ensam räcker inte.",
+      "direction": "directed"
     },
     {
       "from": "bacnet",
+      "to": "opcua",
+      "kind": "kan jämföras med",
+      "description": "Båda kan användas mot BMS. Jämför profiler, semantik och krav på larm, historik och styrning.",
+      "direction": "symmetric"
+    },
+    {
+      "from": "bacnet",
       "to": "mqtt",
-      "kind": "teknikalternativ",
-      "description": "MQTT ger en brokerbaserad arkitektur; funktionslikvärdighet behöver verifieras."
+      "kind": "kan jämföras med",
+      "description": "MQTT ger en brokerbaserad arkitektur; funktionslikvärdighet behöver verifieras.",
+      "direction": "symmetric"
     },
     {
       "from": "maskindirektiv",
       "to": "maskinforordning",
-      "kind": "regelverksövergång",
-      "description": "Den huvudsakliga tillämpningen av förordningen börjar 20 januari 2027. Bedöm datum och övergångsbestämmelser; befintlig maskin måste inte automatiskt CE-märkas om."
+      "kind": "ersätts enligt övergångsreglerna av",
+      "description": "Den huvudsakliga tillämpningen av förordningen börjar 20 januari 2027. Bedöm datum och övergångsbestämmelser; befintlig maskin måste inte automatiskt CE-märkas om.",
+      "direction": "directed"
     },
     {
-      "from": "maskinforordning",
-      "to": "iso12100",
-      "kind": "riskbedömning",
-      "description": "Riskbedömning är central; ISO 12100 kan stödja metodiken."
+      "from": "iso12100",
+      "to": "maskinforordning",
+      "kind": "kan stödja riskbedömning enligt",
+      "description": "Riskbedömning är central; ISO 12100 kan stödja metodiken.",
+      "direction": "directed"
     },
     {
       "from": "iso13849",
       "to": "iec62061",
-      "kind": "metodalternativ",
-      "description": "Båda behandlar säkerhetsrelaterade styrsystem inom respektive omfattning. Riskbedömningen ligger till grund för val av metod och erforderlig säkerhetsnivå."
+      "kind": "kan jämföras med",
+      "description": "Båda behandlar säkerhetsrelaterade styrsystem inom respektive omfattning. Riskbedömningen ligger till grund för val av metod och erforderlig säkerhetsnivå.",
+      "direction": "symmetric"
     },
     {
-      "from": "maskinforordning",
-      "to": "iec62443",
-      "kind": "samverkan",
-      "description": "Manipulation av säkerhetsrelevant styrning kan ge fysiska risker. IEC 62443 kan stödja cybersäkerhet men ersätter inte maskinsäkerhetskraven."
+      "from": "iec62443",
+      "to": "maskinforordning",
+      "kind": "kan stödja bedömningen av cyberrisker vid tillämpning av",
+      "description": "Manipulation av säkerhetsrelevant styrning kan ge fysiska risker. IEC 62443 kan stödja cybersäkerhet men ersätter inte maskinsäkerhetskraven.",
+      "direction": "directed"
     },
     {
       "from": "maskinforordning",
       "to": "cra",
-      "kind": "samverkan",
-      "description": "Maskinreglerna och CRA har olika syften och tillämpningsområden. Kontrollera båda när en nätansluten produkt omfattas."
+      "kind": "kan behöva bedömas tillsammans med",
+      "description": "Maskinreglerna och CRA har olika syften och tillämpningsområden. Kontrollera båda när en nätansluten produkt omfattas.",
+      "direction": "symmetric"
     },
     {
       "from": "maskinforordning",
       "to": "nis2",
-      "kind": "samverkan",
-      "description": "Maskinens säkerhet och verksamhetens cybersäkerhet är olika ansvar; de kan beröra samma styrsystem."
+      "kind": "kan behöva bedömas tillsammans med",
+      "description": "Maskinens säkerhet och verksamhetens cybersäkerhet är olika ansvar; de kan beröra samma styrsystem.",
+      "direction": "symmetric"
     },
     {
       "from": "maskinforordning",
       "to": "afs311",
-      "kind": "kompletterar",
-      "description": "Produktansvar skiljer sig från arbetsgivarens ansvar för säker användning. Även en befintlig maskin behöver användas säkert."
+      "kind": "behöver bedömas tillsammans med",
+      "description": "Produktansvar skiljer sig från arbetsgivarens ansvar för säker användning. Även en befintlig maskin behöver användas säkert.",
+      "direction": "symmetric"
     },
     {
       "from": "iec60204",
       "to": "electric",
-      "kind": "gränsdragning",
-      "description": "Skilj maskinens elektriska utrustning från byggnadens installation och samordna kraven."
+      "kind": "behöver avgränsas mot",
+      "description": "Skilj maskinens elektriska utrustning från byggnadens installation och samordna kraven.",
+      "direction": "symmetric"
     },
     {
       "from": "maskinforordning",
       "to": "ai",
-      "kind": "samverkan",
-      "description": "AI-baserade ändringar i styrningen behöver bedömas utifrån faktisk säkerhetspåverkan och respektive regelverks tillämplighet."
+      "kind": "kan behöva bedömas tillsammans med",
+      "description": "AI-baserade ändringar i styrningen behöver bedömas utifrån faktisk säkerhetspåverkan och respektive regelverks tillämplighet.",
+      "direction": "symmetric"
     },
     {
       "from": "bestallarkrav",
       "to": "contract",
-      "kind": "avtalas",
-      "description": "Interna anvisningar behöver omsättas i tydliga kontraktskrav, ansvar och acceptanskriterier för den externa leveransen."
+      "kind": "kan föras in i avtal som bygger på",
+      "description": "Interna anvisningar behöver omsättas i tydliga kontraktskrav, ansvar och acceptanskriterier för den externa leveransen.",
+      "direction": "directed"
     },
     {
       "from": "bestallarkrav",
       "to": "bfs",
-      "kind": "kompletterar",
-      "description": "Beställaren kan precisera eller höja ambitionsnivån för byggnadens funktion, men inte ersätta tillämpliga bindande krav."
+      "kind": "kan komplettera tillämpliga krav i",
+      "description": "Beställaren kan precisera eller höja ambitionsnivån för byggnadens funktion, men inte ersätta tillämpliga bindande krav.",
+      "direction": "directed"
     },
     {
       "from": "bestallarkrav",
       "to": "cer",
-      "kind": "konkretiserar",
-      "description": "Verksamhetens kritikalitet och avbrottstolerans kan omsättas i krav på lokal drift, reservfunktioner och återställning."
+      "kind": "kan konkretisera mål för motståndskraft i",
+      "description": "Verksamhetens kritikalitet och avbrottstolerans kan omsättas i krav på lokal drift, reservfunktioner och återställning.",
+      "direction": "directed"
     },
     {
-      "from": "bestallarkrav",
-      "to": "iec62443",
-      "kind": "konkretiserar",
-      "description": "Organisationens säkerhetskrav kan omsättas i riskbaserade zoner, åtkomstkontroll och verifiering."
+      "from": "iec62443",
+      "to": "bestallarkrav",
+      "kind": "kan ge stöd vid utformning av",
+      "description": "Organisationens säkerhetskrav kan omsättas i riskbaserade zoner, åtkomstkontroll och verifiering.",
+      "direction": "directed"
     },
     {
       "from": "bestallarkrav",
       "to": "bacnet",
-      "kind": "styr teknikval",
-      "description": "Integrationens funktionsbehov, befintlig miljö och tillämpliga upphandlingsregler styr val och bedömning av kommunikationslösning."
+      "kind": "kan motivera en utvärdering av",
+      "description": "Integrationens funktionsbehov, befintlig miljö och tillämpliga upphandlingsregler styr val och bedömning av kommunikationslösning.",
+      "direction": "directed"
     },
     {
       "from": "lou",
       "to": "bestallarkrav",
-      "kind": "reglerar kravställning",
-      "description": "Verksamhetsbehov och tekniska anvisningar omsätts i proportionerliga, tydliga och sakligt motiverade upphandlingskrav."
+      "kind": "styr hur upphandlande organisationer får ställa krav utifrån",
+      "description": "Verksamhetsbehov och tekniska anvisningar omsätts i proportionerliga, tydliga och sakligt motiverade upphandlingskrav.",
+      "direction": "directed"
     },
     {
       "from": "lou",
       "to": "contract",
-      "kind": "reglerar anskaffning",
-      "description": "LOU styr upphandlingen; entreprenadavtalet reglerar den avtalade leveransen. Krav och verifiering behöver framgå av upphandlings- och kontraktshandlingarna."
+      "kind": "reglerar upphandlingar där parterna kan använda",
+      "description": "LOU styr upphandlingen; entreprenadavtalet reglerar den avtalade leveransen. Krav och verifiering behöver framgå av upphandlings- och kontraktshandlingarna.",
+      "direction": "directed"
     },
     {
       "from": "lou",
       "to": "bacnet",
-      "kind": "prövar teknikval",
-      "description": "En hänvisning till BACnet-standard enligt 9 kap. 4 § måste medge likvärdighet. Bedöm kompatibilitet och funktion i den aktuella miljön."
+      "kind": "styr hur upphandlingskrav får hänvisa till",
+      "description": "En hänvisning till BACnet-standard enligt 9 kap. 4 § måste medge likvärdighet. Bedöm kompatibilitet och funktion i den aktuella miljön.",
+      "direction": "directed"
     },
     {
       "from": "lou",
       "to": "opcua",
-      "kind": "prövar likvärdighet",
-      "description": "OPC UA kan utvärderas mot angivna krav på funktion, kompatibilitet och säkerhet."
+      "kind": "styr hur upphandlingskrav får hänvisa till",
+      "description": "OPC UA kan utvärderas mot angivna krav på funktion, kompatibilitet och säkerhet.",
+      "direction": "directed"
     },
     {
       "from": "lou",
       "to": "mqtt",
-      "kind": "prövar likvärdighet",
-      "description": "MQTT med lämpliga kompletterande funktioner kan utvärderas mot angivna krav på datautbyte, larm, historik och styrning."
+      "kind": "styr hur upphandlingskrav får hänvisa till",
+      "description": "MQTT med lämpliga kompletterande funktioner kan utvärderas mot angivna krav på datautbyte, larm, historik och styrning.",
+      "direction": "directed"
     },
     {
       "from": "afs",
       "to": "brand",
-      "kind": "samverkar",
-      "description": "Arbetsplatsens krav på utrymning och larm samordnas med projekterade brandskyddsfunktioner och tilldelade gränssnitt."
+      "kind": "behöver samordnas med",
+      "description": "Arbetsplatsens krav på utrymning och larm samordnas med projekterade brandskyddsfunktioner och tilldelade gränssnitt.",
+      "direction": "symmetric"
     },
     {
       "from": "bestallarkrav",
       "to": "ama",
-      "kind": "konkretiserar",
-      "description": "Verksamhetsbehov och tekniska anvisningar omsätts till projektspecifika beskrivningar med stöd av AMA och RA."
+      "kind": "kan beskrivas med stöd av",
+      "description": "Verksamhetsbehov och tekniska anvisningar omsätts till projektspecifika beskrivningar med stöd av AMA och RA.",
+      "direction": "directed"
     },
     {
       "from": "contract",
       "to": "ama",
-      "kind": "avtalar",
-      "description": "Entreprenadavtal och åberopade beskrivningar behöver läsas tillsammans; AMA:s tillämpningsregler ersätter inte handlingarnas inbördes ordning."
+      "kind": "kan användas i samma entreprenad som",
+      "description": "Entreprenadavtal och åberopade beskrivningar behöver läsas tillsammans; AMA:s tillämpningsregler ersätter inte handlingarnas inbördes ordning.",
+      "direction": "symmetric"
     },
     {
       "from": "ama",
       "to": "bacnet",
-      "kind": "preciserar",
-      "description": "Projektets tekniska beskrivning kan ange avsedda kommunikationsfunktioner och verifiering; AMA föreskriver inte automatiskt ett visst protokoll."
+      "kind": "kan ge struktur åt krav på kommunikation enligt",
+      "description": "Projektets tekniska beskrivning kan ange avsedda kommunikationsfunktioner och verifiering; AMA föreskriver inte automatiskt ett visst protokoll.",
+      "direction": "directed"
     },
     {
       "from": "bacs",
       "to": "iso52120",
-      "kind": "kompletterar",
-      "description": "Systemdesign och val av energifunktioner samordnas med byggnadens behov."
+      "kind": "kan samordnas med",
+      "description": "Systemdesign och val av energifunktioner samordnas med byggnadens behov.",
+      "direction": "symmetric"
     },
     {
       "from": "bacs",
       "to": "contract",
-      "kind": "konkretiserar",
-      "description": "Projektspecifikation, funktion, installation och överlämning preciseras i handlingarna."
+      "kind": "kan ge underlag för tekniska bilagor till avtal enligt",
+      "description": "Projektspecifikation, funktion, installation och överlämning preciseras i handlingarna.",
+      "direction": "directed"
     },
     {
-      "from": "maskinsakerhet",
-      "to": "iec62443",
-      "kind": "samverkar",
-      "description": "Risker från kommunikation eller ändrad styrning behöver bedömas tillsammans med säkerhetsfunktionernas faktiska påverkan."
+      "from": "iec62443",
+      "to": "maskinsakerhet",
+      "kind": "kan stödja hanteringen av cyberrisker inom",
+      "description": "Risker från kommunikation eller ändrad styrning behöver bedömas tillsammans med säkerhetsfunktionernas faktiska påverkan.",
+      "direction": "directed"
     },
     {
       "from": "maskinsakerhet",
       "to": "electric",
-      "kind": "gränsdragning",
-      "description": "Klargör gränsen mellan maskinens elektriska utrustning och byggnadens installation."
+      "kind": "behöver avgränsas mot",
+      "description": "Klargör gränsen mellan maskinens elektriska utrustning och byggnadens installation.",
+      "direction": "symmetric"
     }
   ],
   "cases": [

@@ -1,6 +1,6 @@
 # Kravbilden inom fastighetsautomation
 
-Underlagets versions-ID: sha256-32450d2f731e2315
+Underlagets versions-ID: sha256-b1f58106caded9f8
 
 Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln.
 Främst offentliga fastighetsägare och deras samarbetspartner.
@@ -1038,49 +1038,51 @@ Säker användning av arbetsutrustning
 
 ## Samband
 
-- NIS2 · Cybersäkerhetslagen ↔ IEC 62443 (bidrar till): IEC 62443 ger riskbaserade tekniska och organisatoriska OT-kontroller som kan stödja verksamhetens säkerhetsarbete. Det är inte en automatisk garanti för laguppfyllelse.
-- NIS2 · Cybersäkerhetslagen ↔ ISO/IEC 27001 (organiserar): Ledningssystemet kan samla riskägare, policyer och uppföljning för att stödja lagkrav.
-- CRA ↔ IEC 62443 (kompletterar): Produktutveckling och komponentkrav i 62443 kan stödja CRA-arbetet; produktens rättsliga krav bedöms separat.
-- EPBD ↔ SS-EN ISO 52120-1 (konkretiserar): EPBD beskriver vilka förmågor som eftersträvas. ISO 52120-1 hjälper beställaren välja och bedöma automationsfunktioner.
-- EPBD ↔ SS-EN ISO 16484-5:2026 (möjliggör): BACnet är ett exempel på standardiserad kommunikation som kan stödja samverkan mellan tekniker och fabrikat.
-- SS-EN ISO 52120-1 ↔ ISO 50001 (ger underlag): Verifierade energifunktioner och mätdata kan stödja energiledning och uppföljning.
-- SS-EN ISO 52120-1 ↔ AFS 2023:12 · Miljöbalken (målkonflikt): Minskade luftflöden kan spara energi, men måste respektera byggnadens och verksamhetens luftkvalitetskrav.
-- SS-EN ISO 16484-5:2026 ↔ IEC 62443 (målkonflikt): Interoperabilitet kräver informationsutbyte; cybersäkerhet kräver att bara avsedda flöden tillåts.
-- AI Act ↔ CER (målkonflikt): Optimering ska inte göra kritisk drift beroende av att en AI-tjänst fungerar.
-- PBL · PBF · BFS ↔ LSO · Brandskyddsföreskrifter (samordnar): Byggnadens brandskyddsprojektering bestämmer hur berörda automationsfunktioner agerar.
-- NIS2 · Cybersäkerhetslagen ↔ CER (kompletterar): Cyberrisker och andra störningar behöver hanteras samordnat där respektive regelverk gäller.
-- AB 04 · ABT 06 ↔ SS-EN ISO 16484-5:2026 (verifierar): Avtalet preciserar vilka BACnet-funktioner som ska levereras och provas.
-- EPBD ↔ IEC 62541 – OPC UA (möjlig lösning): OPC UA kan stödja interoperabilitet om gemensamma informationsmodeller och funktioner avtalas och provas.
-- EPBD ↔ MQTT / Sparkplug B (möjlig lösning): MQTT med Sparkplug och kompletterande applikationsfunktioner kan stödja interoperabilitet; transporten ensam räcker inte.
-- SS-EN ISO 16484-5:2026 ↔ IEC 62541 – OPC UA (teknikalternativ): Båda kan användas mot BMS. Jämför profiler, semantik och krav på larm, historik och styrning.
-- SS-EN ISO 16484-5:2026 ↔ MQTT / Sparkplug B (teknikalternativ): MQTT ger en brokerbaserad arkitektur; funktionslikvärdighet behöver verifieras.
-- Maskindirektivet (2006/42/EG) ↔ Maskinförordningen (EU) 2023/1230 (regelverksövergång): Den huvudsakliga tillämpningen av förordningen börjar 20 januari 2027. Bedöm datum och övergångsbestämmelser; befintlig maskin måste inte automatiskt CE-märkas om.
-- Maskinförordningen (EU) 2023/1230 ↔ SS-EN ISO 12100 (riskbedömning): Riskbedömning är central; ISO 12100 kan stödja metodiken.
-- SS-EN ISO 13849-1 och -2 ↔ IEC 62061 (metodalternativ): Båda behandlar säkerhetsrelaterade styrsystem inom respektive omfattning. Riskbedömningen ligger till grund för val av metod och erforderlig säkerhetsnivå.
-- Maskinförordningen (EU) 2023/1230 ↔ IEC 62443 (samverkan): Manipulation av säkerhetsrelevant styrning kan ge fysiska risker. IEC 62443 kan stödja cybersäkerhet men ersätter inte maskinsäkerhetskraven.
-- Maskinförordningen (EU) 2023/1230 ↔ CRA (samverkan): Maskinreglerna och CRA har olika syften och tillämpningsområden. Kontrollera båda när en nätansluten produkt omfattas.
-- Maskinförordningen (EU) 2023/1230 ↔ NIS2 · Cybersäkerhetslagen (samverkan): Maskinens säkerhet och verksamhetens cybersäkerhet är olika ansvar; de kan beröra samma styrsystem.
-- Maskinförordningen (EU) 2023/1230 ↔ AFS 2023:11 (kompletterar): Produktansvar skiljer sig från arbetsgivarens ansvar för säker användning. Även en befintlig maskin behöver användas säkert.
-- SS-EN 60204-1 ↔ Elsäkerhet · EMC · LVD (gränsdragning): Skilj maskinens elektriska utrustning från byggnadens installation och samordna kraven.
-- Maskinförordningen (EU) 2023/1230 ↔ AI Act (samverkan): AI-baserade ändringar i styrningen behöver bedömas utifrån faktisk säkerhetspåverkan och respektive regelverks tillämplighet.
-- Verksamhets- och beställarkrav ↔ AB 04 · ABT 06 (avtalas): Interna anvisningar behöver omsättas i tydliga kontraktskrav, ansvar och acceptanskriterier för den externa leveransen.
-- Verksamhets- och beställarkrav ↔ PBL · PBF · BFS (kompletterar): Beställaren kan precisera eller höja ambitionsnivån för byggnadens funktion, men inte ersätta tillämpliga bindande krav.
-- Verksamhets- och beställarkrav ↔ CER (konkretiserar): Verksamhetens kritikalitet och avbrottstolerans kan omsättas i krav på lokal drift, reservfunktioner och återställning.
-- Verksamhets- och beställarkrav ↔ IEC 62443 (konkretiserar): Organisationens säkerhetskrav kan omsättas i riskbaserade zoner, åtkomstkontroll och verifiering.
-- Verksamhets- och beställarkrav ↔ SS-EN ISO 16484-5:2026 (styr teknikval): Integrationens funktionsbehov, befintlig miljö och tillämpliga upphandlingsregler styr val och bedömning av kommunikationslösning.
-- LOU – Offentlig upphandling ↔ Verksamhets- och beställarkrav (reglerar kravställning): Verksamhetsbehov och tekniska anvisningar omsätts i proportionerliga, tydliga och sakligt motiverade upphandlingskrav.
-- LOU – Offentlig upphandling ↔ AB 04 · ABT 06 (reglerar anskaffning): LOU styr upphandlingen; entreprenadavtalet reglerar den avtalade leveransen. Krav och verifiering behöver framgå av upphandlings- och kontraktshandlingarna.
-- LOU – Offentlig upphandling ↔ SS-EN ISO 16484-5:2026 (prövar teknikval): En hänvisning till BACnet-standard enligt 9 kap. 4 § måste medge likvärdighet. Bedöm kompatibilitet och funktion i den aktuella miljön.
-- LOU – Offentlig upphandling ↔ IEC 62541 – OPC UA (prövar likvärdighet): OPC UA kan utvärderas mot angivna krav på funktion, kompatibilitet och säkerhet.
-- LOU – Offentlig upphandling ↔ MQTT / Sparkplug B (prövar likvärdighet): MQTT med lämpliga kompletterande funktioner kan utvärderas mot angivna krav på datautbyte, larm, historik och styrning.
-- AFS 2023:12 · Miljöbalken ↔ LSO · Brandskyddsföreskrifter (samverkar): Arbetsplatsens krav på utrymning och larm samordnas med projekterade brandskyddsfunktioner och tilldelade gränssnitt.
-- Verksamhets- och beställarkrav ↔ AMA · RA · MER (konkretiserar): Verksamhetsbehov och tekniska anvisningar omsätts till projektspecifika beskrivningar med stöd av AMA och RA.
-- AB 04 · ABT 06 ↔ AMA · RA · MER (avtalar): Entreprenadavtal och åberopade beskrivningar behöver läsas tillsammans; AMA:s tillämpningsregler ersätter inte handlingarnas inbördes ordning.
-- AMA · RA · MER ↔ SS-EN ISO 16484-5:2026 (preciserar): Projektets tekniska beskrivning kan ange avsedda kommunikationsfunktioner och verifiering; AMA föreskriver inte automatiskt ett visst protokoll.
-- ISO 16484-serien – BACS ↔ SS-EN ISO 52120-1 (kompletterar): Systemdesign och val av energifunktioner samordnas med byggnadens behov.
-- ISO 16484-serien – BACS ↔ AB 04 · ABT 06 (konkretiserar): Projektspecifikation, funktion, installation och överlämning preciseras i handlingarna.
-- Maskinsäkerhet och produktansvar ↔ IEC 62443 (samverkar): Risker från kommunikation eller ändrad styrning behöver bedömas tillsammans med säkerhetsfunktionernas faktiska påverkan.
-- Maskinsäkerhet och produktansvar ↔ Elsäkerhet · EMC · LVD (gränsdragning): Klargör gränsen mellan maskinens elektriska utrustning och byggnadens installation.
+Enkelpilen (→) visar läsriktning. Dubbelpilen (↔) markerar jämförelse eller gemensam bedömning. Pilarna anger inga formella juridiska beroenden.
+
+- → IEC 62443 kan stödja säkerhetsarbetet enligt NIS2 · Cybersäkerhetslagen. IEC 62443 ger riskbaserade tekniska och organisatoriska OT-kontroller som kan stödja verksamhetens säkerhetsarbete. Det är inte en automatisk garanti för laguppfyllelse.
+- → ISO/IEC 27001 kan stödja ledningsarbetet enligt NIS2 · Cybersäkerhetslagen. Ledningssystemet kan samla riskägare, policyer och uppföljning för att stödja lagkrav.
+- → IEC 62443 kan stödja arbetet med produktkraven i CRA. Produktutveckling och komponentkrav i 62443 kan stödja CRA-arbetet; produktens rättsliga krav bedöms separat.
+- → SS-EN ISO 52120-1 kan konkretisera automationsfunktioner i EPBD. EPBD beskriver vilka förmågor som eftersträvas. ISO 52120-1 hjälper beställaren välja och bedöma automationsfunktioner.
+- → SS-EN ISO 16484-5:2026 kan stödja målet om interoperabilitet i EPBD. BACnet är ett exempel på standardiserad kommunikation som kan stödja samverkan mellan tekniker och fabrikat.
+- → SS-EN ISO 52120-1 kan ge underlag för energiledning enligt ISO 50001. Verifierade energifunktioner och mätdata kan stödja energiledning och uppföljning.
+- ↔ SS-EN ISO 52120-1 behöver vägas samman med AFS 2023:12 · Miljöbalken. Minskade luftflöden kan spara energi, men måste respektera byggnadens och verksamhetens luftkvalitetskrav.
+- ↔ SS-EN ISO 16484-5:2026 behöver vägas samman med IEC 62443. Interoperabilitet kräver informationsutbyte; cybersäkerhet kräver att bara avsedda flöden tillåts.
+- ↔ AI Act kan behöva bedömas tillsammans med CER. Optimering ska inte göra kritisk drift beroende av att en AI-tjänst fungerar.
+- ↔ PBL · PBF · BFS behöver samordnas med LSO · Brandskyddsföreskrifter. Byggnadens brandskyddsprojektering bestämmer hur berörda automationsfunktioner agerar.
+- ↔ NIS2 · Cybersäkerhetslagen kan behöva samordnas med CER. Cyberrisker och andra störningar behöver hanteras samordnat där respektive regelverk gäller.
+- → AB 04 · ABT 06 kan ge avtalsramen för integration enligt SS-EN ISO 16484-5:2026. Avtalet preciserar vilka BACnet-funktioner som ska levereras och provas.
+- → IEC 62541 – OPC UA kan stödja målet om interoperabilitet i EPBD. OPC UA kan stödja interoperabilitet om gemensamma informationsmodeller och funktioner avtalas och provas.
+- → MQTT / Sparkplug B kan stödja målet om interoperabilitet i EPBD. MQTT med Sparkplug och kompletterande applikationsfunktioner kan stödja interoperabilitet; transporten ensam räcker inte.
+- ↔ SS-EN ISO 16484-5:2026 kan jämföras med IEC 62541 – OPC UA. Båda kan användas mot BMS. Jämför profiler, semantik och krav på larm, historik och styrning.
+- ↔ SS-EN ISO 16484-5:2026 kan jämföras med MQTT / Sparkplug B. MQTT ger en brokerbaserad arkitektur; funktionslikvärdighet behöver verifieras.
+- → Maskindirektivet (2006/42/EG) ersätts enligt övergångsreglerna av Maskinförordningen (EU) 2023/1230. Den huvudsakliga tillämpningen av förordningen börjar 20 januari 2027. Bedöm datum och övergångsbestämmelser; befintlig maskin måste inte automatiskt CE-märkas om.
+- → SS-EN ISO 12100 kan stödja riskbedömning enligt Maskinförordningen (EU) 2023/1230. Riskbedömning är central; ISO 12100 kan stödja metodiken.
+- ↔ SS-EN ISO 13849-1 och -2 kan jämföras med IEC 62061. Båda behandlar säkerhetsrelaterade styrsystem inom respektive omfattning. Riskbedömningen ligger till grund för val av metod och erforderlig säkerhetsnivå.
+- → IEC 62443 kan stödja bedömningen av cyberrisker vid tillämpning av Maskinförordningen (EU) 2023/1230. Manipulation av säkerhetsrelevant styrning kan ge fysiska risker. IEC 62443 kan stödja cybersäkerhet men ersätter inte maskinsäkerhetskraven.
+- ↔ Maskinförordningen (EU) 2023/1230 kan behöva bedömas tillsammans med CRA. Maskinreglerna och CRA har olika syften och tillämpningsområden. Kontrollera båda när en nätansluten produkt omfattas.
+- ↔ Maskinförordningen (EU) 2023/1230 kan behöva bedömas tillsammans med NIS2 · Cybersäkerhetslagen. Maskinens säkerhet och verksamhetens cybersäkerhet är olika ansvar; de kan beröra samma styrsystem.
+- ↔ Maskinförordningen (EU) 2023/1230 behöver bedömas tillsammans med AFS 2023:11. Produktansvar skiljer sig från arbetsgivarens ansvar för säker användning. Även en befintlig maskin behöver användas säkert.
+- ↔ SS-EN 60204-1 behöver avgränsas mot Elsäkerhet · EMC · LVD. Skilj maskinens elektriska utrustning från byggnadens installation och samordna kraven.
+- ↔ Maskinförordningen (EU) 2023/1230 kan behöva bedömas tillsammans med AI Act. AI-baserade ändringar i styrningen behöver bedömas utifrån faktisk säkerhetspåverkan och respektive regelverks tillämplighet.
+- → Verksamhets- och beställarkrav kan föras in i avtal som bygger på AB 04 · ABT 06. Interna anvisningar behöver omsättas i tydliga kontraktskrav, ansvar och acceptanskriterier för den externa leveransen.
+- → Verksamhets- och beställarkrav kan komplettera tillämpliga krav i PBL · PBF · BFS. Beställaren kan precisera eller höja ambitionsnivån för byggnadens funktion, men inte ersätta tillämpliga bindande krav.
+- → Verksamhets- och beställarkrav kan konkretisera mål för motståndskraft i CER. Verksamhetens kritikalitet och avbrottstolerans kan omsättas i krav på lokal drift, reservfunktioner och återställning.
+- → IEC 62443 kan ge stöd vid utformning av Verksamhets- och beställarkrav. Organisationens säkerhetskrav kan omsättas i riskbaserade zoner, åtkomstkontroll och verifiering.
+- → Verksamhets- och beställarkrav kan motivera en utvärdering av SS-EN ISO 16484-5:2026. Integrationens funktionsbehov, befintlig miljö och tillämpliga upphandlingsregler styr val och bedömning av kommunikationslösning.
+- → LOU – Offentlig upphandling styr hur upphandlande organisationer får ställa krav utifrån Verksamhets- och beställarkrav. Verksamhetsbehov och tekniska anvisningar omsätts i proportionerliga, tydliga och sakligt motiverade upphandlingskrav.
+- → LOU – Offentlig upphandling reglerar upphandlingar där parterna kan använda AB 04 · ABT 06. LOU styr upphandlingen; entreprenadavtalet reglerar den avtalade leveransen. Krav och verifiering behöver framgå av upphandlings- och kontraktshandlingarna.
+- → LOU – Offentlig upphandling styr hur upphandlingskrav får hänvisa till SS-EN ISO 16484-5:2026. En hänvisning till BACnet-standard enligt 9 kap. 4 § måste medge likvärdighet. Bedöm kompatibilitet och funktion i den aktuella miljön.
+- → LOU – Offentlig upphandling styr hur upphandlingskrav får hänvisa till IEC 62541 – OPC UA. OPC UA kan utvärderas mot angivna krav på funktion, kompatibilitet och säkerhet.
+- → LOU – Offentlig upphandling styr hur upphandlingskrav får hänvisa till MQTT / Sparkplug B. MQTT med lämpliga kompletterande funktioner kan utvärderas mot angivna krav på datautbyte, larm, historik och styrning.
+- ↔ AFS 2023:12 · Miljöbalken behöver samordnas med LSO · Brandskyddsföreskrifter. Arbetsplatsens krav på utrymning och larm samordnas med projekterade brandskyddsfunktioner och tilldelade gränssnitt.
+- → Verksamhets- och beställarkrav kan beskrivas med stöd av AMA · RA · MER. Verksamhetsbehov och tekniska anvisningar omsätts till projektspecifika beskrivningar med stöd av AMA och RA.
+- ↔ AB 04 · ABT 06 kan användas i samma entreprenad som AMA · RA · MER. Entreprenadavtal och åberopade beskrivningar behöver läsas tillsammans; AMA:s tillämpningsregler ersätter inte handlingarnas inbördes ordning.
+- → AMA · RA · MER kan ge struktur åt krav på kommunikation enligt SS-EN ISO 16484-5:2026. Projektets tekniska beskrivning kan ange avsedda kommunikationsfunktioner och verifiering; AMA föreskriver inte automatiskt ett visst protokoll.
+- ↔ ISO 16484-serien – BACS kan samordnas med SS-EN ISO 52120-1. Systemdesign och val av energifunktioner samordnas med byggnadens behov.
+- → ISO 16484-serien – BACS kan ge underlag för tekniska bilagor till avtal enligt AB 04 · ABT 06. Projektspecifikation, funktion, installation och överlämning preciseras i handlingarna.
+- → IEC 62443 kan stödja hanteringen av cyberrisker inom Maskinsäkerhet och produktansvar. Risker från kommunikation eller ändrad styrning behöver bedömas tillsammans med säkerhetsfunktionernas faktiska påverkan.
+- ↔ Maskinsäkerhet och produktansvar behöver avgränsas mot Elsäkerhet · EMC · LVD. Klargör gränsen mellan maskinens elektriska utrustning och byggnadens installation.
 
 ## Kommunikationsprotokoll och fältanslutningar
 

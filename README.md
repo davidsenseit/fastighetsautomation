@@ -112,6 +112,8 @@ Livscykel och rådighet omfattar fem dimensioner av öppenhet, illustrativa utby
 
 ### Informationsmodell
 
+I `knowledge.json` läses varje samband i ordningen `from`, `kind`, `to` med posternas namn. Fältet `direction` anger om ordningen har betydelse (`directed`) eller om parterna kan byta plats (`symmetric`). Exempelvis kan IEC 62443 stödja säkerhetsarbetet enligt NIS2. Ett sådant samband innebär ingen garanti för att kraven är uppfyllda. Vid jämförelse med äldre exporter kan ordningen ha ändrats. Matcha då på båda posternas id oavsett ordning.
+
 Varje kravpost har källvägledning (källtyp, åtkomst, identifierad utgåva, datum och kontrollens begränsningar) samt ett stabilt ID och beskriver syfte, tillämplighet, adressat, typ, kravstatus, praktisk påverkan, alternativ, verifiering och källor. Samband refererar till krav-ID:n. Redaktionell relevans anges med relevance (core, context, reference); parentId anger tematisk huvudpost för en fördjupning. Alla poster är sökbara och behåller sina direktlänkar. Relevans är inte kravstatus. Scenarier är fiktiva. I exporten skiljer questionType mellan knowledge (bäst underbyggt svar) och tradeoff (villkorat vägval); focus beskriver samverkande perspektiv. AI-promptar ligger under aiSupport.startPrompts och versions-ID under metadata.bundleVersion. Enstaka kravreferenser i scenariosteg har topicId; samlade utredningsmoment har title och topicIds för flera exempel på fördjupning. Visualiseringar anger möjliga beröringspunkter, inte formellt juridiskt ansvar.
 
 Innehållet bearbetas enligt den redaktionella principen i AGENTS.md: utgå från läsarens behov, integrera nya insikter i helheten och bevara nödvändiga sakliga nyanser.

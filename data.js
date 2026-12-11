@@ -29,18 +29,18 @@ window.FA = {
     {id:'contract',name:'AB 04 · ABT 06',title:'Entreprenadavtal och ansvar',type:'Avtal och branschregler',area:'Genomförande',target:'Projektet',why:'Göra ansvar, leverans och verifiering tydliga.',what:'Avtalade standardvillkor för utförande- respektive totalentreprenad; projektspecifika handlingar preciserar leveransen.',who:'Avtalsparterna när reglerna har åberopats.',practice:'Fördela ansvar för projektering, programmering, systemintegration, provning och överlämning.',verify:'Kontrakt, gränsdragningslista, egenkontroller, samordnad provning och besiktning.',links:['bacnet','iec62443','brand','electric'],source:'https://www.svenskbyggtjanst.se/'}
   ],
   relations:[
-    ['nis2','iec62443','bidrar till','IEC 62443 ger riskbaserade tekniska och organisatoriska OT-kontroller som kan stödja verksamhetens säkerhetsarbete. Det är inte en automatisk garanti för laguppfyllelse.'],
-    ['nis2','iso27001','organiserar','Ledningssystemet kan samla riskägare, policyer och uppföljning för att stödja lagkrav.'],
-    ['cra','iec62443','kompletterar','Produktutveckling och komponentkrav i 62443 kan stödja CRA-arbetet; produktens rättsliga krav bedöms separat.'],
-    ['epbd','iso52120','konkretiserar','EPBD beskriver vilka förmågor som eftersträvas. ISO 52120-1 hjälper beställaren välja och bedöma automationsfunktioner.'],
-    ['epbd','bacnet','möjliggör','BACnet är ett exempel på standardiserad kommunikation som kan stödja samverkan mellan tekniker och fabrikat.'],
-    ['iso52120','iso50001','ger underlag','Verifierade energifunktioner och mätdata kan stödja energiledning och uppföljning.'],
-    ['iso52120','afs','målkonflikt','Minskade luftflöden kan spara energi, men måste respektera byggnadens och verksamhetens luftkvalitetskrav.'],
-    ['bacnet','iec62443','målkonflikt','Interoperabilitet kräver informationsutbyte; cybersäkerhet kräver att bara avsedda flöden tillåts.'],
-    ['ai','cer','målkonflikt','Optimering ska inte göra kritisk drift beroende av att en AI-tjänst fungerar.'],
-    ['bfs','brand','samordnar','Byggnadens brandskyddsprojektering bestämmer hur berörda automationsfunktioner agerar.'],
-    ['nis2','cer','kompletterar','Cyberrisker och andra störningar behöver hanteras samordnat där respektive regelverk gäller.'],
-    ['contract','bacnet','verifierar','Avtalet preciserar vilka BACnet-funktioner som ska levereras och provas.']
+    ['iec62443','nis2','kan stödja säkerhetsarbetet enligt','IEC 62443 ger riskbaserade tekniska och organisatoriska OT-kontroller som kan stödja verksamhetens säkerhetsarbete. Det är inte en automatisk garanti för laguppfyllelse.', 'directed'],
+    ['iso27001','nis2','kan stödja ledningsarbetet enligt','Ledningssystemet kan samla riskägare, policyer och uppföljning för att stödja lagkrav.', 'directed'],
+    ['iec62443','cra','kan stödja arbetet med produktkraven i','Produktutveckling och komponentkrav i 62443 kan stödja CRA-arbetet; produktens rättsliga krav bedöms separat.', 'directed'],
+    ['iso52120','epbd','kan konkretisera automationsfunktioner i','EPBD beskriver vilka förmågor som eftersträvas. ISO 52120-1 hjälper beställaren välja och bedöma automationsfunktioner.', 'directed'],
+    ['bacnet','epbd','kan stödja målet om interoperabilitet i','BACnet är ett exempel på standardiserad kommunikation som kan stödja samverkan mellan tekniker och fabrikat.', 'directed'],
+    ['iso52120','iso50001','kan ge underlag för energiledning enligt','Verifierade energifunktioner och mätdata kan stödja energiledning och uppföljning.', 'directed'],
+    ['iso52120','afs','behöver vägas samman med','Minskade luftflöden kan spara energi, men måste respektera byggnadens och verksamhetens luftkvalitetskrav.', 'symmetric'],
+    ['bacnet','iec62443','behöver vägas samman med','Interoperabilitet kräver informationsutbyte; cybersäkerhet kräver att bara avsedda flöden tillåts.', 'symmetric'],
+    ['ai','cer','kan behöva bedömas tillsammans med','Optimering ska inte göra kritisk drift beroende av att en AI-tjänst fungerar.', 'symmetric'],
+    ['bfs','brand','behöver samordnas med','Byggnadens brandskyddsprojektering bestämmer hur berörda automationsfunktioner agerar.', 'symmetric'],
+    ['nis2','cer','kan behöva samordnas med','Cyberrisker och andra störningar behöver hanteras samordnat där respektive regelverk gäller.', 'symmetric'],
+    ['contract','bacnet','kan ge avtalsramen för integration enligt','Avtalet preciserar vilka BACnet-funktioner som ska levereras och provas.', 'directed']
   ],
   cases:[
     {id:'nytt-luftbehandlingsaggregat',title:'Nytt luftbehandlingsaggregat',intro:'Ett aggregat ansluts till ett befintligt BMS i en lokalbyggnad. Målet är energieffektiv ventilation utan att förlora kontroll över klimat och säkerhet. Vid funktionsprovningen sjunker luftflödet under den projekterade miniminivån när energioptimeringen aktiveras.',steps:[['bfs','Fastställ projekterade luftflöden och byggnadens funktionskrav.'],['afs','Kontrollera arbetsmiljö och luftkvalitet vid olika belastningar.'],['epbd','Bedöm om regler om BACS är tillämpliga på byggnaden.'],['iso52120','Välj behovsstyrning, återvinning och energiuppföljning.'],['bacnet','Specificera objekt och integration med BMS.'],['iec62443','Avgränsa nätverksåtkomst och skrivbehörigheter.'],['brand','Prova brandfunktioner enligt brandfunktionsmatrisen.'],['contract','Tilldela ansvar och dokumentera samordnat prov.']],q:'En energibesparingsfunktion sänker flödet under den projekterade miniminivån. Hur bör du hantera det?',answers:[['Acceptera eftersom energimålet uppnås.','Nej. Tillämpliga ventilations- och hälsokrav behöver fortfarande uppfyllas.'],['Begränsa funktionen och verifiera luftkvalitet och energiprestanda.','Rätt. Optimera inom verifierade verksamhets- och säkerhetsgränser.'],['Avaktivera all automation permanent.','Inte nödvändigt. Utforma och prova funktionen så att kraven uppfylls tillsammans.']]},
@@ -295,7 +295,7 @@ window.FA.protocols=[
     "source": "https://www.dali-alliance.org/"
   }
 ];
-window.FA.relations.push(['epbd','opcua','möjlig lösning','OPC UA kan stödja interoperabilitet om gemensamma informationsmodeller och funktioner avtalas och provas.'],['epbd','mqtt','möjlig lösning','MQTT med Sparkplug och kompletterande applikationsfunktioner kan stödja interoperabilitet; transporten ensam räcker inte.'],['bacnet','opcua','teknikalternativ','Båda kan användas mot BMS. Jämför profiler, semantik och krav på larm, historik och styrning.'],['bacnet','mqtt','teknikalternativ','MQTT ger en brokerbaserad arkitektur; funktionslikvärdighet behöver verifieras.']);
+window.FA.relations.push(['opcua','epbd','kan stödja målet om interoperabilitet i','OPC UA kan stödja interoperabilitet om gemensamma informationsmodeller och funktioner avtalas och provas.', 'directed'],['mqtt','epbd','kan stödja målet om interoperabilitet i','MQTT med Sparkplug och kompletterande applikationsfunktioner kan stödja interoperabilitet; transporten ensam räcker inte.', 'directed'],['bacnet','opcua','kan jämföras med','Båda kan användas mot BMS. Jämför profiler, semantik och krav på larm, historik och styrning.', 'symmetric'],['bacnet','mqtt','kan jämföras med','MQTT ger en brokerbaserad arkitektur; funktionslikvärdighet behöver verifieras.', 'symmetric']);
 window.FA.cases[0].steps[4]=[['bacnet','opcua','mqtt'],'Specificera integrationsfunktionerna och jämför relevanta lösningar utifrån befintlig miljö, säkerhet och förvaltning. Även andra tekniker och kombinationer kan vara lämpliga.','Utvärdera kommunikationsalternativ'];
 window.FA.cases.push({"id":"overordnad-kommunikation","title":"Val av överordnad kommunikation","intro":"En ny byggnad behöver integreras med ett överordnat system. Inget specifikt protokoll är ännu avtalat.","steps":[["epbd","Bedöm tillämpliga krav på interoperabilitet."],[["bacnet","opcua","mqtt"],"Jämför relevanta lösningar, även andra tekniker och kombinationer, mot samma krav på funktion, informationsmodell, kompatibilitet, säkerhet, robusthet, rådighet och förvaltning.","Utvärdera kommunikationsalternativ"],["contract","Avtala funktioner och acceptanskriterier före val."]],"q":"Vad avgör om en teknik är lämplig?","answers":[["Att protokollet är en standard.","En standard är inte tillräcklig i sig; funktioner och kompatibilitet behöver verifieras."],["Att de avtalade och tillämpliga kraven kan verifieras i hela systemet.","Rätt. Valet ska bygga på behov, risker, kompatibilitet och verifiering."],["Att flera protokoll används samtidigt.","Inte i sig. En enskild teknik eller en kombination kan vara lämplig om hela lösningen uppfyller kraven."]]});
 
@@ -566,56 +566,65 @@ window.FA.relations.push(...[
   [
     "maskindirektiv",
     "maskinforordning",
-    "regelverksövergång",
-    "Den huvudsakliga tillämpningen av förordningen börjar 20 januari 2027. Bedöm datum och övergångsbestämmelser; befintlig maskin måste inte automatiskt CE-märkas om."
+    "ersätts enligt övergångsreglerna av",
+    "Den huvudsakliga tillämpningen av förordningen börjar 20 januari 2027. Bedöm datum och övergångsbestämmelser; befintlig maskin måste inte automatiskt CE-märkas om.",
+    "directed"
   ],
   [
-    "maskinforordning",
     "iso12100",
-    "riskbedömning",
-    "Riskbedömning är central; ISO 12100 kan stödja metodiken."
+    "maskinforordning",
+    "kan stödja riskbedömning enligt",
+    "Riskbedömning är central; ISO 12100 kan stödja metodiken.",
+    "directed"
   ],
   [
     "iso13849",
     "iec62061",
-    "metodalternativ",
-    "Båda behandlar säkerhetsrelaterade styrsystem inom respektive omfattning. Riskbedömningen ligger till grund för val av metod och erforderlig säkerhetsnivå."
+    "kan jämföras med",
+    "Båda behandlar säkerhetsrelaterade styrsystem inom respektive omfattning. Riskbedömningen ligger till grund för val av metod och erforderlig säkerhetsnivå.",
+    "symmetric"
   ],
   [
-    "maskinforordning",
     "iec62443",
-    "samverkan",
-    "Manipulation av säkerhetsrelevant styrning kan ge fysiska risker. IEC 62443 kan stödja cybersäkerhet men ersätter inte maskinsäkerhetskraven."
+    "maskinforordning",
+    "kan stödja bedömningen av cyberrisker vid tillämpning av",
+    "Manipulation av säkerhetsrelevant styrning kan ge fysiska risker. IEC 62443 kan stödja cybersäkerhet men ersätter inte maskinsäkerhetskraven.",
+    "directed"
   ],
   [
     "maskinforordning",
     "cra",
-    "samverkan",
-    "Maskinreglerna och CRA har olika syften och tillämpningsområden. Kontrollera båda när en nätansluten produkt omfattas."
+    "kan behöva bedömas tillsammans med",
+    "Maskinreglerna och CRA har olika syften och tillämpningsområden. Kontrollera båda när en nätansluten produkt omfattas.",
+    "symmetric"
   ],
   [
     "maskinforordning",
     "nis2",
-    "samverkan",
-    "Maskinens säkerhet och verksamhetens cybersäkerhet är olika ansvar; de kan beröra samma styrsystem."
+    "kan behöva bedömas tillsammans med",
+    "Maskinens säkerhet och verksamhetens cybersäkerhet är olika ansvar; de kan beröra samma styrsystem.",
+    "symmetric"
   ],
   [
     "maskinforordning",
     "afs311",
-    "kompletterar",
-    "Produktansvar skiljer sig från arbetsgivarens ansvar för säker användning. Även en befintlig maskin behöver användas säkert."
+    "behöver bedömas tillsammans med",
+    "Produktansvar skiljer sig från arbetsgivarens ansvar för säker användning. Även en befintlig maskin behöver användas säkert.",
+    "symmetric"
   ],
   [
     "iec60204",
     "electric",
-    "gränsdragning",
-    "Skilj maskinens elektriska utrustning från byggnadens installation och samordna kraven."
+    "behöver avgränsas mot",
+    "Skilj maskinens elektriska utrustning från byggnadens installation och samordna kraven.",
+    "symmetric"
   ],
   [
     "maskinforordning",
     "ai",
-    "samverkan",
-    "AI-baserade ändringar i styrningen behöver bedömas utifrån faktisk säkerhetspåverkan och respektive regelverks tillämplighet."
+    "kan behöva bedömas tillsammans med",
+    "AI-baserade ändringar i styrningen behöver bedömas utifrån faktisk säkerhetspåverkan och respektive regelverks tillämplighet.",
+    "symmetric"
   ]
 ]);
 window.FA.cases.push({
@@ -1143,32 +1152,37 @@ window.FA.relations.push(...[
   [
     "bestallarkrav",
     "contract",
-    "avtalas",
-    "Interna anvisningar behöver omsättas i tydliga kontraktskrav, ansvar och acceptanskriterier för den externa leveransen."
+    "kan föras in i avtal som bygger på",
+    "Interna anvisningar behöver omsättas i tydliga kontraktskrav, ansvar och acceptanskriterier för den externa leveransen.",
+    "directed"
   ],
   [
     "bestallarkrav",
     "bfs",
-    "kompletterar",
-    "Beställaren kan precisera eller höja ambitionsnivån för byggnadens funktion, men inte ersätta tillämpliga bindande krav."
+    "kan komplettera tillämpliga krav i",
+    "Beställaren kan precisera eller höja ambitionsnivån för byggnadens funktion, men inte ersätta tillämpliga bindande krav.",
+    "directed"
   ],
   [
     "bestallarkrav",
     "cer",
-    "konkretiserar",
-    "Verksamhetens kritikalitet och avbrottstolerans kan omsättas i krav på lokal drift, reservfunktioner och återställning."
+    "kan konkretisera mål för motståndskraft i",
+    "Verksamhetens kritikalitet och avbrottstolerans kan omsättas i krav på lokal drift, reservfunktioner och återställning.",
+    "directed"
   ],
   [
-    "bestallarkrav",
     "iec62443",
-    "konkretiserar",
-    "Organisationens säkerhetskrav kan omsättas i riskbaserade zoner, åtkomstkontroll och verifiering."
+    "bestallarkrav",
+    "kan ge stöd vid utformning av",
+    "Organisationens säkerhetskrav kan omsättas i riskbaserade zoner, åtkomstkontroll och verifiering.",
+    "directed"
   ],
   [
     "bestallarkrav",
     "bacnet",
-    "styr teknikval",
-    "Integrationens funktionsbehov, befintlig miljö och tillämpliga upphandlingsregler styr val och bedömning av kommunikationslösning."
+    "kan motivera en utvärdering av",
+    "Integrationens funktionsbehov, befintlig miljö och tillämpliga upphandlingsregler styr val och bedömning av kommunikationslösning.",
+    "directed"
   ]
 ]);
 for (const id of ['contract','bfs','cer','iec62443','bacnet','opcua','mqtt']) window.FA.topics.find(t=>t.id===id).links.push('bestallarkrav');
@@ -1207,32 +1221,37 @@ window.FA.relations.push(...[
   [
     "lou",
     "bestallarkrav",
-    "reglerar kravställning",
-    "Verksamhetsbehov och tekniska anvisningar omsätts i proportionerliga, tydliga och sakligt motiverade upphandlingskrav."
+    "styr hur upphandlande organisationer får ställa krav utifrån",
+    "Verksamhetsbehov och tekniska anvisningar omsätts i proportionerliga, tydliga och sakligt motiverade upphandlingskrav.",
+    "directed"
   ],
   [
     "lou",
     "contract",
-    "reglerar anskaffning",
-    "LOU styr upphandlingen; entreprenadavtalet reglerar den avtalade leveransen. Krav och verifiering behöver framgå av upphandlings- och kontraktshandlingarna."
+    "reglerar upphandlingar där parterna kan använda",
+    "LOU styr upphandlingen; entreprenadavtalet reglerar den avtalade leveransen. Krav och verifiering behöver framgå av upphandlings- och kontraktshandlingarna.",
+    "directed"
   ],
   [
     "lou",
     "bacnet",
-    "prövar teknikval",
-    "En hänvisning till BACnet-standard enligt 9 kap. 4 § måste medge likvärdighet. Bedöm kompatibilitet och funktion i den aktuella miljön."
+    "styr hur upphandlingskrav får hänvisa till",
+    "En hänvisning till BACnet-standard enligt 9 kap. 4 § måste medge likvärdighet. Bedöm kompatibilitet och funktion i den aktuella miljön.",
+    "directed"
   ],
   [
     "lou",
     "opcua",
-    "prövar likvärdighet",
-    "OPC UA kan utvärderas mot angivna krav på funktion, kompatibilitet och säkerhet."
+    "styr hur upphandlingskrav får hänvisa till",
+    "OPC UA kan utvärderas mot angivna krav på funktion, kompatibilitet och säkerhet.",
+    "directed"
   ],
   [
     "lou",
     "mqtt",
-    "prövar likvärdighet",
-    "MQTT med lämpliga kompletterande funktioner kan utvärderas mot angivna krav på datautbyte, larm, historik och styrning."
+    "styr hur upphandlingskrav får hänvisa till",
+    "MQTT med lämpliga kompletterande funktioner kan utvärderas mot angivna krav på datautbyte, larm, historik och styrning.",
+    "directed"
   ]
 ]);
 window.FA.cases.push({
@@ -1394,7 +1413,7 @@ verify:'Samordnad funktionsprovning av tilldelade signalvägar, åtgärder, åte
 references:[["Boverket – BFS 2024:7","https://rinfo.boverket.se/BFS2024-7/pdf/BFS2024-7.pdf"],["LBE (2010:1011)","https://rkrattsbaser.gov.se/sfst?bet=2010%3A1011"],["MSBFS 2020:1","https://www.mcf.se/sv/regler/gallande-regler/msbfs-202012/"],["MSBFS 2023:2","https://www.mcf.se/sv/regler/gallande-regler/msbfs-20232/"],["Brandskyddsföreningen – SBF 110 och SBF 120","https://www.brandskyddsforeningen.se/normer-och-regelverk/enorm/regelverk-anvisningar-normer/"]]
 });
 window.FA.topics.find(t=>t.id==='brand').links.push('afs');
-window.FA.relations.push(['afs','brand','samverkar','Arbetsplatsens krav på utrymning och larm samordnas med projekterade brandskyddsfunktioner och tilldelade gränssnitt.']);
+window.FA.relations.push(['afs','brand','behöver samordnas med','Arbetsplatsens krav på utrymning och larm samordnas med projekterade brandskyddsfunktioner och tilldelade gränssnitt.', 'symmetric']);
 const brandView=window.FA.visuals.perspectives.find(p=>p[0]==='brand');
 brandView[2]=['Presentation av tilldelade larm och status från angränsande system.','Projekterade styrsignaler, prioritering och återkoppling enligt brandfunktionsmatris.','Berörda aggregat, spjäll och signalgränssnitt.'];
 brandView[3].push('afs');brandView[4]='Brandlarm och sprinkler kan ha egna system. FA:s gränssnitt och säkerhetsfunktioner fastställs i brandskyddsprojekteringen.';
@@ -1676,9 +1695,9 @@ window.FA.topics.push({
 });
 for (const id of ['contract','bestallarkrav','lou','bacnet','iec62443','electric']) window.FA.topics.find(t=>t.id===id).links.push('ama');
 window.FA.relations.push(
-  ['bestallarkrav','ama','konkretiserar','Verksamhetsbehov och tekniska anvisningar omsätts till projektspecifika beskrivningar med stöd av AMA och RA.'],
-  ['contract','ama','avtalar','Entreprenadavtal och åberopade beskrivningar behöver läsas tillsammans; AMA:s tillämpningsregler ersätter inte handlingarnas inbördes ordning.'],
-  ['ama','bacnet','preciserar','Projektets tekniska beskrivning kan ange avsedda kommunikationsfunktioner och verifiering; AMA föreskriver inte automatiskt ett visst protokoll.']
+  ['bestallarkrav','ama','kan beskrivas med stöd av','Verksamhetsbehov och tekniska anvisningar omsätts till projektspecifika beskrivningar med stöd av AMA och RA.', 'directed'],
+  ['contract','ama','kan användas i samma entreprenad som','Entreprenadavtal och åberopade beskrivningar behöver läsas tillsammans; AMA:s tillämpningsregler ersätter inte handlingarnas inbördes ordning.', 'symmetric'],
+  ['ama','bacnet','kan ge struktur åt krav på kommunikation enligt','Projektets tekniska beskrivning kan ange avsedda kommunikationsfunktioner och verifiering; AMA föreskriver inte automatiskt ett visst protokoll.', 'directed']
 );
 const amaMap=window.FA.visuals.map.find(x=>x[0]==='Verksamhets- och beställarkrav');
 amaMap[1].push('ama');
@@ -1745,10 +1764,10 @@ window.FA.topics.find(t=>t.id==='cer').name='CER';
 window.FA.topics.find(t=>t.id==='cer').title='Motståndskraft och kontinuitet';
 window.FA.topics.find(t=>t.id==='cer').references=[['ISO 22301 – kontinuitetsledning','https://www.iso.org/standard/75106.html']];
 window.FA.relations.push(
-  ['bacs','iso52120','kompletterar','Systemdesign och val av energifunktioner samordnas med byggnadens behov.'],
-  ['bacs','contract','konkretiserar','Projektspecifikation, funktion, installation och överlämning preciseras i handlingarna.'],
-  ['maskinsakerhet','iec62443','samverkar','Risker från kommunikation eller ändrad styrning behöver bedömas tillsammans med säkerhetsfunktionernas faktiska påverkan.'],
-  ['maskinsakerhet','electric','gränsdragning','Klargör gränsen mellan maskinens elektriska utrustning och byggnadens installation.']
+  ['bacs','iso52120','kan samordnas med','Systemdesign och val av energifunktioner samordnas med byggnadens behov.', 'symmetric'],
+  ['bacs','contract','kan ge underlag för tekniska bilagor till avtal enligt','Projektspecifikation, funktion, installation och överlämning preciseras i handlingarna.', 'directed'],
+  ['iec62443','maskinsakerhet','kan stödja hanteringen av cyberrisker inom','Risker från kommunikation eller ändrad styrning behöver bedömas tillsammans med säkerhetsfunktionernas faktiska påverkan.', 'directed'],
+  ['maskinsakerhet','electric','behöver avgränsas mot','Klargör gränsen mellan maskinens elektriska utrustning och byggnadens installation.', 'symmetric']
 );
 const compactMachine=refs=>[...new Set(refs.map(id=>machineRefs.includes(id)?'maskinsakerhet':id))];
 for(const p of window.FA.visuals.perspectives)p[3]=compactMachine(p[3]);
