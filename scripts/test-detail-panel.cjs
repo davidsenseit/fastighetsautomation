@@ -299,3 +299,40 @@ test('relations read from source to target in both exports and use known topics'
  }
  assert(relations.some(r=>r.from==='bacnet'&&r.to==='opcua'&&r.direction==='symmetric'));
 });
+
+function visualHarness(){
+ const app=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
+ const hashes=[];
+ const code=app.slice(app.indexOf('function visualState('),app.indexOf('function architectureMarkup('));
+ const api=vm.runInNewContext(code+'\n({visualState,pairId})',{URLSearchParams,pushViewHash:h=>hashes.push(h)});
+ return {...api,hashes};
+}
+test('visual choices combine, ignore unknown values and restore without writing history',()=>{
+ const {visualState,hashes}=visualHarness();
+ const view=visualState('#it-ot?val=remote&placering=unknown');
+ const picked=[];
+ const place=view.bind('placering',['local','hybrid'],i=>picked.push(i));
+ const mode=view.bind('val',['read','write','remote'],i=>picked.push(i));
+ assert.deepEqual(picked,[0,2]);
+ assert.deepEqual(hashes,[]);
+ place(1);place(1);mode(1);
+ assert.deepEqual(hashes,['#it-ot?placering=hybrid&val=remote','#it-ot?placering=hybrid&val=write']);
+ const restored=visualState(hashes[1]);
+ restored.bind('val',['write','remote','read'],i=>assert.equal(i,0));
+ restored.bind('placering',['local','hybrid'],i=>assert.equal(i,1));
+ assert.equal(hashes.length,2);
+ assert.equal(visualState('#bibliotek/test?').path,'#bibliotek/test?');
+});
+test('all visual choices have unique stable ids and relation links ignore direction',()=>{
+ const {pairId}=visualHarness();
+ const {visuals,relations}=JSON.parse(fs.readFileSync(path.join(__dirname,'../knowledge.json'),'utf8'));
+ for(const group of [visuals.map,visuals.life,visuals.roles,visuals.dependencies,visuals.interfaces,visuals.perspectives,visuals.cloud.modes]){
+  const ids=group.map(x=>x.id);
+  assert(ids.every(id=>typeof id==='string'&&/^[a-z0-9-]+$/.test(id)));
+  assert.equal(new Set(ids).size,ids.length);
+ }
+ const pairs=relations.map(r=>pairId([r.from,r.to]));
+ assert.equal(new Set(pairs).size,pairs.length);
+ assert.equal(pairId(['nis2','iec62443']),'iec62443.nis2');
+ assert.equal(pairId(['iec62443','nis2']),'iec62443.nis2');
+});

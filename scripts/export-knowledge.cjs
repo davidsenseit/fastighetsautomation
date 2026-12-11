@@ -104,13 +104,13 @@ const json = {
   fieldConnections,
   visuals: {
     perspectives: data.visuals.perspectives.map(([id,title,levels,refs,note])=>({id,title,levels:{supervisory:levels[0],automation:levels[1],field:levels[2]},topicIds:refs.map(id=>topic(id).id),note})),
-    life: data.visuals.life.map(([phase,question,evidence,refs])=>({phase,question,evidence,topicIds:refs.map(id=>topic(id).id)})),
-    roles: data.visuals.roles.map(([role,tasks,collaborates,evidence,refs])=>({role,tasks,collaborates,evidence,topicIds:refs.map(id=>topic(id).id)})),
-    map: data.visuals.map.map(([area,requirements,methods,note])=>({area,requirementIds:requirements.map(id=>topic(id).id),methodIds:methods.map(id=>topic(id).id),note})),
+    life: data.visuals.life.map(([phase,question,evidence,refs,id])=>({id,phase,question,evidence,topicIds:refs.map(id=>topic(id).id)})),
+    roles: data.visuals.roles.map(([role,tasks,collaborates,evidence,refs,id])=>({id,role,tasks,collaborates,evidence,topicIds:refs.map(id=>topic(id).id)})),
+    map: data.visuals.map.map(([area,requirements,methods,note,id])=>({id,area,requirementIds:requirements.map(id=>topic(id).id),methodIds:methods.map(id=>topic(id).id),note})),
     ownership: {...data.visuals.ownership,topicIds:data.visuals.ownership.topicIds.map(id=>topic(id).id)},
-    interfaces: data.visuals.interfaces.map(([discipline,functionality,signals,boundary,verification,refs])=>({discipline,functionality,signals,boundary,verification,topicIds:refs.map(id=>topic(id).id)})),
+    interfaces: data.visuals.interfaces.map(([discipline,functionality,signals,boundary,verification,refs,id])=>({id,discipline,functionality,signals,boundary,verification,topicIds:refs.map(id=>topic(id).id)})),
     cloud: {...data.visuals.cloud,modes:data.visuals.cloud.modes.map(m=>({...m,topicIds:m.topicIds.map(id=>topic(id).id)}))},
-    dependencies: data.visuals.dependencies.map(([scenario,chain,note,refs])=>({scenario,chain,note,topicIds:refs.map(id=>topic(id).id)}))
+    dependencies: data.visuals.dependencies.map(([scenario,chain,note,refs,id])=>({id,scenario,chain,note,topicIds:refs.map(id=>topic(id).id)}))
   }
 };
 const names = refs => refs.map(id => topic(id).name + ' ('+id+')').join('; ');

@@ -825,7 +825,8 @@ window.FA.visuals = {
         "epbd",
         "nis2",
         "iso12100"
-      ]
+      ],
+      "behov"
     ],
     [
       "Projektering",
@@ -837,7 +838,8 @@ window.FA.visuals = {
         "opcua",
         "iec62443",
         "iso13849"
-      ]
+      ],
+      "projektering"
     ],
     [
       "Upphandling",
@@ -847,7 +849,8 @@ window.FA.visuals = {
         "contract",
         "cra",
         "iec62443"
-      ]
+      ],
+      "upphandling"
     ],
     [
       "Installation",
@@ -858,7 +861,8 @@ window.FA.visuals = {
         "iec60204",
         "maskindirektiv",
         "maskinforordning"
-      ]
+      ],
+      "installation"
     ],
     [
       "Driftsättning",
@@ -869,7 +873,8 @@ window.FA.visuals = {
         "brand",
         "iso13849",
         "iec62061"
-      ]
+      ],
+      "driftsattning"
     ],
     [
       "Förvaltning",
@@ -880,7 +885,8 @@ window.FA.visuals = {
         "afs311",
         "nis2",
         "cer"
-      ]
+      ],
+      "forvaltning"
     ],
     [
       "Ombyggnad",
@@ -891,7 +897,8 @@ window.FA.visuals = {
         "iso12100",
         "iec62443",
         "contract"
-      ]
+      ],
+      "ombyggnad"
     ],
     [
       "Avveckling",
@@ -901,7 +908,8 @@ window.FA.visuals = {
         "gdpr",
         "iso27001",
         "electric"
-      ]
+      ],
+      "avveckling"
     ]
   ],
   "roles": [
@@ -915,7 +923,8 @@ window.FA.visuals = {
         "epbd",
         "nis2",
         "cer"
-      ]
+      ],
+      "bestallare"
     ],
     [
       "Projektör",
@@ -927,7 +936,8 @@ window.FA.visuals = {
         "iso52120",
         "iso12100",
         "iec62443"
-      ]
+      ],
+      "projektor"
     ],
     [
       "Entreprenör",
@@ -938,7 +948,8 @@ window.FA.visuals = {
         "contract",
         "electric",
         "maskinforordning"
-      ]
+      ],
+      "entreprenor"
     ],
     [
       "Systemintegratör",
@@ -950,7 +961,8 @@ window.FA.visuals = {
         "opcua",
         "mqtt",
         "iec62443"
-      ]
+      ],
+      "systemintegrator"
     ],
     [
       "Drift och förvaltning",
@@ -961,7 +973,8 @@ window.FA.visuals = {
         "iso50001",
         "afs311",
         "cer"
-      ]
+      ],
+      "drift"
     ],
     [
       "Produkttillverkare",
@@ -972,7 +985,8 @@ window.FA.visuals = {
         "cra",
         "maskindirektiv",
         "maskinforordning"
-      ]
+      ],
+      "tillverkare"
     ],
     [
       "IT/OT-funktion",
@@ -983,7 +997,8 @@ window.FA.visuals = {
         "nis2",
         "iso27001",
         "iec62443"
-      ]
+      ],
+      "it-ot"
     ]
   ],
   "map": [
@@ -998,7 +1013,8 @@ window.FA.visuals = {
         "iso52120",
         "iso50001"
       ],
-      "Energifunktioner ska samordnas med inomhusmiljön."
+      "Energifunktioner ska samordnas med inomhusmiljön.",
+      "energi"
     ],
     [
       "Maskin- och personsäkerhet",
@@ -1015,7 +1031,8 @@ window.FA.visuals = {
         "iec60204",
         "iso14118"
       ],
-      "Riskbedömning avgör behovet av säkerhetsfunktioner och verifiering."
+      "Riskbedömning avgör behovet av säkerhetsfunktioner och verifiering.",
+      "maskin"
     ],
     [
       "Cybersäkerhet",
@@ -1028,7 +1045,8 @@ window.FA.visuals = {
         "iec62443",
         "iso27001"
       ],
-      "Produkt, verksamhet och informationsbehandling har olika ansvar."
+      "Produkt, verksamhet och informationsbehandling har olika ansvar.",
+      "cyber"
     ],
     [
       "Interoperabilitet",
@@ -1040,7 +1058,8 @@ window.FA.visuals = {
         "opcua",
         "mqtt"
       ],
-      "Protokollen är möjliga teknikval; jämför funktionskrav."
+      "Protokollen är möjliga teknikval; jämför funktionskrav.",
+      "interoperabilitet"
     ],
     [
       "AI och kontinuitet",
@@ -1053,7 +1072,8 @@ window.FA.visuals = {
         "iec62443",
         "iso27001"
       ],
-      "Avsedd användning, säkerhetspåverkan och kontinuitetsbehov styr bedömningen."
+      "Avsedd användning, säkerhetspåverkan och kontinuitetsbehov styr bedömningen.",
+      "ai"
     ]
   ],
   "dependencies": [
@@ -1069,7 +1089,8 @@ window.FA.visuals = {
       [
         "afs",
         "iso52120"
-      ]
+      ],
+      "normal"
     ],
     [
       "Mätfel",
@@ -1084,7 +1105,8 @@ window.FA.visuals = {
         "afs",
         "iso52120",
         "iso12100"
-      ]
+      ],
+      "matfel"
     ],
     [
       "Kommunikationsbortfall",
@@ -1099,7 +1121,8 @@ window.FA.visuals = {
         "cer",
         "iec62443",
         "contract"
-      ]
+      ],
+      "kommunikationsbortfall"
     ],
     [
       "Felaktigt styrbeslut",
@@ -1114,7 +1137,8 @@ window.FA.visuals = {
         "iec62443",
         "maskinforordning",
         "ai"
-      ]
+      ],
+      "styrfel"
     ]
   ]
 };
@@ -1187,7 +1211,7 @@ window.FA.relations.push(...[
 ]);
 for (const id of ['contract','bfs','cer','iec62443','bacnet','opcua','mqtt']) window.FA.topics.find(t=>t.id===id).links.push('bestallarkrav');
 window.FA.visuals.perspectives.push(["bestallare","Verksamhets- och beställarkrav",["Larmhantering, historik, integration och behörigheter.","Lokal drift, funktionskrav, programmering och återställning.","Märkning, mätkvalitet, komponentkrav och underhåll."],["bestallarkrav","contract"],"Exempel på projektspecifika krav; omfattningen styrs av behov, risker och kontrakt."]);
-window.FA.visuals.map.push(["Verksamhets- och beställarkrav",["bestallarkrav","contract","bfs"],["iso52120","bacnet","opcua","mqtt","iec62443"],"Verksamhetens behov och beställarens anvisningar omsätts i funktionskrav, teknikval och verifiering utan att åsidosätta tillämpliga lagkrav."]);
+window.FA.visuals.map.push(["Verksamhets- och beställarkrav",["bestallarkrav","contract","bfs"],["iso52120","bacnet","opcua","mqtt","iec62443"],"Verksamhetens behov och beställarens anvisningar omsätts i funktionskrav, teknikval och verifiering utan att åsidosätta tillämpliga lagkrav.","bestallarkrav"]);
 for (const i of [0,1,2,4,5]) window.FA.visuals.life[i][3].push('bestallarkrav');
 for (const i of [0,1,3,4]) window.FA.visuals.roles[i][4].push('bestallarkrav');
 
@@ -1311,7 +1335,8 @@ window.FA.visuals.interfaces = [
       "bfs",
       "iso52120",
       "epbd"
-    ]
+    ],
+    "ventilation"
   ],
   [
     "Värme och sanitet",
@@ -1324,7 +1349,8 @@ window.FA.visuals.interfaces = [
       "iso52120",
       "iso50001",
       "bestallarkrav"
-    ]
+    ],
+    "vs"
   ],
   [
     "Kyla",
@@ -1337,7 +1363,8 @@ window.FA.visuals.interfaces = [
       "iso52120",
       "maskinforordning",
       "contract"
-    ]
+    ],
+    "kyla"
   ],
   [
     "Elkraft och reservkraft",
@@ -1350,7 +1377,8 @@ window.FA.visuals.interfaces = [
       "iso50001",
       "cer",
       "contract"
-    ]
+    ],
+    "elkraft"
   ],
   [
     "Belysning",
@@ -1363,7 +1391,8 @@ window.FA.visuals.interfaces = [
       "iso52120",
       "afs",
       "electric"
-    ]
+    ],
+    "belysning"
   ],
   [
     "Brandskydd",
@@ -1376,7 +1405,8 @@ window.FA.visuals.interfaces = [
       "bfs",
       "afs",
       "contract"
-    ]
+    ],
+    "brand"
   ],
   [
     "Övriga tekniska system",
@@ -1388,7 +1418,8 @@ window.FA.visuals.interfaces = [
       "bestallarkrav",
       "contract",
       "cer"
-    ]
+    ],
+    "ovrigt"
   ],
   [
     "IT och OT",
@@ -1401,7 +1432,8 @@ window.FA.visuals.interfaces = [
       "nis2",
       "iso27001",
       "contract"
-    ]
+    ],
+    "it-ot"
   ]
 ];
 Object.assign(window.FA.topics.find(t=>t.id==='afs'),{title:'Inomhusmiljö och arbetsplatsens säkerhet',what:'Krav på ventilation och klimat i tillämpliga lokaler. AFS 2023:12 omfattar även utrymning, larm och brandskydd. Miljöbalken och allmänna råd kan aktualiseras vid hälsoskydd.',practice:'Behovsstyrning behöver respektera projekterade luftflöden, luftkvalitet och tryckförhållanden. Beakta tilldelade funktioner för larm och säker utrymning enligt arbetsplatsens risker och projektering.'});
@@ -1779,7 +1811,7 @@ window.FA.visuals.ownership.topicIds=compactMachine(window.FA.visuals.ownership.
 const machineMap=window.FA.visuals.map.find(p=>p[0]==='Maskin- och personsäkerhet');
 machineMap[1]=['maskinsakerhet','brand'];
 machineMap[3]='Bedöm vilka säkerhetsfunktioner FA påverkar, vem som ansvarar och om en specialiserad metod behövs.';
-window.FA.visuals.map.push(['Systemdesign och genomförande',['bestallarkrav','contract','ama'],['bacs','iso52120','iec62443'],'Beskriv funktion, systemgräns, utrustning och verifiering utifrån projektets behov.']);
+window.FA.visuals.map.push(['Systemdesign och genomförande',['bestallarkrav','contract','ama'],['bacs','iso52120','iec62443'],'Beskriv funktion, systemgräns, utrustning och verifiering utifrån projektets behov.',"systemdesign"]);
 for(const phase of ['Behovsanalys','Projektering','Upphandling','Driftsättning'])window.FA.visuals.life.find(p=>p[0]===phase)[3].push('bacs');
 window.FA.visuals.ownership.topicIds.push('bacs');
 const machineCase=window.FA.cases.find(c=>c.id==='styrbyte');
