@@ -81,6 +81,12 @@ const metadata = {
   status: 'AI-genererat pedagogiskt underlag, inte juridisk rådgivning eller bindande kravspecifikation.',
   guidance: 'Kontrollera tillämplighet, datum, aktuella utgåvor och originalkällor. Standarder och teknikval är inte generella lagkrav. Relationer, exempel och roller är illustrativa.'
 };
+const scenarioIds=new Set();
+for(const {id,title} of data.cases){
+  if(typeof id!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)||scenarioIds.has(id))
+    throw new Error('Ogiltigt eller dubblerat scenario-id för '+title);
+  scenarioIds.add(id);
+}
 for(const scenario of data.cases){if(!['knowledge','tradeoff'].includes(scenario.type)||!scenario.focus||scenario.answers.length<2||!scenario.answers.every(a=>a.length===2&&a.every(v=>typeof v==='string'&&v.trim())))throw new Error('Ofullständigt pedagogiskt scenario: '+scenario.title);}
 const json = {
   metadata,
@@ -89,7 +95,7 @@ const json = {
   aiSupport,
   topics: data.topics.map(t => ({ ...t, url: site + '#krav/' + t.id })),
   relations: data.relations.map(([from,to,kind,description]) => ({from:topic(from).id,to:topic(to).id,kind,description})),
-  cases: data.cases.map(c => ({id:c.id || null,title:c.title,intro:c.intro,steps:c.steps.map(([id,description,title])=>Array.isArray(id)?({title,topicIds:id.map(ref=>topic(ref).id),description}):({topicId:topic(id).id,description})),questionType:c.type,focus:c.focus,question:c.q,answers:c.answers.map(([text,feedback])=>({text,feedback}))})),
+  cases: data.cases.map(c => ({id:c.id,url:site+'#exempel/'+c.id,title:c.title,intro:c.intro,steps:c.steps.map(([id,description,title])=>Array.isArray(id)?({title,topicIds:id.map(ref=>topic(ref).id),description}):({topicId:topic(id).id,description})),questionType:c.type,focus:c.focus,question:c.q,answers:c.answers.map(([text,feedback])=>({text,feedback}))})),
   protocols: data.protocols,
   fieldConnections,
   visuals: {
@@ -148,7 +154,7 @@ for(const p of json.protocols) add('### '+p.name,'',p.standard,'','- Typisk roll
 for(const p of fieldConnections) add('### '+p.name,'',p.desc,'','Exempel: '+p.example,'',p.note,'');
 add('## Tillämpningsscenarier','');
 for(const c of json.cases) {
-  add('### '+c.title,'',c.intro,'','Samverkande perspektiv: '+c.focus,'');
+  add('### '+c.title,'',c.url,'',c.intro,'','Samverkande perspektiv: '+c.focus,'');
   for(const [i,s] of c.steps.entries()) add((i+1)+'. '+(s.topicIds?s.title:topic(s.topicId).name)+' — '+s.description+(s.topicIds?' (Exempel för fördjupning: '+names(s.topicIds)+')':''));
   add('', c.questionType==='tradeoff'?'**Vägval (flera möjliga alternativ):** '+c.question:'**Kunskapsfråga:** '+c.question,'');
   for(const a of c.answers) add('- '+a.text+' — '+a.feedback);

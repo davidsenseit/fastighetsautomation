@@ -28,11 +28,11 @@ function harness(initialHash='#bibliotek',supported=true){
  main.contains=a=>a.region==='main';panel.contains=a=>a.region==='panel';
  const routes=[],details=[];
  const options={main,renderPage:hash=>routes.push(hash),renderDetail:id=>{details.push(id);return '<h1>'+id+'</h1>'},hasTopic:id=>['nis2','iec62443','cra'].includes(id),onNavigate(){}};
- vm.runInNewContext(source+'\ninitRequirementPanel(options)',{document,window,location,history,options});
+ const pushViewHash=vm.runInNewContext(source+'\ninitRequirementPanel(options)',{document,window,location,history,options});
  const anchor=(id,region='main',target='')=>Object.assign(node(),{region,target,hasAttribute:()=>false,getAttribute:()=>id,closest(){return this}});
  const click=(a,extra={})=>{const e={target:a,button:0,defaultPrevented:false,preventDefault(){this.defaultPrevented=true},...extra};document.emit('click',e);return e};
  const navigate=hash=>{history.pushState(null,'',hash);window.emit('hashchange')};
- return {document,window,location,history,panel,content,back,full,close,title,main,routes,details,anchor,click,navigate};
+ return {pushViewHash,document,window,location,history,panel,content,back,full,close,title,main,routes,details,anchor,click,navigate};
 }
 test('opens a requirement from any page without re-rendering the underlying view',()=>{
  const h=harness('#arkitektur'),a=h.anchor('#krav/nis2');
@@ -249,4 +249,31 @@ test('cloud architecture comparison includes separate cellular paths and limited
  assert.equal(x.questions.length,5);
  assert(!/pivoting|lateral movement|dual-homed/i.test(html));
  assert(app.includes("cloudArchitectureMarkup(x)+'<section"));
+});
+
+test('scenario choices become the drawer origin and support back and forward',()=>{
+ const h=harness('#exempel');
+ h.pushViewHash('#exempel/fjarratkomst');
+ const link=h.anchor('#krav/nis2');
+ h.click(link);
+ h.close.emit('click');
+ assert.equal(h.location.hash,'#exempel/fjarratkomst');
+ assert.equal(link.focused,true);
+ assert.deepEqual(h.routes,['#exempel']);
+ h.history.go(-1);
+ assert.equal(h.routes.at(-1),'#exempel');
+ h.history.go(1);
+ assert.equal(h.routes.at(-1),'#exempel/fjarratkomst');
+});
+
+test('scenario links are unique, exported and retain published addresses',()=>{
+ const {cases,metadata}=JSON.parse(fs.readFileSync(path.join(__dirname,'../knowledge.json'),'utf8'));
+ const txt=fs.readFileSync(path.join(__dirname,'../llms-full.txt'),'utf8');
+ const ids=new Set(cases.map(c=>c.id));
+ assert.equal(ids.size,cases.length);
+ for(const id of ['nytt-luftbehandlingsaggregat','fjarratkomst','ai-energioptimering','overordnad-kommunikation','styrbyte','offentlig-upphandling','radighet-aggregat','molnoptimering'])assert(ids.has(id),id);
+ for(const c of cases){
+  assert.equal(c.url,metadata.site+'#exempel/'+c.id);
+  assert(txt.includes(c.url));
+ }
 });
