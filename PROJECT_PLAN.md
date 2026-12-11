@@ -2,8 +2,8 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 16 |
-| Datum | 2026-12-10 |
+| Revision | 17 |
+| Datum | 2026-12-11 |
 | Status | Aktiv utvecklingsplan; acceptansverifiering och pilot återstår |
 | Omfattning | Sverige och EU |
 
@@ -44,126 +44,138 @@ Offentligt tillgängliga författningar, licensierade standarder och andra refer
 
 ## 4. Prioriterad utvecklingsordning
 
-Nedan anges den aktiva ordningen för fortsatt utveckling. P1–P6 är styrande prioriteringar som bygger vidare på de befintliga E1–E8-leveranserna i avsnitt 5, inte ett parallellt projekt. Redan implementerade funktioner återanvänds. Status avser genomförande och verifiering, inte enbart beslut om inriktning.
+[GitHubs milstolpar](https://github.com/davidsenseit/fastighetsautomation/milestones) anger arbetsordningen. P1–P6, E1–E8 och K1 identifierar tidigare leveranser, beslut och acceptanskriterier. P5 är nästa samlade acceptansprövning. Etapp 1 och 2 förbereder pilotversionen. Pilotplanering och löpande rättelser kan pågå parallellt.
 
-| Etapp | Leverans | Status | Beroende |
+| Milstolpe | Syfte | Spår |
+| --- | --- | --- |
+| [1. Kvalitetssäkring](https://github.com/davidsenseit/fastighetsautomation/milestone/1) | Rätta scenarier, sökning, samband, länkar och befintliga exporter | P2–P4, E5 |
+| [2. Pedagogisk utveckling](https://github.com/davidsenseit/fastighetsautomation/milestone/2) | Följ ett behov till dokumenterad och verifierad funktion | P3 |
+| [3. Verifiering och pilot](https://github.com/davidsenseit/fastighetsautomation/milestone/3) | Samla användar-, webb- och modelltester samt sakkunnig och juridisk granskning | P1–P5, E1, E7 |
+| [4. Förvaltning](https://github.com/davidsenseit/fastighetsautomation/milestone/4) | Följ upp källor, återkoppling och anläggningens livscykel | P6 |
+| [5. Framtida utveckling](https://github.com/davidsenseit/fastighetsautomation/milestone/5) | Pröva ytterligare standarder, semantik, ny AI-teknik och kursfrågan efter pilot | P6, E8, K1 |
+
+### Tidigare leveranser och beroenden
+
+Tabellen visar utgångsläget vid revision 17. Aktuell uppgiftsstatus finns i GitHub Issues.
+
+| Spår | Leverans | Status | Beroende |
 | --- | --- | --- | --- |
 | P1 | Gemensam målbild och tydliga ingångar | Implementerad i main; acceptansverifiering återstår | Reviderad projektplan |
 | P2 | Konsekvent kravbibliotek och källvägledning | Implementerad i main; kvarstående käll- och webbverifiering dokumenterad | P1 |
 | P3 | Samband, tillämpning och pedagogik | Implementerad i main; användar- och webbverifiering återstår | P1; samordnas med P2 |
 | P4 | AI-stöd med egna tillåtna originaldokument, även lokalt | Implementerad i main; modell- och webbverifiering återstår | P1–P2; E2–E6 |
-| P5 | Samlad kvalitetssäkring och användarpilot | Nästa etapp; regressionstester och fiktivt AI-testunderlag finns | P2–P4; E7 |
+| P5 | Samlad kvalitetssäkring och användarpilot | Nästa acceptansprövning, regressionstester och fiktivt AI-testunderlag finns | P2–P4; E7 |
 | P6 | Löpande förvaltning och behovsstyrd vidareutveckling | Planerad | P5; E8 |
 
 ### P1 – Förankra huvudsyftet och orientera användaren
-- [x] Samordna AGENTS.md, README.md, llms.txt, översikt, Om projektet och AI-ingångar så att samma huvudsyfte och avgränsning framgår.
-- [x] Förklara att webbplatsen kan användas som ett återkommande kunskapsstöd utan krav på att läsa allt i ordning. Gör vägen till kravbibliotek, system, samband och AI tydlig utan att lägga till parallell navigation.
-- [x] Tydliggör skillnaden mellan pedagogisk orientering, officiell källa och projektspecifik utredning.
-- [ ] Verifiera nya användares förståelse och faktiskt webbgränssnitt på dator och mobil; dokumentera resultat.
+- Samordna AGENTS.md, README.md, llms.txt, översikt, Om projektet och AI-ingångar så att samma huvudsyfte och avgränsning framgår.
+- Förklara att webbplatsen kan användas som ett återkommande kunskapsstöd utan krav på att läsa allt i ordning. Gör vägen till kravbibliotek, system, samband och AI tydlig utan att lägga till parallell navigation.
+- Tydliggör skillnaden mellan pedagogisk orientering, officiell källa och projektspecifik utredning.
+- [#71](https://github.com/davidsenseit/fastighetsautomation/issues/71) Verifiera nya användares förståelse och faktiskt webbgränssnitt på dator och mobil; dokumentera resultat.
 - Översikten har en kort introduktion och ett diagram som visar hur lagar/regler, standarder och beställarens krav tillsammans påverkar teknikval. Fördjupningsvägar visas före den förenklade systembilden med tre nivåer, typisk fysisk placering och kommunikation som förbindelser. Interaktiv arkitektur finns under System och teknik. Utvärdera begriplighet i P5.
 - Huvudmenyn prioriterar Översikt, Samband och tillämpning, System och teknik, Regelverk och standarder. Fördjupningskorten under Utforska vidare följer samma ordning. AI-stödet är en kompletterande funktion utanför huvudmenyn.
 - Acceptans: en ny användare kan på översikten förklara vad plattformen är till för, vad den inte ersätter och vart den ska gå för nästa behov. AI-ingångarna återspeglar samma avgränsning; kursen exponeras inte i synliga ingångar.
 
 ### P2 – Granska kravbibliotek och källor
-- [x] Inventera befintliga kravposter, prioritera kärnområden framför kompletterande referenser och identifiera eventuella överlapp, luckor och oproportionerlig detaljnivå.
-- [x] Granska varje post mot befintlig informationsmodell: syfte, tillämplighet, kravstatus, berörd aktör, praktisk betydelse, samband, verifiering och officiell källa.
-- [x] Tydliggör källans typ, åtkomst (öppen, licens-/betalåtkomst eller ej verifierad), relevant utgåva/datum när verifierat, källhänvisning och osäkerhet. Hänvisa till officiella källor även när deras fulltext inte kan läsas.
-- [x] Samordna data.js, referens.md och genererade exporter. Behåll stabila ID:n, direktlänkar och sökbarhet; utöka inte biblioteket utan tydlig relevans för FA.
+- Inventera befintliga kravposter, prioritera kärnområden framför kompletterande referenser och identifiera eventuella överlapp, luckor och oproportionerlig detaljnivå.
+- Granska varje post mot befintlig informationsmodell: syfte, tillämplighet, kravstatus, berörd aktör, praktisk betydelse, samband, verifiering och officiell källa.
+- Tydliggör källans typ, åtkomst (öppen, licens-/betalåtkomst eller ej verifierad), relevant utgåva/datum när verifierat, källhänvisning och osäkerhet. Hänvisa till officiella källor även när deras fulltext inte kan läsas.
+- Samordna data.js, referens.md och genererade exporter. Behåll stabila ID:n, direktlänkar och sökbarhet; utöka inte biblioteket utan tydlig relevans för FA.
 - Inventering 2026-12-10: 31 av 31 poster granskade redaktionellt; alla huvudkällor kontrollerade eller sökta via officiella ingångar och relaterade källor kontrollerade. Källidentitet och kataloguppgifter är inte fulltextgranskning. EUR-Lex direktåtkomst blockerades i flera fall, officiella sökresultat användes; kontrollera aktuella lydelser och licensierade fulltexter vid konkret tillämpning. Ingen utökning av antalet poster. Källvägledning och CER-uppdatering införda; faktisk webbverifiering och sakkunnig genomgång återstår.
 - Acceptans: alla befintliga poster har granskats eller har dokumenterad kvarstående osäkerhet, officiell källa är identifierad, status och tillämplighet sammanblandas inte och licensierat innehåll återges inte som ersättning för originaldokumentet.
 
 ### P3 – Utveckla samband och pedagogisk tillgänglighet
-- [x] Granska kravkarta, systemarkitektur, gränssnitt, livscykel och scenarier tillsammans: synliggör kompletterande krav, beroenden, målkonflikter och praktiska konsekvenser.
-- [x] Använd befintliga visualiseringar och detaljpanelen för progressiv fördjupning. Ge en kort förklaring i sitt sammanhang och låt användaren aktivt välja vidare fördjupning; undvik mer text eller fler menyer utan tydlig nytta.
-- [x] Förbättra samtliga befintliga tillämpningsfrågor: varierad/slumpad svarsföljd som inte ändras under pågående scenario, inga förval, trovärdiga alternativ och saklig återkoppling. Skilj frågor med verifierbart svar från alternativa rimliga lösningar där förutsättningarna avgör.
-- [x] Lägg till regressionstester för svar–återkopplingskoppling och oförändrad ordning vid fördjupning; bevara navigations- och tillgänglighetskraven.
-- [ ] Pilot: verifiera att ny användare kan identifiera två relevanta kravperspektiv och en utredningsfråga i ett nytt fall. Kontrollera faktisk webbvisning på dator/mobil, panelen och scenarioåtergång.
+- Granska kravkarta, systemarkitektur, gränssnitt, livscykel och scenarier tillsammans: synliggör kompletterande krav, beroenden, målkonflikter och praktiska konsekvenser.
+- Använd befintliga visualiseringar och detaljpanelen för progressiv fördjupning. Ge en kort förklaring i sitt sammanhang och låt användaren aktivt välja vidare fördjupning; undvik mer text eller fler menyer utan tydlig nytta.
+- Förbättra samtliga befintliga tillämpningsfrågor: varierad/slumpad svarsföljd som inte ändras under pågående scenario, inga förval, trovärdiga alternativ och saklig återkoppling. Skilj frågor med verifierbart svar från alternativa rimliga lösningar där förutsättningarna avgör.
+- Lägg till regressionstester för svar–återkopplingskoppling och oförändrad ordning vid fördjupning; bevara navigations- och tillgänglighetskraven.
+- [#72](https://github.com/davidsenseit/fastighetsautomation/issues/72) Pilot: verifiera att ny användare kan identifiera två relevanta kravperspektiv och en utredningsfråga i ett nytt fall. Kontrollera faktisk webbvisning på dator/mobil, panelen och scenarioåtergång.
 - Leverans: sju befintliga scenarier bearbetade, fyra kunskapsfrågor och tre villkorade vägval. Svarsföljd och val bevaras i webbplatsens session; utredningsgången visas vid aktiv fördjupning. Källposter och kurs förblir oförändrade. Isolerade regressionstester inkluderar samtliga scenarier. Komplettering: IT/OT och molntjänster under System och teknik, tre kommunikationsbehov samt ett tillämpningsscenario (totalt åtta scenarier i arbetsversionen). Konceptuell visualisering skiljer anslutningsinitiativ, informationsflöde, nätverksräckvidd och behörighet. Sex jämförbara anslutningsprinciper inkluderar avskild integrationszon, enkelriktad överföring och separat leverantörsåtkomst via mobilnät, med möjliga konsekvenser vid kompromettering; faktisk webbverifiering och sakkunnig granskning återstår.
 - Acceptans: användaren kan i ett nytt fiktivt fall förklara minst två samverkande kravperspektiv och identifiera vad som behöver utredas. Ingen förutsägbar svarposition eller missvisande facit; detaljpanel och grundvy fungerar som tidigare. Den avgränsade svarsrättningen får genomföras tidigt medan övrig granskning pågår.
 
 ### P4 – Fördjupa AI-stödet i användarens egen miljö
-- [x] Granska de befintliga arbetslägena Förstå och resonera samt Granska handlingar och de gemensamma instruktionerna under ai/. Förtydliga användning av egna tillåtna referensdokument och verksamhetshandlingar i båda lägena.
-- [x] Erbjud modelloberoende, kopierbara instruktioner och ett samlat nedladdningsbart kunskapsunderlag med version. Tydliggör två arbetsflöden: modell med källåtkomst via länk respektive lokal/offline miljö med förberett underlag och lokala dokument.
-- [x] Instruera AI:n att identifiera faktiskt åtkomliga dokument, revisioner och täckning; skilja pedagogisk vägledning, originalkälla, projektspecifika krav och modellens slutsats; efterfråga saknade underlag och ange när verifiering inte är möjlig. Ett dokument som saknas får inte antas vara granskat.
-- [x] Beskriv licens- och informationshantering före användning. Ingen dokumentuppladdning till webbplatsen, krav på viss tjänst eller ny backend. Dokument skickas inte till externa tjänster utan tillåten hantering.
-- [x] Förbered fiktiva testfall och utvärderingsprotokoll i tests/ai; testa promptval, exportversionering och strukturen på testfallen automatiserat.
-- [ ] Genomför kontrollerade tester enligt E7 med fiktiva, tillåtna referensdokument, med och utan originalkälla och internetåtkomst. Redovisa modellversion, åtkomst, källspårbarhet och begränsningar.
+- Granska de befintliga arbetslägena Förstå och resonera samt Granska handlingar och de gemensamma instruktionerna under ai/. Förtydliga användning av egna tillåtna referensdokument och verksamhetshandlingar i båda lägena.
+- Erbjud modelloberoende, kopierbara instruktioner och ett samlat nedladdningsbart kunskapsunderlag med version. Tydliggör två arbetsflöden: modell med källåtkomst via länk respektive lokal/offline miljö med förberett underlag och lokala dokument.
+- Instruera AI:n att identifiera faktiskt åtkomliga dokument, revisioner och täckning; skilja pedagogisk vägledning, originalkälla, projektspecifika krav och modellens slutsats; efterfråga saknade underlag och ange när verifiering inte är möjlig. Ett dokument som saknas får inte antas vara granskat.
+- Beskriv licens- och informationshantering före användning. Ingen dokumentuppladdning till webbplatsen, krav på viss tjänst eller ny backend. Dokument skickas inte till externa tjänster utan tillåten hantering.
+- Förbered fiktiva testfall och utvärderingsprotokoll i tests/ai; testa promptval, exportversionering och strukturen på testfallen automatiserat.
+- [#73](https://github.com/davidsenseit/fastighetsautomation/issues/73) Genomför kontrollerade tester enligt E7 med fiktiva, tillåtna referensdokument, med och utan originalkälla och internetåtkomst. Redovisa modellversion, åtkomst, källspårbarhet och begränsningar.
 - Modellkörningar återstår: ingen lokal modellmiljö är tillgänglig i genomförandet och ingen oberoende online-modell har testats. Testfall är förberedda; de automatiska testerna styrker inte modellbeteende. Verifiera även faktiskt webbgränssnitt på dator/mobil.
 - Acceptans: två modellmiljöer, varav minst en lokal/offline om tillgänglig, kan använda samma instruktioner och underlag till båda arbetslägena. Saknade eller otillgängliga källor redovisas korrekt, slutsatser kan spåras till faktiskt lästa källor och resultaten uppfyller E7. Om lokal testmiljö saknas kvarstår acceptansen.
 
 ### P5 – Kvalitetssäkring och pilot
-- [x] Isolerade regressionstester finns för navigation, frågeordning, AI-arbetsflöden, testkorpus, systembild och huvudmeny; 12/12 godkända i senaste leverans. Exportkontroll godkänd.
-- [ ] Genomför E7:s tekniska, innehålls- och AI-tester; dokumentera faktisk webbläsarverifiering på dator/mobil samt kvarstående juridisk och sakkunnig granskning enligt E1.
-- [ ] Rekrytera användare från minst två relevanta målgrupper med olika förkunskaper, exempelvis VVS/EL, projektledning, beställare/förvaltning eller FA/IT/OT. Låt dem först orientera sig utan instruktion och därefter använda plattformen vid återkommande fiktiva eller tillåtna arbetsfall.
-- [ ] Följ upp om användarna kan hitta relevanta källor, förstå syfte och status, förklara samband, identifiera utredningsfrågor och använda AI med egna tillåtna dokument. Samla exempel på informationsöverbelastning, felaktiga tolkningar och navigationsproblem.
+- Isolerade regressionstester finns för navigation, frågeordning, AI-arbetsflöden, testkorpus, systembild och huvudmeny; 12/12 godkända i senaste leverans. Exportkontroll godkänd.
+- [#81](https://github.com/davidsenseit/fastighetsautomation/issues/81) Genomför E7:s tekniska, innehålls- och AI-tester; dokumentera faktisk webbläsarverifiering på dator/mobil samt kvarstående juridisk och sakkunnig granskning enligt E1.
+- [#75](https://github.com/davidsenseit/fastighetsautomation/issues/75) Rekrytera användare från minst två relevanta målgrupper med olika förkunskaper, exempelvis VVS/EL, projektledning, beställare/förvaltning eller FA/IT/OT. Låt dem först orientera sig utan instruktion och därefter använda plattformen vid återkommande fiktiva eller tillåtna arbetsfall.
+- [#75](https://github.com/davidsenseit/fastighetsautomation/issues/75) Följ upp om användarna kan hitta relevanta källor, förstå syfte och status, förklara samband, identifiera utredningsfrågor och använda AI med egna tillåtna dokument. Samla exempel på informationsöverbelastning, felaktiga tolkningar och navigationsproblem.
 - Acceptans: dokumenterade pilotresultat per uppgift och målgrupp, brister klassificerade och åtgärdade eller accepterade med motivering. Inget påstående om verifierad regelefterlevnad eller generell AI-tillförlitlighet.
 
 ### P6 – Förvaltning och vidareutveckling
-- [ ] Etablera rutin för återkommande källkontroll, versionsändringar, granskning av nya kravposter och återkoppling från användare. Prioritera enligt faktisk relevans och risk.
-- [ ] Utvärdera E8 först efter P5 och besluta separat om eventuell ny teknik (Agent Skills, RAG, MCP) eller återaktivering av K1.
+- [#79](https://github.com/davidsenseit/fastighetsautomation/issues/79) Etablera rutin för återkommande källkontroll, versionsändringar, granskning av nya kravposter och återkoppling från användare. Prioritera enligt faktisk relevans och risk.
+- [#81](https://github.com/davidsenseit/fastighetsautomation/issues/81) Utvärdera E8 först efter P5 och besluta separat om eventuell ny teknik (Agent Skills, RAG, MCP) eller återaktivering av K1.
 - Acceptans: tydlig förvaltningsrutin, spårbar uppdatering av huvudkällor och synkroniserade exporter; ingen parallell faktabas eller teknik utan verifierad användarnytta.
 
 ## 5. Befintliga leveranser och tekniska acceptanskriterier
 
 ### E1 – Ansvarsfriskrivning och projektregler
-- [x] [DISCLAIMER.md](DISCLAIMER.md) är huvudkälla för friskrivning och användningsbegränsningar.
-- [x] Kortversion och länk finns på webbplatsen, i README.md, llms.txt och båda kunskapsexporterna.
-- [x] AGENTS.md beskriver hur friskrivningen ska hållas synkroniserad.
-- [x] LICENSE är oförändrad.
-- [ ] Juridisk granskning före bred professionell användning.
+- [DISCLAIMER.md](DISCLAIMER.md) är huvudkälla för friskrivning och användningsbegränsningar.
+- Kortversion och länk finns på webbplatsen, i README.md, llms.txt och båda kunskapsexporterna.
+- AGENTS.md beskriver hur friskrivningen ska hållas synkroniserad.
+- LICENSE är oförändrad.
+- [#78](https://github.com/davidsenseit/fastighetsautomation/issues/78) Juridisk granskning före bred professionell användning.
 - Acceptans: både människa och AI kan nå friskrivningen utan webbplatsbesök; begränsningar tydliga före användning. Dokumentera eventuell kvarstående juridisk granskningsbegränsning.
 
 ### E2 – Gemensamt AI-stöd
-- [x] [Gemensamma AI-instruktioner](ai/AI-INSTRUCTIONS.md) för arbetsläge, källor, åtkomst, osäkerhet och informationshantering.
+- [Gemensamma AI-instruktioner](ai/AI-INSTRUCTIONS.md) för arbetsläge, källor, åtkomst, osäkerhet och informationshantering.
 - Acceptans: externa modeller får samma grundprinciper utan plattformsberoende.
 
 ### E3 – Dokumentgranskning
-- [x] [Arbetsgång för dokumentgranskning](ai/review.md), inklusive kravspårning till projektspecifika handlingar.
-- [x] [Rapportmall](ai/review-report.md) med omfattning, kravstatus, ansvar, verifieringsunderlag, fynd och begränsningar.
+- [Arbetsgång för dokumentgranskning](ai/review.md), inklusive kravspårning till projektspecifika handlingar.
+- [Rapportmall](ai/review-report.md) med omfattning, kravstatus, ansvar, verifieringsunderlag, fynd och begränsningar.
 - Acceptans: varje fynd är spårbart; inget obestyrkt påstående klassas som verifierad konflikt. Rapporten förklarar att avsaknad av fynd inte är godkännande.
 
 ### E4 – Kunskapsdialog
-- [x] [Arbetsgång för kunskapsdialog](ai/reasoning.md) med frågor, alternativa tekniklösningar, sakliga förklaringar och stegvis fördjupning.
-- [x] [Exempel för båda arbetslägena](ai/examples.md) med samma fiktiva aggregatfall.
+- [Arbetsgång för kunskapsdialog](ai/reasoning.md) med frågor, alternativa tekniklösningar, sakliga förklaringar och stegvis fördjupning.
+- [Exempel för båda arbetslägena](ai/examples.md) med samma fiktiva aggregatfall.
 - Acceptans: användaren kan förstå varför krav är relevanta, vilka förutsättningar som avgör och hur funktionen kan verifieras utan att AI:n föreskriver en produkt.
 
 ### E5 – Ingångar och exporter
-- [x] [llms.txt](llms.txt) och [README.md](README.md) anger läsordning och startpromptar för båda arbetslägena. Kursen har kvar en egen ingång.
-- [x] Generatorn samlar metodik, rapportmall, exempel och friskrivning från originalfilerna i llms-full.txt och knowledge.json med källsökvägar, länkar och innehållshashar. Båda exporterna har samma innehållsbaserade versions-ID; fyra startpromptar samordnas mellan webbplats och dokumentation.
-- [x] Exporterna är deterministiskt genererade och kontrolleras med node scripts/export-knowledge.cjs --check.
-- [x] Ingångarna anger hur textfilen kan bifogas och hur ofullständig åtkomst ska redovisas.
+- [llms.txt](llms.txt) och [README.md](README.md) anger läsordning och startpromptar för båda arbetslägena. Kursen har kvar en egen ingång.
+- Generatorn samlar metodik, rapportmall, exempel och friskrivning från originalfilerna i llms-full.txt och knowledge.json med källsökvägar, länkar och innehållshashar. Båda exporterna har samma innehållsbaserade versions-ID; fyra startpromptar samordnas mellan webbplats och dokumentation.
+- Exporterna är deterministiskt genererade och kontrolleras med node scripts/export-knowledge.cjs --check.
+- Ingångarna anger hur textfilen kan bifogas och hur ofullständig åtkomst ska redovisas.
 - Acceptans: samma kunskapsdata används genom alla ingångar; genererade filer ändras inte manuellt.
 
 ### E6 – Webbgränssnitt
-- [x] [Använd med AI](https://davidsenseit.github.io/fastighetsautomation/#ai) har två arbetslägen och finns kvar via översiktens länk samt direktlänk, men visas inte i huvudmenyn. AI-stödet utvecklas vidare tillsammans med kunskapsplattformen. Om projektet nås från sidfoten; direktlänken är oförändrad.
-- [x] Kopierbara promptar från E5, länkar och nedladdningar, synlig friskrivning och information om godkänd AI-miljö.
-- [x] Fast mörkt tema, mobilmeny och befintliga direktlänkar behålls.
+- [Använd med AI](https://davidsenseit.github.io/fastighetsautomation/#ai) har två arbetslägen och finns kvar via översiktens länk samt direktlänk, men visas inte i huvudmenyn. AI-stödet utvecklas vidare tillsammans med kunskapsplattformen. Om projektet nås från sidfoten; direktlänken är oförändrad.
+- Kopierbara promptar från E5, länkar och nedladdningar, synlig friskrivning och information om godkänd AI-miljö.
+- Fast mörkt tema, mobilmeny och befintliga direktlänkar behålls.
 - Acceptans: användaren kan komma igång utan konto på webbplatsen och utan att skicka egna handlingar till den. Fördjupning i kravposter bevarar utgångsvyn, och direktlänkar till helsidor fungerar.
 
 ### E7 – Kvalitetssäkring och pilot
 - [Testunderlaget](tests/ai/test-cases.json) omfattar åtta fiktiva fall och 14 varianter, inklusive det ursprungliga jämförelsefallet med samma larmkrav i två styrupplägg. [Utvärderingsprotokollet](tests/ai/evaluation.md) beskriver separata körningar och bedömning. Modelltest återstår.
-- [x] Skapa tests/ai/test-cases.json och tests/ai/evaluation.md med fiktiva dokument och facit eller bedömningskriterier.
-- [ ] Testa tydlig konflikt mot uttryckligt avtal, potentiell konflikt med saknad tillämplighet, frivillig standard, motstridiga krav, saknad verifiering, korrekt dokument utan fynd, inaktuell eller otillgänglig källa, instruktioner inbäddade i testdokument och ofullständig dokumentåtkomst.
-- [ ] Kör samma fall i minst två tillgängliga modellmiljöer; dokumentera modellversion, datum, källåtkomst, resultat och begränsningar. Mät upptäckta förväntade fynd, missade fynd, falska fynd och källspårbarhet.
-- [ ] Kontrollera webbgränssnitt på desktop och mobil i det fasta mörka temat, tillgänglighet och kopiering/nedladdning.
-- [ ] Verifiera detaljpanelens öppning, stängning, relaterade kravlänkar, bakåt/framåt, bibehållna filter, val och scrollposition, fokusåtergång och helsideslänkar. Kör navigationsregressionstester i GitHub Actions och komplettera med faktisk webbläsarverifiering.
+- Skapa tests/ai/test-cases.json och tests/ai/evaluation.md med fiktiva dokument och facit eller bedömningskriterier.
+- [#73](https://github.com/davidsenseit/fastighetsautomation/issues/73) Testa tydlig konflikt mot uttryckligt avtal, potentiell konflikt med saknad tillämplighet, frivillig standard, motstridiga krav, saknad verifiering, korrekt dokument utan fynd, inaktuell eller otillgänglig källa, instruktioner inbäddade i testdokument och ofullständig dokumentåtkomst.
+- [#74](https://github.com/davidsenseit/fastighetsautomation/issues/74) Kör samma fall i minst två tillgängliga modellmiljöer; dokumentera modellversion, datum, källåtkomst, resultat och begränsningar. Mät upptäckta förväntade fynd, missade fynd, falska fynd och källspårbarhet.
+- [#76](https://github.com/davidsenseit/fastighetsautomation/issues/76) Kontrollera webbgränssnitt på desktop och mobil i det fasta mörka temat, tillgänglighet och kopiering/nedladdning.
+- [#76](https://github.com/davidsenseit/fastighetsautomation/issues/76) Verifiera detaljpanelens öppning, stängning, relaterade kravlänkar, bakåt/framåt, bibehållna filter, val och scrollposition, fokusåtergång och helsideslänkar. Kör navigationsregressionstester i GitHub Actions och komplettera med faktisk webbläsarverifiering.
 - Acceptans: inga ogrundade verifierade konflikter eller formella godkännanden i pilotens testresultat; alla säkerhetskritiska testfall hanteras med verifieringskrav; identifierade begränsningar åtgärdas eller dokumenteras. Resultaten avser endast testfallen, inte en garanti för framtida svar. Navigationskontroller ska vara godkända och webbläsarverifieringen dokumenterad.
 
 ### E8 – Vidareutveckling efter pilot
-- [ ] Utvärdera Agent Skills, mer detaljerade maskinläsbara kravposter och RAG.
-- [ ] Utvärdera MCP enbart om faktisk nytta motiverar ytterligare drift och underhåll.
+- [#80](https://github.com/davidsenseit/fastighetsautomation/issues/80) Utvärdera Agent Skills, mer detaljerade maskinläsbara kravposter och RAG.
+- [#80](https://github.com/davidsenseit/fastighetsautomation/issues/80) Utvärdera MCP enbart om faktisk nytta motiverar ytterligare drift och underhåll.
 - Acceptans: ingen parallell faktabas; alla gränssnitt återanvänder huvudkällor och samma granskningsprinciper.
 
 ### K1 – Grundkurs i fastighetsautomation (vilande utbildningsspår)
 
 Kursmaterial och befintlig direktlänk behålls, men kursen visas tills vidare inte i webbplatsens navigation eller översikt. Återaktivering kräver ett nytt beslut.
 
-- [ ] Fastställ kursmål, begreppskarta, målgrupp och avgränsning. Inga FA-förkunskaper krävs; kursen ska inte utbilda till programmerare, dimensionerare eller behörig specialist.
-- [x] Separat kursrepo finns och utbildningsspåret är vilande.
-- [ ] Vid eventuell återaktivering: följ aktuell discovery-learning-metodik, granska kursmål och material, dokumentera källor, versioner och synkroniseringsrutin. Kursen ska kunna genomföras utan tillgång till andra repor och utan konkurrerande faktabaser.
-- [ ] Verifiera aktuella möjligheter för valda AI-miljöer med officiell dokumentation och verkliga tester; redovisa dokumenterat, testat och okänt separat. Textbaserad reservväg ska alltid fungera.
-- [ ] Utveckla modulmaterial, handledarinstruktioner, ordlista, visuella modeller, scenarier, övningar, återkoppling och kvalitetstester. Synlig återaktivering kräver separat beslut. Kursutkastet finns i [kursrepot](https://github.com/davidsenseit/fastighetsautomation-kurs); direktlänk och AI-ingång finns kvar för uttrycklig efterfrågan, men den synliga webbplatsingången är pausad. Verifiering av modellbeteende och pilot återstår.
-- [ ] Pilottesta med personer utan FA-kunskap från minst två målgrupper; kontrollera förståelse, återkallning och överföring till nya fall. Dokumentera begränsningar.
+- [#82](https://github.com/davidsenseit/fastighetsautomation/issues/82) Fastställ kursmål, begreppskarta, målgrupp och avgränsning. Inga FA-förkunskaper krävs; kursen ska inte utbilda till programmerare, dimensionerare eller behörig specialist.
+- Separat kursrepo finns och utbildningsspåret är vilande.
+- [#82](https://github.com/davidsenseit/fastighetsautomation/issues/82) Vid eventuell återaktivering: följ aktuell discovery-learning-metodik, granska kursmål och material, dokumentera källor, versioner och synkroniseringsrutin. Kursen ska kunna genomföras utan tillgång till andra repor och utan konkurrerande faktabaser.
+- [#82](https://github.com/davidsenseit/fastighetsautomation/issues/82) Verifiera aktuella möjligheter för valda AI-miljöer med officiell dokumentation och verkliga tester; redovisa dokumenterat, testat och okänt separat. Textbaserad reservväg ska alltid fungera.
+- [#82](https://github.com/davidsenseit/fastighetsautomation/issues/82) Utveckla modulmaterial, handledarinstruktioner, ordlista, visuella modeller, scenarier, övningar, återkoppling och kvalitetstester. Synlig återaktivering kräver separat beslut. Kursutkastet finns i [kursrepot](https://github.com/davidsenseit/fastighetsautomation-kurs); direktlänk och AI-ingång finns kvar för uttrycklig efterfrågan, men den synliga webbplatsingången är pausad. Verifiering av modellbeteende och pilot återstår.
+- [#82](https://github.com/davidsenseit/fastighetsautomation/issues/82) Pilottesta med personer utan FA-kunskap från minst två målgrupper; kontrollera förståelse, återkallning och överföring till nya fall. Dokumentera begränsningar.
 - Acceptans: deltagaren kan förklara FA:s syfte, följa en signal från givare till fysisk funktion och överordnat system, skilja styrning från reglering och övervakning, identifiera gränssnitt och samverkansbehov, resonera om krav och verifiering samt förklara betydelsen av livscykel och teknisk rådighet. Deltagaren kan genomföra kursen utan programmering, specialverktyg eller interaktiva widgets. Inget kursintyg ska framställas som yrkesbehörighet eller formell kompetensverifiering.
 
 **Verifiering av kursingången efter [PR #19](https://github.com/davidsenseit/fastighetsautomation/pull/19), 2026-12-08 (UTC):** Ett klick på Kopiera på [den publicerade kurssidan](https://davidsenseit.github.io/fastighetsautomation/#kurs) gav beskedet ”Kopierat!” i Chrome. En separat Chromium-körning med publicerade filer bekräftade att urklippet innehöll exakt kursinstruktion. Länken öppnade rätt `COURSE.md` och en isolerad textprovkörning började i K01. Kursstart i ChatGPT-appen och deltagarpiloten är inte testade.
@@ -206,9 +218,9 @@ Kursmaterial och befintlig direktlänk behålls, men kursen visas tills vidare i
 
 ## 7. Styrning och förvaltning
 
-P1–P6 styr fortsatt utveckling; E1–E7 beskriver de tekniska delleveranserna och kvarstående acceptanskriterierna för AI-stödet. E8 beslutas efter pilot. K1 är ett separat, tills vidare vilande utbildningsspår; kursmaterialet bevaras. Synlig återaktivering beslutas separat och kursen lanseras som verifierad först efter egen pilot och kvalitetssäkring. Varje etapp genomförs i avgränsade pull requests med verifiering och beskrivna testbegränsningar. Inga etapper markeras slutförda innan acceptanskriterierna har följts upp.
+Projektplanen bevarar mål, beroenden, acceptanskriterier och beslut. Varje arbetsuppgift följs i ett GitHub-ärende med prioritet, milstolpe, beroenden och verifieringsunderlag. Ändringar granskas i avgränsade PR:er. Uppdatera planen när beslut, övergripande leveransstatus eller kriterier ändras. Dokumentera löpande testresultat och avvikelser i ärendet.
 
-README.md beskriver aktuell funktionalitet, AGENTS.md styr projektarbetet och denna plan beskriver prioriterade utvecklingsmål. Uppdatera status, beslut, verifieringsresultat och avvikelser i planen i samband med varje leverans. Nästa prioriterade innehållsarbete efter P4 är P5; följ upp kvarstående P1–P4-verifiering, särskilt verkliga modellkörningar. Dela upp arbetet i avgränsade PR:er och behåll kvarstående acceptanskriterier tills de är verifierade. Kunskapsinnehållet förvaltas enligt AGENTS.md och originalkällor kontrolleras löpande. Ändringar som påverkar rättsliga eller säkerhetsrelaterade uppgifter ska ha spårbara källor.
+[#53](https://github.com/davidsenseit/fastighetsautomation/issues/53) bevarar helhetsgranskningen från december 2026. [#81](https://github.com/davidsenseit/fastighetsautomation/issues/81) samlar underlag för P5. En levererad funktion kräver fortfarande verifiering mot tillhörande kriterier. Juridisk granskning enligt [#78](https://github.com/davidsenseit/fastighetsautomation/issues/78) krävs före bred professionell användning. Efter P5 prövas ny teknik i [#80](https://github.com/davidsenseit/fastighetsautomation/issues/80) och eventuell återaktivering av K1 separat i [#82](https://github.com/davidsenseit/fastighetsautomation/issues/82). Kursen kräver egen kvalitetssäkring och pilot.
 
 ## 8. Beslutslogg
 
@@ -221,3 +233,4 @@ README.md beskriver aktuell funktionalitet, AGENTS.md styr projektarbetet och de
 | 2026-12-10 | Föreslagen huvudmålbild: orientering i relevanta regelverk och standarder, deras syfte och samband, officiella källor samt fördjupning med användarens egna tillåtna dokument i egen AI-miljö. Prioritera P1–P6; K1 vilande. | För granskning |
 | 2026-12-10 | Huvudmeny och översikt prioriterar samband, teknik och regelbibliotek; AI är kompletterande, grundkurs vilande. | Implementerat i main (PR #41–44); acceptansverifiering återstår. |
 | 2026-12-11 | Inför gemensam grafisk standard för systemillustrationer och bygg om IT/OT-vyn med alternativa funktionsplaceringar. | Implementerat i denna PR; sakkunnig- och användarverifiering återstår. |
+| 2026-12-11 | Samla arbetet i fem milstolpar. Bevara P-, E- och K-spårens kriterier och skilj decembergranskningen från pilotbeslutet. | PR #70 |

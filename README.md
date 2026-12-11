@@ -118,7 +118,7 @@ Innehållet bearbetas enligt den redaktionella principen i AGENTS.md: utgå frå
 
 ## Projektplan
 
-[Projektplan – Fastighetsautomation](PROJECT_PLAN.md) beskriver den aktiva utvecklingsordningen P1–P6 och tidigare tekniska delleveranser E1–E8. P1–P4 är implementerade i main; acceptansverifiering, faktiska modellkörningar, sakkunnig/juridisk granskning och användarpilot kvarstår enligt P5. K1 är ett vilande utbildningsspår. Implementerad funktion är inte detsamma som verifierad acceptans.
+[Projektplan – Fastighetsautomation](PROJECT_PLAN.md) beskriver mål och acceptanskriterier för P1–P6, E1–E8 och K1. Se [fem milstolpar](https://github.com/davidsenseit/fastighetsautomation/milestones) för arbetsordning och [GitHub Issues](https://github.com/davidsenseit/fastighetsautomation/issues) för aktuell status. P1–P4 är implementerade i main; acceptansverifiering, faktiska modellkörningar, sakkunnig/juridisk granskning och användarpilot kvarstår enligt P5. K1 är ett vilande utbildningsspår. Implementerad funktion är inte detsamma som verifierad acceptans.
 
 ## Utveckling och publicering
 

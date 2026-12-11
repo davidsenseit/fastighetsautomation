@@ -4,6 +4,13 @@
 
 Projektets huvudsyfte är att skapa en sammanhängande förståelse för relevanta regelverk och standarder inom fastighetsautomation, deras syfte, tillämplighet, inbördes samband och konsekvenser för tekniska system över livscykeln. Plattformen är en öppen, svenskspråkig och leverantörsneutral vägvisare i Sverige och EU, främst för offentliga fastighetsägare och deras samarbetspartner. Beskriv verksamhets- och beställarkrav generellt, utan att lyfta enskilda organisationers anvisningar som generella krav. Prioritera förståelse och verifierbara källor före tekniska rekommendationer. En första orientering i kravbilden – inte en färdig kravspecifikation eller ett heltäckande regelbibliotek. Målet är att stödja välgrundade val, inte föreskriva en viss teknik.
 
+## Projektstyrning
+
+- Läs PROJECT_PLAN.md och det aktuella ärendet. Följ ett uttryckligt uppdrag först. Vid fritt val av nästa uppgift, hämta öppna GitHub Issues och välj lägsta numrerade milstolpe med en genomförbar uppgift. Hoppa över översikter, pågående PR:er och uppgifter som väntar på beslut eller underlag. Välj hög, medel och sedan låg prioritet. Vid lika prioritet väljs lägsta ärendenummer. Redovisa blockerande beroenden.
+- Sök efter befintligt arbete innan du skapar ett ärende. Ange syfte, berört spår, avgränsning, beroenden, acceptanskriterier och verifiering. Sätt milstolpe, ämne och prioritetslabel. Länka återkommande granskningar till berörda ärenden i en egen översikt.
+- Koppla avgränsade PR:er till rätt ärende. Använd automatisk stängning endast när samtliga kriterier uppfylls vid merge. Dokumentera resultat och testluckor i ärendet eller PR:en. För in ändrade mål, beslut och övergripande status i projektplanen. Synkronisera README.md vid ändrad funktion.
+- Bevara P5:s pilotkrav. Utvärdera E8 efter pilotbeslut och håll K1 vilande tills separat beslut fattats.
+
 ## Arbeta med innehåll
 
 - Skilj uttryckligen mellan bindande lagkrav, direktiv, standarder, avtalskrav och teknikval.
