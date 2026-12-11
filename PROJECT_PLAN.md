@@ -220,3 +220,4 @@ README.md beskriver aktuell funktionalitet, AGENTS.md styr projektarbetet och de
 | 2026-12-10 | Pausa utbildningsspåret i webbplatsens synliga presentation; bevara kursmaterial och direktåtkomst. | Beslutat |
 | 2026-12-10 | Föreslagen huvudmålbild: orientering i relevanta regelverk och standarder, deras syfte och samband, officiella källor samt fördjupning med användarens egna tillåtna dokument i egen AI-miljö. Prioritera P1–P6; K1 vilande. | För granskning |
 | 2026-12-10 | Huvudmeny och översikt prioriterar samband, teknik och regelbibliotek; AI är kompletterande, grundkurs vilande. | Implementerat i main (PR #41–44); acceptansverifiering återstår. |
+| 2026-12-11 | Inför gemensam grafisk standard för systemillustrationer och bygg om IT/OT-vyn med alternativa funktionsplaceringar. | Implementerat i denna PR; sakkunnig- och användarverifiering återstår. |

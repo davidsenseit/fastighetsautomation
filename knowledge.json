@@ -1,7 +1,7 @@
 {
   "metadata": {
     "schemaVersion": 1,
-    "bundleVersion": "sha256-f537c8d9820e27a2",
+    "bundleVersion": "sha256-783c673a894cc7c3",
     "title": "Kravbilden inom fastighetsautomation",
     "language": "sv",
     "scope": "Sverige och EU",
@@ -2977,7 +2977,7 @@
       }
     ],
     "cloud": {
-      "title": "IT, OT och molntjänster",
+      "title": "IT, OT och systemmiljöer",
       "intro": "IT hanterar information och digitala arbetsprocesser. OT övervakar och styr fysiska processer. Båda behöver informationssäkerhet, men ett OT-avbrott kan också få konsekvenser för byggnadens funktion, drift och säkerhet.",
       "it": {
         "title": "IT – Information Technology",
@@ -2987,6 +2987,111 @@
         "title": "OT – Operational Technology",
         "description": "BMS, DUC/PLC, givare och styrd utrustning. Fokus på säker, tillförlitlig fysisk funktion."
       },
+      "environmentIntro": "Börja med att skilja funktion från placering. IT och OT beskriver vad systemen gör; moln, interna servrar och edge beskriver var beräkning och lagring sker.",
+      "environments": [
+        [
+          "cloud",
+          "Molnmiljö",
+          "Möjlig extern miljö för applikationer, lagring och beräkning. Molntjänster kan stödja både IT och OT.",
+          [
+            "Molnapplikationer",
+            "Lagring"
+          ]
+        ],
+        [
+          "it",
+          "IT-miljö",
+          "Stöd för organisationens information och digitala arbetsprocesser.",
+          [
+            "Arbetsstationer",
+            "Verksamhetssystem",
+            "Fastighetsförvaltning"
+          ]
+        ],
+        [
+          "server",
+          "Intern servermiljö",
+          "Applikationer, databaser, virtuella servrar och integrationer i egen driftmiljö. Kan omfatta både IT- och OT-zoner.",
+          [
+            "Applikationsservrar",
+            "Databaser",
+            "Integrationer"
+          ]
+        ],
+        [
+          "network",
+          "Nätverksinfrastruktur",
+          "Nätverk förbinder och avgränsar miljöer; switchar, routrar, brandväggar och gateways kan ingå.",
+          [
+            "Nätverkszoner",
+            "Brandväggar",
+            "Gateways"
+          ]
+        ],
+        [
+          "ot",
+          "OT-miljö",
+          "Övervakning och styrning av byggnadens fysiska funktion. BMS kan exempelvis köras i intern servermiljö men funktionellt tillhöra OT.",
+          [
+            "BMS / SCADA",
+            "DUC / PLC",
+            "Fältutrustning"
+          ]
+        ],
+        [
+          "edge",
+          "Edge",
+          "Databehandling nära processen, exempelvis i en lokal gateway eller styrenhet."
+        ]
+      ],
+      "placementFunctions": [
+        "Energioptimering",
+        "Dataanalys",
+        "AI-tjänster"
+      ],
+      "placements": [
+        [
+          "cloud",
+          "Molnbaserad",
+          [
+            "cloud",
+            "cloud",
+            "cloud"
+          ],
+          "Externa beräkningar; utred informationsutbyte, beroenden och lokal funktion vid bortfall."
+        ],
+        [
+          "local",
+          "Lokal (on-premises)",
+          [
+            "server",
+            "server",
+            "server"
+          ],
+          "Funktioner körs i egen servermiljö; drift, underhåll och kapacitet behöver hanteras."
+        ],
+        [
+          "edge",
+          "Edge",
+          [
+            "edge",
+            "edge",
+            "edge"
+          ],
+          "Beräkning nära processen, förutsatt att utrustningen har tillräcklig kapacitet och stöd för funktionerna."
+        ],
+        [
+          "hybrid",
+          "Hybrid",
+          [
+            "server",
+            "cloud",
+            "edge"
+          ],
+          "Funktionerna fördelas mellan miljöerna. Andra kombinationer är möjliga."
+        ]
+      ],
+      "placementNote": "Illustrativa alternativ, inte en nätverksritning eller rekommendation. Placering, kommunikationsvägar och säkerhetszoner behöver bestämmas separat utifrån funktion, risk, robusthet, rådighet och förvaltning.",
       "boundary": "Kontrollerad nätverksgräns – brandväggar, avgränsade trafikflöden och vid behov mellanliggande zon (DMZ) eller integrationsgateway.",
       "principle": "Skilj på vem som initierar nätverksanslutningen, vilken information som går i varje riktning och vilka ändringar som är tillåtna. En utgående anslutning kan bära svar eller kommandon tillbaka. Utgående trafik är därför inte samma sak som enkelriktat informationsflöde eller en garanti för säkerhet.",
       "note": "Principiellt exempel, inte en nätverksritning. IT och molntjänster är separata möjliga kommunikationsparter; molntrafik behöver inte gå genom verksamhetens IT-system. Ingen direkt internetexponering av OT förutsätts. Placering av gateway, zoner och ansvar bestäms genom riskbedömning, projektering och avtal.",

@@ -48,6 +48,11 @@ Projektets huvudsyfte är att skapa en sammanhängande förståelse för relevan
 - Säkerställ responsivitet, tangentbordsnavigation, tydlig stängning, återställt fokus, tillgänglighetsanpassad modalitet och respekt för reducerad rörelse. På små skärmar visas panelen i helbredd. Visa kompletterande information när den tillför värde i den valda vyn.
 - Håll presentationslogik åtskild från kunskapsinnehåll och exporter.
 
+## Grafisk standard
+
+- Följ [DESIGN_STANDARD.md](DESIGN_STANDARD.md) för nya och ändrade illustrationer. Använd befintliga komponentklasser och semantiska färgtokens; ändra inte kravstatusfärger för att markera tekniska miljöer.
+- Visa funktion och placeringsalternativ före kommunikation och risk. Kontrollera att grupperingar och förbindelser inte antyder en obligatorisk arkitektur.
+
 ## Friskrivning och licens
 
 - Använd [DISCLAIMER.md](DISCLAIMER.md) som huvudkälla för friskrivningen och användningsbegränsningarna. Uppdatera huvudtexten först. Håll kortversionen synlig i README.md, llms.txt och webbplatsen med länk till huvudtexten. Duplicera inte den fullständiga friskrivningen i andra filer.
