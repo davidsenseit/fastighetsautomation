@@ -1,7 +1,7 @@
 {
   "metadata": {
     "schemaVersion": 1,
-    "bundleVersion": "sha256-783c673a894cc7c3",
+    "bundleVersion": "sha256-d891c3df35a65ab8",
     "title": "Kravbilden inom fastighetsautomation",
     "language": "sv",
     "scope": "Sverige och EU",
@@ -3051,16 +3051,6 @@
       ],
       "placements": [
         [
-          "cloud",
-          "Molnbaserad",
-          [
-            "cloud",
-            "cloud",
-            "cloud"
-          ],
-          "Externa beräkningar; utred informationsutbyte, beroenden och lokal funktion vid bortfall."
-        ],
-        [
           "local",
           "Lokal (on-premises)",
           [
@@ -3069,6 +3059,16 @@
             "server"
           ],
           "Funktioner körs i egen servermiljö; drift, underhåll och kapacitet behöver hanteras."
+        ],
+        [
+          "cloud",
+          "Molnbaserad",
+          [
+            "cloud",
+            "cloud",
+            "cloud"
+          ],
+          "Externa beräkningar; utred informationsutbyte, beroenden och lokal funktion vid bortfall."
         ],
         [
           "edge",

@@ -2315,16 +2315,6 @@ window.FA.visuals.cloud = {
   ],
   "placements": [
     [
-      "cloud",
-      "Molnbaserad",
-      [
-        "cloud",
-        "cloud",
-        "cloud"
-      ],
-      "Externa beräkningar; utred informationsutbyte, beroenden och lokal funktion vid bortfall."
-    ],
-    [
       "local",
       "Lokal (on-premises)",
       [
@@ -2333,6 +2323,16 @@ window.FA.visuals.cloud = {
         "server"
       ],
       "Funktioner körs i egen servermiljö; drift, underhåll och kapacitet behöver hanteras."
+    ],
+    [
+      "cloud",
+      "Molnbaserad",
+      [
+        "cloud",
+        "cloud",
+        "cloud"
+      ],
+      "Externa beräkningar; utred informationsutbyte, beroenden och lokal funktion vid bortfall."
     ],
     [
       "edge",

@@ -1,6 +1,6 @@
 # Kravbilden inom fastighetsautomation
 
-Underlagets versions-ID: sha256-783c673a894cc7c3
+Underlagets versions-ID: sha256-d891c3df35a65ab8
 
 Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln.
 Främst offentliga fastighetsägare och deras samarbetspartner.
@@ -1493,8 +1493,8 @@ Börja med att skilja funktion från placering. IT och OT beskriver vad systemen
 
 ### Alternativa placeringar
 
-- Molnbaserad: Energioptimering – Molnmiljö; Dataanalys – Molnmiljö; AI-tjänster – Molnmiljö. Externa beräkningar; utred informationsutbyte, beroenden och lokal funktion vid bortfall.
 - Lokal (on-premises): Energioptimering – Intern servermiljö; Dataanalys – Intern servermiljö; AI-tjänster – Intern servermiljö. Funktioner körs i egen servermiljö; drift, underhåll och kapacitet behöver hanteras.
+- Molnbaserad: Energioptimering – Molnmiljö; Dataanalys – Molnmiljö; AI-tjänster – Molnmiljö. Externa beräkningar; utred informationsutbyte, beroenden och lokal funktion vid bortfall.
 - Edge: Energioptimering – Edge; Dataanalys – Edge; AI-tjänster – Edge. Beräkning nära processen, förutsatt att utrustningen har tillräcklig kapacitet och stöd för funktionerna.
 - Hybrid: Energioptimering – Intern servermiljö; Dataanalys – Molnmiljö; AI-tjänster – Edge. Funktionerna fördelas mellan miljöerna. Andra kombinationer är möjliga.
 Illustrativa alternativ, inte en nätverksritning eller rekommendation. Placering, kommunikationsvägar och säkerhetszoner behöver bestämmas separat utifrån funktion, risk, robusthet, rådighet och förvaltning.
