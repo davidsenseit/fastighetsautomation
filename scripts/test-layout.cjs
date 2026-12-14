@@ -214,6 +214,21 @@ const withTabs=new Set(['arkitektur','granssnitt','teknik','it-ot','radighet','s
     await page.waitForURL(url+'#teknik');
    }
    assert.deepEqual(pageErrors,[],width+' px / illustrationer och teknikval');
+   for(const id of ['integrerad','kombinerad']){
+    await page.goto(url+'#oversikt');
+    await page.locator('main a[href="#arkitektur?princip='+id+'"]').click();
+    await page.locator('.architecture[data-principle="'+id+'"]').waitFor();
+   }
+   for(const [route,keys] of [['exempel',['betjaning']],['arkitektur',['driftbilder','energidata']],['it-ot',['behorighet']]]){
+    await page.goto(url+'#'+route);
+    for(const key of keys){
+     const title=await page.evaluate(k=>window.FA.visuals.operations[k][0],key);
+     const summary=page.locator('main summary').filter({hasText:title});
+     await summary.click();
+     assert.ok(await summary.evaluate(s=>s.parentElement.open && document.documentElement.scrollWidth<=innerWidth+1),width+' px / '+title);
+    }
+   }
+   assert.deepEqual(pageErrors,[],width+' px / driftexempel');
    console.log(width+' px: '+routes.length+' vyer godkända');
   }
  }finally{await browser.close()}

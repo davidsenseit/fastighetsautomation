@@ -1,6 +1,6 @@
 # Kravbilden inom fastighetsautomation
 
-Underlagets versions-ID: sha256-faac1cf53b77caad
+Underlagets versions-ID: sha256-7fd438f7e684551f
 
 Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln.
 Främst offentliga fastighetsägare och deras samarbetspartner.
@@ -383,7 +383,7 @@ Från verksamhetsbehov till verifierbara leveranskrav
 - Varför: Anpassa fastighetsautomation till verksamheten, fastighetsbeståndet och långsiktig förvaltning, utöver samhällets tillämpliga minimikrav.
 - Vad: Verksamhetskrav beskriver vilken funktion som behövs, exempelvis driftsäkerhet, inomhusmiljö och kontinuitet i skolor, vårdlokaler eller andra offentliga byggnader. Beställarkrav preciserar leverans och förvaltning, exempelvis tekniska anvisningar, märkning, integration, larm, trendloggning, behörigheter och dokumentation.
 - Vem: Verksamhetsansvariga, fastighetsägare, beställare, drift och IT/OT identifierar behov; projektörer och leverantörer omsätter relevanta krav i projektering och kontrakterad leverans.
-- Praktisk innebörd: En kommun kan behöva enhetlig larmhantering i skolor; en region kan behöva lokal reglering vid nätverksavbrott i kritiska lokaler. Beställaren kan precisera larm, historik, integration och överlämning i sina anvisningar. Behov och risk avgör omfattningen.
+- Praktisk innebörd: En kommun kan ange i sina tekniska anvisningar att varje ventilationslarm ska visa byggnad, aggregat och berörda rum på samma sätt oavsett entreprenör, fabrikat och installationsår. Om rummen saknas kan det ta längre tid att nå rätt verksamhet. Jämför avvikelsen med avtalade krav och bedöm följderna för driften.
 - Verifiering: Spåra varje krav till behov, risk eller styrdokument, ange ansvar och acceptanskriterier och verifiera genom dokumentgranskning, integrationstest, funktionsprov och överlämning. Definiera och verifiera tillgång till avtalade program, redigerbar dokumentation, licenser, reservdelar och återställningsmöjligheter där de behövs för förvaltning och ändringar. Prova avtalad rådighet praktiskt, exempelvis genom att öppna projektfiler och återläsa en säkerhetskopia i lämplig testmiljö.
 - Alternativ: Utgå från verifierbara funktionsbehov och motivera detaljkrav. Vid offentlig upphandling behöver krav vara proportionerliga; när tekniska specifikationer hänvisar till standarder enligt LOU ska hänvisningen följas av ”eller likvärdigt”. Bedöm likvärdighet mot de faktiska funktions- och kompatibilitetskraven.
 - Relaterade krav: AB 04 · ABT 06 (contract); PBL · PBF · BFS (bfs); EPBD (epbd); CER (cer); IEC 62443 (iec62443); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt); LOU – Offentlig upphandling (lou); AMA · RA · MER (ama); ISO 16484-serien – BACS (bacs)

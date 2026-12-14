@@ -1160,7 +1160,7 @@ window.FA.topics.push({
   "status": "Internt styrande / avtalskrav",
   "applies": "Interna styrdokument gäller enligt organisationens beslut och omfattning. För externa leverantörer blir beställarens egna krav bindande enligt upphandlings- och kontraktshandlingarna. De är inte generella lagkrav och ersätter inte tillämplig lagstiftning.",
   "alternatives": "Utgå från verifierbara funktionsbehov och motivera detaljkrav. Vid offentlig upphandling behöver krav vara proportionerliga; när tekniska specifikationer hänvisar till standarder enligt LOU ska hänvisningen följas av ”eller likvärdigt”. Bedöm likvärdighet mot de faktiska funktions- och kompatibilitetskraven.",
-  "practice": "En kommun kan behöva enhetlig larmhantering i skolor; en region kan behöva lokal reglering vid nätverksavbrott i kritiska lokaler. Beställaren kan precisera larm, historik, integration och överlämning i sina anvisningar. Behov och risk avgör omfattningen.",
+  "practice": "En kommun kan ange i sina tekniska anvisningar att varje ventilationslarm ska visa byggnad, aggregat och berörda rum på samma sätt oavsett entreprenör, fabrikat och installationsår. Om rummen saknas kan det ta längre tid att nå rätt verksamhet. Jämför avvikelsen med avtalade krav och bedöm följderna för driften.",
   "verify": "Spåra varje krav till behov, risk eller styrdokument, ange ansvar och acceptanskriterier och verifiera genom dokumentgranskning, integrationstest, funktionsprov och överlämning.",
   "links": [
     "contract",
@@ -3470,3 +3470,27 @@ for(const scenario of window.FA.cases){
     return {title:model.title,perspective:view[1],href:'#arkitektur?princip='+model.id+'&perspektiv='+perspective};
   });
 }
+
+window.FA.visuals.operations = {
+  driftbilder: ['Hur känner driftpersonalen igen sig i olika driftbilder?',[
+  'En skola har tre ventilationsaggregat från olika år och leverantörer. När ett larm kommer behöver driftpersonalen snabbt hitta rätt lokaler, se om fläkten går och jämföra önskad och uppmätt temperatur.',
+  'Beställaren kan ange gemensamma symboler, namn, enheter och placeringar i driftbilderna. Samma kommunikationsprotokoll ger inte automatiskt samma utseende. Visa också om en funktion saknas eller bara går att läsa.',
+  'Prova samma uppgift för alla tre aggregaten. Kan driftpersonalen hitta rätt klassrum och följa temperaturen före larmet? <a href="#krav/bestallarkrav">Läs om beställarens anvisningar →</a>'
+ ]],
+  energidata: ['Hur når energimätarens värden BMS?',[
+  'En gateway kan samla in mätvärden och översätta mellan olika sätt att kommunicera. I en skola kan den skicka värden direkt till BMS för uppföljning. I en annan går de via en DUC som också använder dem i den lokala styrningen.',
+  'Jämför mätarens värde och enhet med driftbilden. Går det att se när värdet senast uppdaterades om kontakten bryts?'
+ ]],
+  behorighet: ['Vem får ändra temperaturen i skolan?',[
+  'Inloggningen identifierar användaren. Behörigheten avgör vad personen får göra. I det här exemplet får en vaktmästare läsa temperaturen, driftpersonal ändra börvärdet inom avtalade gränser och en tekniker justera regleringen under ett serviceuppdrag.',
+  'Samma inställning kan finnas i BMS, på en lokal operatörspanel (HMI) vid aggregatet och i ett serviceverktyg. Prova vad varje roll får läsa och ändra på respektive plats, även efter avslutad service.',
+  'Vilken inställning gäller om någon ändrar lokalt och via BMS? Kan driftpersonalen se var ändringen gjordes, när och av vem?',
+  'Rollerna är exempel. Utgå från uppdrag och risk. <a href="https://csrc.nist.gov/pubs/sp/800/82/r3/final">Vägledning om OT-säkerhet från NIST</a>'
+ ]],
+  betjaning: ['Ventilationen stannar – vilka lokaler berörs?',[
+  'Larmet visar ”LA01 stopp”. Betjäningsområdet är de lokaler som aggregatet ventilerar. Om driftbilden visar ”Hus B, klassrum 201–206” kan driftpersonalen snabbt avgöra vilka lärare som behöver information.',
+  'Ett stopp i tomma klassrum på kvällen och ett stopp under pågående undervisning kan behöva hanteras olika. Vilka drifttider, larmprioriteringar och åtgärder passar verksamheten?',
+  'Om märkningen skiljer sig mellan driftbild och apparatskåp kan felsökningen ta längre tid. Saknas historik blir det svårare att se när luftflödet började falla.',
+  'Vid ett planerat funktionsprov kan driftpersonalen följa ett provlarm från aggregatet till rätt mottagare och jämföra lokalerna i driftbilden med ritningen. <a href="#krav/bestallarkrav">Se hur behov blir beställarkrav →</a>'
+ ]]
+};
