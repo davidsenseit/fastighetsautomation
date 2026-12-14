@@ -6,10 +6,16 @@ Projektets huvudsyfte är att skapa en sammanhängande förståelse för relevan
 
 ## Projektstyrning
 
-- Läs PROJECT_PLAN.md och det aktuella ärendet. Följ ett uttryckligt uppdrag först. Vid fritt val av nästa uppgift, hämta öppna GitHub Issues och välj lägsta numrerade milstolpe med en genomförbar uppgift. Hoppa över översikter, pågående PR:er och uppgifter som väntar på beslut eller underlag. Välj hög, medel och sedan låg prioritet. Vid lika prioritet väljs lägsta ärendenummer. Redovisa blockerande beroenden.
+- Läs PROJECT_PLAN.md och det aktuella ärendet. Följ ett uttryckligt uppdrag först. Vid fritt val av nästa uppgift, läs den aktuella arbetslistan i #96 och öppna GitHub Issues. Välj den lägsta numrerade milstolpen med en genomförbar aktiv uppgift. Ärenden med rubriken Vilande kräver uttryckligt återupptagande. Hoppa över översikter, pågående PR:er och uppgifter som väntar på beslut eller underlag. Välj hög, medel och sedan låg prioritet. Vid lika prioritet väljs lägsta ärendenummer. Redovisa blockerande beroenden.
 - Sök efter befintligt arbete innan du skapar ett ärende. Ange syfte, berört spår, avgränsning, beroenden, acceptanskriterier och verifiering. Sätt milstolpe, ämne och prioritetslabel. Länka återkommande granskningar till berörda ärenden i en egen översikt.
 - Koppla avgränsade PR:er till rätt ärende. Använd automatisk stängning endast när samtliga kriterier uppfylls vid merge. Dokumentera resultat och testluckor i ärendet eller PR:en. För in ändrade mål, beslut och övergripande status i projektplanen. Synkronisera README.md vid ändrad funktion.
 - Bevara P5:s pilotkrav. Utvärdera E8 efter pilotbeslut och håll K1 vilande tills separat beslut fattats.
+
+## Prioritera förståelse och kvalitet
+
+- Före pilotbeslutet prioriteras kvalitetssäkring, återkoppling och förvaltning. Motivera varje ändring med sakfel, ändrade relevanta krav, dokumenterad kunskapslucka, pedagogiskt hinder, användbarhet, tillgänglighet, spårbarhet eller underhåll.
+- För synliga tillägg, ange vilken konkret fråga läsaren har svårt att besvara och hur förbättringen ska prövas. Börja med att förenkla, ersätta, ta bort eller länka befintligt innehåll. Undvik parallella exempel, fler teknikval och nya standardposter utan belagt behov.
+- Använd #75 och PILOT.md för läsarproven. Samla resultaten i #81. Redovisa tekniska kontroller, läsarprov, AI-prov och extern granskning separat. Vid ändrad prioritering, håll #96 och projektplanen samordnade.
 
 ## Urval för svenska förhållanden
 
