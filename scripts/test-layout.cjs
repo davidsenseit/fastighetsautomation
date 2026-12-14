@@ -46,10 +46,14 @@ const withTabs=new Set(['arkitektur','granssnitt','teknik','it-ot','radighet','s
     if(withTabs.has(route.split('/')[0]))assert.equal(result.tabsBeforeHeading,true,label+' undermeny ska ligga före rubriken');
     assert.deepEqual(pageErrors,[],label+' JavaScript-fel');
    }
+   await page.goto(url+'#arkitektur');
+   await page.reload();
+   assert.equal(await page.locator('.arch-summary h2').innerText(),'Direkt styrning via DUC/PLC');
+   assert.equal(await page.locator('#principle-picker').inputValue(),'traditionell');
    await page.goto(url+'#arkitektur?perspektiv=cyber&teknik=field-bacnet');
    await page.reload();
    const diagram=page.locator('.architecture');
-   assert.equal(await diagram.getAttribute('data-principle'),'kombinerad');
+   assert.equal(await diagram.getAttribute('data-principle'),'traditionell');
    const principles=await page.evaluate(()=>window.FA.visuals.architecture.principles);
    const perspectives=await page.evaluate(()=>window.FA.visuals.perspectives.map(p=>p[0]));
    const pick=async (name,key,id)=>{

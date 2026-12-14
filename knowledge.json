@@ -2,7 +2,7 @@
   "catalogueNote": "En svensk standard kan vara på engelska. Årtalen i den svenska och internationella beteckningen kan skilja sig. Kontrollera vilken utgåva avtalet hänvisar till och om tillägg eller rättelser ingår. En ny utgåva ändrar inte automatiskt ett befintligt avtal.",
   "metadata": {
     "schemaVersion": 1,
-    "bundleVersion": "sha256-b0f7b703a03adf70",
+    "bundleVersion": "sha256-faac1cf53b77caad",
     "title": "Kravbilden inom fastighetsautomation",
     "language": "sv",
     "scope": "Sverige och EU",
@@ -3257,7 +3257,7 @@
       ]
     },
     "architecture": {
-      "initial": "kombinerad",
+      "initial": "traditionell",
       "api": "Ett API beskriver hur program får utbyta data och anropa funktioner. En energitjänst kan exempelvis läsa mätvärden via ett API i BMS. Vilka protokoll som används, hur värden tolkas och vem som får skriva behöver bestämmas separat.",
       "note": "Nivåerna beskriver funktioner som kan finnas i samma utrustning. Pilarna visar signalutbyte. Tillåten läsning och styrning bestäms per gränssnitt.",
       "communication": "Protokollen är exempel och kan förekomma på flera nivåer. MQTT använder normalt en meddelandeförmedlare (broker). Integration kan också ske via ett applikationsgränssnitt (API).",

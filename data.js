@@ -3380,7 +3380,7 @@ const heatingDuc={
   devices:[['pump','Pump'],['gauge','Energimätare'],['drive','Frekvensomriktare']]
 };
 window.FA.visuals.architecture={
-  initial:'kombinerad',
+  initial:'traditionell',
   api:'Ett API beskriver hur program får utbyta data och anropa funktioner. En energitjänst kan exempelvis läsa mätvärden via ett API i BMS. Vilka protokoll som används, hur värden tolkas och vem som får skriva behöver bestämmas separat.',
   note:'Nivåerna beskriver funktioner som kan finnas i samma utrustning. Pilarna visar signalutbyte. Tillåten läsning och styrning bestäms per gränssnitt.',
   communication:'Protokollen är exempel och kan förekomma på flera nivåer. MQTT använder normalt en meddelandeförmedlare (broker). Integration kan också ske via ett applikationsgränssnitt (API).',
