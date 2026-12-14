@@ -2,7 +2,7 @@
   "catalogueNote": "En svensk standard kan vara på engelska. Årtalen i den svenska och internationella beteckningen kan skilja sig. Kontrollera vilken utgåva avtalet hänvisar till och om tillägg eller rättelser ingår. En ny utgåva ändrar inte automatiskt ett befintligt avtal.",
   "metadata": {
     "schemaVersion": 1,
-    "bundleVersion": "sha256-faac1cf53b77caad",
+    "bundleVersion": "sha256-7fd438f7e684551f",
     "title": "Kravbilden inom fastighetsautomation",
     "language": "sv",
     "scope": "Sverige och EU",
@@ -1503,7 +1503,7 @@
       "status": "Internt styrande / avtalskrav",
       "applies": "Interna styrdokument gäller enligt organisationens beslut och omfattning. För externa leverantörer blir beställarens egna krav bindande enligt upphandlings- och kontraktshandlingarna. De är inte generella lagkrav och ersätter inte tillämplig lagstiftning.",
       "alternatives": "Utgå från verifierbara funktionsbehov och motivera detaljkrav. Vid offentlig upphandling behöver krav vara proportionerliga; när tekniska specifikationer hänvisar till standarder enligt LOU ska hänvisningen följas av ”eller likvärdigt”. Bedöm likvärdighet mot de faktiska funktions- och kompatibilitetskraven.",
-      "practice": "En kommun kan behöva enhetlig larmhantering i skolor; en region kan behöva lokal reglering vid nätverksavbrott i kritiska lokaler. Beställaren kan precisera larm, historik, integration och överlämning i sina anvisningar. Behov och risk avgör omfattningen.",
+      "practice": "En kommun kan ange i sina tekniska anvisningar att varje ventilationslarm ska visa byggnad, aggregat och berörda rum på samma sätt oavsett entreprenör, fabrikat och installationsår. Om rummen saknas kan det ta längre tid att nå rätt verksamhet. Jämför avvikelsen med avtalade krav och bedöm följderna för driften.",
       "verify": "Spåra varje krav till behov, risk eller styrdokument, ange ansvar och acceptanskriterier och verifiera genom dokumentgranskning, integrationstest, funktionsprov och överlämning. Definiera och verifiera tillgång till avtalade program, redigerbar dokumentation, licenser, reservdelar och återställningsmöjligheter där de behövs för förvaltning och ändringar. Prova avtalad rådighet praktiskt, exempelvis genom att öppna projektfiler och återläsa en säkerhetskopia i lämplig testmiljö.",
       "links": [
         "contract",

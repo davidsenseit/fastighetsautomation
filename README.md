@@ -12,6 +12,8 @@ Plattformen behandlar krav som påverkar fastighetsautomationens funktion, konst
 
 ## Kunskapsplattformen
 
+Ett exempel från en skola visar hur ett ventilationslarm kan kopplas till berörda lokaler, driftbilder och behörigheter. Öppna fördjupningarna under Tillämpning, Systemarkitektur och IT/OT.
+
 Huvudmenyn och fördjupningskorten på översikten följer den pedagogiska ordningen nedan. Användaren kan gå direkt till det område som behövs.
 
 - [Översikt](https://davidsenseit.github.io/fastighetsautomation/#oversikt): enkel introduktion, tre samverkande kravperspektiv inför teknikval och en förenklad systembild med BMS, DUC/PLC, fältutrustning och kommunikation mellan nivåerna.

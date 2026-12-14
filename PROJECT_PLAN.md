@@ -2,7 +2,7 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 21 |
+| Revision | 22 |
 | Datum | 2026-12-14 |
 | Status | Aktiv utvecklingsplan; acceptansverifiering och pilot återstår |
 | Omfattning | Sverige och EU |
@@ -20,6 +20,8 @@ Två kompletterande användningssätt:
 Utbildningsspåret K1 är vilande. Kursmaterial och direktåtkomst bevaras, men kursen ingår inte i den aktiva utvecklingsordningen eller webbplatsens synliga ingångar.
 
 ## 2. Nuläge och avgränsning
+
+Översikten länkar till alternativa styrvägar. Utfällbara skolexempel knyter betjäningsområde, driftbilder, mätvärden och behörigheter till verifierbara beställarkrav. Begripligheten återstår att pröva i piloten (#75).
 
 Webbplatsen, kravbiblioteket med 41 poster, systemvisualiseringarna, scenarierna och de genererade exporterna llms-full.txt och knowledge.json ingår i plattformen. Tio fördjupningar om informationssäkerhet och OT finns under ISO/IEC 27001 och IEC 62443. P1–P4 har levererats via PR #37–40; översikt och navigation har vidareutvecklats via PR #41–44. Kvarstående acceptanskriterier följs upp i P5. llms.txt är ingång för språkmodeller. Kravposter har stabila ID:n och källhänvisningar. Projektets utvecklingsprinciper finns i AGENTS.md.
 
