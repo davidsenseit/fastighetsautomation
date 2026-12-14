@@ -2,7 +2,7 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 24 |
+| Revision | 25 |
 | Datum | 2026-12-14 |
 | Status | Aktiv utvecklingsplan; acceptansverifiering och pilot återstår |
 | Omfattning | Sverige och EU |
@@ -20,6 +20,8 @@ Två kompletterande användningssätt:
 Utbildningsspåret K1 är vilande. Kursmaterial och direktåtkomst bevaras, men kursen ingår inte i den aktiva utvecklingsordningen eller webbplatsens synliga ingångar.
 
 ## 2. Nuläge och avgränsning
+
+[#94](https://github.com/davidsenseit/fastighetsautomation/issues/94) samlar sökning i kravbiblioteket. Sökningen indexerar även driftförklaringar, scenariernas rubriker och inledningar samt systemlösningar, protokoll och anslutningar. Filter gäller kravposter. Verifiera återkommande uppslag med användare i #75 och fler webbläsare i #76.
 
 [#93 Källrevision](KALLGRANSKNING.md) dokumenterar urval, åtkomst och återstående kontroller. Svenska föreskrifter och beslutade framtida ändringar redovisas separat från EU:s tidsfrister. Sakkunnig och juridisk granskning kvarstår i #77 och #78.
 

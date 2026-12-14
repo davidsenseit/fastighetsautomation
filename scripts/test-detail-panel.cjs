@@ -336,3 +336,18 @@ test('all visual choices have unique stable ids and relation links ignore direct
  assert.equal(pairId(['nis2','iec62443']),'iec62443.nis2');
  assert.equal(pairId(['iec62443','nis2']),'iec62443.nis2');
 });
+
+test('search indexes explanations, scenarios and technical choices without hidden answer keys',()=>{
+ const app=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
+ const context={window:{}};
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../data.js'),'utf8'),context);
+ const rows=vm.runInNewContext('const {cases,protocols,visuals}=window.FA;\n'+
+  app.match(/const fieldConnections=.*/)[0]+'\n'+app.slice(app.indexOf('function searchText('),app.indexOf('function learningMarkup('))+'\nlearningIndex()',context);
+ const finds=(query,path)=>rows.some(row=>row.words.includes(query)&&row.href.startsWith(path));
+ for(const q of ['ventilationsaggregat','luftbehandlingsaggregat'])assert(finds(q,'#exempel/nytt-luftbehandlingsaggregat'));
+ for(const q of ['skola','hmi'])assert(finds(q,'#it-ot?visa=behorighet'));
+ assert(finds('energimätare','#arkitektur?visa=energidata'));
+ assert(finds('bacnet','#arkitektur?princip=integration&teknik=bacnet'));
+ assert.equal(new Set(rows.map(r=>r.href)).size,rows.length);
+ assert(!rows.some(r=>r.words.includes('undefined')));
+});

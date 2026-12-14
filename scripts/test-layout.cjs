@@ -120,6 +120,42 @@ const withTabs=new Set(['arkitektur','granssnitt','teknik','it-ot','radighet','s
    assert.equal(await library.locator('a[href="#krav/maskinsakerhet"]').isVisible(),true);
    assert.equal(await library.locator('a[href="#krav/iec62061"]').isVisible(),false);
    const search=page.locator('#search');
+   assert.equal(await library.locator('.search-hits').count(),0);
+   await search.fill('saknas-xyz-84719');
+   assert.match(await library.innerText(),/Inga träffar/);
+   await page.locator('#area').selectOption('Energi');
+   for(const [query,href,target] of [
+    ['ventilationsaggregat','#exempel/nytt-luftbehandlingsaggregat?visa=fall','#case-content'],
+    ['luftbehandlingsaggregat','#exempel/nytt-luftbehandlingsaggregat?visa=fall','#case-content'],
+    ['HMI','#it-ot?visa=behorighet','details[open][data-example=behorighet] summary'],
+    ['skola','#it-ot?visa=behorighet','details[open][data-example=behorighet] summary'],
+    ['energimätare','#arkitektur?visa=energidata','details[open][data-example=energidata] summary'],
+    ['BACnet','#arkitektur?princip=integration&teknik=bacnet&visa=teknik','#protocol-detail']
+   ]){
+    await search.fill(query);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+    await library.locator('a[href="'+href+'"]').click();
+    await page.locator(target).waitFor();
+    await page.waitForFunction(sel=>document.activeElement===document.querySelector(sel),target);
+    if(target==='#case-content')assert.equal(await page.locator('#case-picker').inputValue(),'0');
+    if(target==='#protocol-detail')assert.match(await page.locator(target).innerText(),/BACnet/);
+    await page.goBack();
+    await library.waitFor();
+    assert.equal(await search.inputValue(),query);
+    assert.equal(await page.locator('#area').inputValue(),'Energi');
+   }
+   await page.locator('#area').selectOption('');
+   for(const [q,id] of [['NIS2','nis2'],['ISO 27001','iso27001'],['BACnet','bacnet']]){
+    await search.fill(q);
+    await library.locator('a[href="#krav/'+id+'"]').click();
+    await page.locator('#requirement-panel').waitFor();
+    await page.keyboard.press('Escape');
+    await page.locator('#requirement-panel').waitFor({state:'hidden'});
+    assert.equal(await search.inputValue(),q);
+   }
+   await search.fill('');
+   assert.equal(await library.locator('.search-hits').count(),0);
+   assert.deepEqual(pageErrors,[]);
    const result=id=>library.locator('a[href="#krav/'+id+'"]');
    for(const [query,id] of [['IEC 62443-3-3:2013','iec62443-3-3'],['SS-EN IEC 62443-3-3:2019','iec62443-3-3'],['SS-EN IEC 62443-3-3 AC 1','iec62443-3-3'],['SS-EN 60204-1:2018/A1:2025','iec60204'],['BFS 2026:9','epbd'],['BACnet','bacnet'],['IEC 62443-3-2','iec62443-3-2'],['IEC 62443-1-1','iec62443-1-1'],['ISO 27002','iso27002'],['SS-EN ISO/IEC 27005:2024','iso27005']]){
     await search.fill(query);
