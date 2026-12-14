@@ -1456,10 +1456,10 @@ brandView[3].push('afs');brandView[4]='Brandlarm och sprinkler kan ha egna syste
 // Livscykel och teknisk rådighet – teknikneutrala exempel.
 window.FA.visuals.ownership = {
   "intro": "Fastighetsautomation kan omfatta direkt styrning och reglering av tekniska installationer, integration av system med egen styrutrustning eller en kombination. Systemgräns och rådighet bestäms av funktion, risk, tillämpliga krav och avtal.",
-  "distinction": "Interoperabilitet möjliggör informationsutbyte. Teknisk rådighet beskriver beställarens faktiska och avtalade möjlighet att förvalta, ändra och ersätta systemets delar under livslängden. Ägande, nyttjanderätt, åtkomst och teknisk ändringsmöjlighet behöver bedömas var för sig.",
+  "distinction": "Varken en separat DUC eller en inbyggd regulator avgör vem som får ändra programmet. Interoperabilitet möjliggör informationsutbyte. Teknisk rådighet beskriver beställarens faktiska och avtalade möjlighet att förvalta, ändra och ersätta systemets delar under livslängden. Ägande, nyttjanderätt, åtkomst och teknisk ändringsmöjlighet behöver bedömas var för sig.",
   "models": [
     {
-      "title": "Direkt integrerad automation",
+      "title": "Styrning i beställarens automationssystem",
       "layers": [
         "BMS – övervakning och samordning",
         "DUC / PLC – tilldelad applikationslogik",
@@ -1468,13 +1468,13 @@ window.FA.visuals.ownership = {
       "note": "Exempel: ett ventilationsaggregats styrning byggs i beställarens automationsmiljö. Rådighet förutsätter avtalade rättigheter, redigerbara program, dokumentation, verktyg och kompetens."
     },
     {
-      "title": "Integration av system med egen styrning",
+      "title": "Utrustning med inbyggd styrning",
       "layers": [
         "BMS – övervakning och samordning",
         "Avtalat informationsgränssnitt",
         "Separat styrsystem – egen applikationslogik och I/O"
       ],
-      "note": "Exempel: ett aggregat levereras med fabriksstyrning. Omfattningen av tillgång till program, dokumentation och ändringsrätt avgörs av produkt och avtal."
+      "note": "Exempel: ett aggregat levereras med inbyggd styrning. Omfattningen av tillgång till program, dokumentation och ändringsrätt avgörs av produkt och avtal."
     }
   ],
   "dimensions": [
@@ -1709,7 +1709,7 @@ window.FA.visuals.life.find(x=>x[0]==='Förvaltning')[2]='Energiuppföljning, in
 window.FA.visuals.life.find(x=>x[0]==='Ombyggnad')[2]='Före/efter-bedömning, plan för delutbyte, ansvar, verifiering och synkroniserad program- och dokumentationsversion.';
 window.FA.topics.find(t=>t.id==='bestallarkrav').verify+=' Prova avtalad rådighet praktiskt, exempelvis genom att öppna projektfiler och återläsa en säkerhetskopia i lämplig testmiljö.';
 window.FA.topics.find(t=>t.id==='lou').practice+=' Jämför också förvaltningsbehov för hela fastighetsbeståndet, inklusive kompetens, informationsförvaltning, reservdelar och framtida delutbyten.';
-window.FA.cases.push({"id":"radighet-aggregat","title":"Två ventilationsaggregat – samma funktion, olika rådighet","intro":"En fastighetsägare jämför två fiktiva aggregat med motsvarande projekterad funktion. A styrs av beställarens DUC/PLC med redigerbara projektfiler och avtalad ändringsrätt. B har separat fabriksstyrning med avtalat informationsgränssnitt och leverantörsservice. Båda kan vara lämpliga beroende på förvaltningsbehov.","steps":[["bestallarkrav","Jämför faktisk tillgång till program, information, verktyg och serviceaktörer."],["contract","Avtala leveranser, support, ändringsrätt och verifiering av återställning."],["cer","Bedöm lokal drift, reservdelar och tillgänglighet vid avbrott."],["cra","Bedöm produktens support och uppdateringar inom tillämpliga krav."],["maskinforordning","Bedöm säkerhet och ansvar när styrningen förändras."],["lou","Jämför livscykelkostnad och förvaltningsbehov på gemensamma grunder."]],"q":"Efter några år behöver regleringen anpassas och styrutrustningen ersättas. Vad avgör möjligheten?","answers":[["Att båda kommunicerar med BMS.","Informationsutbyte ger inte i sig tillgång till intern applikationslogik."],["Avtalade rättigheter, teknik, kompetens och verifierad säkerhet.","Rätt. Bedöm förändrings- och utbytesmöjlighet tillsammans med kostnad och verksamhetsrisk."],["Att direktstyrning alltid är bättre.","Inte generellt. Separat styrning kan ge ändamålsenlig produktservice och tydliga ansvarsgränser."]]});
+window.FA.cases.push({"id":"radighet-aggregat","title":"Två ventilationsaggregat – samma funktion, olika rådighet","intro":"En fastighetsägare jämför två fiktiva aggregat med motsvarande projekterad funktion. A styrs av beställarens DUC/PLC med redigerbara projektfiler och avtalad ändringsrätt. B har separat inbyggd styrning med avtalat informationsgränssnitt och leverantörsservice. Båda kan vara lämpliga beroende på förvaltningsbehov.","steps":[["bestallarkrav","Jämför faktisk tillgång till program, information, verktyg och serviceaktörer."],["contract","Avtala leveranser, support, ändringsrätt och verifiering av återställning."],["cer","Bedöm lokal drift, reservdelar och tillgänglighet vid avbrott."],["cra","Bedöm produktens support och uppdateringar inom tillämpliga krav."],["maskinforordning","Bedöm säkerhet och ansvar när styrningen förändras."],["lou","Jämför livscykelkostnad och förvaltningsbehov på gemensamma grunder."]],"q":"Efter några år behöver regleringen anpassas och styrutrustningen ersättas. Vad avgör möjligheten?","answers":[["Att båda kommunicerar med BMS.","Informationsutbyte ger inte i sig tillgång till intern applikationslogik."],["Avtalade rättigheter, teknik, kompetens och verifierad säkerhet.","Rätt. Bedöm förändrings- och utbytesmöjlighet tillsammans med kostnad och verksamhetsrisk."],["Att direktstyrning alltid är bättre.","Inte generellt. Separat styrning kan ge ändamålsenlig produktservice och tydliga ansvarsgränser."]]});
 
 // AMA som egen kravkälla; befintligt contract-ID behåller sin direktlänk.
 window.FA.topics.push({
@@ -2410,11 +2410,11 @@ const scenarioLearning = [
     "q": "Vilket förvaltningsupplägg skulle du utreda inför en framtida ändring?",
     "answers": [
       [
-        "Beställarens egen styrning med tillgång till redigerbara program och dokumentation.",
+        "Styrning i beställarens automationssystem med tillgång till redigerbara program och dokumentation.",
         "Kan ge hög ändringsfrihet och möjlighet till delutbyte. Utred kompetens, verktyg, avtal, återställning och ansvar för ändrad funktion."
       ],
       [
-        "Separat fabriksstyrning med avtalad service och dokumenterat informationsgränssnitt.",
+        "Inbyggd styrning med avtalad service och dokumenterat informationsgränssnitt.",
         "Kan ge tydlig produktservice och ansvar. Utred tillgång till ändringar, reservdelar, supporttid och funktion vid leverantörsbyte."
       ],
       [
@@ -3387,7 +3387,7 @@ window.FA.visuals.architecture={
   operation:'En lokal operatörspanel (HMI) kan finnas vid en DUC eller på aggregatet. Kontrollera vem som får ändra program och inställningar och vem som har tillgång till dokumentationen.',
   principles:[
     {
-      id:'traditionell',title:'Traditionell styrning',
+      id:'traditionell',title:'Direkt styrning via DUC/PLC',
       summary:'En extern DUC styr aggregatet. Givare och ställdon är kopplade direkt till dess in- och utgångar.',
       supervision:'Visar temperaturer och larm från DUC',
       paths:[ventilationDuc],
@@ -3402,21 +3402,21 @@ window.FA.visuals.architecture={
       check:'Vilka funktioner finns kvar om kommunikationen mellan styrenheterna bryts? Kontrollera även bortfall av I/O-modulen. En separat I/O-modul innebär i sig ingen egen reglering.'
     },
     {
-      id:'integrerad',title:'Integrerad styrning',
+      id:'integrerad',title:'Utrustning med inbyggd styrning',
       summary:'Aggregatet levereras med egen reglering. I exemplet är den inbyggda regulatorn direkt ansluten till BMS.',
       supervision:'Läser larm och kan ändra avtalade börvärden',
       paths:[ventilationUnit],
       check:'Vilka inställningar kan ändras via BMS, vilka kräver lokal åtkomst och vem kan ändra regulatorns program?'
     },
     {
-      id:'integration',title:'Systemintegration',
+      id:'integration',title:'Integration av självständiga delsystem',
       summary:'BMS samlar information från två självständiga delsystem. De har egna styrfunktioner och delar ingen gemensam DUC.',
       supervision:'Samlar larm och driftbilder från separata system',
       paths:[ventilationUnit,{system:'Belysning',controller:'Egen styrenhet',action:'Styr ljuset efter närvaro',connection:'field',example:'DALI',devices:[['bulb','Armaturer'],['sensor','Närvarogivare']]}],
       check:'Vem ansvarar för att larm, enheter och kommandon tolkas rätt i båda systemen? Prova också hur systemen fungerar när BMS är ur drift.'
     },
     {
-      id:'kombinerad',title:'Kombinerad arkitektur',
+      id:'kombinerad',title:'Kombinerad systemuppbyggnad',
       summary:'Aggregatet reglerar ventilationen självt. En DUC styr värmen och förmedlar även aggregatets driftvärden till BMS.',
       supervision:'Visar driftläget för ventilation och värme via DUC',
       exchange:'Aggregatets regulator skickar driftvärden till värmens DUC.',
@@ -3425,3 +3425,48 @@ window.FA.visuals.architecture={
     }
   ]
 };
+
+// Varje vy besvarar en fråga om samma anläggning.
+window.FA.visuals.systemQuestions={
+  arkitektur:'Hur är systemet uppbyggt?',
+  granssnitt:'Vilka funktioner ingår och vem ansvarar för dem?',
+  teknik:'Hur utbyter systemen information?',
+  'it-ot':'Var finns systemen och hur är de anslutna?',
+  radighet:'Vad kan beställaren ändra och förvalta över tid?'
+};
+window.FA.visuals.communication={
+  concepts:[
+    ['Fysisk anslutning','Hur kopplas utrustningen ihop? Exempel är en kabel för en elektrisk signal eller en buss med RS-485.'],
+    ['Kommunikationsprotokoll','Vilka regler följer kommunikationen? Exempel är BACnet och Modbus.'],
+    ['Kommunikationsmönster','Vem skickar vad och när? En klient kan fråga en server, eller en mottagare kan prenumerera på publicerade värden.'],
+    ['Informationsmodell','Vad betyder informationen? För ett temperaturvärde behöver mottagaren känna till mätpunkt, enhet och kvalitet.'],
+    ['Applikationsgränssnitt (API)','Vilka data och funktioner kan ett program använda? Ett API kan exempelvis erbjuda läsning av mätvärden via HTTPS.']
+  ],
+  example:'En DUC kan läsa temperaturen från en givare via Modbus. BMS kan sedan visa värdet och göra det tillgängligt för en energitjänst via ett API. Prova att samma mätpunkt, enhet och felstatus följer med hela vägen.',
+  alternatives:[
+    ['Direkt anslutning med Modbus','Passar exempelvis för mätvärden när båda systemen stöder samma variant. Kontrollera register, skalning och hur fel indikeras.','modbus'],
+    ['Integration via API','Ett program kan hämta värden eller begära ändringar. Kontrollera behörigheter, versionsstöd och vad som händer vid avbrott.','api'],
+    ['Kommunikation via gateway','En gateway kan översätta mellan olika protokoll. Granska hur larm, tidsstämplar och kvittenser hanteras och vem som underhåller översättningen.']
+  ]
+};
+
+// Illustrationerna är ingångar till jämförelser, inte facit för scenarierna.
+const scenarioViews={
+  'nytt-luftbehandlingsaggregat':['energi','traditionell','integrerad'],
+  fjarratkomst:['cyber','kombinerad'],
+  'ai-energioptimering':['ai','integration'],
+  'overordnad-kommunikation':['inter','integration'],
+  styrbyte:['maskin','traditionell','distribuerad','integrerad'],
+  'offentlig-upphandling':['bestallare','traditionell','integration'],
+  'radighet-aggregat':['bestallare','traditionell','integrerad'],
+  molnoptimering:['kontinuitet','kombinerad']
+};
+for(const scenario of window.FA.cases){
+  const [perspective,...ids]=scenarioViews[scenario.id]||[];
+  const view=window.FA.visuals.perspectives.find(p=>p[0]===perspective);
+  scenario.illustrations=ids.map(id=>{
+    const model=window.FA.visuals.architecture.principles.find(p=>p.id===id);
+    if(!view||!model)throw new Error('Okänd systemvy för '+scenario.id);
+    return {title:model.title,perspective:view[1],href:'#arkitektur?princip='+model.id+'&perspektiv='+perspective};
+  });
+}

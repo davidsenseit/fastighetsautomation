@@ -177,6 +177,39 @@ const withTabs=new Set(['arkitektur','granssnitt','teknik','it-ot','radighet','s
     assert.ok((await grouped.textContent()).includes('andra tekniker'),title+' ska omfatta övriga möjliga tekniker');
    }
    assert.deepEqual(pageErrors,[],width+' px / grupperade scenarier: JavaScript-fel');
+   const scenarioLinks=await page.evaluate(()=>window.FA.cases.map(c=>[c.id,c.illustrations]));
+   for(const [id,links] of scenarioLinks){
+    assert(links.length>0,id);
+    await page.goto(url+'#exempel/'+id);
+    const selected=page.locator('#case-content [data-answer]').first();
+    await selected.click();
+    const answer=await selected.textContent();
+    for(const [i,link] of links.entries()){
+     await page.locator('.scenario-views a').nth(i).click();
+     await page.waitForURL(url+link.href);
+     const params=new URLSearchParams(link.href.split('?')[1]);
+     await page.locator('.architecture[data-principle="'+params.get('princip')+'"][data-perspective="'+params.get('perspektiv')+'"]').waitFor();
+     assert.equal(await page.locator('.arch-summary h2').innerText(),link.title);
+     await page.goBack();
+     await page.waitForURL(url+'#exempel/'+id);
+     assert.equal(await page.locator('#case-content [data-answer][aria-pressed=true]').textContent(),answer);
+    }
+   }
+   for(const [id,question] of await page.evaluate(()=>Object.entries(window.FA.visuals.systemQuestions))){
+    await page.goto(url+'#'+id);
+    assert.equal(await page.locator('.system-question').innerText(),question);
+   }
+   await page.goto(url+'#teknik');
+   await page.locator('details summary').first().click();
+   assert.equal(await page.locator('main details h3').count(),5);
+   for(const id of ['api','modbus']){
+    await page.locator('main a[href$="teknik='+id+'"]').first().click();
+    await page.locator('.arch-bridge button[aria-pressed=true]').waitFor();
+    assert.match(await page.locator('#protocol-detail h2').innerText(),new RegExp(id,'i'));
+    await page.goBack();
+    await page.waitForURL(url+'#teknik');
+   }
+   assert.deepEqual(pageErrors,[],width+' px / illustrationer och teknikval');
    console.log(width+' px: '+routes.length+' vyer godkända');
   }
  }finally{await browser.close()}

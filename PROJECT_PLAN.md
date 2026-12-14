@@ -2,7 +2,7 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 20 |
+| Revision | 21 |
 | Datum | 2026-12-14 |
 | Status | Aktiv utvecklingsplan; acceptansverifiering och pilot återstår |
 | Omfattning | Sverige och EU |
@@ -226,7 +226,7 @@ Projektplanen bevarar mål, beroenden, acceptanskriterier och beslut. Varje arbe
 
 | Datum | Beslut/förslag | Status |
 | --- | --- | --- |
-| 2026-12-14 | Jämför fem arkitekturprinciper med samma kravperspektiv. Den förenklade översikten behålls. | Implementerat för granskning. |
+| 2026-12-14 | Jämför fem exempel på systemuppbyggnad med samma kravperspektiv. Samordna fem huvudfrågor, teknikbegrepp och länkar från scenarierna. Den förenklade översikten behålls. | Implementerat för granskning. |
 | 2026-12-14 | Prioritera svenska fastställelser och redovisa internationella publikationer, tillägg och rättelser separat. Veckobevakning ger underlag för manuell granskning enligt AGENTS.md. | Verifiering efter pilot kvarstår i #79. |
 | 2026-12-08 | Föreslagen inriktning: användarens egen språkmodell, två arbetslägen, statiskt gränssnitt och friskrivning från första versionen. | För granskning |
 | 2026-12-08 | Utöka planeringen med en grundkurs för personer utan FA-förkunskaper. Föreslaget separat kursrepo och gemensam ingång via plattformen. | För granskning |

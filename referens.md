@@ -3,7 +3,7 @@
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 22 |
+| Revision | 23 |
 | Datum | 2026-12-14 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -224,13 +224,13 @@ Källor:
 
 **Fem exempel på hur styrningen kan fördelas**
 
-| Arkitekturprincip | Exempel | Fråga för beställaren |
+| Exempel på systemuppbyggnad | Exempel | Fråga för beställaren |
 | --- | --- | --- |
-| Traditionell styrning | En DUC reglerar ventilationen via lokal I/O. | Vem kan ändra regleringen? |
+| Direkt styrning via DUC/PLC | En DUC reglerar ventilationen via lokal I/O. | Vem kan ändra regleringen? |
 | Distribuerad styrning | Ventilation och värme har egna styrenheter som utbyter värmebehov. | Vad fungerar om förbindelsen bryts? |
-| Integrerad styrning | Aggregatets regulator sköter driften och kommunicerar med BMS. | Vilka inställningar är åtkomliga lokalt och via BMS? |
-| Systemintegration | Ventilation och belysning har egna styrsystem som ansluts till gemensam övervakning. | Vem verifierar gränssnitten? |
-| Kombinerad arkitektur | Värmens DUC förmedlar även värden från aggregatets regulator till BMS. | Vad berörs om DUC byts? |
+| Utrustning med inbyggd styrning | Aggregatets regulator sköter driften och kommunicerar med BMS. | Vilka inställningar är åtkomliga lokalt och via BMS? |
+| Integration av självständiga delsystem | Ventilation och belysning har egna styrsystem som ansluts till gemensam övervakning. | Vem verifierar gränssnitten? |
+| Kombinerad systemuppbyggnad | Värmens DUC förmedlar även värden från aggregatets regulator till BMS. | Vad berörs om DUC byts? |
 
 Exemplen kan kombineras. Distribuerad I/O beskriver var signaler ansluts. Distribuerad styrning beskriver hur styrfunktioner fördelas mellan flera styrenheter. En lokal operatörspanel kan finnas på aggregatet eller vid ett apparatskåp. Separera fysisk placering, funktionsansvar, kommunikation och rätt att ändra lösningen.
 
@@ -280,13 +280,15 @@ Interoperabilitet är ett funktionsbehov och, där EPBD:s bestämmelser är till
 
 ```mermaid
 flowchart TD
-    B["Överordnat system: BMS / SCADA / HMI"]
+    B["Överordnat system, exempelvis BMS"]
     B <--> P1["BACnet"]
     B <--> P2["OPC UA"]
     B <--> P3["MQTT / Sparkplug B"]
+    B <--> P4["Modbus"]
     P1 <--> A["Automationsnivå: DUC / PLC / Edge"]
     P2 <--> A
     P3 <--> A
+    P4 <--> A
     A <--> L["Lokal I/O"]
     A <--> D["Distribuerad I/O"]
     A <--> F["Fältkommunikation"]
@@ -294,6 +296,8 @@ flowchart TD
     D <--> G
     F <--> G
 ```
+
+Protokollet beskriver reglerna för kommunikationen. Informationsmodellen ger data en gemensam betydelse. Kommunikationsmönstret kan exempelvis vara klient/server eller publicering och prenumeration. Ett API beskriver vilka funktioner ett program erbjuder andra program och kan använda flera protokoll. En gateway kan översätta mellan protokoll. Verifiera även enheter, felstatus och behörigheter vid varje övergång.
 
 Diagrammet visar exempel på typiska användningsområden. Andra kommunikationslösningar och kombinationer kan vara lämpliga utifrån projektets krav. MQTT-kommunikation är normalt brokerbaserad.
 
@@ -336,18 +340,18 @@ Gränsdragningen fastställs i projekteringen och kontraktet. Respektive teknikd
 
 ### 6.4 Livscykel och teknisk rådighet
 
-Interoperabilitet möjliggör informationsutbyte. Teknisk rådighet beskriver beställarens faktiska och avtalade möjlighet att förvalta, ändra och ersätta systemets delar under livslängden. Ägande, nyttjanderätt, åtkomst och teknisk ändringsmöjlighet behöver bedömas var för sig.
+Varken en separat DUC eller en inbyggd regulator avgör vem som får ändra programmet. Interoperabilitet möjliggör informationsutbyte. Teknisk rådighet beskriver beställarens faktiska och avtalade möjlighet att förvalta, ändra och ersätta systemets delar under livslängden. Ägande, nyttjanderätt, åtkomst och teknisk ändringsmöjlighet behöver bedömas var för sig.
 
 ```mermaid
 flowchart TD
-    A["Direkt integrerad FA"] --> B["DUC/PLC: applikationslogik"]
+    A["Styrning i beställarens automationssystem"] --> B["DUC/PLC: applikationslogik"]
     B --> C["Lokal eller distribuerad I/O"]
-    D["Integration av separat system"] --> E["Avtalat gränssnitt"]
+    D["Utrustning med inbyggd styrning"] --> E["Avtalat gränssnitt"]
     E --> F["Eget styrsystem och I/O"]
 ```
 
-- **Direkt integrerad automation:** Exempel: ett ventilationsaggregats styrning byggs i beställarens automationsmiljö. Rådighet förutsätter avtalade rättigheter, redigerbara program, dokumentation, verktyg och kompetens.
-- **Integration av system med egen styrning:** Exempel: ett aggregat levereras med fabriksstyrning. Omfattningen av tillgång till program, dokumentation och ändringsrätt avgörs av produkt och avtal.
+- **Styrning i beställarens automationssystem:** Exempel: ett ventilationsaggregats styrning byggs i beställarens automationsmiljö. Rådighet förutsätter avtalade rättigheter, redigerbara program, dokumentation, verktyg och kompetens.
+- **Utrustning med inbyggd styrning:** Exempel: ett aggregat levereras med inbyggd styrning. Omfattningen av tillgång till program, dokumentation och ändringsrätt avgörs av produkt och avtal.
 
 Stomme, värmeväxlare, fläktar, givare, DUC/PLC och digitala plattformar kan behöva underhållas eller bytas vid olika tidpunkter. Fysisk livslängd, reservdelstillgång och supportperiod är skilda förutsättningar. Exempelvis kan ett styrsystem ersättas medan fungerande mekaniska delar behålls, om det är lämpligt enligt projektering, riskbedömning och tillämpliga krav. Säkerhetsfunktioner, ändringsansvar och dokumentation behöver verifieras vid förändring.
 
@@ -454,7 +458,7 @@ Skilj funktion från placering. IT och OT beskriver vad systemen gör; moln, int
 | IT | Arbetsstationer, verksamhetssystem och fastighetsförvaltning. |
 | Intern servermiljö | Applikationer, databaser, virtualisering och integrationer; kan omfatta IT- och OT-zoner. |
 | Nätverksinfrastruktur | Förbindelser och avgränsningar, exempelvis switchar, routrar, brandväggar och gateways. |
-| OT | Överordnat BMS/SCADA, DUC/PLC, integrerad styrning, I/O och fältutrustning. |
+| OT | Överordnat BMS/SCADA, DUC/PLC, inbyggd styrning, I/O och fältutrustning. |
 | Edge | Databehandling nära den fysiska processen, exempelvis i en lokal gateway eller styrenhet. |
 
 Energioptimering, dataanalys och AI-tjänster kan placeras i molnet, i en intern servermiljö, nära processen (edge) eller fördelas i en hybridlösning, beroende på kapacitet och funktionskrav. Bedöm robusthet, externa beroenden, teknisk rådighet, risk och förvaltningsansvar. Placeringen avgör inte i sig systemets säkerhetszon eller kommunikationsväg.
@@ -767,3 +771,4 @@ Scenarierna på webbplatsen skiljer kunskapsfrågor från villkorade vägval: fl
 | 17 | 2026-12-10 | IT, OT, molntjänster och kommunikationsperspektiv. |
 | 21 | 2026-12-14 | Svenska katalogposter, internationella referenser och separata ändringar. |
 | 22 | 2026-12-14 | Fem exempel på fördelning av styrning och kommunikation. |
+| 23 | 2026-12-14 | Gemensamma begrepp för systemuppbyggnad, informationsutbyte och rådighet. |

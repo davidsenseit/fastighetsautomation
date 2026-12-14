@@ -1,6 +1,6 @@
 # Kravbilden inom fastighetsautomation
 
-Underlagets versions-ID: sha256-d00351ee50fde1e1
+Underlagets versions-ID: sha256-b0f7b703a03adf70
 
 Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln.
 Främst offentliga fastighetsägare och deras samarbetspartner.
@@ -154,17 +154,17 @@ Använd med [arbetsgången för dokumentgranskning](https://raw.githubuserconten
 Lista bara frågor som ändrar en bedömning eller behövs för nästa steg. Ange vilken handling, vilken bekräftelse eller vilket prov som saknas. Hänvisa vid behov till provprotokoll med objekt, tidpunkt och faktiskt utfall. Avsaknad av fynd innebär inte godkännande. Dokumentgranskning i sig visar inte hur anläggningen fungerar i drift.
 
 Källa: https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/examples.md
-SHA-256 för normaliserad källtext: 61fdf4a9f68104ba9afc494f77e7d4d3bdd88c7089867155a03ca321dea8bcff
+SHA-256 för normaliserad källtext: 5231e1f2bb302f8f9e9d23720c4b1540ca466d394c03d5f0be5403793eb53620
 
 ### Exempel på AI-stöd
 
 Båda exemplen utgår från samma fiktiva ventilationsaggregat. Inga verkliga projekthandlingar eller produkter bedöms.
 
-#### Förstå och jämför: integrerad eller separat styrning?
+#### Hur påverkas ett larm av inbyggd eller separat styrning?
 
-**Fråga:** Aggregatet ska larma vid fläktfel i driftövervakningen. Vad ändras om styrningen är integrerad i aggregatet respektive levereras separat?
+**Fråga:** Aggregatet ska larma vid fläktfel i driftövervakningen. Vad ändras om styrningen är inbyggd i aggregatet eller ligger i en separat DUC?
 
-**Så svarar kunskapsdialogen:** Funktionen är densamma: rätt larm ska nå driftövervakningen. Med integrerad styrning behöver man förstå vad aggregatet exponerar och vad beställaren kan ändra inom det erbjudna upplägget. Med separat styrning behöver projektet definiera vad aggregatet lämnar vidare och vad det separata styrsystemet tar hand om. I båda fallen behöver hela larmkedjan provas, och program och dokumentation behöver kunna förvaltas. Jämför ändringsmöjlighet, dokumentåtkomst, gränssnitt och förvaltningsansvar på samma villkor. Anta inte att det ena alternativet alltid är öppnare eller billigare. Fråga först vilken framtida ändring beställaren faktiskt måste kunna göra.
+**Så svarar kunskapsdialogen:** Funktionen är densamma: rätt larm ska nå driftövervakningen. Med inbyggd styrning behöver man förstå vad aggregatet exponerar och vad beställaren kan ändra inom det erbjudna upplägget. Med separat styrning behöver projektet definiera vad aggregatet lämnar vidare och vad det separata styrsystemet tar hand om. I båda fallen behöver hela larmkedjan provas, och program och dokumentation behöver kunna förvaltas. Jämför ändringsmöjlighet, dokumentåtkomst, gränssnitt och förvaltningsansvar på samma villkor. Anta inte att det ena alternativet alltid är öppnare eller billigare. Fråga först vilken framtida ändring beställaren faktiskt måste kunna göra.
 
 #### Granska handlingar: går larmkravet att spåra?
 
@@ -1470,6 +1470,30 @@ Enkelpilen (→) visar läsriktning. Dubbelpilen (↔) markerar jämförelse ell
 - → IEC 62443 kan stödja hanteringen av cyberrisker inom Maskinsäkerhet och produktansvar. Risker från kommunikation eller ändrad styrning behöver bedömas tillsammans med säkerhetsfunktionernas faktiska påverkan.
 - ↔ Maskinsäkerhet och produktansvar behöver avgränsas mot Elsäkerhet · EMC · LVD. Klargör gränsen mellan maskinens elektriska utrustning och byggnadens installation.
 
+## System och teknik
+
+- Hur är systemet uppbyggt? — https://davidsenseit.github.io/fastighetsautomation/#arkitektur
+- Vilka funktioner ingår och vem ansvarar för dem? — https://davidsenseit.github.io/fastighetsautomation/#granssnitt
+- Hur utbyter systemen information? — https://davidsenseit.github.io/fastighetsautomation/#teknik
+- Var finns systemen och hur är de anslutna? — https://davidsenseit.github.io/fastighetsautomation/#it-ot
+- Vad kan beställaren ändra och förvalta över tid? — https://davidsenseit.github.io/fastighetsautomation/#radighet
+
+### Från givare till energitjänst
+
+En DUC kan läsa temperaturen från en givare via Modbus. BMS kan sedan visa värdet och göra det tillgängligt för en energitjänst via ett API. Prova att samma mätpunkt, enhet och felstatus följer med hela vägen.
+
+- Fysisk anslutning – Hur kopplas utrustningen ihop? Exempel är en kabel för en elektrisk signal eller en buss med RS-485.
+- Kommunikationsprotokoll – Vilka regler följer kommunikationen? Exempel är BACnet och Modbus.
+- Kommunikationsmönster – Vem skickar vad och när? En klient kan fråga en server, eller en mottagare kan prenumerera på publicerade värden.
+- Informationsmodell – Vad betyder informationen? För ett temperaturvärde behöver mottagaren känna till mätpunkt, enhet och kvalitet.
+- Applikationsgränssnitt (API) – Vilka data och funktioner kan ett program använda? Ett API kan exempelvis erbjuda läsning av mätvärden via HTTPS.
+
+### Andra sätt att integrera system
+
+- Direkt anslutning med Modbus – Passar exempelvis för mätvärden när båda systemen stöder samma variant. Kontrollera register, skalning och hur fel indikeras.
+- Integration via API – Ett program kan hämta värden eller begära ändringar. Kontrollera behörigheter, versionsstöd och vad som händer vid avbrott.
+- Kommunikation via gateway – En gateway kan översätta mellan olika protokoll. Granska hur larm, tidsstämplar och kvittenser hanteras och vem som underhåller översättningen.
+
 ## Kommunikationsprotokoll och fältanslutningar
 
 ### BACnet
@@ -1600,6 +1624,8 @@ Samverkande perspektiv: Energioptimering möter krav på inomhusmiljö och verif
 - Behåll funktionen och följ upp energibesparingen samt eventuella klagomål. — Uppföljning är värdefull, men klagomål och energidata visar inte att projekterad miniminivå eller tillämpliga hälsokrav är uppfyllda.
 - Begränsa funktionen till verifierade gränser och utred om projekteringen behöver ändras. — Detta hanterar både den avtalade funktionen och energimålet. Verifiera luftflöde, inomhusmiljö och energiprestanda innan eventuella ändringar beslutas.
 - Ändra till konstant flöde vid projekterad nivå och följ upp energianvändningen. — Det kan vara en tillfällig åtgärd, men utesluter inte att behovsstyrningen kan fungera inom verifierade gränser. Utred orsaken och avsedd funktion.
+- Systemexempel – Direkt styrning via DUC/PLC · Energiprestanda — https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=traditionell&perspektiv=energi
+- Systemexempel – Utrustning med inbyggd styrning · Energiprestanda — https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=integrerad&perspektiv=energi
 
 ### Fjärråtkomst för leverantör
 
@@ -1622,6 +1648,7 @@ Samverkande perspektiv: Servicebehov, behörighet, spårbarhet och kontinuitet b
 - Tidsbegränsad fjärråtkomst genom en kontrollerad anslutning. — Kan passa när snabb service behövs. Utred avgränsad behörighet, godkännande, loggning och återställning.
 - Service på plats med tillfällig lokal behörighet. — Kan minska beroendet av fjärråtkomst. Utred inställelsetid, fysisk åtkomst, behörighet och kontinuitet.
 - Fjärrservice genom en utsedd intern operatör som förmedlar ändringar. — Kan ge lokal kontroll men kräver kompetens, tydligt ansvar och verifiering av ändringen. Bedöm också tillgänglighet vid kritiska driftfall.
+- Systemexempel – Kombinerad systemuppbyggnad · Cybersäkerhet — https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=kombinerad&perspektiv=cyber
 
 ### AI-baserad energioptimering
 
@@ -1642,6 +1669,7 @@ Samverkande perspektiv: Energifunktionens nytta behöver förenas med lokal regl
 - Frys senast mottagna börvärde och larma tills servern återkommer. — Det kan vara en del av en reservstrategi under definierad tid, men behöver bedömas mot värdets giltighet och lokala gränser.
 - Återgå till en verifierad lokal reservstrategi med definierade gränser och larm. — Det uppfyller scenariots mål om fortsatt lokal funktion. Prova både bortfall och återgång med hänsyn till klimat, energi och säkerhet.
 - Stoppa analysfunktionens styrning och invänta att en operatör återstartar regleringen. — Manuell kontroll kan ingå i en reservstrategi, men om den lokala regleringen inte fortsätter enligt avsikt kan verksamheten påverkas.
+- Systemexempel – Integration av självständiga delsystem · Artificiell intelligens — https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=integration&perspektiv=ai
 
 ### Val av överordnad kommunikation
 
@@ -1660,6 +1688,7 @@ Samverkande perspektiv: Interoperabilitet, systemfunktion, säkerhet och långsi
 - Ett gemensamt protokoll mellan nya system och överordnat system. — Kan förenkla vissa gränssnitt och förvaltning. Utred produktstöd, objekt och tjänster, säkerhet samt kompatibilitet.
 - En förmedlande gateway mellan system med olika protokoll. — Kan behålla befintlig teknik. Utred informationsförlust, felhantering, tillgänglighet, skrivfunktioner och ansvar för gatewayen.
 - En kombination av direkt integration och separata dataflöden. — Kan passa skilda funktionsbehov. Utred vilken information och styrning som går via respektive väg, beroenden, kompetens och verifiering.
+- Systemexempel – Integration av självständiga delsystem · Interoperabilitet — https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=integration&perspektiv=inter
 
 ### Styrbyte i äldre ventilationsaggregat
 
@@ -1679,6 +1708,9 @@ Samverkande perspektiv: Maskinsäkerhet, digital påverkan och arbetssäkerhet m
 - Komponentförteckning, CE-märkningar och provning av den nya DUC:en. — Viktigt underlag, men komponenternas överensstämmelse avgör inte i sig om maskinen har ändrats väsentligt.
 - Jämförelse av ändringen före och efter mot kriterierna i artikel 3.16. — Bedöm ändringens art, nya eller ökade risker och vilka åtgärder som krävs. Artikel 18 kan bli relevant om kriterierna är uppfyllda; sakkunnig kontroll behövs.
 - En jämförelse av driftfunktionerna och kontroll av att aggregatets kapacitet är oförändrad. — Funktion och kapacitet är relevanta men oförändrad normaldrift utesluter inte påverkan på skydd eller andra risker.
+- Systemexempel – Direkt styrning via DUC/PLC · Maskinsäkerhet — https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=traditionell&perspektiv=maskin
+- Systemexempel – Distribuerad styrning · Maskinsäkerhet — https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=distribuerad&perspektiv=maskin
+- Systemexempel – Utrustning med inbyggd styrning · Maskinsäkerhet — https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=integrerad&perspektiv=maskin
 
 ### Upphandling till befintligt överordnat system
 
@@ -1698,12 +1730,14 @@ Samverkande perspektiv: Beställarens behov av kompatibilitet behöver möta upp
 - En lista över befintliga fabrikat, reservdelar och serviceavtal som utgångspunkt för samma fabrikat. — Det kan bidra till behovsanalysen, men befintligt fabrikat är inte i sig tillräckligt för att begränsa konkurrensen.
 - En lista över standardiserade protokoll som kan accepteras utan särskilt funktionstest. — Standardiserad kommunikation talar för möjlig integration, men säger inte att alternativen faktiskt är likvärdiga.
 - Funktions- och kompatibilitetskrav som motiveras av behov och prövas mot likvärdiga lösningar. — Det ger underlag för en saklig bedömning. Beskriv och verifiera nödvändiga funktioner, säkerhet och förvaltningsbehov enligt tillämpliga regler.
+- Systemexempel – Direkt styrning via DUC/PLC · Verksamhets- och beställarkrav — https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=traditionell&perspektiv=bestallare
+- Systemexempel – Integration av självständiga delsystem · Verksamhets- och beställarkrav — https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=integration&perspektiv=bestallare
 
 ### Två ventilationsaggregat – samma funktion, olika rådighet
 
 https://davidsenseit.github.io/fastighetsautomation/#exempel/radighet-aggregat
 
-En fastighetsägare jämför två fiktiva aggregat med motsvarande projekterad funktion. A styrs av beställarens DUC/PLC med redigerbara projektfiler och avtalad ändringsrätt. B har separat fabriksstyrning med avtalat informationsgränssnitt och leverantörsservice. Båda kan vara lämpliga beroende på förvaltningsbehov.
+En fastighetsägare jämför två fiktiva aggregat med motsvarande projekterad funktion. A styrs av beställarens DUC/PLC med redigerbara projektfiler och avtalad ändringsrätt. B har separat inbyggd styrning med avtalat informationsgränssnitt och leverantörsservice. Båda kan vara lämpliga beroende på förvaltningsbehov.
 
 Samverkande perspektiv: Interoperabilitet är inte samma sak som rådighet; kostnad, förändringsbarhet, kompetens och säkerhet behöver värderas tillsammans.
 
@@ -1716,9 +1750,11 @@ Samverkande perspektiv: Interoperabilitet är inte samma sak som rådighet; kost
 
 **Vägval (flera möjliga alternativ):** Vilket förvaltningsupplägg skulle du utreda inför en framtida ändring?
 
-- Beställarens egen styrning med tillgång till redigerbara program och dokumentation. — Kan ge hög ändringsfrihet och möjlighet till delutbyte. Utred kompetens, verktyg, avtal, återställning och ansvar för ändrad funktion.
-- Separat fabriksstyrning med avtalad service och dokumenterat informationsgränssnitt. — Kan ge tydlig produktservice och ansvar. Utred tillgång till ändringar, reservdelar, supporttid och funktion vid leverantörsbyte.
+- Styrning i beställarens automationssystem med tillgång till redigerbara program och dokumentation. — Kan ge hög ändringsfrihet och möjlighet till delutbyte. Utred kompetens, verktyg, avtal, återställning och ansvar för ändrad funktion.
+- Inbyggd styrning med avtalad service och dokumenterat informationsgränssnitt. — Kan ge tydlig produktservice och ansvar. Utred tillgång till ändringar, reservdelar, supporttid och funktion vid leverantörsbyte.
 - En kombination där viss styrning hanteras av aggregatet och övrig funktion av fastighetsägaren. — Kan fördela rådighet efter behov. Utred gränssnitt, ändringsansvar, säkerhet och hur hela systemet verifieras.
+- Systemexempel – Direkt styrning via DUC/PLC · Verksamhets- och beställarkrav — https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=traditionell&perspektiv=bestallare
+- Systemexempel – Utrustning med inbyggd styrning · Verksamhets- och beställarkrav — https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=integrerad&perspektiv=bestallare
 
 ### Molntjänst i en fastighetsägares OT-miljö
 
@@ -1741,6 +1777,7 @@ Samverkande perspektiv: Energinytta, informationssäkerhet, lokal rådighet och 
 - Läsbehörighet och analys; driftpersonalen beslutar om ändringar. — Kan begränsa extern påverkan och ge lokal kontroll. Utred vilka data som behövs, arbetsbelastning och hur analysresultat omsätts i drift.
 - Börvärdesförslag från molnet; en lokal funktion eller operatör godkänner ändringar. — Kan förena automatiserad analys med lokal kontroll. Utred gränser, giltighet, åtkomst, ansvar och hur bortfall hanteras.
 - Avgränsad automatiserad skrivning genom ett kontrollerat integrationsgränssnitt. — Kan minska manuell hantering men ger tjänsten större påverkan. Utred behov, behörigheter, lokala förreglingar, reservstrategi och verifiering av tillåten respektive otillåten påverkan.
+- Systemexempel – Kombinerad systemuppbyggnad · Kontinuitet — https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=kombinerad&perspektiv=kontinuitet
 
 ## Systemarkitektur och kommunikation
 
@@ -1749,7 +1786,7 @@ Protokollen är exempel och kan förekomma på flera nivåer. MQTT använder nor
 Ett API beskriver hur program får utbyta data och anropa funktioner. En energitjänst kan exempelvis läsa mätvärden via ett API i BMS. Vilka protokoll som används, hur värden tolkas och vem som får skriva behöver bestämmas separat.
 En lokal operatörspanel (HMI) kan finnas vid en DUC eller på aggregatet. Kontrollera vem som får ändra program och inställningar och vem som har tillgång till dokumentationen.
 
-### Traditionell styrning
+### Direkt styrning via DUC/PLC
 
 https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=traditionell
 
@@ -1769,7 +1806,7 @@ Två styrenheter delar på arbetet. Ventilationens DUC hämtar signaler via en s
 Ventilationens DUC skickar värmebehov till värmens DUC.
 Att utreda i projektet – Vilka funktioner finns kvar om kommunikationen mellan styrenheterna bryts? Kontrollera även bortfall av I/O-modulen. En separat I/O-modul innebär i sig ingen egen reglering.
 
-### Integrerad styrning
+### Utrustning med inbyggd styrning
 
 https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=integrerad
 
@@ -1778,7 +1815,7 @@ Aggregatet levereras med egen reglering. I exemplet är den inbyggda regulatorn 
 - Ventilation – Regulator i aggregatet. Sköter fläktar och temperatur lokalt. Lokal I/O – Temperaturgivare, Fläkt, Spjällställdon.
 Att utreda i projektet – Vilka inställningar kan ändras via BMS, vilka kräver lokal åtkomst och vem kan ändra regulatorns program?
 
-### Systemintegration
+### Integration av självständiga delsystem
 
 https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=integration
 
@@ -1788,7 +1825,7 @@ BMS samlar information från två självständiga delsystem. De har egna styrfun
 - Belysning – Egen styrenhet. Styr ljuset efter närvaro. Fältkommunikation, exempelvis DALI – Armaturer, Närvarogivare.
 Att utreda i projektet – Vem ansvarar för att larm, enheter och kommandon tolkas rätt i båda systemen? Prova också hur systemen fungerar när BMS är ur drift.
 
-### Kombinerad arkitektur
+### Kombinerad systemuppbyggnad
 
 https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=kombinerad
 
@@ -2101,17 +2138,17 @@ Exemplen kan kombineras. ISO/IEC 27005 kan stödja bedömningen av vad ett avbro
 ## Livscykel och teknisk rådighet
 
 Fastighetsautomation kan omfatta direkt styrning och reglering av tekniska installationer, integration av system med egen styrutrustning eller en kombination. Systemgräns och rådighet bestäms av funktion, risk, tillämpliga krav och avtal.
-Interoperabilitet möjliggör informationsutbyte. Teknisk rådighet beskriver beställarens faktiska och avtalade möjlighet att förvalta, ändra och ersätta systemets delar under livslängden. Ägande, nyttjanderätt, åtkomst och teknisk ändringsmöjlighet behöver bedömas var för sig.
+Varken en separat DUC eller en inbyggd regulator avgör vem som får ändra programmet. Interoperabilitet möjliggör informationsutbyte. Teknisk rådighet beskriver beställarens faktiska och avtalade möjlighet att förvalta, ändra och ersätta systemets delar under livslängden. Ägande, nyttjanderätt, åtkomst och teknisk ändringsmöjlighet behöver bedömas var för sig.
 
-### Direkt integrerad automation
+### Styrning i beställarens automationssystem
 
 BMS – övervakning och samordning ↔ DUC / PLC – tilldelad applikationslogik ↔ Lokal eller distribuerad I/O – givare och ställdon
 Exempel: ett ventilationsaggregats styrning byggs i beställarens automationsmiljö. Rådighet förutsätter avtalade rättigheter, redigerbara program, dokumentation, verktyg och kompetens.
 
-### Integration av system med egen styrning
+### Utrustning med inbyggd styrning
 
 BMS – övervakning och samordning ↔ Avtalat informationsgränssnitt ↔ Separat styrsystem – egen applikationslogik och I/O
-Exempel: ett aggregat levereras med fabriksstyrning. Omfattningen av tillgång till program, dokumentation och ändringsrätt avgörs av produkt och avtal.
+Exempel: ett aggregat levereras med inbyggd styrning. Omfattningen av tillgång till program, dokumentation och ändringsrätt avgörs av produkt och avtal.
 
 - Program och dokumentation: Redigerbara projektfiler, versionshistorik, funktionsbeskrivningar och rätt att använda och ändra dem; avtalad tillgång även vid leverantörsbyte.
 - Verktyg och licenser: Tillgång till programmeringsmiljö, nödvändiga licenser, behörigheter, kompatibla versioner och fungerande återställning.
@@ -2445,7 +2482,7 @@ Kravkällor: IEC 62443 (iec62443); Maskinsäkerhet och produktansvar (maskinsake
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 22 |
+| Revision | 23 |
 | Datum | 2026-12-14 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -2666,13 +2703,13 @@ Källor:
 
 **Fem exempel på hur styrningen kan fördelas**
 
-| Arkitekturprincip | Exempel | Fråga för beställaren |
+| Exempel på systemuppbyggnad | Exempel | Fråga för beställaren |
 | --- | --- | --- |
-| Traditionell styrning | En DUC reglerar ventilationen via lokal I/O. | Vem kan ändra regleringen? |
+| Direkt styrning via DUC/PLC | En DUC reglerar ventilationen via lokal I/O. | Vem kan ändra regleringen? |
 | Distribuerad styrning | Ventilation och värme har egna styrenheter som utbyter värmebehov. | Vad fungerar om förbindelsen bryts? |
-| Integrerad styrning | Aggregatets regulator sköter driften och kommunicerar med BMS. | Vilka inställningar är åtkomliga lokalt och via BMS? |
-| Systemintegration | Ventilation och belysning har egna styrsystem som ansluts till gemensam övervakning. | Vem verifierar gränssnitten? |
-| Kombinerad arkitektur | Värmens DUC förmedlar även värden från aggregatets regulator till BMS. | Vad berörs om DUC byts? |
+| Utrustning med inbyggd styrning | Aggregatets regulator sköter driften och kommunicerar med BMS. | Vilka inställningar är åtkomliga lokalt och via BMS? |
+| Integration av självständiga delsystem | Ventilation och belysning har egna styrsystem som ansluts till gemensam övervakning. | Vem verifierar gränssnitten? |
+| Kombinerad systemuppbyggnad | Värmens DUC förmedlar även värden från aggregatets regulator till BMS. | Vad berörs om DUC byts? |
 
 Exemplen kan kombineras. Distribuerad I/O beskriver var signaler ansluts. Distribuerad styrning beskriver hur styrfunktioner fördelas mellan flera styrenheter. En lokal operatörspanel kan finnas på aggregatet eller vid ett apparatskåp. Separera fysisk placering, funktionsansvar, kommunikation och rätt att ändra lösningen.
 
@@ -2722,13 +2759,15 @@ Interoperabilitet är ett funktionsbehov och, där EPBD:s bestämmelser är till
 
 ```mermaid
 flowchart TD
-    B["Överordnat system: BMS / SCADA / HMI"]
+    B["Överordnat system, exempelvis BMS"]
     B <--> P1["BACnet"]
     B <--> P2["OPC UA"]
     B <--> P3["MQTT / Sparkplug B"]
+    B <--> P4["Modbus"]
     P1 <--> A["Automationsnivå: DUC / PLC / Edge"]
     P2 <--> A
     P3 <--> A
+    P4 <--> A
     A <--> L["Lokal I/O"]
     A <--> D["Distribuerad I/O"]
     A <--> F["Fältkommunikation"]
@@ -2736,6 +2775,8 @@ flowchart TD
     D <--> G
     F <--> G
 ```
+
+Protokollet beskriver reglerna för kommunikationen. Informationsmodellen ger data en gemensam betydelse. Kommunikationsmönstret kan exempelvis vara klient/server eller publicering och prenumeration. Ett API beskriver vilka funktioner ett program erbjuder andra program och kan använda flera protokoll. En gateway kan översätta mellan protokoll. Verifiera även enheter, felstatus och behörigheter vid varje övergång.
 
 Diagrammet visar exempel på typiska användningsområden. Andra kommunikationslösningar och kombinationer kan vara lämpliga utifrån projektets krav. MQTT-kommunikation är normalt brokerbaserad.
 
@@ -2778,18 +2819,18 @@ Gränsdragningen fastställs i projekteringen och kontraktet. Respektive teknikd
 
 ### 6.4 Livscykel och teknisk rådighet
 
-Interoperabilitet möjliggör informationsutbyte. Teknisk rådighet beskriver beställarens faktiska och avtalade möjlighet att förvalta, ändra och ersätta systemets delar under livslängden. Ägande, nyttjanderätt, åtkomst och teknisk ändringsmöjlighet behöver bedömas var för sig.
+Varken en separat DUC eller en inbyggd regulator avgör vem som får ändra programmet. Interoperabilitet möjliggör informationsutbyte. Teknisk rådighet beskriver beställarens faktiska och avtalade möjlighet att förvalta, ändra och ersätta systemets delar under livslängden. Ägande, nyttjanderätt, åtkomst och teknisk ändringsmöjlighet behöver bedömas var för sig.
 
 ```mermaid
 flowchart TD
-    A["Direkt integrerad FA"] --> B["DUC/PLC: applikationslogik"]
+    A["Styrning i beställarens automationssystem"] --> B["DUC/PLC: applikationslogik"]
     B --> C["Lokal eller distribuerad I/O"]
-    D["Integration av separat system"] --> E["Avtalat gränssnitt"]
+    D["Utrustning med inbyggd styrning"] --> E["Avtalat gränssnitt"]
     E --> F["Eget styrsystem och I/O"]
 ```
 
-- **Direkt integrerad automation:** Exempel: ett ventilationsaggregats styrning byggs i beställarens automationsmiljö. Rådighet förutsätter avtalade rättigheter, redigerbara program, dokumentation, verktyg och kompetens.
-- **Integration av system med egen styrning:** Exempel: ett aggregat levereras med fabriksstyrning. Omfattningen av tillgång till program, dokumentation och ändringsrätt avgörs av produkt och avtal.
+- **Styrning i beställarens automationssystem:** Exempel: ett ventilationsaggregats styrning byggs i beställarens automationsmiljö. Rådighet förutsätter avtalade rättigheter, redigerbara program, dokumentation, verktyg och kompetens.
+- **Utrustning med inbyggd styrning:** Exempel: ett aggregat levereras med inbyggd styrning. Omfattningen av tillgång till program, dokumentation och ändringsrätt avgörs av produkt och avtal.
 
 Stomme, värmeväxlare, fläktar, givare, DUC/PLC och digitala plattformar kan behöva underhållas eller bytas vid olika tidpunkter. Fysisk livslängd, reservdelstillgång och supportperiod är skilda förutsättningar. Exempelvis kan ett styrsystem ersättas medan fungerande mekaniska delar behålls, om det är lämpligt enligt projektering, riskbedömning och tillämpliga krav. Säkerhetsfunktioner, ändringsansvar och dokumentation behöver verifieras vid förändring.
 
@@ -2896,7 +2937,7 @@ Skilj funktion från placering. IT och OT beskriver vad systemen gör; moln, int
 | IT | Arbetsstationer, verksamhetssystem och fastighetsförvaltning. |
 | Intern servermiljö | Applikationer, databaser, virtualisering och integrationer; kan omfatta IT- och OT-zoner. |
 | Nätverksinfrastruktur | Förbindelser och avgränsningar, exempelvis switchar, routrar, brandväggar och gateways. |
-| OT | Överordnat BMS/SCADA, DUC/PLC, integrerad styrning, I/O och fältutrustning. |
+| OT | Överordnat BMS/SCADA, DUC/PLC, inbyggd styrning, I/O och fältutrustning. |
 | Edge | Databehandling nära den fysiska processen, exempelvis i en lokal gateway eller styrenhet. |
 
 Energioptimering, dataanalys och AI-tjänster kan placeras i molnet, i en intern servermiljö, nära processen (edge) eller fördelas i en hybridlösning, beroende på kapacitet och funktionskrav. Bedöm robusthet, externa beroenden, teknisk rådighet, risk och förvaltningsansvar. Placeringen avgör inte i sig systemets säkerhetszon eller kommunikationsväg.
@@ -3209,3 +3250,4 @@ Scenarierna på webbplatsen skiljer kunskapsfrågor från villkorade vägval: fl
 | 17 | 2026-12-10 | IT, OT, molntjänster och kommunikationsperspektiv. |
 | 21 | 2026-12-14 | Svenska katalogposter, internationella referenser och separata ändringar. |
 | 22 | 2026-12-14 | Fem exempel på fördelning av styrning och kommunikation. |
+| 23 | 2026-12-14 | Gemensamma begrepp för systemuppbyggnad, informationsutbyte och rådighet. |
