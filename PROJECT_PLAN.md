@@ -2,7 +2,7 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 23 |
+| Revision | 24 |
 | Datum | 2026-12-14 |
 | Status | Aktiv utvecklingsplan; acceptansverifiering och pilot återstår |
 | Omfattning | Sverige och EU |
@@ -20,6 +20,8 @@ Två kompletterande användningssätt:
 Utbildningsspåret K1 är vilande. Kursmaterial och direktåtkomst bevaras, men kursen ingår inte i den aktiva utvecklingsordningen eller webbplatsens synliga ingångar.
 
 ## 2. Nuläge och avgränsning
+
+[#93 Källrevision](KALLGRANSKNING.md) dokumenterar urval, åtkomst och återstående kontroller. Svenska föreskrifter och beslutade framtida ändringar redovisas separat från EU:s tidsfrister. Sakkunnig och juridisk granskning kvarstår i #77 och #78.
 
 Översikten länkar till alternativa styrvägar. Utfällbara skolexempel knyter betjäningsområde, driftbilder, mätvärden och behörigheter till verifierbara beställarkrav. Begripligheten återstår att pröva i piloten (#75).
 

@@ -141,6 +141,16 @@ const withTabs=new Set(['arkitektur','granssnitt','teknik','it-ot','radighet','s
    await page.locator('#area').selectOption('');
    await search.fill('');
    assert.equal(await library.locator('a.topic').count(),await page.evaluate(()=>window.FA.topics.length));
+   await search.fill('BFS 2026:16');
+   await result('epbd').click();
+   const panel93=page.locator('#requirement-panel');
+   await panel93.waitFor();
+   for(const number of [9,14,16]){
+    assert.equal(await panel93.locator('a[href$="/BFS2026-'+number+'.pdf"]').count(),1);
+   }
+   assert.match(await panel93.innerText(),/1 januari 2030/);
+   await page.keyboard.press('Escape');
+   await panel93.waitFor({state:'hidden'});
    await search.fill('IEC 62061');
    assert.equal(await library.locator('a[href="#krav/iec62061"]').isVisible(),true);
    await page.goto(url+'#krav/iec62061');
