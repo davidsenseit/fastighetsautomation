@@ -67,7 +67,25 @@ const withTabs=new Set(['arkitektur','granssnitt','teknik','it-ot','radighet','s
    assert.equal(await library.locator('a[href="#krav/bacs"]').isVisible(),true);
    assert.equal(await library.locator('a[href="#krav/maskinsakerhet"]').isVisible(),true);
    assert.equal(await library.locator('a[href="#krav/iec62061"]').isVisible(),false);
-   await page.locator('#search').fill('IEC 62061');
+   const search=page.locator('#search');
+   const result=id=>library.locator('a[href="#krav/'+id+'"]');
+   for(const [query,id] of [['BFS 2026:9','epbd'],['BACnet','bacnet'],['IEC 62443-3-2','iec62443-3-2'],['IEC 62443-1-1','iec62443-1-1'],['ISO 27002','iso27002'],['SS-EN ISO/IEC 27005:2024','iso27005']]){
+    await search.fill(query);
+    assert(await result(id).isVisible(),width+' px / '+query);
+   }
+   await page.locator('#area').selectOption('Energi');
+   assert.equal(await result('iso27005').count(),0);
+   await page.locator('#area').selectOption('Cybersäkerhet');
+   await result('iso27005').click();
+   await page.locator('#requirement-panel-title').waitFor();
+   assert.equal(await page.locator('#requirement-panel-title').textContent(),'ISO/IEC 27005');
+   await page.keyboard.press('Escape');
+   await page.locator('#requirement-panel').waitFor({state:'hidden'});
+   assert.equal(await search.inputValue(),'SS-EN ISO/IEC 27005:2024');
+   await page.locator('#area').selectOption('');
+   await search.fill('');
+   assert.equal(await library.locator('a.topic').count(),await page.evaluate(()=>window.FA.topics.length));
+   await search.fill('IEC 62061');
    assert.equal(await library.locator('a[href="#krav/iec62061"]').isVisible(),true);
    await page.goto(url+'#krav/iec62061');
    await page.reload();

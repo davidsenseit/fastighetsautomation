@@ -1,7 +1,7 @@
 {
   "metadata": {
     "schemaVersion": 1,
-    "bundleVersion": "sha256-971ed22593b432c8",
+    "bundleVersion": "sha256-644693d5e192aed1",
     "title": "Kravbilden inom fastighetsautomation",
     "language": "sv",
     "scope": "Sverige och EU",
@@ -350,7 +350,15 @@
         "bestallarkrav",
         "ama",
         "bacs",
-        "maskinsakerhet"
+        "maskinsakerhet",
+        "iec62443-1-1",
+        "iec62443-2-1",
+        "iec62443-2-3",
+        "iec62443-2-4",
+        "iec62443-3-2",
+        "iec62443-3-3",
+        "iec62443-4-1",
+        "iec62443-4-2"
       ],
       "source": "https://www.isa.org/standards/isa-62443-series-of-standards",
       "status": "Frivillig standard / avtalskrav",
@@ -414,7 +422,7 @@
       "area": "Cybersäkerhet",
       "target": "Organisationen",
       "why": "Skapa systematik och ansvar i informationssäkerhetsarbetet.",
-      "what": "Ledningssystem för riskhantering, styrning, uppföljning och förbättring.",
+      "what": "Krav på ett ledningssystem för informationssäkerhet. Två fristående vägledningar kompletterar arbetet. ISO/IEC 27005 ger stöd för riskhantering och ISO/IEC 27002 för val av säkerhetsåtgärder.",
       "who": "Organisationen inom definierat omfång.",
       "practice": "Informationsklassning, riskägare, behörighetsrutiner och kontroll av leverantörer.",
       "verify": "Dokumenterat ledningssystem, riskbehandling, kontroller och revision.",
@@ -422,7 +430,9 @@
         "nis2",
         "iec62443",
         "gdpr",
-        "ai"
+        "ai",
+        "iso27002",
+        "iso27005"
       ],
       "source": "https://www.iso.org/standard/27001",
       "status": "Frivillig standard / avtalskrav",
@@ -435,10 +445,20 @@
       "sourceInfo": {
         "kind": "Standardkatalog",
         "access": "Öppen katalog / normalt licensierad fulltext",
-        "edition": "ISO/IEC 27001:2022 (ändring finns)",
-        "checked": "2026-12-10",
-        "note": "Kontrollera ändringen och avtalad utgåva."
+        "edition": "SS-EN ISO/IEC 27001:2023 med tillägg A1:2024",
+        "checked": "2026-12-14",
+        "note": "Tillägget behandlar klimatförändringar. Kontrollera avtalad utgåva."
       },
+      "references": [
+        [
+          "SIS – SS-EN ISO/IEC 27001:2023",
+          "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270012023/"
+        ],
+        [
+          "SIS – tillägg A1:2024",
+          "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270012023a12024/"
+        ]
+      ],
       "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/iso27001"
     },
     {
@@ -1453,6 +1473,342 @@
         "note": "Samlad huvudpost; kontrollera respektive fördjupningskälla och faktisk systemgräns."
       },
       "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/maskinsakerhet"
+    },
+    {
+      "type": "Standard",
+      "area": "Cybersäkerhet",
+      "target": "Organisationen",
+      "status": "Frivillig standard / avtalskrav",
+      "relevance": "reference",
+      "parentId": "iso27001",
+      "alternativeIds": [],
+      "alternatives": "Organisationens egna metoder kan användas för samma ändamål om tillämpliga krav uppfylls.",
+      "id": "iso27002",
+      "name": "ISO/IEC 27002",
+      "title": "Välja och tillämpa säkerhetsåtgärder",
+      "source": "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270022022/",
+      "why": "Omsätta identifierade risker i åtgärder som går att följa upp.",
+      "what": "Vägledning om organisatoriska, personrelaterade, fysiska och tekniska åtgärder. Organisationen väljer och motiverar lämpliga åtgärder utifrån sina risker.",
+      "who": "Informationssäkerhetsansvariga, systemägare och driftorganisation.",
+      "applies": "Vid val och införande av skydd, även i organisationer som använder andra ledningsmodeller än ISO/IEC 27001.",
+      "practice": "Vid fjärrservice kan beställaren kräva personliga konton, tidsbegränsad åtkomst och loggning av ändringar.",
+      "verify": "Följ ett avslutat serviceärende från godkännande till återkallad behörighet och jämför med loggen.",
+      "links": [
+        "iso27001",
+        "iso27005",
+        "iec62443-3-3"
+      ],
+      "sourceInfo": {
+        "kind": "SIS standardkatalog",
+        "access": "Öppen katalog / normalt licensierad fulltext",
+        "edition": "SS-EN ISO/IEC 27002:2022",
+        "checked": "2026-12-14",
+        "note": "Svensk fastställelse. Vägledningen kan användas självständigt."
+      },
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/iso27002"
+    },
+    {
+      "type": "Standard",
+      "area": "Cybersäkerhet",
+      "target": "Organisationen",
+      "status": "Frivillig standard / avtalskrav",
+      "relevance": "reference",
+      "parentId": "iso27001",
+      "alternativeIds": [],
+      "alternatives": "Organisationens egna metoder kan användas för samma ändamål om tillämpliga krav uppfylls.",
+      "id": "iso27005",
+      "name": "ISO/IEC 27005",
+      "title": "Bedöma och hantera informationssäkerhetsrisker",
+      "source": "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/itsakerhet/ss-en-isoiec-270052024/",
+      "why": "Ge riskägaren underlag för att besluta vilka risker som behöver hanteras.",
+      "what": "Vägledning för att identifiera, analysera, värdera och behandla informationssäkerhetsrisker samt följa upp vad som återstår.",
+      "who": "Riskägare, verksamhetsföreträdare och IT- och OT-ansvariga.",
+      "applies": "Exempelvis inför en ny integration eller när en leverantör får utökad åtkomst.",
+      "practice": "Jämför följderna av att en energitjänst enbart läser mätvärden med att den också kan ändra börvärden. Bedöm sannolikhet och konsekvens för varje alternativ.",
+      "verify": "Kontrollera att bedömningen visar vem som äger risken, vilka åtgärder som valts och hur kvarstående risk har bedömts och godkänts.",
+      "links": [
+        "iso27001",
+        "iso27002",
+        "iec62443-3-2"
+      ],
+      "sourceInfo": {
+        "kind": "SIS standardkatalog",
+        "access": "Öppen katalog / normalt licensierad fulltext",
+        "edition": "SS-EN ISO/IEC 27005:2024 (ISO/IEC 27005:2022)",
+        "checked": "2026-12-14",
+        "note": "Svensk fastställelse. Vägledningen kan användas självständigt."
+      },
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/iso27005"
+    },
+    {
+      "type": "Teknisk specifikation",
+      "area": "Cybersäkerhet",
+      "target": "Automationssystemet",
+      "status": "Frivillig standard / avtalskrav",
+      "relevance": "reference",
+      "parentId": "iec62443",
+      "alternativeIds": [],
+      "alternatives": "Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.",
+      "id": "iec62443-1-1",
+      "name": "IEC TS 62443-1-1",
+      "title": "Begrepp och modeller för OT-säkerhet",
+      "why": "Ge beställare och leverantörer ett gemensamt språk för systemgränser och säkerhet.",
+      "what": "Terminologi, begrepp och modeller för industriella automationssystem.",
+      "who": "Beställare, projektörer, integratörer och driftpersonal.",
+      "applies": "När parterna behöver enas om vad systemet omfattar.",
+      "practice": "Markera vilka delar av en ventilationsanläggning som ingår i den aktuella bedömningen.",
+      "verify": "Jämför begreppen i systembeskrivning, ritningar och riskbedömning.",
+      "links": [
+        "iec62443",
+        "iec62443-3-2"
+      ],
+      "source": "https://webstore.iec.ch/en/publication/7029",
+      "sourceInfo": {
+        "kind": "IEC:s publikationskatalog",
+        "access": "Öppen katalog / normalt licensierad fulltext",
+        "edition": "IEC TS 62443-1-1:2009",
+        "checked": "2026-12-14",
+        "note": "Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser."
+      },
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-1-1"
+    },
+    {
+      "type": "Standard",
+      "area": "Cybersäkerhet",
+      "target": "Organisationen",
+      "status": "Frivillig standard / avtalskrav",
+      "relevance": "reference",
+      "parentId": "iec62443",
+      "alternativeIds": [],
+      "alternatives": "Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.",
+      "id": "iec62443-2-1",
+      "name": "IEC 62443-2-1",
+      "title": "Anläggningsägarens säkerhetsarbete",
+      "why": "Behålla kontroll över säkerheten under anläggningens drift.",
+      "what": "Krav på anläggningsägarens organisation, policyer och rutiner för OT-säkerhet.",
+      "who": "Anläggningsägare och förvaltningsorganisation.",
+      "applies": "När ansvar för drift och underhåll fördelas, även vid köpta tjänster.",
+      "practice": "Utse vem som godkänner åtkomst och vem som följer upp ändringar i styrsystemet.",
+      "verify": "Granska ansvarsfördelningen och följ upp ett genomfört ändringsärende.",
+      "links": [
+        "iec62443",
+        "iso27001",
+        "iec62443-2-4"
+      ],
+      "source": "https://webstore.iec.ch/en/publication/62883",
+      "sourceInfo": {
+        "kind": "IEC:s publikationskatalog",
+        "access": "Öppen katalog / normalt licensierad fulltext",
+        "edition": "IEC 62443-2-1:2024",
+        "checked": "2026-12-14",
+        "note": "Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser."
+      },
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-2-1"
+    },
+    {
+      "type": "Teknisk rapport",
+      "area": "Cybersäkerhet",
+      "target": "Automationssystemet",
+      "status": "Frivillig standard / avtalskrav",
+      "relevance": "reference",
+      "parentId": "iec62443",
+      "alternativeIds": [],
+      "alternatives": "Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.",
+      "id": "iec62443-2-3",
+      "name": "IEC TR 62443-2-3",
+      "title": "Säkerhetsuppdateringar i OT",
+      "why": "Hantera riskerna både med en uppdatering och med att skjuta upp den.",
+      "what": "Vägledning om hantering av säkerhetsuppdateringar i automationssystem.",
+      "who": "Anläggningsägare, driftorganisation och produktleverantörer.",
+      "applies": "När en uppdatering berör system som måste kunna hållas i drift.",
+      "practice": "Planera provning, driftavbrott och återställning innan en uppdatering av en BMS-server.",
+      "verify": "Följ upp installerad version, provresultat och beslut om uppskjutna uppdateringar.",
+      "links": [
+        "iec62443",
+        "iec62443-2-1",
+        "iec62443-4-1"
+      ],
+      "source": "https://webstore.iec.ch/en/publication/22811",
+      "sourceInfo": {
+        "kind": "IEC:s publikationskatalog",
+        "access": "Öppen katalog / normalt licensierad fulltext",
+        "edition": "IEC TR 62443-2-3:2015",
+        "checked": "2026-12-14",
+        "note": "Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser."
+      },
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-2-3"
+    },
+    {
+      "type": "Standard",
+      "area": "Cybersäkerhet",
+      "target": "Organisationen",
+      "status": "Frivillig standard / avtalskrav",
+      "relevance": "reference",
+      "parentId": "iec62443",
+      "alternativeIds": [],
+      "alternatives": "Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.",
+      "id": "iec62443-2-4",
+      "name": "IEC 62443-2-4",
+      "title": "Integratörens och serviceleverantörens säkerhetsarbete",
+      "why": "Göra säkerhetsansvaret tydligt vid integration och underhåll.",
+      "what": "Krav på säkerhetsprogram för tjänsteleverantörer som arbetar med automationssystem.",
+      "who": "Systemintegratörer, serviceleverantörer och deras beställare.",
+      "applies": "När integrations- eller servicetjänster upphandlas och följs upp.",
+      "practice": "Avtala hur teknikern får tillgång till anläggningen och hur ändrade styrprogram lämnas tillbaka.",
+      "verify": "Jämför ett serviceprotokoll med uppdragets omfattning och överlämnad programversion.",
+      "links": [
+        "iec62443",
+        "iec62443-2-1",
+        "contract"
+      ],
+      "source": "https://webstore.iec.ch/en/publication/67631",
+      "sourceInfo": {
+        "kind": "IEC:s publikationskatalog",
+        "access": "Öppen katalog / normalt licensierad fulltext",
+        "edition": "IEC 62443-2-4:2023",
+        "checked": "2026-12-14",
+        "note": "Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser."
+      },
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-2-4"
+    },
+    {
+      "type": "Standard",
+      "area": "Cybersäkerhet",
+      "target": "Automationssystemet",
+      "status": "Frivillig standard / avtalskrav",
+      "relevance": "reference",
+      "parentId": "iec62443",
+      "alternativeIds": [],
+      "alternatives": "Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.",
+      "id": "iec62443-3-2",
+      "name": "IEC 62443-3-2",
+      "title": "Riskbedömning och systemutformning",
+      "why": "Utforma skyddet med hänsyn till vilka driftfunktioner som kan påverkas.",
+      "what": "Systemavgränsning, indelning i zoner och kommunikationsvägar samt bedömning av risker och målnivåer för säkerhet.",
+      "who": "Anläggningsägare, projektörer och IT- och OT-specialister.",
+      "applies": "Vid nyprojektering eller förändringar av systemgränser och anslutningar.",
+      "practice": "Beskriv vilka förbindelser en extern energitjänst behöver och vad som händer med lokal reglering vid avbrott.",
+      "verify": "Kontrollera att zonritning, riskbedömning och motiverade målnivåer stämmer överens.",
+      "links": [
+        "iec62443",
+        "iso27005",
+        "iec62443-3-3"
+      ],
+      "source": "https://webstore.iec.ch/en/publication/30727",
+      "sourceInfo": {
+        "kind": "IEC:s publikationskatalog",
+        "access": "Öppen katalog / normalt licensierad fulltext",
+        "edition": "IEC 62443-3-2:2020",
+        "checked": "2026-12-14",
+        "note": "Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser."
+      },
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-3-2"
+    },
+    {
+      "type": "Standard",
+      "area": "Cybersäkerhet",
+      "target": "Automationssystemet",
+      "status": "Frivillig standard / avtalskrav",
+      "relevance": "reference",
+      "parentId": "iec62443",
+      "alternativeIds": [],
+      "alternatives": "Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.",
+      "id": "iec62443-3-3",
+      "name": "IEC 62443-3-3",
+      "title": "Systemkrav och säkerhetsnivåer",
+      "why": "Göra säkerhetsmålen möjliga att verifiera i det integrerade systemet.",
+      "what": "Tekniska krav på systemnivå, bland annat för behörigheter, informationsflöden och tillgänglighet.",
+      "who": "Beställare, projektörer, integratörer och provningsansvariga.",
+      "applies": "När en riskbedömning omsätts i systemkrav och acceptansprov.",
+      "practice": "Ange vilka driftbilder en serviceanvändare får läsa och vilka värden rollen får ändra.",
+      "verify": "Prova både medgivna och nekade åtgärder i en godkänd testmiljö och dokumentera utfallet.",
+      "links": [
+        "iec62443",
+        "iec62443-3-2",
+        "iec62443-4-2",
+        "iso27002"
+      ],
+      "source": "https://webstore.iec.ch/en/publication/7033",
+      "sourceInfo": {
+        "kind": "IEC:s publikationskatalog",
+        "access": "Öppen katalog / normalt licensierad fulltext",
+        "edition": "IEC 62443-3-3:2013",
+        "checked": "2026-12-14",
+        "note": "Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser."
+      },
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-3-3"
+    },
+    {
+      "type": "Standard",
+      "area": "Cybersäkerhet",
+      "target": "Automationssystemet",
+      "status": "Frivillig standard / avtalskrav",
+      "relevance": "reference",
+      "parentId": "iec62443",
+      "alternativeIds": [],
+      "alternatives": "Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.",
+      "id": "iec62443-4-1",
+      "name": "IEC 62443-4-1",
+      "title": "Säker produktutveckling",
+      "why": "Bedöma hur leverantören arbetar med säkerhet under produktens livscykel.",
+      "what": "Krav på utvecklingsprocessen, inklusive säkerhetsprovning, hantering av sårbarheter och uppdateringar.",
+      "who": "Produktutvecklare och tillverkare.",
+      "applies": "Vid bedömning av hur en produkt utvecklas och underhålls.",
+      "practice": "Begär en beskrivning av hur tillverkaren informerar kunder om säkerhetsbrister och rättningar.",
+      "verify": "Kontrollera vilken produktfamilj och utvecklingsprocess leverantörens underlag omfattar.",
+      "links": [
+        "iec62443",
+        "iec62443-4-2",
+        "iec62443-2-3"
+      ],
+      "source": "https://webstore.iec.ch/en/publication/33615",
+      "sourceInfo": {
+        "kind": "IEC:s publikationskatalog",
+        "access": "Öppen katalog / normalt licensierad fulltext",
+        "edition": "IEC 62443-4-1:2018",
+        "checked": "2026-12-14",
+        "note": "Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser."
+      },
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-4-1"
+    },
+    {
+      "type": "Standard",
+      "area": "Cybersäkerhet",
+      "target": "Automationssystemet",
+      "status": "Frivillig standard / avtalskrav",
+      "relevance": "reference",
+      "parentId": "iec62443",
+      "alternativeIds": [],
+      "alternatives": "Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.",
+      "id": "iec62443-4-2",
+      "name": "IEC 62443-4-2",
+      "title": "Tekniska säkerhetskrav på komponenter",
+      "references": [
+        [
+          "IEC – rättelse COR1:2022",
+          "https://webstore.iec.ch/en/publication/77193"
+        ]
+      ],
+      "why": "Bedöma vad en enskild komponent kan bidra med till systemets säkerhet.",
+      "what": "Tekniska säkerhetskrav för olika typer av komponenter, exempelvis inbyggda enheter och program.",
+      "who": "Produkttillverkare, projektörer och integratörer.",
+      "applies": "Vid val eller byte av exempelvis en DUC eller PLC.",
+      "practice": "Jämför den aktuella produktversionens stöd för behörigheter med systemets krav.",
+      "verify": "Kontrollera modell, version och konfiguration. Verifiera även det sammansatta systemet separat.",
+      "links": [
+        "iec62443",
+        "iec62443-4-1",
+        "iec62443-3-3"
+      ],
+      "source": "https://webstore.iec.ch/en/publication/34421",
+      "sourceInfo": {
+        "kind": "IEC:s publikationskatalog",
+        "access": "Öppen katalog / normalt licensierad fulltext",
+        "edition": "IEC 62443-4-2:2019",
+        "checked": "2026-12-14",
+        "note": "Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser."
+      },
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-4-2"
     }
   ],
   "relations": [
@@ -1462,6 +1818,27 @@
       "kind": "kan stödja säkerhetsarbetet enligt",
       "description": "IEC 62443 ger riskbaserade tekniska och organisatoriska OT-kontroller som kan stödja verksamhetens säkerhetsarbete. Det är inte en automatisk garanti för laguppfyllelse.",
       "direction": "directed"
+    },
+    {
+      "from": "iso27001",
+      "to": "iec62443",
+      "kind": "kan kombineras med",
+      "description": "ISO/IEC 27001 ger en struktur för organisationens informationssäkerhetsarbete. IEC 62443 fördjupar hur risker i styrsystem hanteras av ägare, integratörer och produktleverantörer.",
+      "direction": "symmetric"
+    },
+    {
+      "from": "iso27005",
+      "to": "iso27002",
+      "kind": "kan ge underlag för val av åtgärder enligt",
+      "description": "Riskbedömningen visar vad som behöver skyddas. ISO/IEC 27002 ger stöd för att välja lämpliga åtgärder.",
+      "direction": "directed"
+    },
+    {
+      "from": "iso27005",
+      "to": "iec62443-3-2",
+      "kind": "kan kombineras med",
+      "description": "En verksamhetsrisk som utebliven ventilation kan undersökas närmare genom att bedöma vilka anslutningar som kan påverka styrningen.",
+      "direction": "symmetric"
     },
     {
       "from": "iso27001",
@@ -1841,7 +2218,15 @@
         },
         {
           "topicId": "iso27001",
-          "description": "Fastställ behörighetsprocess och spårbarhet."
+          "description": "Bestäm vem som får godkänna fjärrservice."
+        },
+        {
+          "topicId": "iso27005",
+          "description": "Bedöm följderna om fel anläggning eller funktion påverkas."
+        },
+        {
+          "topicId": "iso27002",
+          "description": "Välj åtgärder för behörighet och spårbarhet."
         },
         {
           "topicId": "iec62443",
@@ -3230,6 +3615,9 @@
             "iec62443",
             "nis2",
             "iso27001",
+            "iso27005",
+            "iso27002",
+            "iec62443-2-4",
             "cer",
             "contract",
             "bestallarkrav"
@@ -3420,7 +3808,7 @@
         "Vad kan påverkas om en enhet tas över eller kommunikationen försvinner?",
         "Vem ansvarar för att övervaka, begränsa, prova och återkalla åtkomsten?"
       ],
-      "architectureNote": "Exemplen kan kombineras. De visar olika kommunikationsvägar och möjliga konsekvenser, inte en säkerhetsklassning eller färdig projekteringslösning. Bedöm hela lösningen utifrån funktion, risk, tillämpliga krav och avtal.",
+      "architectureNote": "Exemplen kan kombineras. ISO/IEC 27005 kan stödja bedömningen av vad ett avbrott eller en felaktig ändring betyder för verksamheten. ISO/IEC 27002 ger stöd för val av skydd. Med IEC 62443-3-2 kan projektet fördjupa bedömningen av berörda styrsystem och kommunikationsvägar.",
       "sources": [
         [
           "MITRE ATT&CK for ICS – Lateral Movement",

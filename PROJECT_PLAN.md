@@ -2,8 +2,8 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 17 |
-| Datum | 2026-12-11 |
+| Revision | 18 |
+| Datum | 2026-12-14 |
 | Status | Aktiv utvecklingsplan; acceptansverifiering och pilot återstår |
 | Omfattning | Sverige och EU |
 
@@ -21,7 +21,7 @@ Utbildningsspåret K1 är vilande. Kursmaterial och direktåtkomst bevaras, men 
 
 ## 2. Nuläge och avgränsning
 
-Webbplatsen, kravbiblioteket med 31 poster, systemvisualiseringarna, scenarierna och de genererade exporterna llms-full.txt och knowledge.json finns på main. P1–P4 har levererats via PR #37–40; översikt och navigation har vidareutvecklats via PR #41–44. Kvarstående acceptanskriterier följs upp i P5. llms.txt är ingång för språkmodeller. Kravposter har stabila ID:n och källhänvisningar. Projektets utvecklingsprinciper finns i AGENTS.md.
+Webbplatsen, kravbiblioteket med 41 poster, systemvisualiseringarna, scenarierna och de genererade exporterna llms-full.txt och knowledge.json ingår i plattformen. Tio fördjupningar om informationssäkerhet och OT finns under ISO/IEC 27001 och IEC 62443. P1–P4 har levererats via PR #37–40; översikt och navigation har vidareutvecklats via PR #41–44. Kvarstående acceptanskriterier följs upp i P5. llms.txt är ingång för språkmodeller. Kravposter har stabila ID:n och källhänvisningar. Projektets utvecklingsprinciper finns i AGENTS.md.
 
 Webbgränssnittet använder ett fast mörkt tema. Huvudnavigationen används för byte av kunskapsområde och en gemensam detaljpanel används för fördjupning i kravposter utan att nollställa utgångsvyn. Interna relaterade kravlänkar kan följas i panelen, medan befintliga direktlänkar och helsidor finns kvar. Navigationslogiken har isolerade automatiserade regressionstester; visuell och faktisk webbläsarverifiering återstår.
 
