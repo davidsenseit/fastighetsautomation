@@ -114,6 +114,12 @@ Livscykel och rådighet omfattar fem dimensioner av öppenhet, illustrativa utby
 
 I `knowledge.json` läses varje samband i ordningen `from`, `kind`, `to` med posternas namn. Fältet `direction` anger om ordningen har betydelse (`directed`) eller om parterna kan byta plats (`symmetric`). Exempelvis kan IEC 62443 stödja säkerhetsarbetet enligt NIS2. Ett sådant samband innebär ingen garanti för att kraven är uppfyllda. Vid jämförelse med äldre exporter kan ordningen ha ändrats. Matcha då på båda posternas id oavsett ordning.
 
+### Standardutgåvor
+
+I kravposternas källavsnitt visas verifierade SIS-länkar tillsammans med internationella original och i förekommande fall SEK Svensk Elstandard. Sök på exempelvis SS-EN IEC 62443-3-3:2019 eller IEC 62443-3-3:2013. Tillägg och rättelser anges separat. En svensk fastställelse kan ha engelsk fulltext. Avtalet avgör vilken utgåva parterna har åberopat.
+
+I knowledge.json finns kataloguppgifterna i publications på berörda kravposter, protokoll och visuals.ownership. Status och datum avser katalogkontrollen. Referenser som bara nämns som exempel i referens.md har inte alltid egna poster. Den veckovisa bevakningen ger granskningsunderlag. Ändringar publiceras efter granskning i repot.
+
 Varje kravpost har källvägledning (källtyp, åtkomst, identifierad utgåva, datum och kontrollens begränsningar) samt ett stabilt ID och beskriver syfte, tillämplighet, adressat, typ, kravstatus, praktisk påverkan, alternativ, verifiering och källor. Samband refererar till krav-ID:n. Redaktionell relevans anges med relevance (core, context, reference); parentId anger tematisk huvudpost för en fördjupning. Alla poster behåller sina direktlänkar. Sökningen omfattar även källinformation och kan kombineras med filtren. Sök exempelvis på ISO 27002, SS-EN ISO/IEC 27005:2024 eller IEC 62443-3-2. Fördjupningarna ligger under ISO/IEC 27001 respektive IEC 62443. Relevans är inte kravstatus. Scenarier är fiktiva. I exporten skiljer questionType mellan knowledge (bäst underbyggt svar) och tradeoff (villkorat vägval); focus beskriver samverkande perspektiv. AI-promptar ligger under aiSupport.startPrompts och versions-ID under metadata.bundleVersion. Enstaka kravreferenser i scenariosteg har topicId; samlade utredningsmoment har title och topicIds för flera exempel på fördjupning. Visualiseringar anger möjliga beröringspunkter, inte formellt juridiskt ansvar.
 
 Innehållet bearbetas enligt den redaktionella principen i AGENTS.md: utgå från läsarens behov, integrera nya insikter i helheten och bevara nödvändiga sakliga nyanser.

@@ -286,7 +286,7 @@ window.FA.protocols=[
     "level": "Mätinsamling",
     "strength": "Specialiserat för mätare.",
     "limit": "Inte ett generellt styr- och BMS-protokoll.",
-    "source": "https://www.sis.se/"
+    "source": "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/oppna-system-osi/tillampningsskikt/ss-en-13757-12021/"
   },
   {
     "id": "dali",
@@ -1528,7 +1528,7 @@ window.FA.visuals.ownership = {
   },
   "sources": [
     [
-      "ISO 55000/55001:2024",
+      "ISO 55001:2024",
       "Tillgångsförvaltning: balansera funktion, risk, kostnad och värde under livscykeln.",
       "https://www.iso.org/standard/83054.html"
     ],
@@ -2862,3 +2862,503 @@ window.FA.cases.push({
     ]
   ]
 });
+
+// Katalogkontroll. SIS anger utgåvenummer och datum för respektive publikation.
+// Nycklarna motsvarar kravposter, protokoll eller livscykelvyn.
+const catalogue = {
+  "iso52120": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN ISO 52120-1:2022",
+      edition: 1,
+      approved: "2022-03-16",
+      sis: "https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/skydd-av-och-i-byggnader/varmeisolering/SS-EN-ISO-52120-12022/",
+      original: "ISO 52120-1:2021",
+      url: "https://www.iso.org/standard/65883.html",
+      correction: "ISO anger en rättad version från september 2022."
+    },
+  ],
+  "iso50001": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN ISO 50001:2018",
+      edition: 2,
+      approved: "2018-12-12",
+      sis: "https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/ledningssystem/ss-en-iso-5000120182/",
+      original: "ISO 50001:2018",
+      url: "https://www.iso.org/standard/69426.html"
+    },
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN ISO 50001:2018/A1:2024",
+      edition: 1,
+      approved: "2024-12-03",
+      sis: "https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/ledningssystem/SS-EN-ISO-500012018A12024/",
+      original: "ISO 50001:2018/Amd 1:2024",
+      url: "https://www.iso.org/standard/88430.html",
+      kind: "Tillägg"
+    },
+  ],
+  "bacs": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN ISO 16484-1:2024",
+      edition: 2,
+      approved: "2024-06-14",
+      sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-12024/",
+      original: "ISO 16484-1:2024",
+      url: "https://www.iso.org/standard/84890.html"
+    },
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN ISO 16484-2:2025",
+      edition: 2,
+      approved: "2025-02-05",
+      sis: "https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/bygginstallationer/allmant/ss-en-iso-16484-22025/",
+      original: "ISO 16484-2:2025",
+      url: "https://www.iso.org/standard/86354.html"
+    },
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN ISO 16484-3:2005",
+      edition: 1,
+      approved: "2005-07-12",
+      sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ittillampningar-inom-bygg-och-anlaggningsindustri/sseniso1648432005/",
+      original: "ISO 16484-3:2005",
+      url: "https://www.iso.org/standard/37205.html"
+    },
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN ISO 16484-6:2026",
+      edition: 6,
+      approved: "2026-04-16",
+      sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ittillampningar-inom-bygg-och-anlaggningsindustri/ss-en-iso-16484-62026/",
+      original: "ISO 16484-6:2026",
+      url: "https://www.iso.org/standard/93006.html"
+    },
+  ],
+  "bacnet": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN ISO 16484-5:2026",
+      edition: 8,
+      approved: "2026-08-26",
+      sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/",
+      original: "ISO 16484-5:2026",
+      url: "https://www.iso.org/standard/92057.html"
+    },
+  ],
+  "iso27001": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN ISO/IEC 27001:2023",
+      edition: 2,
+      approved: "2023-08-14",
+      sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270012023/",
+      original: "ISO/IEC 27001:2022",
+      url: "https://www.iso.org/standard/27001"
+    },
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN ISO/IEC 27001:2023/A1:2024",
+      edition: 1,
+      approved: "2024-09-11",
+      sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270012023a12024/",
+      original: "ISO/IEC 27001:2022/Amd 1:2024",
+      url: "https://www.iso.org/standard/88435.html",
+      kind: "Tillägg"
+    },
+  ],
+  "iso27002": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN ISO/IEC 27002:2022",
+      edition: 2,
+      approved: "2022-11-21",
+      sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270022022/",
+      original: "ISO/IEC 27002:2022",
+      url: "https://www.iso.org/standard/75652.html"
+    },
+  ],
+  "iso27005": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN ISO/IEC 27005:2024",
+      edition: 1,
+      approved: "2024-08-12",
+      sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/itsakerhet/ss-en-isoiec-270052024/",
+      original: "ISO/IEC 27005:2022",
+      url: "https://www.iso.org/standard/80585.html"
+    },
+  ],
+  "iec62443-1-1": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SEK TS 62443-1-1:2019",
+      edition: 1,
+      approved: "2019-09-18",
+      sis: "https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/sek-ts-62443-1-1/",
+      sek: "https://elstandard.se/documents/preview/2136101",
+      original: "IEC TS 62443-1-1:2009",
+      url: "https://webstore.iec.ch/en/publication/7029"
+    },
+  ],
+  "iec62443-2-1": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN IEC 62443-2-1:2025",
+      edition: 1,
+      approved: "2025-05-07",
+      sis: "https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62443-2-12025/",
+      sek: "https://elstandard.se/standard/3615401",
+      original: "IEC 62443-2-1:2024",
+      url: "https://webstore.iec.ch/en/publication/62883"
+    },
+  ],
+  "iec62443-2-3": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "IEC TR 62443-2-3:2015",
+      edition: 1,
+      approved: "2015-06-30",
+      sis: "https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/iectr62443232015/",
+      original: "IEC TR 62443-2-3:2015",
+      url: "https://webstore.iec.ch/en/publication/22811",
+      internationalOnly: true
+    },
+  ],
+  "iec62443-2-4": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN IEC 62443-2-4:2024",
+      edition: 2,
+      approved: "2024-09-25",
+      sis: "https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62443-2-4-utg-22024/",
+      sek: "https://elstandard.se/standard/3302301",
+      original: "IEC 62443-2-4:2023",
+      url: "https://webstore.iec.ch/en/publication/67631"
+    },
+  ],
+  "iec62443-3-2": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN IEC 62443-3-2:2020",
+      edition: 1,
+      approved: "2020-12-16",
+      sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/itsakerhet/ss-en-iec-62443-3-2/",
+      sek: "https://elstandard.se/standard/2579001",
+      original: "IEC 62443-3-2:2020",
+      url: "https://webstore.iec.ch/en/publication/30727"
+    },
+  ],
+  "iec62443-3-3": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN IEC 62443-3-3:2019",
+      edition: 1,
+      approved: "2019-06-12",
+      sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/natarkitekturer/ss-en-iec-62443-3-3/",
+      sek: "https://elstandard.se/standard/2115501",
+      original: "IEC 62443-3-3:2013",
+      url: "https://webstore.iec.ch/en/publication/7033",
+      correction: "IEC 62443-3-3:2013/COR1:2014 ingår i IEC:s exemplar."
+    },
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN IEC 62443-3-3 AC 1",
+      edition: 1,
+      approved: "2019-11-13",
+      sis: "https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62443-3-3-ac-1/",
+      kind: "Rättelse"
+    },
+  ],
+  "iec62443-4-1": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN IEC 62443-4-1:2018",
+      edition: 1,
+      approved: "2018-10-17",
+      sis: "https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62443-4-1/",
+      sek: "https://elstandard.se/standard/2016801",
+      original: "IEC 62443-4-1:2018",
+      url: "https://webstore.iec.ch/en/publication/33615"
+    },
+  ],
+  "iec62443-4-2": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN IEC 62443-4-2:2019",
+      edition: 1,
+      approved: "2019-06-12",
+      sis: "https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62443-4-2/",
+      original: "IEC 62443-4-2:2019",
+      url: "https://webstore.iec.ch/en/publication/34421",
+      correction: "IEC 62443-4-2:2019/COR1:2022",
+      correctionUrl: "https://webstore.iec.ch/en/publication/77193"
+    },
+  ],
+  "cer": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN ISO 22301:2019",
+      edition: 2,
+      approved: "2019-11-11",
+      sis: "https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/foretagsorganisation/ss-en-iso-223012019/",
+      original: "ISO 22301:2019",
+      url: "https://www.iso.org/standard/75106.html"
+    },
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN ISO 22301:2019/A1:2024",
+      edition: 1,
+      approved: "2024-11-06",
+      sis: "https://www.sis.se/produkter/ledningssystem-e07b0fe8/samhallssakerhet/ss-en-iso-223012019a12024/",
+      original: "ISO 22301:2019/Amd 1:2024",
+      url: "https://committee.iso.org/standard/88412.html",
+      kind: "Tillägg"
+    },
+  ],
+  "ai": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN ISO/IEC 42001:2026",
+      edition: 2,
+      approved: "2026-03-18",
+      sis: "https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/ledningssystem/ss-en-isoiec-420012026/",
+      original: "ISO/IEC 42001:2023",
+      url: "https://www.iso.org/standard/42001"
+    },
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN ISO/IEC 23894:2024",
+      edition: 1,
+      approved: "2024-02-26",
+      sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-238942024/",
+      original: "ISO/IEC 23894:2023",
+      url: "https://www.iso.org/standard/77304.html"
+    },
+  ],
+  "opcua": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN IEC 62541-1:2026",
+      edition: 1,
+      approved: "2026-11-18",
+      sis: "https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/ss-en-iec-62541-12026/",
+      original: "IEC 62541-1:2025",
+      url: "https://webstore.iec.ch/en/publication/81513"
+    },
+  ],
+  "iso12100": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN ISO 12100:2010",
+      edition: 1,
+      approved: "2010-11-22",
+      sis: "https://www.sis.se/produkter/terminologi-och-dokumentation/ordlistor/miljo-och-halsoskydd/sseniso121002010/",
+      original: "ISO 12100:2010",
+      url: "https://www.iso.org/standard/12100"
+    },
+  ],
+  "iso13849": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN ISO 13849-1:2023",
+      edition: 4,
+      approved: "2023-05-23",
+      sis: "https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/maskinsakerhet/ss-en-iso-13849-12023/",
+      original: "ISO 13849-1:2023",
+      url: "https://www.iso.org/standard/73481.html"
+    },
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN ISO 13849-2:2012",
+      edition: 3,
+      approved: "2012-10-25",
+      sis: "https://www.sis.se/produkter/maskinsakerhet-3f1691ec/sakerhetsaspekter-skyddsanordningar/ss-en-iso-13849-22012/",
+      original: "ISO 13849-2:2012",
+      url: "https://www.iso.org/standard/53640.html"
+    },
+  ],
+  "iec62061": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN IEC 62061:2021",
+      edition: 2,
+      approved: "2021-11-17",
+      sis: "https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62061-utg-22021/",
+      sek: "https://elstandard.se/standard/2810201",
+      original: "IEC 62061:2021",
+      url: "https://webstore.iec.ch/en/publication/112847",
+      consolidated: true
+    },
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN IEC 62061:2021/A1:2024",
+      edition: 2,
+      approved: "2024-10-23",
+      sis: "https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/maskinsakerhet/ss-en-iec-62061-utg-22021a12024/",
+      original: "IEC 62061:2021/AMD1:2024",
+      url: "https://webstore.iec.ch/en/publication/112847",
+      kind: "Tillägg",
+      consolidated: true
+    },
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN IEC 62061:2021/A2:2026",
+      edition: 2,
+      approved: "2026-09-23",
+      sis: "https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/ovriga-system/ss-en-iec-620612021a22026/",
+      sek: "https://elstandard.se/standard/3820701",
+      original: "IEC 62061:2021/AMD2:2026",
+      url: "https://webstore.iec.ch/en/publication/112847",
+      kind: "Tillägg",
+      consolidated: true
+    },
+  ],
+  "iec60204": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN 60204-1:2018",
+      edition: 4,
+      approved: "2018-12-12",
+      sis: "https://www.sis.se/produkter/elektroteknik-24c2329a/allmant/ss-en-60204-1-elektroniskt-format/",
+      sek: "https://elstandard.se/standard/2037401",
+      original: "IEC 60204-1:2016",
+      url: "https://webstore.iec.ch/en/publication/71256",
+      consolidated: true
+    },
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN 60204-1:2018/A1:2025",
+      edition: 4,
+      approved: "2025-06-04",
+      sis: "https://www.sis.se/produkter/elektroteknik-24c2329a/allmant/ss-en-60204-1-utg-42018a12025/",
+      sek: "https://elstandard.se/standard/3624601",
+      original: "IEC 60204-1:2016/AMD1:2021",
+      url: "https://webstore.iec.ch/en/publication/71256",
+      kind: "Tillägg",
+      consolidated: true
+    },
+  ],
+  "iso14118": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN ISO 14118:2018",
+      edition: 1,
+      approved: "2018-02-12",
+      sis: "https://www.sis.se/en/produkter/environment-health-protection-safety/safety-of-machinery/ss-en-iso-1411820182/",
+      original: "ISO 14118:2017",
+      url: "https://www.iso.org/standard/66460.html"
+    },
+  ],
+  "knx": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN 50090-1:2011",
+      edition: 1,
+      approved: "2011-05-04",
+      sis: "https://www.sis.se/produkter/hem-och-hushall-underhallning-sport/styr-och-reglerdon-for-hushallsapparater-och-liknande-utrustning/ssen500901/",
+      sek: "https://elstandard.se/documents/preview/945601"
+    },
+  ],
+  "mbus": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN 13757-1:2021",
+      edition: 3,
+      approved: "2021-12-07",
+      sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/oppna-system-osi/tillampningsskikt/ss-en-13757-12021/"
+    },
+  ],
+  "dali": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN IEC 62386-101:2023",
+      edition: 3,
+      approved: "2023-03-22",
+      sis: "https://www.sis.se/en/produkter/electrical-engineering/lamps-and-related-equipment/lighting-installation-systems/ss-en-iec-62386-101-utg-32023/",
+      sek: "https://elstandard.se/standard/2981001",
+      original: "IEC 62386-101:2022",
+      url: "https://webstore.iec.ch/en/publication/67777"
+    },
+  ],
+  "ownership": [
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-ISO 55000:2024",
+      edition: 2,
+      approved: "2024-10-29",
+      sis: "https://www.sis.se/produkter/terminologi-och-dokumentation/ordlistor/tjanster/ss-iso-550002024/",
+      original: "ISO 55000:2024",
+      url: "https://www.iso.org/standard/83053.html"
+    },
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-ISO 55001:2024",
+      edition: 2,
+      approved: "2024-10-29",
+      sis: "https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/ledningssystem/ss-iso-550012024/",
+      original: "ISO 55001:2024",
+      url: "https://www.iso.org/standard/83054.html"
+    },
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-ISO 15686-1:2019",
+      edition: 2,
+      approved: "2019-10-23",
+      sis: "https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/byggnader/allmant/ss-iso-15686-12019/"
+    },
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-ISO 15686-5:2022",
+      edition: 2,
+      approved: "2022-09-09",
+      sis: "https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/byggnader/allmant/ss-iso-15686-52022/",
+      original: "ISO 15686-5:2017",
+      url: "https://www.iso.org/standard/61148.html"
+    },
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-EN IEC 62402:2019",
+      edition: 2,
+      approved: "2019-09-18",
+      sis: "https://www.sis.se/produkter/mekaniska-system-och-komponenter/egenskaper-och-utformning-av-maskiner-apparater-och-utrustningar/ss-en-iec-62402/",
+      sek: "https://elstandard.se/standard/2132801",
+      original: "IEC 62402:2019",
+      url: "https://webstore.iec.ch/en/publication/59531"
+    },
+    {
+      status: 'Gällande', checked: '2026-12-14',
+      designation: "SS-ISO 20887:2021",
+      edition: 1,
+      approved: "2021-03-12",
+      sis: "https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/byggnader/allmant/ss-iso-208872021/",
+      original: "ISO 20887:2020",
+      url: "https://www.iso.org/standard/69370.html"
+    },
+  ],
+};
+window.FA.catalogueNote='En svensk standard kan vara på engelska. Årtalen i den svenska och internationella beteckningen kan skilja sig. Kontrollera vilken utgåva avtalet hänvisar till och om tillägg eller rättelser ingår. En ny utgåva ändrar inte automatiskt ett befintligt avtal.';
+for(const [id,entries] of Object.entries(catalogue)){
+  const topic=window.FA.topics.find(t=>t.id===id);
+  const protocol=window.FA.protocols.find(p=>p.id===id);
+  const owner=topic || protocol || (id==='ownership' && window.FA.visuals.ownership);
+  if(!owner)throw new Error('Okänd katalognyckel '+id);
+  owner.publications=entries;
+  if(protocol)protocol.publications=entries;
+  if(!topic || ['cer','ai','opcua'].includes(id))continue;
+  const info=topic.sourceInfo;
+  info.edition=entries.map(p=>p.designation).join(', ');
+  info.checked=entries.map(p=>p.checked).sort()[0];
+  const first=entries[0];
+  if(topic.source!==first.sis && !entries.some(p=>p.url===topic.source)){
+    topic.references=[...(topic.references||[]),['Utgivarens ursprungliga katalogpost',topic.source]];
+  }
+  topic.source=first.sis;
+  info.kind='SIS standardkatalog';
+  info.note='Kontrollen avser kataloguppgifter. Utgåvor och ändringar kan ha olika giltighet i olika projekt.';
+  if(id==='iec62443-2-3')info.note='SIS förmedlar IEC:s tekniska rapport. Någon svensk fastställelse har inte verifierats.';
+  if(id==='bacs')info.note='Del 5 behandlas under BACnet. Utkastet till reviderad del 3 är inget fastställt krav.';
+  if(id==='iso13849')info.note='Kontrollera status för revisionen av del 2 inför kravställning.';
+}

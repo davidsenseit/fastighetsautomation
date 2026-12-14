@@ -66,6 +66,13 @@ Projektets huvudsyfte är att skapa en sammanhängande förståelse för relevan
 - Exportgeneratorn läser kortversionen från huvudkällan och kontrollerar att de manuella ingångarna inte har glidit isär. Regenerera och verifiera båda kunskapsexporterna när kortversionen ändras. Redovisa när juridisk granskning ännu inte skett.
 - Ändra inte LICENSE i arbetet med friskrivningen.
 
+## Utgåvor och källkontroll
+
+- Prioritera direktlänken till aktuell svensk fastställelse hos SIS. Kontrollera beteckning och status på själva produktsidan och följ eventuella ersättare. Behåll utgivarens internationella länk och komplettera med SEK Svensk Elstandard när en verifierad länk finns. Skilj svensk standard, teknisk specifikation och internationell publikation som endast förmedlas av SIS. Ange språk bara när det verifierats.
+- Förvalta katalogposterna i data.js. Ange beteckning med publiceringsår, utgåvenummer, datum för fastställelse eller publicering, status, källa och verkligt kontrolldatum per post. Håll internationell beteckning, tillägg, rättelser och utkast isär. En delstandard representerar inte hela serien. Skilj avtalsreferens från aktuell utgåva och behåll rättsakten som huvudkälla för lagkrav.
+- Vid veckokontroll och när en ändring rapporteras granskar förvaltaren katalogstatus, länkar, ändringar och övergångsregler. Prioritera risk för felaktiga krav och stor påverkan på drift. Dokumentera berörda poster, tidigare och ny källa, datum, osäkerheter och beslut i ärende eller PR. Vid otillgänglig källa behåll senaste verifierade datum. Förslag från bevakningen granskas före publicering.
+- Kontrollera även referens.md, protokoll, livscykelvyn, sökning, detaljpanel och båda exporterna. Generera om exporter och kör testerna nedan.
+
 ## Källor och exporter
 
 - data.js är huvudkälla för webbplatsens kunskapsdata. app.js innehåller bland annat fältanslutningar. referens.md är fördjupande referensunderlag.

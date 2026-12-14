@@ -299,3 +299,8 @@ header nav a[aria-current=page]{box-shadow:inset 0 -2px var(--nav-accent)}
 .cloud-path .choice-node{background:var(--paper);border-radius:10px}
 .viz-flow .choice-node,.viz-map .choice-node{padding:16px}
 @media(max-width:600px){.system-pair{grid-template-columns:1fr}.placement-options{grid-template-columns:repeat(2,minmax(0,1fr))}.system-zone-heading h3{font-size:16px}}
+
+/* Långa utgåvebeteckningar ska rymmas även i detaljpanelen. */
+.publications { overflow-wrap: anywhere; }
+.publication { padding-block: .75rem; border-top: 1px solid var(--line); }
+.publication h4, .publication p { margin: .25rem 0; }

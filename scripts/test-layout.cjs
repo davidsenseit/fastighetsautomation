@@ -69,7 +69,7 @@ const withTabs=new Set(['arkitektur','granssnitt','teknik','it-ot','radighet','s
    assert.equal(await library.locator('a[href="#krav/iec62061"]').isVisible(),false);
    const search=page.locator('#search');
    const result=id=>library.locator('a[href="#krav/'+id+'"]');
-   for(const [query,id] of [['BFS 2026:9','epbd'],['BACnet','bacnet'],['IEC 62443-3-2','iec62443-3-2'],['IEC 62443-1-1','iec62443-1-1'],['ISO 27002','iso27002'],['SS-EN ISO/IEC 27005:2024','iso27005']]){
+   for(const [query,id] of [['IEC 62443-3-3:2013','iec62443-3-3'],['SS-EN IEC 62443-3-3:2019','iec62443-3-3'],['SS-EN IEC 62443-3-3 AC 1','iec62443-3-3'],['SS-EN 60204-1:2018/A1:2025','iec60204'],['BFS 2026:9','epbd'],['BACnet','bacnet'],['IEC 62443-3-2','iec62443-3-2'],['IEC 62443-1-1','iec62443-1-1'],['ISO 27002','iso27002'],['SS-EN ISO/IEC 27005:2024','iso27005']]){
     await search.fill(query);
     assert(await result(id).isVisible(),width+' px / '+query);
    }
@@ -79,6 +79,10 @@ const withTabs=new Set(['arkitektur','granssnitt','teknik','it-ot','radighet','s
    await result('iso27005').click();
    await page.locator('#requirement-panel-title').waitFor();
    assert.equal(await page.locator('#requirement-panel-title').textContent(),'ISO/IEC 27005');
+   const publications=page.locator('#requirement-panel .publications');
+   assert.equal(await publications.locator('a').first().textContent(),'SS-EN ISO/IEC 27005:2024 (SIS)');
+   assert.match(await publications.innerText(),/ISO\/IEC 27005:2022/);
+   assert(await publications.evaluate(el=>el.scrollWidth<=el.clientWidth));
    await page.keyboard.press('Escape');
    await page.locator('#requirement-panel').waitFor({state:'hidden'});
    assert.equal(await search.inputValue(),'SS-EN ISO/IEC 27005:2024');
@@ -94,6 +98,20 @@ const withTabs=new Set(['arkitektur','granssnitt','teknik','it-ot','radighet','s
    await page.goto(url+'#krav/maskinsakerhet');
    await page.reload();
    assert.equal(await page.locator('main a[href="#krav/iec62061"]').count()>0,true);
+   for(const [id,count] of [['iec62443-3-3',2],['iec62061',3],['iec62443-2-3',1],['bacs',4]]){
+    await page.goto(url+'#krav/'+id);
+    await page.reload();
+    const list=page.locator('main .publications');
+    await list.waitFor();
+    assert.equal(await list.locator('.publication').count(),count);
+    assert(await list.evaluate(el=>el.scrollWidth<=el.clientWidth));
+    if(id==='iec62443-2-3')assert.equal(await list.locator('h4').innerText(),'Internationell rapport via SIS');
+    if(id==='iec62443-3-3'){
+     assert.equal(await list.locator('a[href*="elstandard.se"]').count(),1);
+     assert.match(await list.innerText(),/COR1:2014/);
+     assert.match(await list.innerText(),/AC 1/);
+    }
+   }
    // Every communication scenario presents the protocol examples in a single numbered step.
    await page.goto(url+'#exempel');
    for(const title of ['Nytt luftbehandlingsaggregat','Val av överordnad kommunikation','Upphandling till befintligt överordnat system']){
