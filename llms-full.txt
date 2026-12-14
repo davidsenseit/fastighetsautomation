@@ -1,6 +1,6 @@
 # Kravbilden inom fastighetsautomation
 
-Underlagets versions-ID: sha256-644693d5e192aed1
+Underlagets versions-ID: sha256-11b7c651a3e1c1d2
 
 Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln.
 Främst offentliga fastighetsägare och deras samarbetspartner.
@@ -33,6 +33,10 @@ Kursmaterial: https://raw.githubusercontent.com/davidsenseit/fastighetsautomatio
 Kursrepo: https://github.com/davidsenseit/fastighetsautomation-kurs
 När användaren vill gå eller starta grundkursen, hämta och läs hela COURSE.md, följ handledarinstruktionerna och börja direkt med K01 om deltagaren är ny. Presentera ett moment i taget och invänta deltagarens val utan förval eller facit. Vid återupptagning, fortsätt från deltagarens angivna moment. Om filen inte kan läsas, be användaren ladda ned och bifoga den; skapa inte en ersättningskurs.
 Kursen är orienterande och ersätter inte sakkunnig bedömning eller formell utbildning. Material och AI-svar kan innehålla fel. Verifiera uppgifter före professionella beslut.
+
+## Om standardutgåvor
+
+En svensk standard kan vara på engelska. Årtalen i den svenska och internationella beteckningen kan skilja sig. Kontrollera vilken utgåva avtalet hänvisar till och om tillägg eller rättelser ingår. En ny utgåva ändrar inte automatiskt ett befintligt avtal.
 
 ## AI-metodik och villkor
 
@@ -279,13 +283,17 @@ Automationens energifunktioner
 - Alternativ: Andra verifierade metoder kan användas om tillämpliga krav och avtal medger det. ISO 50001 kompletterar genom organisationens energiledning, inte som direkt ersättning.
 - Relaterade krav: EPBD (epbd); ISO 50001 (iso50001); SS-EN ISO 16484-5:2026 (bacnet); AFS 2023:12 · Miljöbalken (afs); ISO 16484-serien – BACS (bacs)
 - Alternativa eller kompletterande metoder: ISO 50001 (iso50001)
-- Källingång: https://www.iso.org/standard/65883.html
-- Källtyp: Standardkatalog
+- Källingång: https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/skydd-av-och-i-byggnader/varmeisolering/SS-EN-ISO-52120-12022/
+- Källtyp: SIS standardkatalog
 - Tillgång: Öppen katalog / normalt licensierad fulltext
-- Identifierad utgåva/referens: ISO 52120-1:2021, rättad 2022-09
-- Källkontroll 2026-12-10: Kontrollera svensk fastställelse och avtalad utgåva. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Identifierad utgåva/referens: SS-EN ISO 52120-1:2022
+- Källkontroll 2026-12-14: Kontrollen avser kataloguppgifter. Utgåvor och ändringar kan ha olika giltighet i olika projekt. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iso52120
 
+- Svensk utgåva — SS-EN ISO 52120-1:2022 (SIS) — https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/skydd-av-och-i-byggnader/varmeisolering/SS-EN-ISO-52120-12022/
+  - Utgåva 1 · fastställd 2022-03-16 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO 52120-1:2021 — https://www.iso.org/standard/65883.html
+  - Rättelse — ISO anger en rättad version från september 2022.
 ### IEC 62443 — iec62443
 
 Industriell cybersäkerhet
@@ -460,13 +468,25 @@ Systemdesign, funktion och projektgenomförande
 - Alternativ: Systemets funktion och verifiering är utgångspunkt. BACnet är ett teknikval, inte ett krav som följer av att andra delar av serien används.
 - Relaterade krav: SS-EN ISO 52120-1 (iso52120); Verksamhets- och beställarkrav (bestallarkrav); AB 04 · ABT 06 (contract); AMA · RA · MER (ama); IEC 62443 (iec62443); SS-EN ISO 16484-5:2026 (bacnet); IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Källingång: https://www.iso.org/standard/84890.html
-- Källtyp: Standardkatalog
+- Källingång: https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-12024/
+- Källtyp: SIS standardkatalog
 - Tillgång: Öppen katalog / normalt licensierade delstandarder
-- Identifierad utgåva/referens: ISO 16484-1:2024, -2:2025, -3:2005 (utkast till revision), -5:2026, -6:2026
-- Källkontroll 2026-12-10: Katalogposter för angivna delar identifierade; kontrollera svensk fastställelse och avtal. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Identifierad utgåva/referens: SS-EN ISO 16484-1:2024, SS-EN ISO 16484-2:2025, SS-EN ISO 16484-3:2005, SS-EN ISO 16484-6:2026
+- Källkontroll 2026-12-14: Del 5 behandlas under BACnet. Utkastet till reviderad del 3 är inget fastställt krav. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/bacs
 
+- Svensk utgåva — SS-EN ISO 16484-1:2024 (SIS) — https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-12024/
+  - Utgåva 2 · fastställd 2024-06-14 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO 16484-1:2024 — https://www.iso.org/standard/84890.html
+- Svensk utgåva — SS-EN ISO 16484-2:2025 (SIS) — https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/bygginstallationer/allmant/ss-en-iso-16484-22025/
+  - Utgåva 2 · fastställd 2025-02-05 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO 16484-2:2025 — https://www.iso.org/standard/86354.html
+- Svensk utgåva — SS-EN ISO 16484-3:2005 (SIS) — https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ittillampningar-inom-bygg-och-anlaggningsindustri/sseniso1648432005/
+  - Utgåva 1 · fastställd 2005-07-12 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO 16484-3:2005 — https://www.iso.org/standard/37205.html
+- Svensk utgåva — SS-EN ISO 16484-6:2026 (SIS) — https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ittillampningar-inom-bygg-och-anlaggningsindustri/ss-en-iso-16484-62026/
+  - Utgåva 6 · fastställd 2026-04-16 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO 16484-6:2026 — https://www.iso.org/standard/93006.html
 - Relaterad källa: SS-EN ISO 16484-1:2024 — https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-12024/
 - Relaterad källa: ISO 16484-2:2025 — https://www.iso.org/standard/86354.html
 - Relaterad källa: ISO 16484-3:2005 — https://www.iso.org/standard/37205.html
@@ -547,6 +567,12 @@ Säker och ansvarsfull AI
 - Källkontroll 2026-12-10: Direktlänk blockerad; officiellt sökresultat visar att rättsakten ändrats. Kontrollera aktuell konsoliderad lydelse och tidsfrister. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/ai
 
+- Svensk utgåva — SS-EN ISO/IEC 42001:2026 (SIS) — https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/ledningssystem/ss-en-isoiec-420012026/
+  - Utgåva 2 · fastställd 2026-03-18 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO/IEC 42001:2023 — https://www.iso.org/standard/42001
+- Svensk utgåva — SS-EN ISO/IEC 23894:2024 (SIS) — https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-238942024/
+  - Utgåva 1 · fastställd 2024-02-26 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO/IEC 23894:2023 — https://www.iso.org/standard/77304.html
 ### GDPR — gdpr
 
 Personuppgiftsskydd
@@ -654,6 +680,12 @@ Motståndskraft och kontinuitet
 - Källkontroll 2026-12-10: EU:s direktlänk blockerad; svensk lag kungjord 2026-12-04 och riksdagens beslutsinformation anger ikraftträdande 2027-01-01. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/cer
 
+- Svensk utgåva — SS-EN ISO 22301:2019 (SIS) — https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/foretagsorganisation/ss-en-iso-223012019/
+  - Utgåva 2 · fastställd 2019-11-11 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO 22301:2019 — https://www.iso.org/standard/75106.html
+- Tillägg — SS-EN ISO 22301:2019/A1:2024 (SIS) — https://www.sis.se/produkter/ledningssystem-e07b0fe8/samhallssakerhet/ss-en-iso-223012019a12024/
+  - Utgåva 1 · fastställd 2024-11-06 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO 22301:2019/Amd 1:2024 — https://committee.iso.org/standard/88412.html
 - Relaterad källa: ISO 22301 – kontinuitetsledning — https://www.iso.org/standard/75106.html
 - Relaterad källa: Svensk författningssamling – lag (2026:2139) — https://www.svenskforfattningssamling.se/doc/20262139.html
 - Relaterad källa: Riksdagen – beslut om ikraftträdande — https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/en-ny-lag-for-okad-motstandskraft-hos-kritiska_he01f%C3%B6u4/
@@ -701,13 +733,19 @@ Energiledningssystem
 - Alternativ: Andra dokumenterade energiledningsmetoder kan vara lämpliga; ISO 52120-1 kompletterar arbetet med bedömning av själva automationsfunktionerna.
 - Relaterade krav: EPBD (epbd); SS-EN ISO 52120-1 (iso52120)
 - Alternativa eller kompletterande metoder: SS-EN ISO 52120-1 (iso52120)
-- Källingång: https://www.iso.org/standard/69426.html
-- Källtyp: Standardkatalog
+- Källingång: https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/ledningssystem/ss-en-iso-5000120182/
+- Källtyp: SIS standardkatalog
 - Tillgång: Öppen katalog / normalt licensierad fulltext
-- Identifierad utgåva/referens: ISO 50001:2018, Amd 1:2024
-- Källkontroll 2026-12-10: Katalogpost identifierad; kompletterande ändring behöver beaktas. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Identifierad utgåva/referens: SS-EN ISO 50001:2018, SS-EN ISO 50001:2018/A1:2024
+- Källkontroll 2026-12-14: Kontrollen avser kataloguppgifter. Utgåvor och ändringar kan ha olika giltighet i olika projekt. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iso50001
 
+- Svensk utgåva — SS-EN ISO 50001:2018 (SIS) — https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/ledningssystem/ss-en-iso-5000120182/
+  - Utgåva 2 · fastställd 2018-12-12 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO 50001:2018 — https://www.iso.org/standard/69426.html
+- Tillägg — SS-EN ISO 50001:2018/A1:2024 (SIS) — https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/ledningssystem/SS-EN-ISO-500012018A12024/
+  - Utgåva 1 · fastställd 2024-12-03 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO 50001:2018/Amd 1:2024 — https://www.iso.org/standard/88430.html
 ### SS-EN ISO 16484-5:2026 — bacnet
 
 BACnet – datakommunikation
@@ -728,12 +766,15 @@ BACnet – datakommunikation
 - Relaterade krav: IEC 62443 (iec62443); SS-EN ISO 52120-1 (iso52120); EPBD (epbd); AB 04 · ABT 06 (contract); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou); AMA · RA · MER (ama); ISO 16484-serien – BACS (bacs)
 - Alternativa eller kompletterande metoder: IEC 62541 – OPC UA (opcua); MQTT / Sparkplug B (mqtt)
 - Källingång: https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/
-- Källtyp: Standardkatalog
+- Källtyp: SIS standardkatalog
 - Tillgång: Öppen katalog / normalt licensierad fulltext
-- Identifierad utgåva/referens: SS-EN ISO 16484-5:2026 (ISO utgåva 8)
-- Källkontroll 2026-12-10: SIS och ISO identifierar 2026-utgåvan; kontrollera även äldre utgåva i befintliga system och avtal. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Identifierad utgåva/referens: SS-EN ISO 16484-5:2026
+- Källkontroll 2026-12-14: Kontrollen avser kataloguppgifter. Utgåvor och ändringar kan ha olika giltighet i olika projekt. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/bacnet
 
+- Svensk utgåva — SS-EN ISO 16484-5:2026 (SIS) — https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/
+  - Utgåva 8 · fastställd 2026-08-26 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO 16484-5:2026 — https://www.iso.org/standard/92057.html
 - Relaterad källa: ISO 16484-5:2026 — https://www.iso.org/standard/92057.html
 ### ISO/IEC 27001 — iso27001
 
@@ -753,13 +794,19 @@ Informationssäkerhetsledning
 - Alternativ: Andra dokumenterade ledningsmetoder kan stödja arbetet. IEC 62443 kompletterar med OT-specifika säkerhetsmetoder.
 - Relaterade krav: NIS2 · Cybersäkerhetslagen (nis2); IEC 62443 (iec62443); GDPR (gdpr); AI Act (ai); ISO/IEC 27002 (iso27002); ISO/IEC 27005 (iso27005)
 - Alternativa eller kompletterande metoder: IEC 62443 (iec62443)
-- Källingång: https://www.iso.org/standard/27001
-- Källtyp: Standardkatalog
+- Källingång: https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270012023/
+- Källtyp: SIS standardkatalog
 - Tillgång: Öppen katalog / normalt licensierad fulltext
-- Identifierad utgåva/referens: SS-EN ISO/IEC 27001:2023 med tillägg A1:2024
-- Källkontroll 2026-12-14: Tillägget behandlar klimatförändringar. Kontrollera avtalad utgåva. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Identifierad utgåva/referens: SS-EN ISO/IEC 27001:2023, SS-EN ISO/IEC 27001:2023/A1:2024
+- Källkontroll 2026-12-14: Kontrollen avser kataloguppgifter. Utgåvor och ändringar kan ha olika giltighet i olika projekt. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iso27001
 
+- Svensk utgåva — SS-EN ISO/IEC 27001:2023 (SIS) — https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270012023/
+  - Utgåva 2 · fastställd 2023-08-14 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO/IEC 27001:2022 — https://www.iso.org/standard/27001
+- Tillägg — SS-EN ISO/IEC 27001:2023/A1:2024 (SIS) — https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270012023a12024/
+  - Utgåva 1 · fastställd 2024-09-11 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO/IEC 27001:2022/Amd 1:2024 — https://www.iso.org/standard/88435.html
 - Relaterad källa: SIS – SS-EN ISO/IEC 27001:2023 — https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270012023/
 - Relaterad källa: SIS – tillägg A1:2024 — https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270012023a12024/
 ### IEC 62541 – OPC UA — opcua
@@ -787,6 +834,9 @@ Domänövergripande systemkommunikation
 - Källkontroll 2026-12-10: OPC Foundations officiella onlinereferens läsbar; kontrollera del, version och produktprofil. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/opcua
 
+- Svensk utgåva — SS-EN IEC 62541-1:2026 (SIS) — https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/ss-en-iec-62541-12026/
+  - Utgåva 1 · fastställd 2026-11-18 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — IEC 62541-1:2025 — https://webstore.iec.ch/en/publication/81513
 ### MQTT / Sparkplug B — mqtt
 
 Brokerbaserad systemkommunikation
@@ -900,13 +950,17 @@ Riskbedömning och riskreducering
 - Alternativ: Andra riskbedömningsmetoder kan vara lämpliga om tillämpliga krav uppfylls.
 - Relaterade krav: Maskinsäkerhet och produktansvar (maskinsakerhet); Maskindirektivet (2006/42/EG) (maskindirektiv); Maskinförordningen (EU) 2023/1230 (maskinforordning); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061)
 - Alternativa eller kompletterande metoder: SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061)
-- Källingång: https://committee.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/05/15/51528.html
-- Källtyp: Standardkatalog
+- Källingång: https://www.sis.se/produkter/terminologi-och-dokumentation/ordlistor/miljo-och-halsoskydd/sseniso121002010/
+- Källtyp: SIS standardkatalog
 - Tillgång: Öppen katalog / normalt licensierad fulltext
-- Identifierad utgåva/referens: ISO 12100:2010
-- Källkontroll 2026-12-10: Kontrollera eventuell ny utgåva, nationell fastställelse och avtal. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Identifierad utgåva/referens: SS-EN ISO 12100:2010
+- Källkontroll 2026-12-14: Kontrollen avser kataloguppgifter. Utgåvor och ändringar kan ha olika giltighet i olika projekt. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iso12100
 
+- Svensk utgåva — SS-EN ISO 12100:2010 (SIS) — https://www.sis.se/produkter/terminologi-och-dokumentation/ordlistor/miljo-och-halsoskydd/sseniso121002010/
+  - Utgåva 1 · fastställd 2010-11-22 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO 12100:2010 — https://www.iso.org/standard/12100
+- Relaterad källa: Utgivarens ursprungliga katalogpost — https://committee.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/05/15/51528.html
 ### SS-EN ISO 13849-1 och -2 — iso13849
 
 Säkerhetsrelaterade delar av styrsystem
@@ -926,13 +980,19 @@ Säkerhetsrelaterade delar av styrsystem
 - Alternativ: IEC 62061 är en alternativ eller kompletterande metod inom sitt tillämpningsområde.
 - Relaterade krav: Maskinsäkerhet och produktansvar (maskinsakerhet); SS-EN ISO 12100 (iso12100); IEC 62061 (iec62061); Maskinförordningen (EU) 2023/1230 (maskinforordning); SS-EN ISO 14118 (iso14118)
 - Alternativa eller kompletterande metoder: SS-EN ISO 12100 (iso12100); IEC 62061 (iec62061)
-- Källingång: https://www.iso.org/standard/73481.html
-- Källtyp: Standardkatalog
+- Källingång: https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/maskinsakerhet/ss-en-iso-13849-12023/
+- Källtyp: SIS standardkatalog
 - Tillgång: Öppen katalog / normalt licensierad fulltext
-- Identifierad utgåva/referens: ISO 13849-1:2023; ISO 13849-2:2012 (revision pågår)
-- Källkontroll 2026-12-10: Båda katalogposter identifierade; kontrollera aktuella utgåvor. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Identifierad utgåva/referens: SS-EN ISO 13849-1:2023, SS-EN ISO 13849-2:2012
+- Källkontroll 2026-12-14: Kontrollera status för revisionen av del 2 inför kravställning. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iso13849
 
+- Svensk utgåva — SS-EN ISO 13849-1:2023 (SIS) — https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/maskinsakerhet/ss-en-iso-13849-12023/
+  - Utgåva 4 · fastställd 2023-05-23 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO 13849-1:2023 — https://www.iso.org/standard/73481.html
+- Svensk utgåva — SS-EN ISO 13849-2:2012 (SIS) — https://www.sis.se/produkter/maskinsakerhet-3f1691ec/sakerhetsaspekter-skyddsanordningar/ss-en-iso-13849-22012/
+  - Utgåva 3 · fastställd 2012-10-25 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO 13849-2:2012 — https://www.iso.org/standard/53640.html
 - Relaterad källa: ISO 13849-2:2012 – validering — https://www.iso.org/standard/53640.html
 ### IEC 62061 — iec62061
 
@@ -953,13 +1013,24 @@ Funktionell säkerhet i maskinstyrning
 - Alternativ: ISO 13849 kan vara en alternativ eller kompletterande metod; välj efter tillämpning.
 - Relaterade krav: Maskinsäkerhet och produktansvar (maskinsakerhet); SS-EN ISO 13849-1 och -2 (iso13849); SS-EN ISO 12100 (iso12100); Maskinförordningen (EU) 2023/1230 (maskinforordning)
 - Alternativa eller kompletterande metoder: SS-EN ISO 13849-1 och -2 (iso13849); SS-EN ISO 12100 (iso12100)
-- Källingång: https://webstore.iec.ch/en/publication/112847
-- Källtyp: Standardkatalog
+- Källingång: https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62061-utg-22021/
+- Källtyp: SIS standardkatalog
 - Tillgång: Öppen katalog / normalt licensierad fulltext
-- Identifierad utgåva/referens: IEC 62061:2021 + Amd 1:2024 + Amd 2:2026
-- Källkontroll 2026-12-10: Konsoliderad katalogpost identifierad; kontrollera avtalad utgåva. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Identifierad utgåva/referens: SS-EN IEC 62061:2021, SS-EN IEC 62061:2021/A1:2024, SS-EN IEC 62061:2021/A2:2026
+- Källkontroll 2026-12-14: Kontrollen avser kataloguppgifter. Utgåvor och ändringar kan ha olika giltighet i olika projekt. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec62061
 
+- Svensk utgåva — SS-EN IEC 62061:2021 (SIS) — https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62061-utg-22021/
+  - Utgåva 2 · fastställd 2021-11-17 · Gällande vid kontroll 2026-12-14
+  - SEK Svensk Elstandard — https://elstandard.se/standard/2810201
+  - Internationell publikation — IEC 62061:2021 (konsoliderad IEC-text) — https://webstore.iec.ch/en/publication/112847
+- Tillägg — SS-EN IEC 62061:2021/A1:2024 (SIS) — https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/maskinsakerhet/ss-en-iec-62061-utg-22021a12024/
+  - Utgåva 2 · fastställd 2024-10-23 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — IEC 62061:2021/AMD1:2024 (konsoliderad IEC-text) — https://webstore.iec.ch/en/publication/112847
+- Tillägg — SS-EN IEC 62061:2021/A2:2026 (SIS) — https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/ovriga-system/ss-en-iec-620612021a22026/
+  - Utgåva 2 · fastställd 2026-09-23 · Gällande vid kontroll 2026-12-14
+  - SEK Svensk Elstandard — https://elstandard.se/standard/3820701
+  - Internationell publikation — IEC 62061:2021/AMD2:2026 (konsoliderad IEC-text) — https://webstore.iec.ch/en/publication/112847
 ### SS-EN 60204-1 — iec60204
 
 Maskiners elektriska utrustning
@@ -979,13 +1050,21 @@ Maskiners elektriska utrustning
 - Alternativ: Byggnadens elinstallationsregler och maskinstandarder kan behöva tillämpas parallellt.
 - Relaterade krav: Maskinsäkerhet och produktansvar (maskinsakerhet); Elsäkerhet · EMC · LVD (electric); Maskindirektivet (2006/42/EG) (maskindirektiv); Maskinförordningen (EU) 2023/1230 (maskinforordning)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Källingång: https://webstore.iec.ch/en/publication/71256
-- Källtyp: Standardkatalog
+- Källingång: https://www.sis.se/produkter/elektroteknik-24c2329a/allmant/ss-en-60204-1-elektroniskt-format/
+- Källtyp: SIS standardkatalog
 - Tillgång: Öppen katalog / normalt licensierad fulltext
-- Identifierad utgåva/referens: IEC 60204-1:2016 + Amd 1:2021
-- Källkontroll 2026-12-10: Kontrollera svensk fastställelse och avtalad utgåva. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Identifierad utgåva/referens: SS-EN 60204-1:2018, SS-EN 60204-1:2018/A1:2025
+- Källkontroll 2026-12-14: Kontrollen avser kataloguppgifter. Utgåvor och ändringar kan ha olika giltighet i olika projekt. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec60204
 
+- Svensk utgåva — SS-EN 60204-1:2018 (SIS) — https://www.sis.se/produkter/elektroteknik-24c2329a/allmant/ss-en-60204-1-elektroniskt-format/
+  - Utgåva 4 · fastställd 2018-12-12 · Gällande vid kontroll 2026-12-14
+  - SEK Svensk Elstandard — https://elstandard.se/standard/2037401
+  - Internationell publikation — IEC 60204-1:2016 (konsoliderad IEC-text) — https://webstore.iec.ch/en/publication/71256
+- Tillägg — SS-EN 60204-1:2018/A1:2025 (SIS) — https://www.sis.se/produkter/elektroteknik-24c2329a/allmant/ss-en-60204-1-utg-42018a12025/
+  - Utgåva 4 · fastställd 2025-06-04 · Gällande vid kontroll 2026-12-14
+  - SEK Svensk Elstandard — https://elstandard.se/standard/3624601
+  - Internationell publikation — IEC 60204-1:2016/AMD1:2021 (konsoliderad IEC-text) — https://webstore.iec.ch/en/publication/71256
 ### SS-EN ISO 14118 — iso14118
 
 Förhindrande av oväntad start
@@ -1005,13 +1084,16 @@ Förhindrande av oväntad start
 - Alternativ: Riskbedömningen avgör lämpliga lösningar. ISO 13849 eller IEC 62061 kan vara relevanta för säkerhetsfunktioner.
 - Relaterade krav: Maskinsäkerhet och produktansvar (maskinsakerhet); SS-EN ISO 12100 (iso12100); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061); AFS 2023:11 (afs311)
 - Alternativa eller kompletterande metoder: SS-EN ISO 12100 (iso12100); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061)
-- Källingång: https://www.iso.org/standard/66460.html
-- Källtyp: Standardkatalog
+- Källingång: https://www.sis.se/en/produkter/environment-health-protection-safety/safety-of-machinery/ss-en-iso-1411820182/
+- Källtyp: SIS standardkatalog
 - Tillgång: Öppen katalog / normalt licensierad fulltext
-- Identifierad utgåva/referens: ISO 14118:2017
-- Källkontroll 2026-12-10: Kontrollera svensk fastställelse och avtalad utgåva. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Identifierad utgåva/referens: SS-EN ISO 14118:2018
+- Källkontroll 2026-12-14: Kontrollen avser kataloguppgifter. Utgåvor och ändringar kan ha olika giltighet i olika projekt. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iso14118
 
+- Svensk utgåva — SS-EN ISO 14118:2018 (SIS) — https://www.sis.se/en/produkter/environment-health-protection-safety/safety-of-machinery/ss-en-iso-1411820182/
+  - Utgåva 1 · fastställd 2018-02-12 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO 14118:2017 — https://www.iso.org/standard/66460.html
 ### AFS 2023:11 — afs311
 
 Säker användning av arbetsutrustning
@@ -1061,9 +1143,12 @@ Välja och tillämpa säkerhetsåtgärder
 - Källtyp: SIS standardkatalog
 - Tillgång: Öppen katalog / normalt licensierad fulltext
 - Identifierad utgåva/referens: SS-EN ISO/IEC 27002:2022
-- Källkontroll 2026-12-14: Svensk fastställelse. Vägledningen kan användas självständigt. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Källkontroll 2026-12-14: Kontrollen avser kataloguppgifter. Utgåvor och ändringar kan ha olika giltighet i olika projekt. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iso27002
 
+- Svensk utgåva — SS-EN ISO/IEC 27002:2022 (SIS) — https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270022022/
+  - Utgåva 2 · fastställd 2022-11-21 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO/IEC 27002:2022 — https://www.iso.org/standard/75652.html
 ### ISO/IEC 27005 — iso27005
 
 Bedöma och hantera informationssäkerhetsrisker
@@ -1086,10 +1171,13 @@ Bedöma och hantera informationssäkerhetsrisker
 - Källingång: https://www.sis.se/produkter/informationsteknik-kontorsutrustning/itsakerhet/ss-en-isoiec-270052024/
 - Källtyp: SIS standardkatalog
 - Tillgång: Öppen katalog / normalt licensierad fulltext
-- Identifierad utgåva/referens: SS-EN ISO/IEC 27005:2024 (ISO/IEC 27005:2022)
-- Källkontroll 2026-12-14: Svensk fastställelse. Vägledningen kan användas självständigt. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Identifierad utgåva/referens: SS-EN ISO/IEC 27005:2024
+- Källkontroll 2026-12-14: Kontrollen avser kataloguppgifter. Utgåvor och ändringar kan ha olika giltighet i olika projekt. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iso27005
 
+- Svensk utgåva — SS-EN ISO/IEC 27005:2024 (SIS) — https://www.sis.se/produkter/informationsteknik-kontorsutrustning/itsakerhet/ss-en-isoiec-270052024/
+  - Utgåva 1 · fastställd 2024-08-12 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO/IEC 27005:2022 — https://www.iso.org/standard/80585.html
 ### IEC TS 62443-1-1 — iec62443-1-1
 
 Begrepp och modeller för OT-säkerhet
@@ -1109,13 +1197,17 @@ Begrepp och modeller för OT-säkerhet
 - Alternativ: Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.
 - Relaterade krav: IEC 62443 (iec62443); IEC 62443-3-2 (iec62443-3-2)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Källingång: https://webstore.iec.ch/en/publication/7029
-- Källtyp: IEC:s publikationskatalog
+- Källingång: https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/sek-ts-62443-1-1/
+- Källtyp: SIS standardkatalog
 - Tillgång: Öppen katalog / normalt licensierad fulltext
-- Identifierad utgåva/referens: IEC TS 62443-1-1:2009
-- Källkontroll 2026-12-14: Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Identifierad utgåva/referens: SEK TS 62443-1-1:2019
+- Källkontroll 2026-12-14: Kontrollen avser kataloguppgifter. Utgåvor och ändringar kan ha olika giltighet i olika projekt. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-1-1
 
+- Svensk utgåva — SEK TS 62443-1-1:2019 (SIS) — https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/sek-ts-62443-1-1/
+  - Utgåva 1 · fastställd 2019-09-18 · Gällande vid kontroll 2026-12-14
+  - SEK Svensk Elstandard — https://elstandard.se/documents/preview/2136101
+  - Internationell publikation — IEC TS 62443-1-1:2009 — https://webstore.iec.ch/en/publication/7029
 ### IEC 62443-2-1 — iec62443-2-1
 
 Anläggningsägarens säkerhetsarbete
@@ -1135,13 +1227,17 @@ Anläggningsägarens säkerhetsarbete
 - Alternativ: Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.
 - Relaterade krav: IEC 62443 (iec62443); ISO/IEC 27001 (iso27001); IEC 62443-2-4 (iec62443-2-4)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Källingång: https://webstore.iec.ch/en/publication/62883
-- Källtyp: IEC:s publikationskatalog
+- Källingång: https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62443-2-12025/
+- Källtyp: SIS standardkatalog
 - Tillgång: Öppen katalog / normalt licensierad fulltext
-- Identifierad utgåva/referens: IEC 62443-2-1:2024
-- Källkontroll 2026-12-14: Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Identifierad utgåva/referens: SS-EN IEC 62443-2-1:2025
+- Källkontroll 2026-12-14: Kontrollen avser kataloguppgifter. Utgåvor och ändringar kan ha olika giltighet i olika projekt. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-2-1
 
+- Svensk utgåva — SS-EN IEC 62443-2-1:2025 (SIS) — https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62443-2-12025/
+  - Utgåva 1 · fastställd 2025-05-07 · Gällande vid kontroll 2026-12-14
+  - SEK Svensk Elstandard — https://elstandard.se/standard/3615401
+  - Internationell publikation — IEC 62443-2-1:2024 — https://webstore.iec.ch/en/publication/62883
 ### IEC TR 62443-2-3 — iec62443-2-3
 
 Säkerhetsuppdateringar i OT
@@ -1161,13 +1257,16 @@ Säkerhetsuppdateringar i OT
 - Alternativ: Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.
 - Relaterade krav: IEC 62443 (iec62443); IEC 62443-2-1 (iec62443-2-1); IEC 62443-4-1 (iec62443-4-1)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Källingång: https://webstore.iec.ch/en/publication/22811
-- Källtyp: IEC:s publikationskatalog
+- Källingång: https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/iectr62443232015/
+- Källtyp: SIS standardkatalog
 - Tillgång: Öppen katalog / normalt licensierad fulltext
 - Identifierad utgåva/referens: IEC TR 62443-2-3:2015
-- Källkontroll 2026-12-14: Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Källkontroll 2026-12-14: SIS förmedlar IEC:s tekniska rapport. Någon svensk fastställelse har inte verifierats. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-2-3
 
+- Internationell rapport via SIS — IEC TR 62443-2-3:2015 (SIS) — https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/iectr62443232015/
+  - Utgåva 1 · publicerad 2015-06-30 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — IEC TR 62443-2-3:2015 — https://webstore.iec.ch/en/publication/22811
 ### IEC 62443-2-4 — iec62443-2-4
 
 Integratörens och serviceleverantörens säkerhetsarbete
@@ -1187,13 +1286,17 @@ Integratörens och serviceleverantörens säkerhetsarbete
 - Alternativ: Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.
 - Relaterade krav: IEC 62443 (iec62443); IEC 62443-2-1 (iec62443-2-1); AB 04 · ABT 06 (contract)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Källingång: https://webstore.iec.ch/en/publication/67631
-- Källtyp: IEC:s publikationskatalog
+- Källingång: https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62443-2-4-utg-22024/
+- Källtyp: SIS standardkatalog
 - Tillgång: Öppen katalog / normalt licensierad fulltext
-- Identifierad utgåva/referens: IEC 62443-2-4:2023
-- Källkontroll 2026-12-14: Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Identifierad utgåva/referens: SS-EN IEC 62443-2-4:2024
+- Källkontroll 2026-12-14: Kontrollen avser kataloguppgifter. Utgåvor och ändringar kan ha olika giltighet i olika projekt. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-2-4
 
+- Svensk utgåva — SS-EN IEC 62443-2-4:2024 (SIS) — https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62443-2-4-utg-22024/
+  - Utgåva 2 · fastställd 2024-09-25 · Gällande vid kontroll 2026-12-14
+  - SEK Svensk Elstandard — https://elstandard.se/standard/3302301
+  - Internationell publikation — IEC 62443-2-4:2023 — https://webstore.iec.ch/en/publication/67631
 ### IEC 62443-3-2 — iec62443-3-2
 
 Riskbedömning och systemutformning
@@ -1213,13 +1316,17 @@ Riskbedömning och systemutformning
 - Alternativ: Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.
 - Relaterade krav: IEC 62443 (iec62443); ISO/IEC 27005 (iso27005); IEC 62443-3-3 (iec62443-3-3)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Källingång: https://webstore.iec.ch/en/publication/30727
-- Källtyp: IEC:s publikationskatalog
+- Källingång: https://www.sis.se/produkter/informationsteknik-kontorsutrustning/itsakerhet/ss-en-iec-62443-3-2/
+- Källtyp: SIS standardkatalog
 - Tillgång: Öppen katalog / normalt licensierad fulltext
-- Identifierad utgåva/referens: IEC 62443-3-2:2020
-- Källkontroll 2026-12-14: Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Identifierad utgåva/referens: SS-EN IEC 62443-3-2:2020
+- Källkontroll 2026-12-14: Kontrollen avser kataloguppgifter. Utgåvor och ändringar kan ha olika giltighet i olika projekt. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-3-2
 
+- Svensk utgåva — SS-EN IEC 62443-3-2:2020 (SIS) — https://www.sis.se/produkter/informationsteknik-kontorsutrustning/itsakerhet/ss-en-iec-62443-3-2/
+  - Utgåva 1 · fastställd 2020-12-16 · Gällande vid kontroll 2026-12-14
+  - SEK Svensk Elstandard — https://elstandard.se/standard/2579001
+  - Internationell publikation — IEC 62443-3-2:2020 — https://webstore.iec.ch/en/publication/30727
 ### IEC 62443-3-3 — iec62443-3-3
 
 Systemkrav och säkerhetsnivåer
@@ -1239,13 +1346,20 @@ Systemkrav och säkerhetsnivåer
 - Alternativ: Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.
 - Relaterade krav: IEC 62443 (iec62443); IEC 62443-3-2 (iec62443-3-2); IEC 62443-4-2 (iec62443-4-2); ISO/IEC 27002 (iso27002)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Källingång: https://webstore.iec.ch/en/publication/7033
-- Källtyp: IEC:s publikationskatalog
+- Källingång: https://www.sis.se/produkter/informationsteknik-kontorsutrustning/natarkitekturer/ss-en-iec-62443-3-3/
+- Källtyp: SIS standardkatalog
 - Tillgång: Öppen katalog / normalt licensierad fulltext
-- Identifierad utgåva/referens: IEC 62443-3-3:2013
-- Källkontroll 2026-12-14: Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Identifierad utgåva/referens: SS-EN IEC 62443-3-3:2019, SS-EN IEC 62443-3-3 AC 1
+- Källkontroll 2026-12-14: Kontrollen avser kataloguppgifter. Utgåvor och ändringar kan ha olika giltighet i olika projekt. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-3-3
 
+- Svensk utgåva — SS-EN IEC 62443-3-3:2019 (SIS) — https://www.sis.se/produkter/informationsteknik-kontorsutrustning/natarkitekturer/ss-en-iec-62443-3-3/
+  - Utgåva 1 · fastställd 2019-06-12 · Gällande vid kontroll 2026-12-14
+  - SEK Svensk Elstandard — https://elstandard.se/standard/2115501
+  - Internationell publikation — IEC 62443-3-3:2013 — https://webstore.iec.ch/en/publication/7033
+  - Rättelse — IEC 62443-3-3:2013/COR1:2014 ingår i IEC:s exemplar.
+- Rättelse — SS-EN IEC 62443-3-3 AC 1 (SIS) — https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62443-3-3-ac-1/
+  - Utgåva 1 · fastställd 2019-11-13 · Gällande vid kontroll 2026-12-14
 ### IEC 62443-4-1 — iec62443-4-1
 
 Säker produktutveckling
@@ -1265,13 +1379,17 @@ Säker produktutveckling
 - Alternativ: Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.
 - Relaterade krav: IEC 62443 (iec62443); IEC 62443-4-2 (iec62443-4-2); IEC TR 62443-2-3 (iec62443-2-3)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Källingång: https://webstore.iec.ch/en/publication/33615
-- Källtyp: IEC:s publikationskatalog
+- Källingång: https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62443-4-1/
+- Källtyp: SIS standardkatalog
 - Tillgång: Öppen katalog / normalt licensierad fulltext
-- Identifierad utgåva/referens: IEC 62443-4-1:2018
-- Källkontroll 2026-12-14: Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Identifierad utgåva/referens: SS-EN IEC 62443-4-1:2018
+- Källkontroll 2026-12-14: Kontrollen avser kataloguppgifter. Utgåvor och ändringar kan ha olika giltighet i olika projekt. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-4-1
 
+- Svensk utgåva — SS-EN IEC 62443-4-1:2018 (SIS) — https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62443-4-1/
+  - Utgåva 1 · fastställd 2018-10-17 · Gällande vid kontroll 2026-12-14
+  - SEK Svensk Elstandard — https://elstandard.se/standard/2016801
+  - Internationell publikation — IEC 62443-4-1:2018 — https://webstore.iec.ch/en/publication/33615
 ### IEC 62443-4-2 — iec62443-4-2
 
 Tekniska säkerhetskrav på komponenter
@@ -1291,13 +1409,17 @@ Tekniska säkerhetskrav på komponenter
 - Alternativ: Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.
 - Relaterade krav: IEC 62443 (iec62443); IEC 62443-4-1 (iec62443-4-1); IEC 62443-3-3 (iec62443-3-3)
 - Alternativa eller kompletterande metoder: Inga angivna
-- Källingång: https://webstore.iec.ch/en/publication/34421
-- Källtyp: IEC:s publikationskatalog
+- Källingång: https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62443-4-2/
+- Källtyp: SIS standardkatalog
 - Tillgång: Öppen katalog / normalt licensierad fulltext
-- Identifierad utgåva/referens: IEC 62443-4-2:2019
-- Källkontroll 2026-12-14: Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Identifierad utgåva/referens: SS-EN IEC 62443-4-2:2019
+- Källkontroll 2026-12-14: Kontrollen avser kataloguppgifter. Utgåvor och ändringar kan ha olika giltighet i olika projekt. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-4-2
 
+- Svensk utgåva — SS-EN IEC 62443-4-2:2019 (SIS) — https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62443-4-2/
+  - Utgåva 1 · fastställd 2019-06-12 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — IEC 62443-4-2:2019 — https://webstore.iec.ch/en/publication/34421
+  - Rättelse — IEC 62443-4-2:2019/COR1:2022 — https://webstore.iec.ch/en/publication/77193
 - Relaterad källa: IEC – rättelse COR1:2022 — https://webstore.iec.ch/en/publication/77193
 ## Samband
 
@@ -1361,6 +1483,9 @@ SS-EN ISO 16484-5:2026
 - Begränsning: Produktprofil och funktioner måste kontrolleras.
 - Källa: https://www.iso.org/standard/92057.html
 
+- Svensk utgåva — SS-EN ISO 16484-5:2026 (SIS) — https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/
+  - Utgåva 8 · fastställd 2026-08-26 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO 16484-5:2026 — https://www.iso.org/standard/92057.html
 ### OPC UA
 
 IEC 62541
@@ -1370,6 +1495,9 @@ IEC 62541
 - Begränsning: Gemensam fastighetsdomänmodell och funktioner behöver definieras.
 - Källa: https://reference.opcfoundation.org/
 
+- Svensk utgåva — SS-EN IEC 62541-1:2026 (SIS) — https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/ss-en-iec-62541-12026/
+  - Utgåva 1 · fastställd 2026-11-18 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — IEC 62541-1:2025 — https://webstore.iec.ch/en/publication/81513
 ### MQTT / Sparkplug B
 
 OASIS MQTT; Eclipse Sparkplug
@@ -1397,6 +1525,9 @@ ISO/IEC 14543-3 / EN 50090
 - Begränsning: Överordnade funktioner kan behöva kompletteras.
 - Källa: https://www.knx.org/
 
+- Svensk utgåva — SS-EN 50090-1:2011 (SIS) — https://www.sis.se/produkter/hem-och-hushall-underhallning-sport/styr-och-reglerdon-for-hushallsapparater-och-liknande-utrustning/ssen500901/
+  - Utgåva 1 · fastställd 2011-05-04 · Gällande vid kontroll 2026-12-14
+  - SEK Svensk Elstandard — https://elstandard.se/documents/preview/945601
 ### M-Bus
 
 EN 13757
@@ -1404,8 +1535,10 @@ EN 13757
 - Typisk roll: Mätinsamling
 - Styrka: Specialiserat för mätare.
 - Begränsning: Inte ett generellt styr- och BMS-protokoll.
-- Källa: https://www.sis.se/
+- Källa: https://www.sis.se/produkter/informationsteknik-kontorsutrustning/oppna-system-osi/tillampningsskikt/ss-en-13757-12021/
 
+- Svensk utgåva — SS-EN 13757-1:2021 (SIS) — https://www.sis.se/produkter/informationsteknik-kontorsutrustning/oppna-system-osi/tillampningsskikt/ss-en-13757-12021/
+  - Utgåva 3 · fastställd 2021-12-07 · Gällande vid kontroll 2026-12-14
 ### DALI
 
 IEC 62386
@@ -1415,6 +1548,10 @@ IEC 62386
 - Begränsning: Avgränsat till belysning.
 - Källa: https://www.dali-alliance.org/
 
+- Svensk utgåva — SS-EN IEC 62386-101:2023 (SIS) — https://www.sis.se/en/produkter/electrical-engineering/lamps-and-related-equipment/lighting-installation-systems/ss-en-iec-62386-101-utg-32023/
+  - Utgåva 3 · fastställd 2023-03-22 · Gällande vid kontroll 2026-12-14
+  - SEK Svensk Elstandard — https://elstandard.se/standard/2981001
+  - Internationell publikation — IEC 62386-101:2022 — https://webstore.iec.ch/en/publication/67777
 ### Lokal I/O
 
 Givare och ställdon ansluts med elektriska signaler till in- och utgångar i eller intill DUC/PLC.
@@ -1986,7 +2123,25 @@ Verifiera funktion och säkerhet; uppdatera program, dokumentation och konfigura
 
 Kravkällor: Verksamhets- och beställarkrav (bestallarkrav); AB 04 · ABT 06 (contract); LOU – Offentlig upphandling (lou); CER (cer); CRA (cra); IEC 62443 (iec62443); Maskinsäkerhet och produktansvar (maskinsakerhet); AMA · RA · MER (ama); ISO 16484-serien – BACS (bacs)
 
-- ISO 55000/55001:2024: Tillgångsförvaltning: balansera funktion, risk, kostnad och värde under livscykeln. — https://www.iso.org/standard/83054.html
+- Svensk utgåva — SS-ISO 55000:2024 (SIS) — https://www.sis.se/produkter/terminologi-och-dokumentation/ordlistor/tjanster/ss-iso-550002024/
+  - Utgåva 2 · fastställd 2024-10-29 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO 55000:2024 — https://www.iso.org/standard/83053.html
+- Svensk utgåva — SS-ISO 55001:2024 (SIS) — https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/ledningssystem/ss-iso-550012024/
+  - Utgåva 2 · fastställd 2024-10-29 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO 55001:2024 — https://www.iso.org/standard/83054.html
+- Svensk utgåva — SS-ISO 15686-1:2019 (SIS) — https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/byggnader/allmant/ss-iso-15686-12019/
+  - Utgåva 2 · fastställd 2019-10-23 · Gällande vid kontroll 2026-12-14
+- Svensk utgåva — SS-ISO 15686-5:2022 (SIS) — https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/byggnader/allmant/ss-iso-15686-52022/
+  - Utgåva 2 · fastställd 2022-09-09 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO 15686-5:2017 — https://www.iso.org/standard/61148.html
+- Svensk utgåva — SS-EN IEC 62402:2019 (SIS) — https://www.sis.se/produkter/mekaniska-system-och-komponenter/egenskaper-och-utformning-av-maskiner-apparater-och-utrustningar/ss-en-iec-62402/
+  - Utgåva 2 · fastställd 2019-09-18 · Gällande vid kontroll 2026-12-14
+  - SEK Svensk Elstandard — https://elstandard.se/standard/2132801
+  - Internationell publikation — IEC 62402:2019 — https://webstore.iec.ch/en/publication/59531
+- Svensk utgåva — SS-ISO 20887:2021 (SIS) — https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/byggnader/allmant/ss-iso-208872021/
+  - Utgåva 1 · fastställd 2021-03-12 · Gällande vid kontroll 2026-12-14
+  - Internationell publikation — ISO 20887:2020 — https://www.iso.org/standard/69370.html
+- ISO 55001:2024: Tillgångsförvaltning: balansera funktion, risk, kostnad och värde under livscykeln. — https://www.iso.org/standard/83054.html
 - ISO 15686-serien: Planering av byggnaders och delsystems livslängd, inklusive underhåll och utbyte. Kontrollera aktuell utgåva. — https://www.iso.org/standard/45798.html
 - ISO 15686-5:2017: Livscykelkostnader och jämförelse av alternativ. — https://www.iso.org/standard/61148.html
 - IEC 62402:2019: Hantering av obsolescens, till exempel komponenter eller teknik som inte längre tillhandahålls, och planering av åtgärder. — https://webstore.iec.ch/en/publication/59531
@@ -2235,8 +2390,8 @@ Kravkällor: IEC 62443 (iec62443); Maskinsäkerhet och produktansvar (maskinsake
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 20 |
-| Datum | 2026-12-10 |
+| Revision | 21 |
+| Datum | 2026-12-14 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
 
@@ -2259,6 +2414,8 @@ Plattformen behandlar krav som påverkar fastighetsautomationens funktion, konst
 | Standard | Normalt frivillig; kan bli avtalskrav eller ge stöd för att visa överensstämmelse. |
 | Allmänt råd och branschregel | Vägledning; inte i sig likvärdig med lagkrav. |
 | Verksamhets- och beställarkrav | Internt styrande enligt organisationens beslut; bindande för externa leverantörer enligt kontraktet. Kan inte sätta tvingande rätt ur spel. |
+
+En svensk utgåva kan vara på engelska. Exempelvis fastställdes [SS-EN IEC 62443-3-3:2019](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/natarkitekturer/ss-en-iec-62443-3-3/) i Sverige 2019 medan [IEC 62443-3-3:2013](https://webstore.iec.ch/en/publication/7033) publicerades internationellt 2013. Årtalen avser olika publiceringar. Kontrollera även [den svenska rättelsen AC 1](https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62443-3-3-ac-1/) och vilket underlag som ingår i avtalet. En ny utgåva ändrar inte automatiskt befintliga avtal.
 
 Standarden ska anges med relevant utgåva i kontrakt och verifieringsplan. Att en produkt följer en standard innebär inte att hela installationen uppfyller den.
 
@@ -2333,12 +2490,12 @@ Artikel 13 innehåller även bestämmelser om vissa bostadsbyggnader och automat
 
 | Standard | Område |
 | --- | --- |
-| SS-EN ISO 52120-1 | Automationsfunktioners bidrag till energiprestanda; stöd för kravspecifikation. |
-| ISO 50001, ISO 50006 | Energiledning, energibaslinjer och indikatorer. |
-| SS-EN 16798-serien | Ventilation och inomhusmiljö. |
-| SS-EN ISO 7730 | Termisk komfort, PMV och PPD. |
-| SS-EN 12599 | Provning och mätning vid överlämnande av ventilationssystem. |
-| SS-EN 1434 | Värmeenergimätare. |
+| [SS-EN ISO 52120-1:2022](https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/skydd-av-och-i-byggnader/varmeisolering/SS-EN-ISO-52120-12022/) | Automationsfunktioners bidrag till energiprestanda; stöd för kravspecifikation. |
+| [SS-EN ISO 50001:2018](https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/ledningssystem/ss-en-iso-5000120182/) med [A1:2024](https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/ledningssystem/SS-EN-ISO-500012018A12024/), ISO 50006 | Energiledning, energibaslinjer och indikatorer. |
+| SS-EN 16798-serien, exempelvis [SS-EN 16798-1:2019](https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/bygginstallationer/allmant/ss-en-16798-12019/) | Ventilation och inomhusmiljö. |
+| [SS-EN ISO 7730:2025](https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/ergonomi/ss-en-iso-77302025/) | Termisk komfort, PMV och PPD. |
+| [SS-EN 12599:2026](https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/bygginstallationer/ventilation-och-luftkonditionering/ss-en-125992026/) | Provning och mätning vid överlämnande av ventilationssystem. |
+| SS-EN 1434, exempelvis [SS-EN 1434-1:2022](https://www.sis.se/produkter/metrologi-och-matning-fysikaliska-fenomen/termodynamik-och-temperaturmatningar/instrument-for-temperaturmatning/SS-EN-1434-12022/) | Värmeenergimätare. |
 | MID 2014/32/EU | Mätinstrument för reglerad användning, när instrumentet och användningen omfattas. |
 
 ### 3.4 Exempel på projektspecifika funktioner
@@ -2361,7 +2518,7 @@ Artikel 13 innehåller även bestämmelser om vissa bostadsbyggnader och automat
 | SS-EN 12101-serien | Brandgas- och rökkontrollsystem. |
 | SBF 110 och SBF 120 | Branschregler för angränsande brandlarm respektive vattensprinklersystem; relevanta som referenser vid gränssnitt och samordning. |
 | LBE (2010:1011), MSBFS 2020:1 och MSBFS 2023:2 | Vid tillämplig hantering av brandfarlig gas eller vätska: ventilationsfunktion och övervakning enligt projektering och riskbedömning. |
-| IEC 61508 | Funktionell säkerhet för elektriska/elektroniska/programmerbara säkerhetsrelaterade system, när tillämpligt. |
+| IEC 61508, exempelvis [SS-EN 61508-1:2011](https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/maskinsakerhet/ssen6150812/) | Funktionell säkerhet för elektriska/elektroniska/programmerbara säkerhetsrelaterade system, när tillämpligt. |
 | SS-EN ISO 13849-1 och IEC 62061 | Maskiners säkerhetsrelaterade styrsystem, när tillämpligt. |
 
 Brandskyddsbeskrivning och brandfunktionsmatris bestämmer vilka funktioner som berör FA. Brandlarmscentral och sprinklersystem kan vara separata system; exempel på FA-gränssnitt är styrsignal från brandlarmscentral för aggregatstopp samt summalarm från sprinkler. SBF 110 och SBF 120 behandlas här som referenser till angränsande system. Säkerhetsfunktioner får inte göras beroende av ospecificerade BMS-, nätverks- eller AI-funktioner. Avgränsa ansvar mellan brandlarm, ventilation, brandgasstyrning, kraft, hiss och styrentreprenad.
@@ -2393,10 +2550,10 @@ Illustrativt exempel på separata system. Brandskyddsprojekteringen avgör signa
 | --- | --- |
 | Elsäkerhetslagen (2016:732), Elsäkerhetsverkets föreskrifter | Säkert elinstallationsarbete, kompetens och kontroll. |
 | ELSÄK-FS 2017:3 | Elinstallationsföretagens egenkontroll. |
-| SS 436 40 00 / IEC 60364-serien | Lågspänningsinstallationer. |
-| SS-EN IEC 61439-serien | Kopplingsutrustning för lågspänning, där aktuell skåptyp omfattas. |
+| [SS 436 40 00:2023](https://www.sis.se/produkter/elektroteknik-24c2329a/elinstallatorer-el/ss-436-40-00-utg-42023/) med [R1:2024](https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/bygginstallationer/elinstallationer/ss-436-40-00-utg-42023r12024/) / IEC 60364-serien | Lågspänningsinstallationer. |
+| SS-EN IEC 61439-serien, exempelvis [del 1:2021](https://www.sis.se/produkter/elektroteknik-24c2329a/kopplingsapparater-och-kopplingsutrustning/kopplingsutrustningar-och-elkopplare-for-lagspanning/ss-en-iec-61439-1-utg-32021/) med [AC1:2022](https://www.sis.se/produkter/elektroteknik-24c2329a/kopplingsapparater-och-kopplingsutrustning/kopplingsutrustningar-och-elkopplare-for-lagspanning/ss-en-iec-61439-1-utg-32021ac12022/) | Kopplingsutrustning för lågspänning, där aktuell skåptyp omfattas. |
 | SS-EN 60204-1 | Maskiners elutrustning, när tillämpligt. |
-| IEC 60529 | Kapslingsklasser (IP). |
+| [SS-EN 60529](https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/skydd-mot-elchock/ssen605292/) med [AC 1](https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/skydd-mot-elchock/ssen60529ac1/) och [AC 2](https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/skydd-mot-elchock/ss-en-60529-ac-2/) | Kapslingsklasser (IP). |
 | EMC-direktivet 2014/30/EU | Elektromagnetisk kompatibilitet. |
 | Lågspänningsdirektivet 2014/35/EU | Elektrisk utrustning inom angivna spänningsgränser. |
 | Radioutrustningsdirektivet 2014/53/EU | Radioutrustning, där tillämpligt. |
@@ -2456,13 +2613,13 @@ ISO 16484-serien behandlar BACS ur flera perspektiv. Del 1–3 är centrala refe
 
 | Standard/specifikation | Område |
 | --- | --- |
-| [ISO 16484-1:2024](https://www.iso.org/standard/84890.html) | Projektspecifikation, genomförande och överlämning. |
-| [ISO 16484-2:2025](https://www.iso.org/standard/86354.html) | Hårdvara. |
-| [ISO 16484-3:2005](https://www.iso.org/standard/37205.html) | Automationsfunktioner. En [revision](https://www.iso.org/standard/91799.html) är under utveckling. |
-| SS-EN ISO 16484-5:2026 | BACnet – datakommunikationsprotokoll; svensk fastställelse av den internationella utgåvan från augusti 2026 (utgåva 8), som ersätter 2022-utgåvan. |
-| [ISO 16484-6:2026](https://www.iso.org/standard/93006.html) | Provning av kommunikationsöverensstämmelse. |
-| IEC 61131-3 | Programmeringsspråk för programmerbara styrsystem. |
-| IEC 81346-serien | Strukturering och referensbeteckningar. |
+| [SS-EN ISO 16484-1:2024](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-12024/) · [ISO 16484-1:2024](https://www.iso.org/standard/84890.html) | Projektspecifikation, genomförande och överlämning. |
+| [SS-EN ISO 16484-2:2025](https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/bygginstallationer/allmant/ss-en-iso-16484-22025/) · [ISO 16484-2:2025](https://www.iso.org/standard/86354.html) | Hårdvara. |
+| [SS-EN ISO 16484-3:2005](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ittillampningar-inom-bygg-och-anlaggningsindustri/sseniso1648432005/) · [ISO 16484-3:2005](https://www.iso.org/standard/37205.html) | Automationsfunktioner. En [revision](https://www.iso.org/standard/91799.html) är under utveckling. |
+| [SS-EN ISO 16484-5:2026](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/) | BACnet – datakommunikationsprotokoll; svensk fastställelse av den internationella utgåvan från augusti 2026 (utgåva 8), som ersätter 2022-utgåvan. |
+| [SS-EN ISO 16484-6:2026](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ittillampningar-inom-bygg-och-anlaggningsindustri/ss-en-iso-16484-62026/) · [ISO 16484-6:2026](https://www.iso.org/standard/93006.html) | Provning av kommunikationsöverensstämmelse. |
+| [IEC 61131-3:2025](https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/iec-61131-32025/) | Programmeringsspråk för programmerbara styrsystem. |
+| IEC 81346-serien, exempelvis [SS-EN IEC 81346-1:2023](https://www.sis.se/produkter/elektroteknik-24c2329a/allmant/ss-en-iec-81346-1-utg-22023/) | Strukturering och referensbeteckningar. |
 | Modbus Application Protocol | Registerbaserad kommunikation. |
 | EN 13757-serien | M-Bus och mätarkommunikation. |
 | EN 50090 / ISO/IEC 14543-3 | KNX. |
@@ -2470,8 +2627,8 @@ ISO 16484-serien behandlar BACS ur flera perspektiv. Del 1–3 är centrala refe
 | IEC 62541-serien | OPC UA. |
 | OASIS MQTT | Meddelandekommunikation. |
 | IEEE 802.1Q, IEEE 802.3 | VLAN och Ethernet. |
-| ISO/IEC 11801-serien, EN 50173/50174 | Generella kabelsystem och installation. |
-| ISO 19650-serien | Informationshantering med BIM. |
+| ISO/IEC 11801-serien, EN 50173/50174, exempelvis [SS-EN 50173-1](https://www.sis.se/produkter/telecom/telefoni/linjer-forbindelser-och-kretsar/ss-en-50173-1/) och [SS-EN 50174-1](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/natarkitekturer/ss-en-50174-1/) | Generella kabelsystem och installation. |
+| ISO 19650-serien, exempelvis [SS-EN ISO 19650-1:2019](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ittillampningar-inom-bygg-och-anlaggningsindustri/ss-en-iso-19650-12019/) | Informationshantering med BIM. |
 | Brick Schema, Project Haystack | Öppna specifikationer för semantiska metadata. |
 
 ### 6.1 SS-EN ISO 16484-5:2026 – BACnet
@@ -2578,9 +2735,9 @@ Stomme, värmeväxlare, fläktar, givare, DUC/PLC och digitala plattformar kan b
 | Förändringsbarhet | Bedöm nya externa regelkrav och interna verksamhetsbehov; dokumentera, riskbedöm, prova och versionshantera ändringar inklusive säkerhetsfunktioner. |
 | Livscykelkostnad | Jämför investering, energi, licenser, service, reservdelar, migration, avbrott och avveckling över samma analysperiod. |
 
-Stödjande referenser (tillämpning och utgåva bedöms i projektet):
+Svenska utgåvor hos SIS för tillgångsförvaltning, livslängd, kostnader, utfasning och anpassningsbarhet omfattar [SS-ISO 55000:2024](https://www.sis.se/produkter/terminologi-och-dokumentation/ordlistor/tjanster/ss-iso-550002024/), [SS-ISO 55001:2024](https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/ledningssystem/ss-iso-550012024/), [SS-ISO 15686-1:2019](https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/byggnader/allmant/ss-iso-15686-12019/), [SS-ISO 15686-5:2022](https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/byggnader/allmant/ss-iso-15686-52022/), [SS-EN IEC 62402:2019](https://www.sis.se/produkter/mekaniska-system-och-komponenter/egenskaper-och-utformning-av-maskiner-apparater-och-utrustningar/ss-en-iec-62402/), [SS-ISO 20887:2021](https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/byggnader/allmant/ss-iso-208872021/).
 
-- [ISO 55000/55001:2024](https://www.iso.org/standard/83054.html): Tillgångsförvaltning: balansera funktion, risk, kostnad och värde under livscykeln.
+- [ISO 55000:2024](https://www.iso.org/standard/83053.html) och [ISO 55001:2024](https://www.iso.org/standard/83054.html): Tillgångsförvaltning: balansera funktion, risk, kostnad och värde under livscykeln.
 - [ISO 15686-serien](https://www.iso.org/standard/45798.html): Planering av byggnaders och delsystems livslängd, inklusive underhåll och utbyte. Kontrollera aktuell utgåva.
 - [ISO 15686-5:2017](https://www.iso.org/standard/61148.html): Livscykelkostnader och jämförelse av alternativ.
 - [IEC 62402:2019](https://webstore.iec.ch/en/publication/59531): Hantering av obsolescens, till exempel komponenter eller teknik som inte längre tillhandahålls, och planering av åtgärder.
@@ -2596,9 +2753,9 @@ Standarderna är stöd för kravställning och förvaltning. Avtalade rättighet
 
 | Referens | Ansvarsområde |
 | --- | --- |
-| ISO/IEC 27001 | Organisationens informationssäkerhetsledning. |
-| ISO/IEC 27005 | Vägledning för att bedöma och hantera informationssäkerhetsrisker. |
-| ISO/IEC 27002 | Vägledning för att välja och tillämpa säkerhetsåtgärder. |
+| [SS-EN ISO/IEC 27001:2023](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270012023/) | Organisationens informationssäkerhetsledning. |
+| [SS-EN ISO/IEC 27005:2024](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/itsakerhet/ss-en-isoiec-270052024/) | Vägledning för att bedöma och hantera informationssäkerhetsrisker. |
+| [SS-EN ISO/IEC 27002:2022](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270022022/) | Vägledning för att välja och tillämpa säkerhetsåtgärder. |
 | IEC 62443-serien | Anläggningsägare, integratör, system och produktutveckling inom OT. |
 | NIS2 (EU) 2022/2555 och cybersäkerhetslag (2025:1506) | Verksamhetsutövarens cybersäkerhet; svensk lag gäller från 15 januari 2026. |
 | CRA (EU) 2024/2847 | Tillverkare och andra berörda aktörers ansvar för produkter med digitala element. |
@@ -2724,9 +2881,9 @@ Detta avsnitt tillämpas om systemet innehåller AI-funktioner.
 | Referens | Område |
 | --- | --- |
 | AI Act (EU) 2024/1689 | Riskklassificering och krav på aktörer, AI-system och AI-modeller. |
-| ISO/IEC 42001 | Ledningssystem för AI. |
-| ISO/IEC 23894 | AI-riskhantering. |
-| ISO/IEC 42005 | Bedömning av AI-systems påverkan. |
+| [SS-EN ISO/IEC 42001:2026](https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/ledningssystem/ss-en-isoiec-420012026/) | Ledningssystem för AI. |
+| [SS-EN ISO/IEC 23894:2024](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-238942024/) | AI-riskhantering. |
+| [SS-ISO/IEC 42005:2025](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-isoiec-420052025/) | Bedömning av AI-systems påverkan. |
 
 Bedöm avsedd användning, aktörsroll och om AI påverkar säkerhetskritiska funktioner. Om högriskkrav är tillämpliga behöver bland annat riskhantering, dokumentation, data, loggning, mänsklig kontroll, robusthet och cybersäkerhet hanteras.
 
@@ -2737,10 +2894,10 @@ Rekommenderade beställarkrav: separera analys från exekvering, begränsa verkt
 | Referens | Område |
 | --- | --- |
 | CER-direktivet (EU) 2022/2557 och lag (2026:2139) | Kritiska verksamheters motståndskraft. Den svenska lagen träder i kraft 1 januari 2027; kontrollera omfattning och kompletterande regler. |
-| ISO 22301 | Kontinuitetsledning. |
-| ISO 31000 | Generella principer för riskhantering. |
-| ISO 55001 | Tillgångsförvaltning. |
-| EN 50600-serien | Datacenter, när tillämpligt. |
+| [SS-EN ISO 22301:2019](https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/foretagsorganisation/ss-en-iso-223012019/) | Kontinuitetsledning. |
+| [SS-ISO 31000:2018](https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/bygginstallationer/elinstallationer/ss-436-40-00-utg-42023r12024/) | Generella principer för riskhantering. |
+| [SS-ISO 55001:2024](https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/ledningssystem/ss-iso-550012024/) | Tillgångsförvaltning. |
+| EN 50600-serien, exempelvis [SS-EN 50600-1:2019](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/mikroprocessorsystem/ss-en-50600-1/) | Datacenter, när tillämpligt. |
 
 För exempelvis sjukvård, laboratorier, läkemedelsproduktion, säkerhetskänsliga lokaler och datacenter krävs särskild verksamhetsanalys. Möjliga kravområden är tryckkaskader, hygien, renrum, reservkraft, kyla, kontinuerlig drift och återställningstid. ISO 14644-serien och andra sektorspecifika krav kan bli relevanta; tillämpa dem inte generellt på alla byggnader.
 
@@ -2757,7 +2914,7 @@ Fastställ kritikalitet, tolererbar avbrottstid, återställningsmål, reservdri
 | AMA EL, AMA VVS & Kyla, AMA AF | Teknisk och administrativ kravstruktur, när åberopade. |
 | RA | Råd och anvisningar för att upprätta beskrivningar. |
 | MER | Mät- och ersättningsregler när avtalade. |
-| ISO 9001 | Kvalitetsledning. |
+| [SS-EN ISO 9001:2026](https://www.sis.se/produkter/foretagsorganisation/kvalitet/kvalitetsledning-och-kvalitetssakring/ss-en-iso-90012026/) | Kvalitetsledning. |
 
 Kravställ ansvar för projektering, installation, programmering, kommunikation, integration, provning, dokumentation och förvaltning. Gränssnitt mellan EL, VS, ventilation, kyla, brand, IT, styr och systemintegration behöver vara entydiga.
 
@@ -2956,6 +3113,8 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 - [ISO – ISO/IEC 42001](https://www.iso.org/standard/42001)
 - [ISO – ISO/IEC 23894](https://www.iso.org/standard/77304.html)
 
+Kataloglänkarna kontrollerades 2026-12-14. En länk till en del av en serie är ett exempel. SIS förmedlar även internationella publikationer utan svensk fastställelse. Kontrollera särskilt tillägg och rättelser på aktuell produktsida.
+
 Källvägledningen för varje kravpost finns i data.js och återges i kravbiblioteket samt knowledge.json och llms-full.txt. Den anger källtyp, åtkomstvillkor på övergripande nivå, identifierad utgåva och källkontrollens begränsningar. En identifierad katalogpost eller öppen författning innebär inte att fulltext, aktuella ändringar eller projektspecifik tillämplighet är verifierade.
 
 Scenarierna på webbplatsen skiljer kunskapsfrågor från villkorade vägval: flera lösningar kan vara lämpliga när förutsättningar och avtalade funktioner avgör. Utredningsgången kopplar respektive fall till samverkande kravområden och kan öppnas för fördjupning. Svaren är pedagogiska resonemang, inte ett projektspecifikt godkännande.
@@ -2981,3 +3140,4 @@ Scenarierna på webbplatsen skiljer kunskapsfrågor från villkorade vägval: fl
 | 15 | 2026-12-10 | Samordnad scenariopedagogik och progressiv fördjupning. |
 | 16 | 2026-12-10 | Samordnad förenklad systembild med översikten och hänvisning till teknisk fördjupning. |
 | 17 | 2026-12-10 | IT, OT, molntjänster och kommunikationsperspektiv. |
+| 21 | 2026-12-14 | Svenska katalogposter, internationella referenser och separata ändringar. |

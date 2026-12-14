@@ -2,7 +2,7 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 18 |
+| Revision | 19 |
 | Datum | 2026-12-14 |
 | Status | Aktiv utvecklingsplan; acceptansverifiering och pilot återstår |
 | Omfattning | Sverige och EU |
@@ -226,6 +226,7 @@ Projektplanen bevarar mål, beroenden, acceptanskriterier och beslut. Varje arbe
 
 | Datum | Beslut/förslag | Status |
 | --- | --- | --- |
+| 2026-12-14 | Prioritera svenska fastställelser och redovisa internationella publikationer, tillägg och rättelser separat. Veckobevakning ger underlag för manuell granskning enligt AGENTS.md. | Verifiering efter pilot kvarstår i #79. |
 | 2026-12-08 | Föreslagen inriktning: användarens egen språkmodell, två arbetslägen, statiskt gränssnitt och friskrivning från första versionen. | För granskning |
 | 2026-12-08 | Utöka planeringen med en grundkurs för personer utan FA-förkunskaper. Föreslaget separat kursrepo och gemensam ingång via plattformen. | För granskning |
 | 2026-12-08 | Fast mörkt tema och gemensam kontextbevarande detaljpanel enligt AGENTS.md, med regressionstest i CI. | Beslutat och implementerat; webbläsarverifiering återstår. |

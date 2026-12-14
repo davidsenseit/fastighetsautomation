@@ -89,6 +89,7 @@ for(const {id,title} of data.cases){
 }
 for(const scenario of data.cases){if(!['knowledge','tradeoff'].includes(scenario.type)||!scenario.focus||scenario.answers.length<2||!scenario.answers.every(a=>a.length===2&&a.every(v=>typeof v==='string'&&v.trim())))throw new Error('Ofullständigt pedagogiskt scenario: '+scenario.title);}
 const json = {
+  catalogueNote:data.catalogueNote,
   metadata,
   course: data.course,
   relevanceLevels: data.relevanceLevels.map(([id,title,description])=>({id,title,description})),
@@ -128,6 +129,21 @@ const out = [
   '', '## Utbildning – '+json.course.title, '', json.course.status+'.', json.course.description, 'Kursmaterial: '+json.course.material, 'Kursrepo: '+json.course.repository, json.course.guidance, json.course.limitation, ''
 ];
 const add = (...s)=>out.push(...s);
+function exportPublications(owner){
+ for(const p of owner.publications||[]){
+  const type=p.kind || (p.internationalOnly?'Internationell rapport via SIS':'Svensk utgåva');
+  if(!p.sis?.startsWith('https://www.sis.se/') || !p.designation || !Number.isInteger(p.edition) ||
+     !p.approved || !p.checked || !p.status || p.approved>p.checked || Boolean(p.original)!==Boolean(p.url))
+   throw new Error('Ofullständig utgåva för '+(owner.id||'livscykel'));
+  add('- '+type+' — '+p.designation+' (SIS) — '+p.sis,
+      '  - Utgåva '+p.edition+' · '+(p.internationalOnly?'publicerad ':'fastställd ')+p.approved+' · '+p.status+' vid kontroll '+p.checked);
+  if(p.sek)add('  - SEK Svensk Elstandard — '+p.sek);
+  if(p.original)add('  - Internationell publikation — '+p.original+(p.consolidated?' (konsoliderad IEC-text)':'')+' — '+p.url);
+  if(p.correction)add('  - Rättelse — '+p.correction+(p.correctionUrl?' — '+p.correctionUrl:''));
+ }
+}
+add('## Om standardutgåvor','',json.catalogueNote,'');
+
 add('## AI-metodik och villkor', '');
 for (const source of Object.values(aiSupport.sources)) {
   add('Källa: '+source.url, 'SHA-256 för normaliserad källtext: '+source.sha256, '', source.markdown.replace(/^(#{1,4})(?= )/gm, '##$1'), '');
@@ -144,6 +160,7 @@ for (const t of [...json.topics].sort((a,b)=>data.relevanceLevels.findIndex(x=>x
     '- Alternativ: '+t.alternatives, '- Relaterade krav: '+names(t.links),
     '- Alternativa eller kompletterande metoder: '+(names(t.alternativeIds)||'Inga angivna'),
     '- Källingång: '+t.source, '- Källtyp: '+t.sourceInfo.kind, '- Tillgång: '+t.sourceInfo.access, '- Identifierad utgåva/referens: '+t.sourceInfo.edition, '- Källkontroll '+t.sourceInfo.checked+': '+t.sourceInfo.note+' Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.', '- Fördjupning: '+t.url, '');
+  exportPublications(t);
   if(t.references) for(const [label,url] of t.references) add('- Relaterad källa: '+label+' — '+url);
   if(t.guide) {
     add('**'+t.guide.title+'**','');
@@ -158,7 +175,10 @@ for(const r of json.relations) {
   add('- '+marker+' '+topic(r.from).name+' '+r.kind+' '+topic(r.to).name+'. '+r.description);
 }
 add('', '## Kommunikationsprotokoll och fältanslutningar', '');
-for(const p of json.protocols) add('### '+p.name,'',p.standard,'','- Typisk roll: '+p.level,'- Styrka: '+p.strength,'- Begränsning: '+p.limit,'- Källa: '+p.source,'');
+for(const p of json.protocols){
+ add('### '+p.name,'',p.standard,'','- Typisk roll: '+p.level,'- Styrka: '+p.strength,'- Begränsning: '+p.limit,'- Källa: '+p.source,'');
+ exportPublications(p);
+}
 for(const p of fieldConnections) add('### '+p.name,'',p.desc,'','Exempel: '+p.example,'',p.note,'');
 add('## Tillämpningsscenarier','');
 for(const c of json.cases) {
@@ -206,6 +226,7 @@ for(const [title,desc] of own.information) add('- '+title+': '+desc);
 add('', '### Fastighetsbestånd','');
 for(const [local,portfolio] of own.portfolio) add('- '+local+' → '+portfolio);
 add('','Kravkällor: '+names(own.topicIds),'');
+exportPublications(own);
 for(const [title,desc,url] of own.sources) add('- '+title+': '+desc+' — '+url);
 add('',own.note,'');
 add('## Livscykel','');
