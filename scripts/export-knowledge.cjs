@@ -136,12 +136,12 @@ function exportPublications(owner){
  for(const p of owner.publications||[]){
   const type=p.kind || (p.internationalOnly?'Internationell rapport via SIS':'Svensk utgåva');
   if(!p.sis?.startsWith('https://www.sis.se/') || !p.designation || !Number.isInteger(p.edition) ||
-     !p.approved || !p.checked || !p.status || p.approved>p.checked || Boolean(p.original)!==Boolean(p.url))
+     !p.approved || !p.checked || !p.status || p.approved>p.checked || (p.url && !p.original))
    throw new Error('Ofullständig utgåva för '+(owner.id||'livscykel'));
   add('- '+type+' — '+p.designation+' (SIS) — '+p.sis,
       '  - Utgåva '+p.edition+' · '+(p.internationalOnly?'publicerad ':'fastställd ')+p.approved+' · '+p.status+' vid kontroll '+p.checked);
   if(p.sek)add('  - SEK Svensk Elstandard — '+p.sek);
-  if(p.original)add('  - Internationell publikation — '+p.original+(p.consolidated?' (konsoliderad IEC-text)':'')+' — '+p.url);
+  if(p.original)add('  - Internationell publikation — '+p.original+(p.consolidated?' (konsoliderad IEC-text)':'')+(p.url?' — '+p.url:''));
   if(p.correction)add('  - Rättelse — '+p.correction+(p.correctionUrl?' — '+p.correctionUrl:''));
  }
 }

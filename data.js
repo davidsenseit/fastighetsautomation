@@ -13,12 +13,12 @@ window.FA = {
   topics: [
     {id:'epbd',name:'EPBD',title:'Byggnaders energiprestanda',type:'Direktiv',area:'Energi',target:'Byggnaden',why:'Förbättra byggnaders energiprestanda och minska utsläppen av växthusgaser.',what:'Enligt artikel 13.10 ska systemen bland annat kunna följa upp och analysera energianvändningen, möjliggöra justeringar och upptäcka effektivitetsförluster. De ska också kunna samverka med utrustning från olika tillverkare (interoperabilitet) och övervaka inomhusmiljöns kvalitet.',who:'Medlemsstater genomför direktivet; byggnadsägare och byggherrar omfattas av tillämpliga svenska regler.',practice:'Artikel 13.9–13.10 anger vilka funktioner systemen ska klara. Beställaren kan exempelvis begära ett prov som visar hur systemet upptäcker och rapporterar försämrad energieffektivitet. Valet av fabrikat, kommunikationsprotokoll och systemarkitektur är öppet så länge kraven uppfylls.',verify:'Kontrollera svenska genomföranderegler, systemeffekt, byggnadstyp, undantag och provade funktioner.',links:['bfs','iso52120','iso50001','bacnet'],source:'https://eur-lex.europa.eu/eli/dir/2024/1275'},
     {id:'bfs',name:'PBL · PBF · BFS',title:'Byggnadens tekniska egenskaper',type:'Lag och föreskrifter',area:'Byggnad',target:'Byggnaden',why:'Byggnader ska vara säkra, hälsosamma och funktionella.',what:'PBL (plan- och bygglagen) anger övergripande krav, PBF (plan- och byggförordningen) preciserar dem och Boverkets föreskrifter ger mer detaljerade regler. BFS är Boverkets författningssamling, som även innehåller allmänna råd. Här behandlas endast delar som kan beröra fastighetsautomation, exempelvis energi, ventilation, hygien och brandskydd. Allmänna råd är vägledning, inte bindande föreskrifter.',who:'Byggherre och andra ansvariga enligt tillämpligt regelverk.',practice:'Styrsystemet behöver bidra till att de projekterade funktionerna uppnås, exempelvis ventilationsflöden och branddrift.',verify:'Kontrollplan, projekterade funktioner, samordnad provning och relevanta mätningar.',links:['epbd','afs','brand','iso52120'],source:'https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/byggregelsystemet/'},
-    {id:'iso52120',name:'SS-EN ISO 52120-1',title:'Automationens energifunktioner',type:'Standard',area:'Energi',target:'Automationssystemet',why:'Göra automationens bidrag till energiprestanda bedömbart.',what:'Struktur för automations- och förvaltningsfunktioner som påverkar byggnadens energiprestanda.',who:'Beställare, projektörer och förvaltare som använder standarden för kravställning.',practice:'Välj funktioner för behovsstyrning, återvinning, samordning och energiuppföljning utifrån byggnadens behov.',verify:'Jämför valda funktionsnivåer med projektering och verifiera dem i anläggningen.',links:['epbd','iso50001','bacnet','afs'],source:'https://www.iso.org/standard/65883.html'},
-    {id:'iso50001',name:'ISO 50001',title:'Energiledningssystem',type:'Standard',area:'Energi',target:'Organisationen',why:'Göra energiprestanda till ett systematiskt förbättringsarbete.',what:'Ledning, mål, energibaslinjer, uppföljning och ständig förbättring.',who:'Organisationer som tillämpar standarden.',practice:'Automationssystemet levererar tillförlitliga energidata som underlag för beslut och uppföljning.',verify:'Kontrollera mätkvalitet, baslinjer, mål och dokumenterad uppföljning.',links:['epbd','iso52120'],source:'https://www.iso.org/'},
+    {id:'iso52120',name:'SS-EN ISO 52120-1',title:'Automationens energifunktioner',type:'Standard',area:'Energi',target:'Automationssystemet',why:'Göra automationens bidrag till energiprestanda bedömbart.',what:'Struktur för automations- och förvaltningsfunktioner som påverkar byggnadens energiprestanda.',who:'Beställare, projektörer och förvaltare som använder standarden för kravställning.',practice:'Välj funktioner för behovsstyrning, återvinning, samordning och energiuppföljning utifrån byggnadens behov.',verify:'Jämför valda funktionsnivåer med projektering och verifiera dem i anläggningen.',links:['epbd','iso50001','bacnet','afs'],source:'https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/skydd-av-och-i-byggnader/varmeisolering/SS-EN-ISO-52120-12022/'},
+    {id:'iso50001',name:'ISO 50001',title:'Energiledningssystem',type:'Standard',area:'Energi',target:'Organisationen',why:'Göra energiprestanda till ett systematiskt förbättringsarbete.',what:'Ledning, mål, energibaslinjer, uppföljning och ständig förbättring.',who:'Organisationer som tillämpar standarden.',practice:'Automationssystemet levererar tillförlitliga energidata som underlag för beslut och uppföljning.',verify:'Kontrollera mätkvalitet, baslinjer, mål och dokumenterad uppföljning.',links:['epbd','iso52120'],source:'https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/ledningssystem/ss-en-iso-5000120182/'},
     {id:'bacnet',name:'SS-EN ISO 16484-5:2026',title:'BACnet – datakommunikation',type:'Standard',area:'Interoperabilitet',target:'Automationssystemet',why:'Möjliggöra standardiserat informationsutbyte mellan byggnadssystem.',what:'BACnet-protokollet definierar kommunikationstjänster och objektorienterad information. Utgåva 8 publicerades 2026 och ersätter 2022-utgåvan.',who:'Tillverkare, projektörer och integratörer när BACnet används eller kravställs.',practice:'Specificera objekt, tjänster, enheter, tillstånd, larm, trend, skrivprioritet och kompatibilitet. BTL-listning kan vara ett beställarkrav men ersätter inte integrationstest.',verify:'Granska PICS och produktprofil; prova avtalade läs-, skriv-, larm- och trendfunktioner.',links:['iec62443','iso52120','epbd','contract'],source:'https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/'},
-    {id:'iec62443',name:'IEC 62443',title:'Industriell cybersäkerhet',type:'Standardserie',area:'Cybersäkerhet',target:'Automationssystemet',why:'Skydda styrsystem utan att förlora deras tillgänglighet och förutsägbarhet.',what:'Säkerhetsprogram, riskanalys, zoner, kommunikationsvägar, system- och komponentkrav samt utvecklingslivscykel.',who:'Anläggningsägare, tjänsteleverantörer, integratörer och produktutvecklare enligt respektive del.',practice:'Separera nät, begränsa trafik och rättigheter, skydda loggar, testa återställning. Säkerhetsnivå härleds ur riskanalysen.',verify:'Granska riskbedömning (3-2), prova systemkrav (3-3) och bedöm komponenter och utvecklingsprocess (4-2/4-1).',links:['nis2','iso27001','cra','bacnet','cer'],source:'https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards'},
+    {id:'iec62443',name:'IEC 62443',title:'Industriell cybersäkerhet',type:'Standardserie',area:'Cybersäkerhet',target:'Automationssystemet',why:'Skydda styrsystem utan att förlora deras tillgänglighet och förutsägbarhet.',what:'Säkerhetsprogram, riskanalys, zoner, kommunikationsvägar, system- och komponentkrav samt utvecklingslivscykel.',who:'Anläggningsägare, tjänsteleverantörer, integratörer och produktutvecklare enligt respektive del.',practice:'Separera nät, begränsa trafik och rättigheter, skydda loggar, testa återställning. Säkerhetsnivå härleds ur riskanalysen.',verify:'Granska riskbedömning (3-2), prova systemkrav (3-3) och bedöm komponenter och utvecklingsprocess (4-2/4-1).',links:['nis2','iso27001','cra','bacnet','cer'],source:'https://www.sis.se/produkter/informationsteknik-kontorsutrustning/itsakerhet/ss-en-iec-62443-3-2/'},
     {id:'nis2',name:'NIS2 · Cybersäkerhetslagen',title:'Verksamhetens cybersäkerhet',type:'Lag och direktiv',area:'Cybersäkerhet',target:'Verksamheten',why:'Minska samhällskonsekvenser av cyberincidenter.',what:'Riskbaserad säkerhet, kontinuitet, leverantörskedja och incidentrapportering. Svensk cybersäkerhetslag (2025:1506) gäller från 15 januari 2026.',who:'Verksamhetsutövare inom lagens tillämpningsområde.',practice:'Fastighetsautomation måste ingå i verksamhetens riskarbete om den stöder berörda tjänster.',verify:'Inventering, riskhantering, incidentrutiner, övningar och leverantörsuppföljning.',links:['iec62443','iso27001','cra','cer'],source:'https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/cybersakerhetslag-20251506_sfs-2025-1506/'},
-    {id:'iso27001',name:'ISO/IEC 27001',title:'Informationssäkerhetsledning',type:'Standard',area:'Cybersäkerhet',target:'Organisationen',why:'Skapa systematik och ansvar i informationssäkerhetsarbetet.',what:'Krav på ett ledningssystem för informationssäkerhet. Två fristående vägledningar kompletterar arbetet. ISO/IEC 27005 ger stöd för riskhantering och ISO/IEC 27002 för val av säkerhetsåtgärder.',who:'Organisationen inom definierat omfång.',practice:'Informationsklassning, riskägare, behörighetsrutiner och kontroll av leverantörer.',verify:'Dokumenterat ledningssystem, riskbehandling, kontroller och revision.',links:['nis2','iec62443','gdpr','ai'],source:'https://www.iso.org/standard/27001'},
+    {id:'iso27001',name:'ISO/IEC 27001',title:'Informationssäkerhetsledning',type:'Standard',area:'Cybersäkerhet',target:'Organisationen',why:'Skapa systematik och ansvar i informationssäkerhetsarbetet.',what:'Krav på ett ledningssystem för informationssäkerhet. Två fristående vägledningar kompletterar arbetet. ISO/IEC 27005 ger stöd för riskhantering och ISO/IEC 27002 för val av säkerhetsåtgärder.',who:'Organisationen inom definierat omfång.',practice:'Informationsklassning, riskägare, behörighetsrutiner och kontroll av leverantörer.',verify:'Dokumenterat ledningssystem, riskbehandling, kontroller och revision.',links:['nis2','iec62443','gdpr','ai'],source:'https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270012023/'},
     {id:'cra',name:'CRA',title:'Cybersäkerhet i digitala produkter',type:'EU-förordning',area:'Cybersäkerhet',target:'Produkten',why:'Förbättra digitala produkters säkerhet under livscykeln.',what:'Produktkrav, sårbarhetshantering, dokumentation och uppdateringar. Rapporteringskrav för berörda tillverkare från 11 september 2026; huvudsaklig tillämpning 11 december 2027.',who:'Berörda tillverkare, importörer, distributörer och andra aktörer; särskilda regler gäller öppen källkod.',practice:'Kravställ supportperiod, säkerhetsuppdateringar och information om sårbarheter för berörda produkter.',verify:'Kontrollera roll, omfattning, dokumentation och tillämplig överensstämmelsebedömning.',links:['iec62443','nis2','electric'],source:'https://eur-lex.europa.eu/eli/reg/2024/2847'},
     {id:'ai',name:'AI Act',title:'Säker och ansvarsfull AI',type:'EU-förordning',area:'AI och data',target:'AI-funktionen',why:'Hantera AI-risker för hälsa, säkerhet och grundläggande rättigheter.',what:'Skyldigheter skiljer sig efter avsedd användning, riskklass och aktörsroll.',who:'Berörda leverantörer och användarorganisationer.',practice:'Separera analys och styrning, bedöm felkonsekvenser, inför mänsklig kontroll där relevant och begränsa automatiserade åtgärder.',verify:'Dokumentera klassificering, riskanalys, tester och tillämpliga krav. ISO/IEC 42001 och 23894 kan ge stöd.',links:['iec62443','iso27001','gdpr','cer'],source:'https://eur-lex.europa.eu/eli/reg/2024/1689'},
     {id:'gdpr',name:'GDPR',title:'Personuppgiftsskydd',type:'EU-förordning',area:'AI och data',target:'Organisationen',why:'Skydda människor vid behandling av personuppgifter.',what:'Rättslig grund, ändamål, uppgiftsminimering, lagringstid och säkerhet.',who:'Personuppgiftsansvariga och biträden där personuppgifter behandlas.',practice:'Närvaro, passageloggar, konton och driftloggar kan innehålla personuppgifter. Samla inte in mer än nödvändigt.',verify:'Kartlägg behandling, åtkomst, ändamål, gallring och eventuell konsekvensbedömning.',links:['iso27001','ai','iec62443'],source:'https://eur-lex.europa.eu/eli/reg/2016/679'},
@@ -26,7 +26,7 @@ window.FA = {
     {id:'brand',name:'LSO · Brandskyddsföreskrifter',title:'Brand- och personsäkerhet',type:'Lag och föreskrifter',area:'Byggnad',target:'Byggnaden',why:'Begränsa risken för brand och skador.',what:'Brandskyddsansvar och krav på projekterade byggnadsfunktioner.',who:'Ägare, nyttjanderättshavare och ansvariga i byggprojekt enligt relevant regelverk.',practice:'Brandfunktionsmatris avgör exempelvis spjäll, fläktdrift och återkoppling; normal energioptimering får inte åsidosätta skyddsfunktioner.',verify:'Samordnad brandfunktionsprovning, inklusive fel och återställning enligt projektering.',links:['bfs','electric','cer','contract'],source:'https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/'},
     {id:'electric',name:'Elsäkerhet · EMC · LVD',title:'Elektrisk säkerhet och produktkrav',type:'Lag och direktiv',area:'Produkter',target:'Produkten',why:'Förebygga elrisker och elektromagnetiska störningar.',what:'Krav på installation och produkter inom respektive regelverks omfattning.',who:'Elinstallationsföretag, anläggningsinnehavare och berörda produktaktörer.',practice:'Korrekt dimensionering, apparatskåp, skydd, installation och kontroll. CE-märkning betyder inte att hela anläggningen är verifierad.',verify:'Kontroll före idrifttagning och relevant produktdokumentation.',links:['brand','cra','contract'],source:'https://www.elsakerhetsverket.se/yrkespersoner/'},
     {id:'cer',name:'CER · ISO 22301',title:'Motståndskraft och kontinuitet',type:'Direktiv och standard',area:'Kontinuitet',target:'Verksamheten',why:'Samhällsviktiga funktioner behöver tåla störningar.',what:'CER avser berörda kritiska verksamheter; ISO 22301 ger stöd för kontinuitetsledning.',who:'Berörda verksamheter respektive organisationer som tillämpar standarden.',practice:'Definiera reservdrift, lokal reglering, avbrottstolerans och prioriterade funktioner.',verify:'Kontrollerat bortfallsprov, återställningsövning och dokumenterade kontinuitetsmål.',links:['nis2','iec62443','brand','ai'],source:'https://eur-lex.europa.eu/eli/dir/2022/2557'},
-    {id:'contract',name:'AB 04 · ABT 06',title:'Entreprenadavtal och ansvar',type:'Avtal och branschregler',area:'Genomförande',target:'Projektet',why:'Göra ansvar, leverans och verifiering tydliga.',what:'Avtalade standardvillkor för utförande- respektive totalentreprenad; projektspecifika handlingar preciserar leveransen.',who:'Avtalsparterna när reglerna har åberopats.',practice:'Fördela ansvar för projektering, programmering, systemintegration, provning och överlämning.',verify:'Kontrakt, gränsdragningslista, egenkontroller, samordnad provning och besiktning.',links:['bacnet','iec62443','brand','electric'],source:'https://www.svenskbyggtjanst.se/'}
+    {id:'contract',name:'AB 04 · ABT 06',title:'Entreprenadavtal och ansvar',type:'Avtal och branschregler',area:'Genomförande',target:'Projektet',why:'Göra ansvar, leverans och verifiering tydliga.',what:'Avtalade standardvillkor för utförande- respektive totalentreprenad; projektspecifika handlingar preciserar leveransen.',who:'Avtalsparterna när reglerna har åberopats.',practice:'Fördela ansvar för projektering, programmering, systemintegration, provning och överlämning.',verify:'Kontrakt, gränsdragningslista, egenkontroller, samordnad provning och besiktning.',links:['bacnet','iec62443','brand','electric'],source:'https://foreningenbkk.se/'}
   ],
   relations:[
     ['iec62443','nis2','kan stödja säkerhetsarbetet enligt','IEC 62443 ger riskbaserade tekniska och organisatoriska OT-kontroller som kan stödja verksamhetens säkerhetsarbete. Det är inte en automatisk garanti för laguppfyllelse.', 'directed'],
@@ -56,7 +56,7 @@ window.FA = {
 const requirementDetails={
   "epbd": [
     "Direktiv – genomförs nationellt",
-    "För lokalbyggnader ska medlemsstaterna kräva fastighetsautomation och fastighetsstyrning där det är tekniskt och ekonomiskt genomförbart. Enligt artikel 13.9 var tidsfristen för system över 290 kW den 31 december 2024. För system över 70 kW är den 31 december 2029. Gränserna avser nominell effekt för uppvärmning eller luftkonditionering, även i kombination med ventilation. Svenska regler avgör vad som gäller för den enskilda byggnaden.",
+    "För redan uppförda byggnader där merparten av den temperaturreglerade arean är lokaler gäller 4 kap. 2 § BFS 2026:9 vid nominell effekt över 290 kW för lokalernas uppvärmningssystem eller luftkonditioneringssystem, även i kombination med ventilation. Pröva möjliga anpassningar enligt 4 kap. 1 §. Från 1 januari 2028 tillkommer automatisk belysningsreglering med zonindelning och närvarodetektering. Från 1 januari 2030 sänks gränsen till över 70 kW. Kontrollera övergångsbestämmelserna för berörda arbeten.",
     "Interoperabiliteten kan tillgodoses genom olika kommunikationsprotokoll och informationsmodeller.",
     [
       "bacnet",
@@ -67,7 +67,7 @@ const requirementDetails={
   ],
   "bfs": [
     "Bindande när tillämpligt",
-    "Byggnadstyp, åtgärd och övergångsregler avgör vilka svenska föreskrifter gäller.",
+    "Byggnadstyp, åtgärd och övergångsregler avgör vilka svenska föreskrifter som gäller.",
     "Tekniska lösningar kan variera om egenskapskraven uppfylls.",
     []
   ],
@@ -196,7 +196,7 @@ window.FA.topics.push(...[
       "epbd",
       "iec62443"
     ],
-    "source": "https://reference.opcfoundation.org/",
+    "source": "https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/ss-en-iec-62541-12026/",
     "status": "Frivillig standard / avtalskrav",
     "applies": "När OPC UA väljs för systemkommunikation eller åberopas i avtal.",
     "alternatives": "BACnet eller MQTT med Sparkplug B, efter verifiering mot funktionskrav.",
@@ -241,7 +241,7 @@ window.FA.protocols=[
     "level": "Överordnad kommunikation och fält",
     "strength": "Fastighetsspecifika objekt och tjänster.",
     "limit": "Produktprofil och funktioner måste kontrolleras.",
-    "source": "https://www.iso.org/standard/92057.html"
+    "source": "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/"
   },
   {
     "id": "opcua",
@@ -250,7 +250,7 @@ window.FA.protocols=[
     "level": "Överordnad kommunikation",
     "strength": "Flexibel informationsmodell; larm och historik via profiler.",
     "limit": "Gemensam fastighetsdomänmodell och funktioner behöver definieras.",
-    "source": "https://reference.opcfoundation.org/"
+    "source": "https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/ss-en-iec-62541-12026/"
   },
   {
     "id": "mqtt",
@@ -277,7 +277,7 @@ window.FA.protocols=[
     "level": "Rumsautomation och fält",
     "strength": "Standardiserade datapunkttyper.",
     "limit": "Överordnade funktioner kan behöva kompletteras.",
-    "source": "https://www.knx.org/"
+    "source": "https://www.sis.se/produkter/hem-och-hushall-underhallning-sport/styr-och-reglerdon-for-hushallsapparater-och-liknande-utrustning/ssen500901/"
   },
   {
     "id": "mbus",
@@ -295,7 +295,7 @@ window.FA.protocols=[
     "level": "Belysningsstyrning",
     "strength": "Specialiserade belysningsfunktioner.",
     "limit": "Avgränsat till belysning.",
-    "source": "https://www.dali-alliance.org/"
+    "source": "https://www.sis.se/en/produkter/electrical-engineering/lamps-and-related-equipment/lighting-installation-systems/ss-en-iec-62386-101-utg-32023/"
   }
 ];
 window.FA.relations.push(['opcua','epbd','kan stödja målet om interoperabilitet i','OPC UA kan stödja interoperabilitet om gemensamma informationsmodeller och funktioner avtalas och provas.', 'directed'],['mqtt','epbd','kan stödja målet om interoperabilitet i','MQTT med Sparkplug och kompletterande applikationsfunktioner kan stödja interoperabilitet; transporten ensam räcker inte.', 'directed'],['bacnet','opcua','kan jämföras med','Båda kan användas mot BMS. Jämför profiler, semantik och krav på larm, historik och styrning.', 'symmetric'],['bacnet','mqtt','kan jämföras med','MQTT ger en brokerbaserad arkitektur; funktionslikvärdighet behöver verifieras.', 'symmetric']);
@@ -435,7 +435,7 @@ window.FA.topics.push(...[
       "iso13849",
       "iec62061"
     ],
-    "source": "https://committee.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/05/15/51528.html"
+    "source": "https://www.sis.se/produkter/terminologi-och-dokumentation/ordlistor/miljo-och-halsoskydd/sseniso121002010/"
   },
   {
     "area": "Maskinsäkerhet",
@@ -461,7 +461,7 @@ window.FA.topics.push(...[
       "iso12100",
       "iec62061"
     ],
-    "source": "https://www.iso.org/standard/73481.html"
+    "source": "https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/maskinsakerhet/ss-en-iso-13849-12023/"
   },
   {
     "area": "Maskinsäkerhet",
@@ -538,7 +538,7 @@ window.FA.topics.push(...[
       "iso13849",
       "iec62061"
     ],
-    "source": "https://www.iso.org/standard/66460.html"
+    "source": "https://www.sis.se/en/produkter/environment-health-protection-safety/safety-of-machinery/ss-en-iso-1411820182/"
   },
   {
     "area": "Maskinsäkerhet",
@@ -1528,31 +1528,6 @@ window.FA.visuals.ownership = {
   },
   "sources": [
     [
-      "ISO 55001:2024",
-      "Tillgångsförvaltning: balansera funktion, risk, kostnad och värde under livscykeln.",
-      "https://www.iso.org/standard/83054.html"
-    ],
-    [
-      "ISO 15686-serien",
-      "Planering av byggnaders och delsystems livslängd, inklusive underhåll och utbyte. Kontrollera aktuell utgåva.",
-      "https://www.iso.org/standard/45798.html"
-    ],
-    [
-      "ISO 15686-5:2017",
-      "Livscykelkostnader och jämförelse av alternativ.",
-      "https://www.iso.org/standard/61148.html"
-    ],
-    [
-      "IEC 62402:2019",
-      "Hantering av obsolescens, till exempel komponenter eller teknik som inte längre tillhandahålls, och planering av åtgärder.",
-      "https://webstore.iec.ch/en/publication/59531"
-    ],
-    [
-      "ISO 20887:2020",
-      "Utformning för demontering och anpassningsbarhet, relevant för utbytbara delar i byggnadssystem.",
-      "https://www.iso.org/standard/69370.html"
-    ],
-    [
       "CRA (EU) 2024/2847",
       "Stödperiod och sårbarhetshantering för produkter med digitala element inom förordningens omfattning. Kontrollera tillämpningsdatum.",
       "https://eur-lex.europa.eu/eli/reg/2024/2847/oj?locale=sv"
@@ -1767,8 +1742,7 @@ window.FA.topics.push(
     verify:'Granska projektspecifika funktionsbeskrivningar, provningar och överlämningsunderlag mot avtalade krav.',
     links:['iso52120','bestallarkrav','contract','ama','iec62443','bacnet','opcua','mqtt'],
     alternativeIds:[],
-    source:'https://www.iso.org/standard/84890.html',
-    references:[['SS-EN ISO 16484-1:2024','https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-12024/'],['ISO 16484-2:2025','https://www.iso.org/standard/86354.html'],['ISO 16484-3:2005','https://www.iso.org/standard/37205.html'],['Pågående revision av del 3 (utkast)','https://www.iso.org/standard/91799.html'],['ISO 16484-6:2026','https://www.iso.org/standard/93006.html']]
+    source:'https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-12024/',
   },
   {
     id:'maskinsakerhet',name:'Maskinsäkerhet och produktansvar',title:'Gränssnitt, säkerhetsfunktioner och förändringar',type:'Regelverk och kompletterande standarder',area:'Maskinsäkerhet',target:'Produkten',
@@ -1797,7 +1771,6 @@ for(const id of ['brand','electric','iec62443','contract']){
 }
 window.FA.topics.find(t=>t.id==='cer').name='CER';
 window.FA.topics.find(t=>t.id==='cer').title='Motståndskraft och kontinuitet';
-window.FA.topics.find(t=>t.id==='cer').references=[['ISO 22301 – kontinuitetsledning','https://www.iso.org/standard/75106.html']];
 window.FA.relations.push(
   ['bacs','iso52120','kan samordnas med','Systemdesign och val av energifunktioner samordnas med byggnadens behov.', 'symmetric'],
   ['bacs','contract','kan ge underlag för tekniska bilagor till avtal enligt','Projektspecifikation, funktion, installation och överlämning preciseras i handlingarna.', 'directed'],
@@ -1825,11 +1798,11 @@ window.FA.cases[0].steps.splice(3,0,['bacs','Beskriv automationsfunktioner, utru
 // Källvägledning: identifierade officiella ingångar, inte verifiering av fulltext eller projektspecifik tillämplighet.
 const sourceGuidance = {
   "epbd": {
-    "kind": "EU-direktiv och svensk vägledning",
+    "kind": "EU-direktiv – EPBD",
     "access": "Offentlig författning",
-    "edition": "Direktiv (EU) 2024/1275, artikel 13.9–13.10 och BFS 2026:9 med ändringar",
+    "edition": "Direktiv (EU) 2024/1275, artikel 13.9–13.10 och BFS 2026:9, 2026:14 och 2026:16",
     "checked": "2026-12-14",
-    "note": "EU:s tidsfrister avser fastighetsautomation och fastighetsstyrning i lokalbyggnader. Kontrollera gällande svenska föreskrifter och övergångsbestämmelser för aktuellt projekt."
+    "note": "Artikel 13.9 riktar sig till medlemsstaterna. EU:s tidsfrister för över 290 respektive 70 kW är 31 december 2024 och 31 december 2029. Se svenska ikraftträdanden ovan."
   },
   "bfs": {
     "kind": "Myndighetsvägledning och författningar",
@@ -1860,11 +1833,11 @@ const sourceGuidance = {
     "note": "SIS och ISO identifierar 2026-utgåvan; kontrollera även äldre utgåva i befintliga system och avtal."
   },
   "iec62443": {
-    "kind": "Utgivarens serieöversikt",
-    "access": "Öppen översikt / normalt licensierade delstandarder",
+    "kind": "SIS – exempel på delstandard för riskbedömning",
+    "access": "Öppen katalogpost, normalt licensierade delstandarder",
     "edition": "IEC 62443-serien; utgåva varierar per del",
-    "checked": "2026-12-10",
-    "note": "Ny serieingång hos ISA identifierad; varje del och utgåva måste kontrolleras."
+    "checked": "2026-12-14",
+    "note": "Länken avser SS-EN IEC 62443-3-2. Välj del efter uppgift och kontrollera avtalad utgåva."
   },
   "nis2": {
     "kind": "Svensk författning",
@@ -1937,11 +1910,11 @@ const sourceGuidance = {
     "note": "BKK:s information identifierad, daterad 2026-11-19. Kontrollera faktiskt åberopat avtal; fulltext ej granskad."
   },
   "opcua": {
-    "kind": "Utgivarens onlinereferens",
-    "access": "Öppet läsbar OPC UA-specifikation / IEC-utgåvor enligt katalogvillkor",
+    "kind": "SIS – OPC UA, del 1",
+    "access": "Öppen katalogpost, standard enligt licensvillkor",
     "edition": "IEC 62541-serien; OPC UA-delarnas versioner varierar",
-    "checked": "2026-12-10",
-    "note": "OPC Foundations officiella onlinereferens läsbar; kontrollera del, version och produktprofil."
+    "checked": "2026-12-14",
+    "note": "Del 1 ger en översikt. Kontrollera tillämplig del och produktprofil."
   },
   "mqtt": {
     "kind": "Utgivarnas specifikationer",
@@ -2044,14 +2017,14 @@ const sourceGuidance = {
 };
 const reviewedTopicUpdates = {
   "iso50001": {
-    "source": "https://www.iso.org/standard/69426.html",
+    "source": "https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/ledningssystem/ss-en-iso-5000120182/",
     "alternatives": "Andra dokumenterade energiledningsmetoder kan vara lämpliga; ISO 52120-1 kompletterar arbetet med bedömning av själva automationsfunktionerna."
   },
   "iso52120": {
     "alternatives": "Andra verifierade metoder kan användas om tillämpliga krav och avtal medger det. ISO 50001 kompletterar genom organisationens energiledning, inte som direkt ersättning."
   },
   "iec62443": {
-    "source": "https://www.isa.org/standards/isa-62443-series-of-standards",
+    "source": "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/itsakerhet/ss-en-iec-62443-3-2/",
     "alternatives": "Andra riskbaserade OT-säkerhetsmetoder kan ge stöd. ISO/IEC 27001 kompletterar med organisatorisk informationssäkerhetsledning, inte som direkt ersättning."
   },
   "iso27001": {
@@ -2076,16 +2049,18 @@ const additionalOfficialReferences = {
     ["SIS – tillägg A1:2024","https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270012023a12024/"]
   ],
   "epbd": [
-    [
-      "Boverket – retroaktiva krav på styr- och reglersystem",
-      "https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/krav-pa-byggnadsverk-tomter-mm/retroaktiva/"
-    ],
+    ["BFS 2026:9 – befintliga lokalbyggnader, 4 kap. 1–2 §§", "https://rinfo.boverket.se/BFS2026-9/pdf/BFS2026-9.pdf"],
+    ["BFS 2026:14 – ändring från 2028", "https://rinfo.boverket.se/BFS2026-9/pdf/BFS2026-14.pdf"],
+    ["BFS 2026:16 – ändring från 2030", "https://rinfo.boverket.se/BFS2026-9/pdf/BFS2026-16.pdf"],
     [
       "Boverket – inspektion och styr- och reglersystem",
       "https://www.boverket.se/sv/energideklaration/for-energiexperter/inspektion-av-uppvarmnings--och-luftkonditioneringssystem/"
     ]
   ],
   "bfs": [
+    [
+      "BFS 2026:9 – energihushållning, grundförfattning", "https://rinfo.boverket.se/BFS2026-9/pdf/BFS2026-9.pdf"
+    ],
     [
       "PBL (2010:900)",
       "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/plan-och-bygglag-2010900_sfs-2010-900s/"
@@ -2096,6 +2071,9 @@ const additionalOfficialReferences = {
     ]
   ],
   "afs": [
+    [
+      "Folkhälsomyndigheten – allmänna råd om ventilation (FoHMFS 2014:18)", "https://www.folkhalsomyndigheten.se/publikationer-och-material/publikationsarkiv/f/folkhalsomyndighetens-allmanna-rad-fohmfs-2014-18/"
+    ],
     [
       "Miljöbalk (1998:808)",
       "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/miljobalk-1998808_sfs-1998-808/"
@@ -2137,18 +2115,6 @@ const additionalOfficialReferences = {
     [
       "OASIS – MQTT 5.0",
       "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html"
-    ]
-  ],
-  "iso13849": [
-    [
-      "ISO 13849-2:2012 – validering",
-      "https://www.iso.org/standard/53640.html"
-    ]
-  ],
-  "bacnet": [
-    [
-      "ISO 16484-5:2026",
-      "https://www.iso.org/standard/92057.html"
     ]
   ]
 };
@@ -2281,7 +2247,7 @@ for(const {edition,publication,...entry} of securityGuides){
     relevance:'reference', parentId, alternativeIds:[],
     alternatives:publication?'Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.':'Organisationens egna metoder kan användas för samma ändamål om tillämpliga krav uppfylls.',
     ...entry, links:[parentId,...entry.links],
-    source:publication?'https://webstore.iec.ch/en/publication/'+publication:entry.source,
+    source:entry.source, // IEC-delarnas svenska källor sätts från katalogen nedan.
     sourceInfo:{kind:publication?'IEC:s publikationskatalog':'SIS standardkatalog',
       access:'Öppen katalog / normalt licensierad fulltext', edition, checked:'2026-12-14',
       note:publication?'Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser.':'Svensk fastställelse. Vägledningen kan användas självständigt.'}
@@ -2796,18 +2762,8 @@ window.FA.visuals.cloud = {
   ],
   "architectureNote": "Exemplen kan kombineras. ISO/IEC 27005 kan stödja bedömningen av vad ett avbrott eller en felaktig ändring betyder för verksamheten. ISO/IEC 27002 ger stöd för val av skydd. Med IEC 62443-3-2 kan projektet fördjupa bedömningen av berörda styrsystem och kommunikationsvägar.",
   "sources": [
-    [
-      "MITRE ATT&CK for ICS – Lateral Movement",
-      "https://attack.mitre.org/tactics/TA0109/"
-    ],
-    [
-      "NIST SP 800-82 Rev. 3 – Guide to Operational Technology Security",
-      "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
-    ],
-    [
-      "CISA m.fl. – Primary Mitigations to Reduce Cyber Threats to Operational Technology",
-      "https://www.cisa.gov/sites/default/files/2025-05/fact-sheet-primary-mitigations-to-reduce-cyber-threats-to-operational-technology-508c.pdf"
-    ]
+    ["Cybersäkerhetslag (2025:1506), 2 kap. 3 § – för verksamheter som omfattas", "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/cybersakerhetslag-20251506_sfs-2025-1506/"],
+    ["SIS – SS-EN IEC 62443-3-2, riskbedömning av styrsystem", "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/itsakerhet/ss-en-iec-62443-3-2/"]
   ]
 };
 window.FA.cases.push({
@@ -2874,7 +2830,6 @@ const catalogue = {
       approved: "2022-03-16",
       sis: "https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/skydd-av-och-i-byggnader/varmeisolering/SS-EN-ISO-52120-12022/",
       original: "ISO 52120-1:2021",
-      url: "https://www.iso.org/standard/65883.html",
       correction: "ISO anger en rättad version från september 2022."
     },
   ],
@@ -2886,7 +2841,6 @@ const catalogue = {
       approved: "2018-12-12",
       sis: "https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/ledningssystem/ss-en-iso-5000120182/",
       original: "ISO 50001:2018",
-      url: "https://www.iso.org/standard/69426.html"
     },
     {
       status: 'Gällande', checked: '2026-12-14',
@@ -2895,7 +2849,6 @@ const catalogue = {
       approved: "2024-12-03",
       sis: "https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/ledningssystem/SS-EN-ISO-500012018A12024/",
       original: "ISO 50001:2018/Amd 1:2024",
-      url: "https://www.iso.org/standard/88430.html",
       kind: "Tillägg"
     },
   ],
@@ -2907,7 +2860,6 @@ const catalogue = {
       approved: "2024-06-14",
       sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-12024/",
       original: "ISO 16484-1:2024",
-      url: "https://www.iso.org/standard/84890.html"
     },
     {
       status: 'Gällande', checked: '2026-12-14',
@@ -2916,7 +2868,6 @@ const catalogue = {
       approved: "2025-02-05",
       sis: "https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/bygginstallationer/allmant/ss-en-iso-16484-22025/",
       original: "ISO 16484-2:2025",
-      url: "https://www.iso.org/standard/86354.html"
     },
     {
       status: 'Gällande', checked: '2026-12-14',
@@ -2925,7 +2876,6 @@ const catalogue = {
       approved: "2005-07-12",
       sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ittillampningar-inom-bygg-och-anlaggningsindustri/sseniso1648432005/",
       original: "ISO 16484-3:2005",
-      url: "https://www.iso.org/standard/37205.html"
     },
     {
       status: 'Gällande', checked: '2026-12-14',
@@ -2934,7 +2884,6 @@ const catalogue = {
       approved: "2026-04-16",
       sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ittillampningar-inom-bygg-och-anlaggningsindustri/ss-en-iso-16484-62026/",
       original: "ISO 16484-6:2026",
-      url: "https://www.iso.org/standard/93006.html"
     },
   ],
   "bacnet": [
@@ -2945,7 +2894,6 @@ const catalogue = {
       approved: "2026-08-26",
       sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/",
       original: "ISO 16484-5:2026",
-      url: "https://www.iso.org/standard/92057.html"
     },
   ],
   "iso27001": [
@@ -2956,7 +2904,6 @@ const catalogue = {
       approved: "2023-08-14",
       sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270012023/",
       original: "ISO/IEC 27001:2022",
-      url: "https://www.iso.org/standard/27001"
     },
     {
       status: 'Gällande', checked: '2026-12-14',
@@ -2965,7 +2912,6 @@ const catalogue = {
       approved: "2024-09-11",
       sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270012023a12024/",
       original: "ISO/IEC 27001:2022/Amd 1:2024",
-      url: "https://www.iso.org/standard/88435.html",
       kind: "Tillägg"
     },
   ],
@@ -2977,7 +2923,6 @@ const catalogue = {
       approved: "2022-11-21",
       sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270022022/",
       original: "ISO/IEC 27002:2022",
-      url: "https://www.iso.org/standard/75652.html"
     },
   ],
   "iso27005": [
@@ -2988,7 +2933,6 @@ const catalogue = {
       approved: "2024-08-12",
       sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/itsakerhet/ss-en-isoiec-270052024/",
       original: "ISO/IEC 27005:2022",
-      url: "https://www.iso.org/standard/80585.html"
     },
   ],
   "iec62443-1-1": [
@@ -3000,7 +2944,6 @@ const catalogue = {
       sis: "https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/sek-ts-62443-1-1/",
       sek: "https://elstandard.se/documents/preview/2136101",
       original: "IEC TS 62443-1-1:2009",
-      url: "https://webstore.iec.ch/en/publication/7029"
     },
   ],
   "iec62443-2-1": [
@@ -3012,7 +2955,6 @@ const catalogue = {
       sis: "https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62443-2-12025/",
       sek: "https://elstandard.se/standard/3615401",
       original: "IEC 62443-2-1:2024",
-      url: "https://webstore.iec.ch/en/publication/62883"
     },
   ],
   "iec62443-2-3": [
@@ -3036,7 +2978,6 @@ const catalogue = {
       sis: "https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62443-2-4-utg-22024/",
       sek: "https://elstandard.se/standard/3302301",
       original: "IEC 62443-2-4:2023",
-      url: "https://webstore.iec.ch/en/publication/67631"
     },
   ],
   "iec62443-3-2": [
@@ -3048,7 +2989,6 @@ const catalogue = {
       sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/itsakerhet/ss-en-iec-62443-3-2/",
       sek: "https://elstandard.se/standard/2579001",
       original: "IEC 62443-3-2:2020",
-      url: "https://webstore.iec.ch/en/publication/30727"
     },
   ],
   "iec62443-3-3": [
@@ -3058,9 +2998,8 @@ const catalogue = {
       edition: 1,
       approved: "2019-06-12",
       sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/natarkitekturer/ss-en-iec-62443-3-3/",
-      sek: "https://elstandard.se/standard/2115501",
+      sek: "https://elstandard.se/documents/preview/2115501",
       original: "IEC 62443-3-3:2013",
-      url: "https://webstore.iec.ch/en/publication/7033",
       correction: "IEC 62443-3-3:2013/COR1:2014 ingår i IEC:s exemplar."
     },
     {
@@ -3081,7 +3020,6 @@ const catalogue = {
       sis: "https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62443-4-1/",
       sek: "https://elstandard.se/standard/2016801",
       original: "IEC 62443-4-1:2018",
-      url: "https://webstore.iec.ch/en/publication/33615"
     },
   ],
   "iec62443-4-2": [
@@ -3092,7 +3030,6 @@ const catalogue = {
       approved: "2019-06-12",
       sis: "https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/matning-och-styrning-av-industriella-processer/ss-en-iec-62443-4-2/",
       original: "IEC 62443-4-2:2019",
-      url: "https://webstore.iec.ch/en/publication/34421",
       correction: "IEC 62443-4-2:2019/COR1:2022",
       correctionUrl: "https://webstore.iec.ch/en/publication/77193"
     },
@@ -3105,7 +3042,6 @@ const catalogue = {
       approved: "2019-11-11",
       sis: "https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/foretagsorganisation/ss-en-iso-223012019/",
       original: "ISO 22301:2019",
-      url: "https://www.iso.org/standard/75106.html"
     },
     {
       status: 'Gällande', checked: '2026-12-14',
@@ -3114,7 +3050,6 @@ const catalogue = {
       approved: "2024-11-06",
       sis: "https://www.sis.se/produkter/ledningssystem-e07b0fe8/samhallssakerhet/ss-en-iso-223012019a12024/",
       original: "ISO 22301:2019/Amd 1:2024",
-      url: "https://committee.iso.org/standard/88412.html",
       kind: "Tillägg"
     },
   ],
@@ -3126,7 +3061,6 @@ const catalogue = {
       approved: "2026-03-18",
       sis: "https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/ledningssystem/ss-en-isoiec-420012026/",
       original: "ISO/IEC 42001:2023",
-      url: "https://www.iso.org/standard/42001"
     },
     {
       status: 'Gällande', checked: '2026-12-14',
@@ -3135,7 +3069,6 @@ const catalogue = {
       approved: "2024-02-26",
       sis: "https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-238942024/",
       original: "ISO/IEC 23894:2023",
-      url: "https://www.iso.org/standard/77304.html"
     },
   ],
   "opcua": [
@@ -3146,7 +3079,6 @@ const catalogue = {
       approved: "2026-11-18",
       sis: "https://www.sis.se/produkter/produktionsteknik/industriell-processtyrning/ss-en-iec-62541-12026/",
       original: "IEC 62541-1:2025",
-      url: "https://webstore.iec.ch/en/publication/81513"
     },
   ],
   "iso12100": [
@@ -3157,7 +3089,6 @@ const catalogue = {
       approved: "2010-11-22",
       sis: "https://www.sis.se/produkter/terminologi-och-dokumentation/ordlistor/miljo-och-halsoskydd/sseniso121002010/",
       original: "ISO 12100:2010",
-      url: "https://www.iso.org/standard/12100"
     },
   ],
   "iso13849": [
@@ -3168,7 +3099,6 @@ const catalogue = {
       approved: "2023-05-23",
       sis: "https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/maskinsakerhet/ss-en-iso-13849-12023/",
       original: "ISO 13849-1:2023",
-      url: "https://www.iso.org/standard/73481.html"
     },
     {
       status: 'Gällande', checked: '2026-12-14',
@@ -3177,7 +3107,6 @@ const catalogue = {
       approved: "2012-10-25",
       sis: "https://www.sis.se/produkter/maskinsakerhet-3f1691ec/sakerhetsaspekter-skyddsanordningar/ss-en-iso-13849-22012/",
       original: "ISO 13849-2:2012",
-      url: "https://www.iso.org/standard/53640.html"
     },
   ],
   "iec62061": [
@@ -3249,7 +3178,6 @@ const catalogue = {
       approved: "2018-02-12",
       sis: "https://www.sis.se/en/produkter/environment-health-protection-safety/safety-of-machinery/ss-en-iso-1411820182/",
       original: "ISO 14118:2017",
-      url: "https://www.iso.org/standard/66460.html"
     },
   ],
   "knx": [
@@ -3280,7 +3208,6 @@ const catalogue = {
       sis: "https://www.sis.se/en/produkter/electrical-engineering/lamps-and-related-equipment/lighting-installation-systems/ss-en-iec-62386-101-utg-32023/",
       sek: "https://elstandard.se/standard/2981001",
       original: "IEC 62386-101:2022",
-      url: "https://webstore.iec.ch/en/publication/67777"
     },
   ],
   "ownership": [
@@ -3291,7 +3218,6 @@ const catalogue = {
       approved: "2024-10-29",
       sis: "https://www.sis.se/produkter/terminologi-och-dokumentation/ordlistor/tjanster/ss-iso-550002024/",
       original: "ISO 55000:2024",
-      url: "https://www.iso.org/standard/83053.html"
     },
     {
       status: 'Gällande', checked: '2026-12-14',
@@ -3300,7 +3226,6 @@ const catalogue = {
       approved: "2024-10-29",
       sis: "https://www.sis.se/produkter/foretagsorganisation/foretagsorganisation-och-foretagsledning-ledningssystem/ledningssystem/ss-iso-550012024/",
       original: "ISO 55001:2024",
-      url: "https://www.iso.org/standard/83054.html"
     },
     {
       status: 'Gällande', checked: '2026-12-14',
@@ -3316,7 +3241,6 @@ const catalogue = {
       approved: "2022-09-09",
       sis: "https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/byggnader/allmant/ss-iso-15686-52022/",
       original: "ISO 15686-5:2017",
-      url: "https://www.iso.org/standard/61148.html"
     },
     {
       status: 'Gällande', checked: '2026-12-14',
@@ -3326,16 +3250,6 @@ const catalogue = {
       sis: "https://www.sis.se/produkter/mekaniska-system-och-komponenter/egenskaper-och-utformning-av-maskiner-apparater-och-utrustningar/ss-en-iec-62402/",
       sek: "https://elstandard.se/standard/2132801",
       original: "IEC 62402:2019",
-      url: "https://webstore.iec.ch/en/publication/59531"
-    },
-    {
-      status: 'Gällande', checked: '2026-12-14',
-      designation: "SS-ISO 20887:2021",
-      edition: 1,
-      approved: "2021-03-12",
-      sis: "https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/byggnader/allmant/ss-iso-208872021/",
-      original: "ISO 20887:2020",
-      url: "https://www.iso.org/standard/69370.html"
     },
   ],
 };
@@ -3346,20 +3260,17 @@ for(const [id,entries] of Object.entries(catalogue)){
   const owner=topic || protocol || (id==='ownership' && window.FA.visuals.ownership);
   if(!owner)throw new Error('Okänd katalognyckel '+id);
   owner.publications=entries;
-  if(protocol)protocol.publications=entries;
-  if(!topic || ['cer','ai','opcua'].includes(id))continue;
+  if(protocol){protocol.publications=entries;protocol.source=entries[0].sis;}
+  if(!topic || ['cer','ai'].includes(id))continue;
   const info=topic.sourceInfo;
   info.edition=entries.map(p=>p.designation).join(', ');
   info.checked=entries.map(p=>p.checked).sort()[0];
   const first=entries[0];
-  if(topic.source!==first.sis && !entries.some(p=>p.url===topic.source)){
-    topic.references=[...(topic.references||[]),['Utgivarens ursprungliga katalogpost',topic.source]];
-  }
   topic.source=first.sis;
   info.kind='SIS standardkatalog';
   info.note='Kontrollen avser kataloguppgifter. Utgåvor och ändringar kan ha olika giltighet i olika projekt.';
   if(id==='iec62443-2-3')info.note='SIS förmedlar IEC:s tekniska rapport. Någon svensk fastställelse har inte verifierats.';
-  if(id==='bacs')info.note='Del 5 behandlas under BACnet. Utkastet till reviderad del 3 är inget fastställt krav.';
+  if(id==='bacs')info.note='Del 5 behandlas under BACnet. Kontrollera avtalad utgåva per del.';
   if(id==='iso13849')info.note='Kontrollera status för revisionen av del 2 inför kravställning.';
 }
 
@@ -3485,7 +3396,7 @@ window.FA.visuals.operations = {
   'Inloggningen identifierar användaren. Behörigheten avgör vad personen får göra. I det här exemplet får en vaktmästare läsa temperaturen, driftpersonal ändra börvärdet inom avtalade gränser och en tekniker justera regleringen under ett serviceuppdrag.',
   'Samma inställning kan finnas i BMS, på en lokal operatörspanel (HMI) vid aggregatet och i ett serviceverktyg. Prova vad varje roll får läsa och ändra på respektive plats, även efter avslutad service.',
   'Vilken inställning gäller om någon ändrar lokalt och via BMS? Kan driftpersonalen se var ändringen gjordes, när och av vem?',
-  'Rollerna är exempel. Utgå från uppdrag och risk. <a href="https://csrc.nist.gov/pubs/sp/800/82/r3/final">Vägledning om OT-säkerhet från NIST</a>'
+  'Rollerna är exempel. För verksamheter som omfattas av <a href="#krav/nis2">cybersäkerhetslagen</a> ingår strategier för åtkomstkontroll i säkerhetsarbetet. Organisationen avgör hur uppgifterna fördelas utifrån behov och risk.'
  ]],
   betjaning: ['Ventilationen stannar – vilka lokaler berörs?',[
   'Larmet visar ”LA01 stopp”. Betjäningsområdet är de lokaler som aggregatet ventilerar. Om driftbilden visar ”Hus B, klassrum 201–206” kan driftpersonalen snabbt avgöra vilka lärare som behöver information.',
