@@ -11,7 +11,7 @@ window.FA = {
     limitation: 'Kursen är orienterande och ersätter inte sakkunnig bedömning eller formell utbildning. Material och AI-svar kan innehålla fel. Verifiera uppgifter före professionella beslut.'
   },
   topics: [
-    {id:'epbd',name:'EPBD',title:'Byggnaders energiprestanda',type:'Direktiv',area:'Energi',target:'Byggnaden',why:'Minska byggnaders energianvändning och utsläpp.',what:'Artikel 13 behandlar bland annat automationsfunktioner, energiuppföljning och interoperabilitet. För berörda lokalbyggnader anges effektgränser över 290 kW respektive över 70 kW med olika tidsfrister.',who:'Medlemsstater genomför direktivet; byggnadsägare och byggherrar omfattas av tillämpliga svenska regler.',practice:'Mät energianvändning, identifiera effektivitetsförluster och möjliggör anpassning. Nyttan beror på verklig funktion, inte enbart installerad utrustning.',verify:'Kontrollera svenska genomföranderegler, systemeffekt, byggnadstyp, undantag och provade funktioner.',links:['bfs','iso52120','iso50001','bacnet'],source:'https://eur-lex.europa.eu/eli/dir/2024/1275'},
+    {id:'epbd',name:'EPBD',title:'Byggnaders energiprestanda',type:'Direktiv',area:'Energi',target:'Byggnaden',why:'Förbättra byggnaders energiprestanda och minska utsläppen av växthusgaser.',what:'Enligt artikel 13.10 ska systemen bland annat kunna följa upp och analysera energianvändningen, möjliggöra justeringar och upptäcka effektivitetsförluster. De ska också kunna samverka med utrustning från olika tillverkare (interoperabilitet) och övervaka inomhusmiljöns kvalitet.',who:'Medlemsstater genomför direktivet; byggnadsägare och byggherrar omfattas av tillämpliga svenska regler.',practice:'Artikel 13.9–13.10 anger vilka funktioner systemen ska klara. Beställaren kan exempelvis begära ett prov som visar hur systemet upptäcker och rapporterar försämrad energieffektivitet. Valet av fabrikat, kommunikationsprotokoll och systemarkitektur är öppet så länge kraven uppfylls.',verify:'Kontrollera svenska genomföranderegler, systemeffekt, byggnadstyp, undantag och provade funktioner.',links:['bfs','iso52120','iso50001','bacnet'],source:'https://eur-lex.europa.eu/eli/dir/2024/1275'},
     {id:'bfs',name:'PBL · PBF · BFS',title:'Byggnadens tekniska egenskaper',type:'Lag och föreskrifter',area:'Byggnad',target:'Byggnaden',why:'Byggnader ska vara säkra, hälsosamma och funktionella.',what:'PBL (plan- och bygglagen) anger övergripande krav, PBF (plan- och byggförordningen) preciserar dem och Boverkets föreskrifter ger mer detaljerade regler. BFS är Boverkets författningssamling, som även innehåller allmänna råd. Här behandlas endast delar som kan beröra fastighetsautomation, exempelvis energi, ventilation, hygien och brandskydd. Allmänna råd är vägledning, inte bindande föreskrifter.',who:'Byggherre och andra ansvariga enligt tillämpligt regelverk.',practice:'Styrsystemet behöver bidra till att de projekterade funktionerna uppnås, exempelvis ventilationsflöden och branddrift.',verify:'Kontrollplan, projekterade funktioner, samordnad provning och relevanta mätningar.',links:['epbd','afs','brand','iso52120'],source:'https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/byggregelsystemet/'},
     {id:'iso52120',name:'SS-EN ISO 52120-1',title:'Automationens energifunktioner',type:'Standard',area:'Energi',target:'Automationssystemet',why:'Göra automationens bidrag till energiprestanda bedömbart.',what:'Struktur för automations- och förvaltningsfunktioner som påverkar byggnadens energiprestanda.',who:'Beställare, projektörer och förvaltare som använder standarden för kravställning.',practice:'Välj funktioner för behovsstyrning, återvinning, samordning och energiuppföljning utifrån byggnadens behov.',verify:'Jämför valda funktionsnivåer med projektering och verifiera dem i anläggningen.',links:['epbd','iso50001','bacnet','afs'],source:'https://www.iso.org/standard/65883.html'},
     {id:'iso50001',name:'ISO 50001',title:'Energiledningssystem',type:'Standard',area:'Energi',target:'Organisationen',why:'Göra energiprestanda till ett systematiskt förbättringsarbete.',what:'Ledning, mål, energibaslinjer, uppföljning och ständig förbättring.',who:'Organisationer som tillämpar standarden.',practice:'Automationssystemet levererar tillförlitliga energidata som underlag för beslut och uppföljning.',verify:'Kontrollera mätkvalitet, baslinjer, mål och dokumenterad uppföljning.',links:['epbd','iso52120'],source:'https://www.iso.org/'},
@@ -53,7 +53,7 @@ window.FA = {
 const requirementDetails={
   "epbd": [
     "Direktiv – genomförs nationellt",
-    "Svenska genomföranderegler avgör vilka byggnader och funktioner som omfattas.",
+    "För lokalbyggnader ska medlemsstaterna kräva fastighetsautomation och fastighetsstyrning där det är tekniskt och ekonomiskt genomförbart. Enligt artikel 13.9 var tidsfristen för system över 290 kW den 31 december 2024. För system över 70 kW är den 31 december 2029. Gränserna avser nominell effekt för uppvärmning eller luftkonditionering, även i kombination med ventilation. Svenska regler avgör vad som gäller för den enskilda byggnaden.",
     "Interoperabiliteten kan tillgodoses genom olika kommunikationsprotokoll och informationsmodeller.",
     [
       "bacnet",
@@ -1824,9 +1824,9 @@ const sourceGuidance = {
   "epbd": {
     "kind": "EU-direktiv och svensk vägledning",
     "access": "Offentlig författning",
-    "edition": "(EU) 2024/1275; svenska regler BFS 2026:9 med ändringar",
-    "checked": "2026-12-10",
-    "note": "EUR-Lex direktåtkomst blockerades vid kontrollen; identiteten bekräftades i officiellt sökresultat. Se även Boverkets aktuella vägledning."
+    "edition": "Direktiv (EU) 2024/1275, artikel 13.9–13.10 och BFS 2026:9 med ändringar",
+    "checked": "2026-12-14",
+    "note": "EU:s tidsfrister avser fastighetsautomation och fastighetsstyrning i lokalbyggnader. Kontrollera gällande svenska föreskrifter och övergångsbestämmelser för aktuellt projekt."
   },
   "bfs": {
     "kind": "Myndighetsvägledning och författningar",

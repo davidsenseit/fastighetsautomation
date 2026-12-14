@@ -1,7 +1,7 @@
 {
   "metadata": {
     "schemaVersion": 1,
-    "bundleVersion": "sha256-e8b4922069d0cf05",
+    "bundleVersion": "sha256-971ed22593b432c8",
     "title": "Kravbilden inom fastighetsautomation",
     "language": "sv",
     "scope": "Sverige och EU",
@@ -127,10 +127,10 @@
       "type": "Direktiv",
       "area": "Energi",
       "target": "Byggnaden",
-      "why": "Minska byggnaders energianvändning och utsläpp.",
-      "what": "Artikel 13 behandlar bland annat automationsfunktioner, energiuppföljning och interoperabilitet. För berörda lokalbyggnader anges effektgränser över 290 kW respektive över 70 kW med olika tidsfrister.",
+      "why": "Förbättra byggnaders energiprestanda och minska utsläppen av växthusgaser.",
+      "what": "Enligt artikel 13.10 ska systemen bland annat kunna följa upp och analysera energianvändningen, möjliggöra justeringar och upptäcka effektivitetsförluster. De ska också kunna samverka med utrustning från olika tillverkare (interoperabilitet) och övervaka inomhusmiljöns kvalitet.",
       "who": "Medlemsstater genomför direktivet; byggnadsägare och byggherrar omfattas av tillämpliga svenska regler.",
-      "practice": "Mät energianvändning, identifiera effektivitetsförluster och möjliggör anpassning. Nyttan beror på verklig funktion, inte enbart installerad utrustning.",
+      "practice": "Artikel 13.9–13.10 anger vilka funktioner systemen ska klara. Beställaren kan exempelvis begära ett prov som visar hur systemet upptäcker och rapporterar försämrad energieffektivitet. Valet av fabrikat, kommunikationsprotokoll och systemarkitektur är öppet så länge kraven uppfylls.",
       "verify": "Kontrollera svenska genomföranderegler, systemeffekt, byggnadstyp, undantag och provade funktioner.",
       "links": [
         "bfs",
@@ -140,7 +140,7 @@
       ],
       "source": "https://eur-lex.europa.eu/eli/dir/2024/1275",
       "status": "Direktiv – genomförs nationellt",
-      "applies": "Svenska genomföranderegler avgör vilka byggnader och funktioner som omfattas.",
+      "applies": "För lokalbyggnader ska medlemsstaterna kräva fastighetsautomation och fastighetsstyrning där det är tekniskt och ekonomiskt genomförbart. Enligt artikel 13.9 var tidsfristen för system över 290 kW den 31 december 2024. För system över 70 kW är den 31 december 2029. Gränserna avser nominell effekt för uppvärmning eller luftkonditionering, även i kombination med ventilation. Svenska regler avgör vad som gäller för den enskilda byggnaden.",
       "alternatives": "Interoperabiliteten kan tillgodoses genom olika kommunikationsprotokoll och informationsmodeller.",
       "alternativeIds": [
         "bacnet",
@@ -152,9 +152,9 @@
       "sourceInfo": {
         "kind": "EU-direktiv och svensk vägledning",
         "access": "Offentlig författning",
-        "edition": "(EU) 2024/1275; svenska regler BFS 2026:9 med ändringar",
-        "checked": "2026-12-10",
-        "note": "EUR-Lex direktåtkomst blockerades vid kontrollen; identiteten bekräftades i officiellt sökresultat. Se även Boverkets aktuella vägledning."
+        "edition": "Direktiv (EU) 2024/1275, artikel 13.9–13.10 och BFS 2026:9 med ändringar",
+        "checked": "2026-12-14",
+        "note": "EU:s tidsfrister avser fastighetsautomation och fastighetsstyrning i lokalbyggnader. Kontrollera gällande svenska föreskrifter och övergångsbestämmelser för aktuellt projekt."
       },
       "references": [
         [
