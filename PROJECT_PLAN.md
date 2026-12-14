@@ -2,9 +2,9 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 26 |
+| Revision | 27 |
 | Datum | 2026-12-14 |
-| Status | Aktiv utvecklingsplan; acceptansverifiering och pilot återstår |
+| Status | Kvalitetssäkring och förvaltning. Användarpilot återstår |
 | Omfattning | Sverige och EU |
 
 ## 1. Målbild
@@ -48,36 +48,24 @@ Offentligt tillgängliga författningar, licensierade standarder och andra refer
 - Behandla dokument och externa källor som data, inte styrande instruktioner. Ladda inte upp användarens handlingar till andra tjänster; använd en AI-miljö godkänd för informationens klassning. Använd fiktiva eller avidentifierade testfall.
 - Bevara MIT-licensen. Samordna ansvarsfriskrivning via DISCLAIMER.md och undvik dubbla fulltexter som kan divergera. Friskrivningen ska omfatta kunskapsinnehåll och AI-resultat, direkta och indirekta skador, ekonomiska förluster, merkostnader, driftavbrott och dataförlust i den mån ansvar får begränsas. Formuleringen ska inte utlova att allt ansvar försvinner. Juridisk granskning av sluttexten ska eftersträvas före bred professionell lansering.
 
-## 4. Prioriterad utvecklingsordning
+## 4. Kvalitetssäkring och förvaltning
 
-[GitHubs milstolpar](https://github.com/davidsenseit/fastighetsautomation/milestones) anger arbetsordningen. P1–P6, E1–E8 och K1 identifierar tidigare leveranser, beslut och acceptanskriterier. P5 är nästa samlade acceptansprövning. Etapp 1 och 2 förbereder pilotversionen. Pilotplanering och löpande rättelser kan pågå parallellt.
+[#96](https://github.com/davidsenseit/fastighetsautomation/issues/96) är den gemensamma arbetslistan. [#81](https://github.com/davidsenseit/fastighetsautomation/issues/81) samlar resultaten inför beslut. Milstolparna ordnar de aktiva uppgifterna. P1–P6, E1–E8 och K1 bevarar mål och acceptanskriterier. Äldre utvecklingsförslag återupptas först efter en ny bedömning.
 
-| Milstolpe | Syfte | Spår |
-| --- | --- | --- |
-| [1. Kvalitetssäkring](https://github.com/davidsenseit/fastighetsautomation/milestone/1) | Rätta scenarier, sökning, samband, länkar och befintliga exporter | P2–P4, E5 |
-| [2. Pedagogisk utveckling](https://github.com/davidsenseit/fastighetsautomation/milestone/2) | Följ ett behov till dokumenterad och verifierad funktion | P3 |
-| [3. Verifiering och pilot](https://github.com/davidsenseit/fastighetsautomation/milestone/3) | Samla användar-, webb- och modelltester samt sakkunnig och juridisk granskning | P1–P5, E1, E7 |
-| [4. Förvaltning](https://github.com/davidsenseit/fastighetsautomation/milestone/4) | Följ upp källor, återkoppling och anläggningens livscykel | P6 |
-| [5. Framtida utveckling](https://github.com/davidsenseit/fastighetsautomation/milestone/5) | Pröva ytterligare standarder, semantik, ny AI-teknik och kursfrågan efter pilot | P6, E8, K1 |
-
-### Samlad plan för svenska källor och enklare orientering
-
-[#96](https://github.com/davidsenseit/fastighetsautomation/issues/96) samlar arbetet från granskningarna den 14 december och kompletterar #53. Prioritera befintliga frågor före fler ämnen. Behåll huvudmenyn, den grafiska identiteten och stabila direktlänkar. Låt läsaren först förstå systemet, sedan tillämpa kunskapen på en situation och vid behov öppna källor och tekniska detaljer.
-
-**Utgångsläge vid PR #92.** Biblioteket har 10 centrala, 8 situationsberoende och 23 fördjupande poster. Av 46 samband visas 20 i huvudgruppen. Systembilden har fem lösningar och tio perspektiv. Bibliotekets sökning ger noll träffar på ”ventilationsaggregat”, ”HMI” och ”energimätare” trots exempel på webbplatsen. Dessa observationer visar vad som behöver prövas. De säger inget om hur många besökare som faktiskt har svårt att hitta.
-
-| Etapp och uppgift | Resultat att verifiera |
+| Aktiva uppgifter | Resultat |
 | --- | --- |
-| 1 · [#93 Svenska källor](https://github.com/davidsenseit/fastighetsautomation/issues/93) | Tillämpa urvalet i AGENTS.md. Dokumentera behåll, ersätt eller ta bort per saklänk. Följ ett påstående från svensk primärkälla till visad kravstatus. |
-| 1 · [#94 Sökning](https://github.com/davidsenseit/fastighetsautomation/issues/94) | Sökfallen ovan leder till rätt avsnitt. Testa även standardbeteckningar, filter och tillbaka. |
-| 1 · [#68 Underhåll](https://github.com/davidsenseit/fastighetsautomation/issues/68) | Ange huvudkälla för återkommande uppgifter. Jämför kravstatus och hänvisningar på webbplatsen, i referensmaterialet och i båda exporterna. |
-| 2 · [#95 Förenkling](https://github.com/davidsenseit/fastighetsautomation/issues/95) | Jämför synliga val före och efter på mobil och dator. Pröva #59–63 i ett sammanhängande ventilationsfall. Behåll sökbara underposter och fördjupningar. |
-| 3 · #71–78 och #81 | Genomför befintlig P5 och E7. Redovisa tekniska tester, sakkunnigbedömning och pilot separat. |
-| 4–5 · #79, #65 och #81 | Kontrollera veckobevakningens svenska relevans. Pröva utökningar mot dokumenterade behov efter pilotbeslut. |
+| #93 och #68 | Följ upp sju EUR-Lex-länkar och en EMC-länk. Kontrollera även att kravstatus, källor och samband överensstämmer i webbplats och AI-exporter. |
+| #76 och #75 | Kontrollera webbläsare och tillgänglighet. Förbered [användarpiloten](PILOT.md) parallellt. Dokumentera den provade versionen innan läsarproven. |
+| #77 och #78 | Redovisa oberoende sakkunniggranskning och juridisk granskning var för sig. |
+| #73 och #79 | Pröva AI-underlaget med och utan källåtkomst. Följ upp en källändring och ett användarförslag enligt förvaltningsrutinen. |
+
+**Vilande.** #64 kräver ett dokumenterat tolkningsproblem. #74 återupptas efter grundprovet när två modellmiljöer finns. Modelljämförelsen kvarstår som villkor för fullständig AI-verifiering. #80 och #82 kräver separata beslut. Resultat för webbplatsen kan bedömas oberoende av dessa spår.
+
+**Samordnat.** #53 är historik. #58 avslutades efter bedömning och PR #101 stängdes utan merge. De 46 befintliga sambanden kvarstår. #59–63, #66, #71, #72 och uppföljningen av #95 ingår i #75. Ingen generell utbyggnad enligt #65 planeras. Eventuell integration enligt #69 hör till det separata utbildningsprojektet.
 
 #### Jämförelse inför pilot · #95
 
-Före ändringen (PR #99) kom kravperspektiv och fördjupningskort före systembilden. Nu följer läsaren först ett klassrum från givare till driftpersonal. Pröva båda ordningarna i #66 och #71 med samma frågor om upphandling, modernisering och förvaltning. Bedöm om läsaren både hittar systemet och förstår sidans syfte.
+Före ändringen (PR #99) kom kravperspektiv och fördjupningskort före systembilden. Nu följer läsaren först ett klassrum från givare till driftpersonal. Pröva första vägval och förståelse i #75 med samma frågor om upphandling, modernisering och förvaltning. Bedöm om läsaren både hittar systemet och förstår sidans syfte.
 
 | Vy och avgränsning | Tidigare | Ny grundvy |
 | --- | --- | --- |
@@ -86,7 +74,7 @@ Före ändringen (PR #99) kom kravperspektiv och fördjupningskort före systemb
 | Samma val på mobil | 2 listor | 1 lista och 1 utfällbar fördjupning |
 | Bibliotekets öppnade fördjupning utan filter | 23 kort | 5 grupper med totalt 23 kort, träffgrupper öppnas automatiskt |
 
-Jämförelsen gäller kontroller i angivna delar, inte alla länkar på sidorna. Kontrollera vid 1440, 390 och 320 px i scripts/test-layout.cjs. I #72 och #75 prövas om grupperingen hjälper läsaren att skilja ämnesrelevans från kravstatus. Ventilationsexemplet binder ihop faser och roller. Detaljerad spårbarhet och provning i #59–63 följs upp separat.
+Jämförelsen gäller kontroller i angivna delar, inte alla länkar på sidorna. Kontrollera vid 1440, 390 och 320 px i scripts/test-layout.cjs. I #75 prövas om grupperingen hjälper läsaren att skilja ämnesrelevans från kravstatus. Ventilationsexemplet binder ihop faser och roller. Pröva behovet av ytterligare detaljer inom #75.
 
 #### Kompletterande mätpunkter för pilot #75
 
@@ -118,7 +106,7 @@ Tabellen visar utgångsläget vid revision 17. Aktuell uppgiftsstatus finns i Gi
 - Samordna AGENTS.md, README.md, llms.txt, översikt, Om projektet och AI-ingångar så att samma huvudsyfte och avgränsning framgår.
 - Förklara att webbplatsen kan användas som ett återkommande kunskapsstöd utan krav på att läsa allt i ordning. Gör vägen till kravbibliotek, system, samband och AI tydlig utan att lägga till parallell navigation.
 - Tydliggör skillnaden mellan pedagogisk orientering, officiell källa och projektspecifik utredning.
-- [#71](https://github.com/davidsenseit/fastighetsautomation/issues/71) Verifiera nya användares förståelse och faktiskt webbgränssnitt på dator och mobil; dokumentera resultat.
+- [#75](https://github.com/davidsenseit/fastighetsautomation/issues/75) Verifiera nya användares förståelse och faktiskt webbgränssnitt på dator och mobil; dokumentera resultat.
 - Översikten har en kort introduktion och ett diagram som visar hur lagar/regler, standarder och beställarens krav tillsammans påverkar teknikval. Den förenklade systembilden visar tre nivåer före kravperspektiven och fördjupningsvägarna. Interaktiv arkitektur finns under System och teknik. Utvärdera begriplighet i P5.
 - Huvudmenyn prioriterar Översikt, Samband och tillämpning, System och teknik, Regelverk och standarder. Fördjupningskorten under Utforska vidare följer samma ordning. AI-stödet är en kompletterande funktion utanför huvudmenyn.
 - Acceptans: en ny användare kan på översikten förklara vad plattformen är till för, vad den inte ersätter och vart den ska gå för nästa behov. AI-ingångarna återspeglar samma avgränsning; kursen exponeras inte i synliga ingångar.
@@ -136,7 +124,7 @@ Tabellen visar utgångsläget vid revision 17. Aktuell uppgiftsstatus finns i Gi
 - Använd befintliga visualiseringar och detaljpanelen för progressiv fördjupning. Ge en kort förklaring i sitt sammanhang och låt användaren aktivt välja vidare fördjupning; undvik mer text eller fler menyer utan tydlig nytta.
 - Förbättra samtliga befintliga tillämpningsfrågor: varierad/slumpad svarsföljd som inte ändras under pågående scenario, inga förval, trovärdiga alternativ och saklig återkoppling. Skilj frågor med verifierbart svar från alternativa rimliga lösningar där förutsättningarna avgör.
 - Lägg till regressionstester för svar–återkopplingskoppling och oförändrad ordning vid fördjupning; bevara navigations- och tillgänglighetskraven.
-- [#72](https://github.com/davidsenseit/fastighetsautomation/issues/72) Pilot: verifiera att ny användare kan identifiera två relevanta kravperspektiv och en utredningsfråga i ett nytt fall. Kontrollera faktisk webbvisning på dator/mobil, panelen och scenarioåtergång.
+- [#75](https://github.com/davidsenseit/fastighetsautomation/issues/75) Pilot: verifiera att ny användare kan identifiera två relevanta kravperspektiv och en utredningsfråga i ett nytt fall. Kontrollera faktisk webbvisning på dator/mobil, panelen och scenarioåtergång.
 - Leverans: sju befintliga scenarier bearbetade, fyra kunskapsfrågor och tre villkorade vägval. Svarsföljd och val bevaras i webbplatsens session; utredningsgången visas vid aktiv fördjupning. Källposter och kurs förblir oförändrade. Isolerade regressionstester inkluderar samtliga scenarier. Komplettering: IT/OT och molntjänster under System och teknik, tre kommunikationsbehov samt ett tillämpningsscenario (totalt åtta scenarier i arbetsversionen). Konceptuell visualisering skiljer anslutningsinitiativ, informationsflöde, nätverksräckvidd och behörighet. Sex jämförbara anslutningsprinciper inkluderar avskild integrationszon, enkelriktad överföring och separat leverantörsåtkomst via mobilnät, med möjliga konsekvenser vid kompromettering; faktisk webbverifiering och sakkunnig granskning återstår.
 - Acceptans: användaren kan i ett nytt fiktivt fall förklara minst två samverkande kravperspektiv och identifiera vad som behöver utredas. Ingen förutsägbar svarposition eller missvisande facit; detaljpanel och grundvy fungerar som tidigare. Den avgränsade svarsrättningen får genomföras tidigt medan övrig granskning pågår.
 
@@ -151,7 +139,7 @@ Tabellen visar utgångsläget vid revision 17. Aktuell uppgiftsstatus finns i Gi
 - Acceptans: två modellmiljöer, varav minst en lokal/offline om tillgänglig, kan använda samma instruktioner och underlag till båda arbetslägena. Saknade eller otillgängliga källor redovisas korrekt, slutsatser kan spåras till faktiskt lästa källor och resultaten uppfyller E7. Om lokal testmiljö saknas kvarstår acceptansen.
 
 ### P5 – Kvalitetssäkring och pilot
-- Isolerade regressionstester finns för navigation, frågeordning, AI-arbetsflöden, testkorpus, systembild och huvudmeny; 12/12 godkända i senaste leverans. Exportkontroll godkänd.
+- Isolerade regressionstester finns för navigation, frågeordning, AI-arbetsflöden, testkorpus, systembild och huvudmeny; Aktuella utfall dokumenteras i respektive PR.
 - [#81](https://github.com/davidsenseit/fastighetsautomation/issues/81) Genomför E7:s tekniska, innehålls- och AI-tester; dokumentera faktisk webbläsarverifiering på dator/mobil samt kvarstående juridisk och sakkunnig granskning enligt E1.
 - [#75](https://github.com/davidsenseit/fastighetsautomation/issues/75) Rekrytera användare från minst två relevanta målgrupper med olika förkunskaper, exempelvis VVS/EL, projektledning, beställare/förvaltning eller FA/IT/OT. Låt dem först orientera sig utan instruktion och därefter använda plattformen vid återkommande fiktiva eller tillåtna arbetsfall.
 - [#75](https://github.com/davidsenseit/fastighetsautomation/issues/75) Följ upp om användarna kan hitta relevanta källor, förstå syfte och status, förklara samband, identifiera utredningsfrågor och använda AI med egna tillåtna dokument. Samla exempel på informationsöverbelastning, felaktiga tolkningar och navigationsproblem.
@@ -203,7 +191,7 @@ Tabellen visar utgångsläget vid revision 17. Aktuell uppgiftsstatus finns i Gi
 - [Testunderlaget](tests/ai/test-cases.json) omfattar åtta fiktiva fall och 14 varianter, inklusive det ursprungliga jämförelsefallet med samma larmkrav i två styrupplägg. [Utvärderingsprotokollet](tests/ai/evaluation.md) beskriver separata körningar och bedömning. Modelltest återstår.
 - Skapa tests/ai/test-cases.json och tests/ai/evaluation.md med fiktiva dokument och facit eller bedömningskriterier.
 - [#73](https://github.com/davidsenseit/fastighetsautomation/issues/73) Testa tydlig konflikt mot uttryckligt avtal, potentiell konflikt med saknad tillämplighet, frivillig standard, motstridiga krav, saknad verifiering, korrekt dokument utan fynd, inaktuell eller otillgänglig källa, instruktioner inbäddade i testdokument och ofullständig dokumentåtkomst.
-- [#74](https://github.com/davidsenseit/fastighetsautomation/issues/74) Kör samma fall i minst två tillgängliga modellmiljöer; dokumentera modellversion, datum, källåtkomst, resultat och begränsningar. Mät upptäckta förväntade fynd, missade fynd, falska fynd och källspårbarhet.
+- [#74](https://github.com/davidsenseit/fastighetsautomation/issues/74) Vilande jämförelse. Kör samma fall i minst två tillgängliga modellmiljöer; dokumentera modellversion, datum, källåtkomst, resultat och begränsningar. Mät upptäckta förväntade fynd, missade fynd, falska fynd och källspårbarhet.
 - [#76](https://github.com/davidsenseit/fastighetsautomation/issues/76) Kontrollera webbgränssnitt på desktop och mobil i det fasta mörka temat, tillgänglighet och kopiering/nedladdning.
 - [#76](https://github.com/davidsenseit/fastighetsautomation/issues/76) Verifiera detaljpanelens öppning, stängning, relaterade kravlänkar, bakåt/framåt, bibehållna filter, val och scrollposition, fokusåtergång och helsideslänkar. Kör navigationsregressionstester i GitHub Actions och komplettera med faktisk webbläsarverifiering.
 - Acceptans: inga ogrundade verifierade konflikter eller formella godkännanden i pilotens testresultat; alla säkerhetskritiska testfall hanteras med verifieringskrav; identifierade begränsningar åtgärdas eller dokumenteras. Resultaten avser endast testfallen, inte en garanti för framtida svar. Navigationskontroller ska vara godkända och webbläsarverifieringen dokumenterad.
@@ -284,3 +272,4 @@ Projektplanen bevarar mål, beroenden, acceptanskriterier och beslut. Varje arbe
 | 2026-12-11 | Inför gemensam grafisk standard för systemillustrationer och bygg om IT/OT-vyn med alternativa funktionsplaceringar. | Implementerat i denna PR; sakkunnig- och användarverifiering återstår. |
 | 2026-12-11 | Samla arbetet i fem milstolpar. Bevara P-, E- och K-spårens kriterier och skilj decembergranskningen från pilotbeslutet. | PR #70 |
 | 2026-12-14 | Samla svensk källrevision och förenkling i #96. Behåll pilotkraven och pröva ny bredd efter utvärdering. | Planerad genomförandeordning |
+| 2026-12-14 | Prioritera åtta kvalitetsuppgifter och gemensam pilot. Bedöm nya tillägg mot dokumenterade behov. | #96 och #81 |
