@@ -1,6 +1,6 @@
 # Kravbilden inom fastighetsautomation
 
-Underlagets versions-ID: sha256-eb1561b800d81387
+Underlagets versions-ID: sha256-9705ac2ad9e2b8ff
 
 Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln.
 Främst offentliga fastighetsägare och deras samarbetspartner.
@@ -1464,6 +1464,9 @@ Enkelpilen (→) visar läsriktning. Dubbelpilen (↔) markerar jämförelse ell
 - → ISO 16484-serien – BACS kan ge underlag för tekniska bilagor till avtal enligt AB 04 · ABT 06. Projektspecifikation, funktion, installation och överlämning preciseras i handlingarna.
 - → IEC 62443 kan stödja hanteringen av cyberrisker inom Maskinsäkerhet och produktansvar. Risker från kommunikation eller ändrad styrning behöver bedömas tillsammans med säkerhetsfunktionernas faktiska påverkan.
 - ↔ Maskinsäkerhet och produktansvar behöver avgränsas mot Elsäkerhet · EMC · LVD. Klargör gränsen mellan maskinens elektriska utrustning och byggnadens installation.
+- ↔ GDPR kan behöva bedömas tillsammans med AI Act. En AI-tjänst använder närvarodata för att planera ventilationen. Kan någon identifieras, även genom att kombinera uppgifterna med ett schema? Pröva då ändamål, rättslig grund och vilka uppgifter som behövs. Bedöm separat om AI-förordningen gäller för användningen och vilken roll organisationen har. Se GDPR artiklarna 4–6 och AI-förordningen artikel 2.7.
+- → ISO/IEC 27001 kan stödja säkerhetsarbetet enligt GDPR. En driftlogg visar vilket personligt konto som ändrade ett börvärde. Ett ledningssystem kan hjälpa organisationen att fördela ansvar och följa upp vem som har åtkomst. Bedöm skyddet utifrån riskerna för personerna enligt artikel 32 i GDPR. Rättslig grund för loggningen behöver bedömas separat.
+- → SS-EN ISO 14118 kan fördjupa riskreduceringen enligt SS-EN ISO 12100. När en fläkt byggs om behöver projektet bedöma riskerna vid service. ISO 12100 ger en övergripande metod. Om fläkten kan starta oväntat under arbetet ger ISO 14118 stöd för just den risken. Vilka energikällor behöver ingå i bedömningen?
 
 ## System och teknik
 
@@ -2500,7 +2503,7 @@ Kravkällor: IEC 62443 (iec62443); Maskinsäkerhet och produktansvar (maskinsake
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 24 |
+| Revision | 25 |
 | Datum | 2026-12-14 |
 | Geografisk tillämpning | Sverige och tillämplig EU-rätt |
 | Status | Vägledande underlag för kravställning |
@@ -2692,7 +2695,7 @@ Maskinreglerna avser maskinens säkerhet. De kan beröra både fältutrustning (
 | SS-EN ISO 13849-1 och -2 | Konstruktion och validering av säkerhetsrelaterade styrsystem, inklusive Performance Level (PL). |
 | IEC 62061 | Alternativ eller kompletterande metod för funktionell säkerhet inom sitt tillämpningsområde, inklusive SIL. |
 | SS-EN 60204-1 | Maskiners elektriska utrustning. |
-| SS-EN ISO 14118 | Förhindrande av oväntad start. |
+| SS-EN ISO 14118 | Fördjupar riskreduceringen vid risk för oväntad start, även från andra energikällor än el. |
 
 Val av standard styrs av riskbedömning, tillämpningsområde, aktuella utgåvor och kontrakt. Harmoniserade standarder kan ge presumtion om överensstämmelse endast i den omfattning de täcker tillämpliga krav och är offentliggjorda för rätt regelverk. Standardhänvisning eller CE-märkning av enskilda komponenter garanterar inte att hela maskinen uppfyller kraven.
 
@@ -2884,7 +2887,7 @@ Standarderna är stöd för kravställning och förvaltning. Avtalade rättighet
 | IEC 62443-serien | Anläggningsägare, integratör, system och produktutveckling inom OT. |
 | NIS2 (EU) 2022/2555 och cybersäkerhetslag (2025:1506) | Verksamhetsutövarens cybersäkerhet; svensk lag gäller från 15 januari 2026. |
 | CRA (EU) 2024/2847 | Tillverkare och andra berörda aktörers ansvar för produkter med digitala element. |
-| GDPR (EU) 2016/679 | Behandling av personuppgifter, t.ex. passersystem, loggar och närvarodata. |
+| GDPR (EU) 2016/679 | Pröva om närvarodata kan knytas till personer även när AI används (artiklarna 4–6 och AI-förordningen artikel 2.7). Ett ledningssystem kan stödja säkerhetsarbetet enligt artikel 32. |
 | Säkerhetsskyddslagen (2018:585) | Säkerhetskänslig verksamhet, om tillämpligt. |
 | Offentlighets- och sekretesslagen (2009:400), arkivlagen (1990:782) | Informationshantering hos offentliga aktörer, där tillämpligt. |
 
@@ -3258,3 +3261,4 @@ Scenarierna på webbplatsen skiljer kunskapsfrågor från villkorade vägval: fl
 | 22 | 2026-12-14 | Fem exempel på fördelning av styrning och kommunikation. |
 | 23 | 2026-12-14 | Gemensamma begrepp för systemuppbyggnad, informationsutbyte och rådighet. |
 | 24 | 2026-12-14 | Svenska primärkällor, beslutade ändringar och färre dubbla kataloghänvisningar. |
+| 25 | 2026-12-14 | Avgränsning av dataskydd, informationssäkerhet och risk för oväntad start. |

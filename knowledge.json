@@ -2,7 +2,7 @@
   "catalogueNote": "En svensk standard kan vara på engelska. Årtalen i den svenska och internationella beteckningen kan skilja sig. Kontrollera vilken utgåva avtalet hänvisar till och om tillägg eller rättelser ingår. En ny utgåva ändrar inte automatiskt ett befintligt avtal.",
   "metadata": {
     "schemaVersion": 1,
-    "bundleVersion": "sha256-eb1561b800d81387",
+    "bundleVersion": "sha256-9705ac2ad9e2b8ff",
     "title": "Kravbilden inom fastighetsautomation",
     "language": "sv",
     "scope": "Sverige och EU",
@@ -2505,6 +2505,27 @@
       "kind": "behöver avgränsas mot",
       "description": "Klargör gränsen mellan maskinens elektriska utrustning och byggnadens installation.",
       "direction": "symmetric"
+    },
+    {
+      "from": "gdpr",
+      "to": "ai",
+      "kind": "kan behöva bedömas tillsammans med",
+      "description": "En AI-tjänst använder närvarodata för att planera ventilationen. Kan någon identifieras, även genom att kombinera uppgifterna med ett schema? Pröva då ändamål, rättslig grund och vilka uppgifter som behövs. Bedöm separat om AI-förordningen gäller för användningen och vilken roll organisationen har. Se GDPR artiklarna 4–6 och AI-förordningen artikel 2.7.",
+      "direction": "symmetric"
+    },
+    {
+      "from": "iso27001",
+      "to": "gdpr",
+      "kind": "kan stödja säkerhetsarbetet enligt",
+      "description": "En driftlogg visar vilket personligt konto som ändrade ett börvärde. Ett ledningssystem kan hjälpa organisationen att fördela ansvar och följa upp vem som har åtkomst. Bedöm skyddet utifrån riskerna för personerna enligt artikel 32 i GDPR. Rättslig grund för loggningen behöver bedömas separat.",
+      "direction": "directed"
+    },
+    {
+      "from": "iso14118",
+      "to": "iso12100",
+      "kind": "kan fördjupa riskreduceringen enligt",
+      "description": "När en fläkt byggs om behöver projektet bedöma riskerna vid service. ISO 12100 ger en övergripande metod. Om fläkten kan starta oväntat under arbetet ger ISO 14118 stöd för just den risken. Vilka energikällor behöver ingå i bedömningen?",
+      "direction": "directed"
     }
   ],
   "cases": [

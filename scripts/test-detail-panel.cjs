@@ -293,10 +293,12 @@ test('relations read from source to target in both exports and use known topics'
   assert.deepEqual(Array.from(sandbox.window.FA.relations[i]),[from,to,kind,description,direction]);
   assert(text.includes((direction==='directed'?'→':'↔')+' '+names.get(from)+' '+kind+' '+names.get(to)+'. '+description));
  }
- for(const [from,to] of [['iec62443','nis2'],['iso27001','nis2'],['iso52120','epbd'],['bacnet','epbd'],['opcua','epbd'],['mqtt','epbd']]){
+ for(const [from,to] of [['iso27001','gdpr'],['iso14118','iso12100'],['iec62443','nis2'],['iso27001','nis2'],['iso52120','epbd'],['bacnet','epbd'],['opcua','epbd'],['mqtt','epbd']]){
   assert(relations.some(r=>r.from===from&&r.to===to&&r.direction==='directed'),from+' → '+to);
   assert(!relations.some(r=>r.from===to&&r.to===from));
  }
+ assert(relations.some(r=>r.from==='gdpr'&&r.to==='ai'&&r.direction==='symmetric'));
+ assert(!relations.some(r=>[r.from,r.to].sort().join('.')==='iec60204.iso14118'));
  assert(relations.some(r=>r.from==='bacnet'&&r.to==='opcua'&&r.direction==='symmetric'));
 });
 

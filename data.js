@@ -3424,3 +3424,9 @@ window.FA.visuals.ventilationQuestions=[
  ['Vad händer vid avbrott?', 'Prova om ventilationen fungerar när kontakten med BMS bryts.'],
  ['Vilka krav gäller?', 'Utgå från regler som gäller för byggnaden och verksamheten. Kontrollera också vad som avtalats om lokal drift.']
 ];
+
+window.FA.relations.push(
+    ['gdpr','ai','kan behöva bedömas tillsammans med','En AI-tjänst använder närvarodata för att planera ventilationen. Kan någon identifieras, även genom att kombinera uppgifterna med ett schema? Pröva då ändamål, rättslig grund och vilka uppgifter som behövs. Bedöm separat om AI-förordningen gäller för användningen och vilken roll organisationen har. Se GDPR artiklarna 4–6 och AI-förordningen artikel 2.7.','symmetric'],
+    ['iso27001','gdpr','kan stödja säkerhetsarbetet enligt','En driftlogg visar vilket personligt konto som ändrade ett börvärde. Ett ledningssystem kan hjälpa organisationen att fördela ansvar och följa upp vem som har åtkomst. Bedöm skyddet utifrån riskerna för personerna enligt artikel 32 i GDPR. Rättslig grund för loggningen behöver bedömas separat.','directed'],
+    ['iso14118','iso12100','kan fördjupa riskreduceringen enligt','När en fläkt byggs om behöver projektet bedöma riskerna vid service. ISO 12100 ger en övergripande metod. Om fläkten kan starta oväntat under arbetet ger ISO 14118 stöd för just den risken. Vilka energikällor behöver ingå i bedömningen?','directed'],
+);

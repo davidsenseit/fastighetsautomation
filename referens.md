@@ -3,7 +3,7 @@
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 24 |
+| Revision | 25 |
 | Datum | 2026-12-14 |
 | Geografisk tillämpning | Sverige och tillämplig EU-rätt |
 | Status | Vägledande underlag för kravställning |
@@ -195,7 +195,7 @@ Maskinreglerna avser maskinens säkerhet. De kan beröra både fältutrustning (
 | SS-EN ISO 13849-1 och -2 | Konstruktion och validering av säkerhetsrelaterade styrsystem, inklusive Performance Level (PL). |
 | IEC 62061 | Alternativ eller kompletterande metod för funktionell säkerhet inom sitt tillämpningsområde, inklusive SIL. |
 | SS-EN 60204-1 | Maskiners elektriska utrustning. |
-| SS-EN ISO 14118 | Förhindrande av oväntad start. |
+| SS-EN ISO 14118 | Fördjupar riskreduceringen vid risk för oväntad start, även från andra energikällor än el. |
 
 Val av standard styrs av riskbedömning, tillämpningsområde, aktuella utgåvor och kontrakt. Harmoniserade standarder kan ge presumtion om överensstämmelse endast i den omfattning de täcker tillämpliga krav och är offentliggjorda för rätt regelverk. Standardhänvisning eller CE-märkning av enskilda komponenter garanterar inte att hela maskinen uppfyller kraven.
 
@@ -387,7 +387,7 @@ Standarderna är stöd för kravställning och förvaltning. Avtalade rättighet
 | IEC 62443-serien | Anläggningsägare, integratör, system och produktutveckling inom OT. |
 | NIS2 (EU) 2022/2555 och cybersäkerhetslag (2025:1506) | Verksamhetsutövarens cybersäkerhet; svensk lag gäller från 15 januari 2026. |
 | CRA (EU) 2024/2847 | Tillverkare och andra berörda aktörers ansvar för produkter med digitala element. |
-| GDPR (EU) 2016/679 | Behandling av personuppgifter, t.ex. passersystem, loggar och närvarodata. |
+| GDPR (EU) 2016/679 | Pröva om närvarodata kan knytas till personer även när AI används (artiklarna 4–6 och AI-förordningen artikel 2.7). Ett ledningssystem kan stödja säkerhetsarbetet enligt artikel 32. |
 | Säkerhetsskyddslagen (2018:585) | Säkerhetskänslig verksamhet, om tillämpligt. |
 | Offentlighets- och sekretesslagen (2009:400), arkivlagen (1990:782) | Informationshantering hos offentliga aktörer, där tillämpligt. |
 
@@ -761,3 +761,4 @@ Scenarierna på webbplatsen skiljer kunskapsfrågor från villkorade vägval: fl
 | 22 | 2026-12-14 | Fem exempel på fördelning av styrning och kommunikation. |
 | 23 | 2026-12-14 | Gemensamma begrepp för systemuppbyggnad, informationsutbyte och rådighet. |
 | 24 | 2026-12-14 | Svenska primärkällor, beslutade ändringar och färre dubbla kataloghänvisningar. |
+| 25 | 2026-12-14 | Avgränsning av dataskydd, informationssäkerhet och risk för oväntad start. |

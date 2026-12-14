@@ -2,7 +2,7 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 26 |
+| Revision | 27 |
 | Datum | 2026-12-14 |
 | Status | Aktiv utvecklingsplan; acceptansverifiering och pilot återstår |
 | Omfattning | Sverige och EU |
@@ -130,6 +130,19 @@ Tabellen visar utgångsläget vid revision 17. Aktuell uppgiftsstatus finns i Gi
 - Samordna data.js, referens.md och genererade exporter. Behåll stabila ID:n, direktlänkar och sökbarhet; utöka inte biblioteket utan tydlig relevans för FA.
 - Inventering 2026-12-10: 31 av 31 poster granskade redaktionellt; alla huvudkällor kontrollerade eller sökta via officiella ingångar och relaterade källor kontrollerade. Källidentitet och kataloguppgifter är inte fulltextgranskning. EUR-Lex direktåtkomst blockerades i flera fall, officiella sökresultat användes; kontrollera aktuella lydelser och licensierade fulltexter vid konkret tillämpning. Ingen utökning av antalet poster. Källvägledning och CER-uppdatering införda; faktisk webbverifiering och sakkunnig genomgång återstår.
 - Acceptans: alla befintliga poster har granskats eller har dokumenterad kvarstående osäkerhet, officiell källa är identifierad, status och tillämplighet sammanblandas inte och licensierat innehåll återges inte som ersättning för originaldokumentet.
+
+#### Urval av samband i [#58](https://github.com/davidsenseit/fastighetsautomation/issues/58) · 2026-12-14
+
+Varje par bedöms utifrån vilken ny fråga en svensk beställare kan besvara. En pil visar läsriktning. Den innebär ingen skyldighet att använda en viss standard. Bedömningen följer upp #57.
+
+| Par och underlag | Beslut och skäl |
+| --- | --- |
+| [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679) art. 4.1, 5 och 6 samt [AI-förordningen](https://eur-lex.europa.eu/eli/reg/2024/1689) art. 2.7 | Visa ömsesidigt samband. Närvarodata i energioptimering motiverar två separata bedömningar av personuppgifter och AI-systemets användning. |
+| [SS-EN ISO/IEC 27001:2023](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270012023/) och [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679) art. 32 | Visa som fördjupning från ledningssystem till säkerhetsarbete. Kontoanknutna driftloggar illustrerar skillnaden mellan att organisera åtkomst och att avgöra om insamlingen har rättslig grund. |
+| [SS-EN ISO 14118:2018](https://www.sis.se/en/produkter/environment-health-protection-safety/safety-of-machinery/ss-en-iso-1411820182/) och [SS-EN ISO 12100:2010](https://www.sis.se/produkter/terminologi-och-dokumentation/ordlistor/miljo-och-halsoskydd/sseniso121002010/) | Visa som fördjupning. En konkret risk vid fläktservice förklarar hur en särskild metod kan komplettera den övergripande riskbedömningen. |
+| [SS-EN ISO 14118:2018](https://www.sis.se/en/produkter/environment-health-protection-safety/safety-of-machinery/ss-en-iso-1411820182/) och [SS-EN 60204-1](https://www.sis.se/produkter/elektroteknik-24c2329a/allmant/ss-en-60204-1-elektroniskt-format/) | Behåll i maskinöversikten. Elutrustning är ett av flera möjliga områden vid oväntad start. En separat pil tillför ingen ny bedömningsfråga i exemplet. |
+
+Kontrollen avser SIS öppna beskrivningar och kataloguppgifter. Fulltext, avtalad utgåva och överensstämmelse i en viss anläggning är inte verifierade. För rättstexterna användes [IMY:s svenska fulltext](https://www.imy.se/verksamhet/dataskydd/det-har-galler-enligt-gdpr/introduktion-till-gdpr/dataskyddsforordningen-i-fulltext/) och [EU-kommissionens artikelvy](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-2) som lässtöd. Sakkunnig och juridisk granskning hanteras i #77 och #78.
 
 ### P3 – Utveckla samband och pedagogisk tillgänglighet
 - Granska kravkarta, systemarkitektur, gränssnitt, livscykel och scenarier tillsammans: synliggör kompletterande krav, beroenden, målkonflikter och praktiska konsekvenser.

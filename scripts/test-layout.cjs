@@ -55,6 +55,12 @@ const withTabs=new Set(['arkitektur','granssnitt','teknik','it-ot','radighet','s
    await page.locator('.context-more a[href="#samband/par"]').click();
    await page.locator('#relation-detail').waitFor();
    assert.equal(await page.locator('.context-more[open]').count(),1);
+   for(const [pair,term] of [['ai.gdpr','närvarodata'],['gdpr.iso27001','driftlogg'],['iso12100.iso14118','fläkt']]){
+    await page.goto(url+'#samband/par?val='+pair);
+    await page.locator('#relation-detail').filter({hasText:term}).waitFor();
+    assert.equal(await page.locator('#relation-detail a.node').count(),2);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+   }
    await page.goto(url+'#samband/livscykel?val=driftsattning');
    await page.locator('.phase-example a').click();
    await page.waitForURL(url+'#samband/roller?val=systemintegrator');
