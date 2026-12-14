@@ -1,6 +1,6 @@
 # Kravbilden inom fastighetsautomation
 
-Underlagets versions-ID: sha256-971ed22593b432c8
+Underlagets versions-ID: sha256-644693d5e192aed1
 
 Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln.
 Främst offentliga fastighetsägare och deras samarbetspartner.
@@ -302,7 +302,7 @@ Industriell cybersäkerhet
 - Praktisk innebörd: Separera nät, begränsa trafik och rättigheter, skydda loggar, testa återställning. Säkerhetsnivå härleds ur riskanalysen.
 - Verifiering: Granska riskbedömning (3-2), prova systemkrav (3-3) och bedöm komponenter och utvecklingsprocess (4-2/4-1).
 - Alternativ: Andra riskbaserade OT-säkerhetsmetoder kan ge stöd. ISO/IEC 27001 kompletterar med organisatorisk informationssäkerhetsledning, inte som direkt ersättning.
-- Relaterade krav: NIS2 · Cybersäkerhetslagen (nis2); ISO/IEC 27001 (iso27001); CRA (cra); SS-EN ISO 16484-5:2026 (bacnet); CER (cer); Maskinförordningen (EU) 2023/1230 (maskinforordning); Verksamhets- och beställarkrav (bestallarkrav); AMA · RA · MER (ama); ISO 16484-serien – BACS (bacs); Maskinsäkerhet och produktansvar (maskinsakerhet)
+- Relaterade krav: NIS2 · Cybersäkerhetslagen (nis2); ISO/IEC 27001 (iso27001); CRA (cra); SS-EN ISO 16484-5:2026 (bacnet); CER (cer); Maskinförordningen (EU) 2023/1230 (maskinforordning); Verksamhets- och beställarkrav (bestallarkrav); AMA · RA · MER (ama); ISO 16484-serien – BACS (bacs); Maskinsäkerhet och produktansvar (maskinsakerhet); IEC TS 62443-1-1 (iec62443-1-1); IEC 62443-2-1 (iec62443-2-1); IEC TR 62443-2-3 (iec62443-2-3); IEC 62443-2-4 (iec62443-2-4); IEC 62443-3-2 (iec62443-3-2); IEC 62443-3-3 (iec62443-3-3); IEC 62443-4-1 (iec62443-4-1); IEC 62443-4-2 (iec62443-4-2)
 - Alternativa eller kompletterande metoder: ISO/IEC 27001 (iso27001)
 - Källingång: https://www.isa.org/standards/isa-62443-series-of-standards
 - Källtyp: Utgivarens serieöversikt
@@ -746,20 +746,22 @@ Informationssäkerhetsledning
 - Redaktionell relevans: Fördjupande referenser
 - Tillämplighet: När organisationen valt eller avtalat standarden; certifiering är inte ett generellt NIS2-krav.
 - Varför: Skapa systematik och ansvar i informationssäkerhetsarbetet.
-- Vad: Ledningssystem för riskhantering, styrning, uppföljning och förbättring.
+- Vad: Krav på ett ledningssystem för informationssäkerhet. Två fristående vägledningar kompletterar arbetet. ISO/IEC 27005 ger stöd för riskhantering och ISO/IEC 27002 för val av säkerhetsåtgärder.
 - Vem: Organisationen inom definierat omfång.
 - Praktisk innebörd: Informationsklassning, riskägare, behörighetsrutiner och kontroll av leverantörer.
 - Verifiering: Dokumenterat ledningssystem, riskbehandling, kontroller och revision.
 - Alternativ: Andra dokumenterade ledningsmetoder kan stödja arbetet. IEC 62443 kompletterar med OT-specifika säkerhetsmetoder.
-- Relaterade krav: NIS2 · Cybersäkerhetslagen (nis2); IEC 62443 (iec62443); GDPR (gdpr); AI Act (ai)
+- Relaterade krav: NIS2 · Cybersäkerhetslagen (nis2); IEC 62443 (iec62443); GDPR (gdpr); AI Act (ai); ISO/IEC 27002 (iso27002); ISO/IEC 27005 (iso27005)
 - Alternativa eller kompletterande metoder: IEC 62443 (iec62443)
 - Källingång: https://www.iso.org/standard/27001
 - Källtyp: Standardkatalog
 - Tillgång: Öppen katalog / normalt licensierad fulltext
-- Identifierad utgåva/referens: ISO/IEC 27001:2022 (ändring finns)
-- Källkontroll 2026-12-10: Kontrollera ändringen och avtalad utgåva. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Identifierad utgåva/referens: SS-EN ISO/IEC 27001:2023 med tillägg A1:2024
+- Källkontroll 2026-12-14: Tillägget behandlar klimatförändringar. Kontrollera avtalad utgåva. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iso27001
 
+- Relaterad källa: SIS – SS-EN ISO/IEC 27001:2023 — https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270012023/
+- Relaterad källa: SIS – tillägg A1:2024 — https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270012023a12024/
 ### IEC 62541 – OPC UA — opcua
 
 Domänövergripande systemkommunikation
@@ -1036,11 +1038,275 @@ Säker användning av arbetsutrustning
 - Källkontroll 2026-12-10: Kontrollera gällande lydelse och relevanta kapitel. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/afs311
 
+### ISO/IEC 27002 — iso27002
+
+Välja och tillämpa säkerhetsåtgärder
+
+- Typ: Standard
+- Område: Cybersäkerhet
+- Berör: Organisationen
+- Kravstatus: Frivillig standard / avtalskrav
+- Redaktionell relevans: Fördjupande referenser
+- Huvudområde: ISO/IEC 27001
+- Tillämplighet: Vid val och införande av skydd, även i organisationer som använder andra ledningsmodeller än ISO/IEC 27001.
+- Varför: Omsätta identifierade risker i åtgärder som går att följa upp.
+- Vad: Vägledning om organisatoriska, personrelaterade, fysiska och tekniska åtgärder. Organisationen väljer och motiverar lämpliga åtgärder utifrån sina risker.
+- Vem: Informationssäkerhetsansvariga, systemägare och driftorganisation.
+- Praktisk innebörd: Vid fjärrservice kan beställaren kräva personliga konton, tidsbegränsad åtkomst och loggning av ändringar.
+- Verifiering: Följ ett avslutat serviceärende från godkännande till återkallad behörighet och jämför med loggen.
+- Alternativ: Organisationens egna metoder kan användas för samma ändamål om tillämpliga krav uppfylls.
+- Relaterade krav: ISO/IEC 27001 (iso27001); ISO/IEC 27005 (iso27005); IEC 62443-3-3 (iec62443-3-3)
+- Alternativa eller kompletterande metoder: Inga angivna
+- Källingång: https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270022022/
+- Källtyp: SIS standardkatalog
+- Tillgång: Öppen katalog / normalt licensierad fulltext
+- Identifierad utgåva/referens: SS-EN ISO/IEC 27002:2022
+- Källkontroll 2026-12-14: Svensk fastställelse. Vägledningen kan användas självständigt. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iso27002
+
+### ISO/IEC 27005 — iso27005
+
+Bedöma och hantera informationssäkerhetsrisker
+
+- Typ: Standard
+- Område: Cybersäkerhet
+- Berör: Organisationen
+- Kravstatus: Frivillig standard / avtalskrav
+- Redaktionell relevans: Fördjupande referenser
+- Huvudområde: ISO/IEC 27001
+- Tillämplighet: Exempelvis inför en ny integration eller när en leverantör får utökad åtkomst.
+- Varför: Ge riskägaren underlag för att besluta vilka risker som behöver hanteras.
+- Vad: Vägledning för att identifiera, analysera, värdera och behandla informationssäkerhetsrisker samt följa upp vad som återstår.
+- Vem: Riskägare, verksamhetsföreträdare och IT- och OT-ansvariga.
+- Praktisk innebörd: Jämför följderna av att en energitjänst enbart läser mätvärden med att den också kan ändra börvärden. Bedöm sannolikhet och konsekvens för varje alternativ.
+- Verifiering: Kontrollera att bedömningen visar vem som äger risken, vilka åtgärder som valts och hur kvarstående risk har bedömts och godkänts.
+- Alternativ: Organisationens egna metoder kan användas för samma ändamål om tillämpliga krav uppfylls.
+- Relaterade krav: ISO/IEC 27001 (iso27001); ISO/IEC 27002 (iso27002); IEC 62443-3-2 (iec62443-3-2)
+- Alternativa eller kompletterande metoder: Inga angivna
+- Källingång: https://www.sis.se/produkter/informationsteknik-kontorsutrustning/itsakerhet/ss-en-isoiec-270052024/
+- Källtyp: SIS standardkatalog
+- Tillgång: Öppen katalog / normalt licensierad fulltext
+- Identifierad utgåva/referens: SS-EN ISO/IEC 27005:2024 (ISO/IEC 27005:2022)
+- Källkontroll 2026-12-14: Svensk fastställelse. Vägledningen kan användas självständigt. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iso27005
+
+### IEC TS 62443-1-1 — iec62443-1-1
+
+Begrepp och modeller för OT-säkerhet
+
+- Typ: Teknisk specifikation
+- Område: Cybersäkerhet
+- Berör: Automationssystemet
+- Kravstatus: Frivillig standard / avtalskrav
+- Redaktionell relevans: Fördjupande referenser
+- Huvudområde: IEC 62443
+- Tillämplighet: När parterna behöver enas om vad systemet omfattar.
+- Varför: Ge beställare och leverantörer ett gemensamt språk för systemgränser och säkerhet.
+- Vad: Terminologi, begrepp och modeller för industriella automationssystem.
+- Vem: Beställare, projektörer, integratörer och driftpersonal.
+- Praktisk innebörd: Markera vilka delar av en ventilationsanläggning som ingår i den aktuella bedömningen.
+- Verifiering: Jämför begreppen i systembeskrivning, ritningar och riskbedömning.
+- Alternativ: Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.
+- Relaterade krav: IEC 62443 (iec62443); IEC 62443-3-2 (iec62443-3-2)
+- Alternativa eller kompletterande metoder: Inga angivna
+- Källingång: https://webstore.iec.ch/en/publication/7029
+- Källtyp: IEC:s publikationskatalog
+- Tillgång: Öppen katalog / normalt licensierad fulltext
+- Identifierad utgåva/referens: IEC TS 62443-1-1:2009
+- Källkontroll 2026-12-14: Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-1-1
+
+### IEC 62443-2-1 — iec62443-2-1
+
+Anläggningsägarens säkerhetsarbete
+
+- Typ: Standard
+- Område: Cybersäkerhet
+- Berör: Organisationen
+- Kravstatus: Frivillig standard / avtalskrav
+- Redaktionell relevans: Fördjupande referenser
+- Huvudområde: IEC 62443
+- Tillämplighet: När ansvar för drift och underhåll fördelas, även vid köpta tjänster.
+- Varför: Behålla kontroll över säkerheten under anläggningens drift.
+- Vad: Krav på anläggningsägarens organisation, policyer och rutiner för OT-säkerhet.
+- Vem: Anläggningsägare och förvaltningsorganisation.
+- Praktisk innebörd: Utse vem som godkänner åtkomst och vem som följer upp ändringar i styrsystemet.
+- Verifiering: Granska ansvarsfördelningen och följ upp ett genomfört ändringsärende.
+- Alternativ: Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.
+- Relaterade krav: IEC 62443 (iec62443); ISO/IEC 27001 (iso27001); IEC 62443-2-4 (iec62443-2-4)
+- Alternativa eller kompletterande metoder: Inga angivna
+- Källingång: https://webstore.iec.ch/en/publication/62883
+- Källtyp: IEC:s publikationskatalog
+- Tillgång: Öppen katalog / normalt licensierad fulltext
+- Identifierad utgåva/referens: IEC 62443-2-1:2024
+- Källkontroll 2026-12-14: Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-2-1
+
+### IEC TR 62443-2-3 — iec62443-2-3
+
+Säkerhetsuppdateringar i OT
+
+- Typ: Teknisk rapport
+- Område: Cybersäkerhet
+- Berör: Automationssystemet
+- Kravstatus: Frivillig standard / avtalskrav
+- Redaktionell relevans: Fördjupande referenser
+- Huvudområde: IEC 62443
+- Tillämplighet: När en uppdatering berör system som måste kunna hållas i drift.
+- Varför: Hantera riskerna både med en uppdatering och med att skjuta upp den.
+- Vad: Vägledning om hantering av säkerhetsuppdateringar i automationssystem.
+- Vem: Anläggningsägare, driftorganisation och produktleverantörer.
+- Praktisk innebörd: Planera provning, driftavbrott och återställning innan en uppdatering av en BMS-server.
+- Verifiering: Följ upp installerad version, provresultat och beslut om uppskjutna uppdateringar.
+- Alternativ: Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.
+- Relaterade krav: IEC 62443 (iec62443); IEC 62443-2-1 (iec62443-2-1); IEC 62443-4-1 (iec62443-4-1)
+- Alternativa eller kompletterande metoder: Inga angivna
+- Källingång: https://webstore.iec.ch/en/publication/22811
+- Källtyp: IEC:s publikationskatalog
+- Tillgång: Öppen katalog / normalt licensierad fulltext
+- Identifierad utgåva/referens: IEC TR 62443-2-3:2015
+- Källkontroll 2026-12-14: Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-2-3
+
+### IEC 62443-2-4 — iec62443-2-4
+
+Integratörens och serviceleverantörens säkerhetsarbete
+
+- Typ: Standard
+- Område: Cybersäkerhet
+- Berör: Organisationen
+- Kravstatus: Frivillig standard / avtalskrav
+- Redaktionell relevans: Fördjupande referenser
+- Huvudområde: IEC 62443
+- Tillämplighet: När integrations- eller servicetjänster upphandlas och följs upp.
+- Varför: Göra säkerhetsansvaret tydligt vid integration och underhåll.
+- Vad: Krav på säkerhetsprogram för tjänsteleverantörer som arbetar med automationssystem.
+- Vem: Systemintegratörer, serviceleverantörer och deras beställare.
+- Praktisk innebörd: Avtala hur teknikern får tillgång till anläggningen och hur ändrade styrprogram lämnas tillbaka.
+- Verifiering: Jämför ett serviceprotokoll med uppdragets omfattning och överlämnad programversion.
+- Alternativ: Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.
+- Relaterade krav: IEC 62443 (iec62443); IEC 62443-2-1 (iec62443-2-1); AB 04 · ABT 06 (contract)
+- Alternativa eller kompletterande metoder: Inga angivna
+- Källingång: https://webstore.iec.ch/en/publication/67631
+- Källtyp: IEC:s publikationskatalog
+- Tillgång: Öppen katalog / normalt licensierad fulltext
+- Identifierad utgåva/referens: IEC 62443-2-4:2023
+- Källkontroll 2026-12-14: Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-2-4
+
+### IEC 62443-3-2 — iec62443-3-2
+
+Riskbedömning och systemutformning
+
+- Typ: Standard
+- Område: Cybersäkerhet
+- Berör: Automationssystemet
+- Kravstatus: Frivillig standard / avtalskrav
+- Redaktionell relevans: Fördjupande referenser
+- Huvudområde: IEC 62443
+- Tillämplighet: Vid nyprojektering eller förändringar av systemgränser och anslutningar.
+- Varför: Utforma skyddet med hänsyn till vilka driftfunktioner som kan påverkas.
+- Vad: Systemavgränsning, indelning i zoner och kommunikationsvägar samt bedömning av risker och målnivåer för säkerhet.
+- Vem: Anläggningsägare, projektörer och IT- och OT-specialister.
+- Praktisk innebörd: Beskriv vilka förbindelser en extern energitjänst behöver och vad som händer med lokal reglering vid avbrott.
+- Verifiering: Kontrollera att zonritning, riskbedömning och motiverade målnivåer stämmer överens.
+- Alternativ: Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.
+- Relaterade krav: IEC 62443 (iec62443); ISO/IEC 27005 (iso27005); IEC 62443-3-3 (iec62443-3-3)
+- Alternativa eller kompletterande metoder: Inga angivna
+- Källingång: https://webstore.iec.ch/en/publication/30727
+- Källtyp: IEC:s publikationskatalog
+- Tillgång: Öppen katalog / normalt licensierad fulltext
+- Identifierad utgåva/referens: IEC 62443-3-2:2020
+- Källkontroll 2026-12-14: Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-3-2
+
+### IEC 62443-3-3 — iec62443-3-3
+
+Systemkrav och säkerhetsnivåer
+
+- Typ: Standard
+- Område: Cybersäkerhet
+- Berör: Automationssystemet
+- Kravstatus: Frivillig standard / avtalskrav
+- Redaktionell relevans: Fördjupande referenser
+- Huvudområde: IEC 62443
+- Tillämplighet: När en riskbedömning omsätts i systemkrav och acceptansprov.
+- Varför: Göra säkerhetsmålen möjliga att verifiera i det integrerade systemet.
+- Vad: Tekniska krav på systemnivå, bland annat för behörigheter, informationsflöden och tillgänglighet.
+- Vem: Beställare, projektörer, integratörer och provningsansvariga.
+- Praktisk innebörd: Ange vilka driftbilder en serviceanvändare får läsa och vilka värden rollen får ändra.
+- Verifiering: Prova både medgivna och nekade åtgärder i en godkänd testmiljö och dokumentera utfallet.
+- Alternativ: Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.
+- Relaterade krav: IEC 62443 (iec62443); IEC 62443-3-2 (iec62443-3-2); IEC 62443-4-2 (iec62443-4-2); ISO/IEC 27002 (iso27002)
+- Alternativa eller kompletterande metoder: Inga angivna
+- Källingång: https://webstore.iec.ch/en/publication/7033
+- Källtyp: IEC:s publikationskatalog
+- Tillgång: Öppen katalog / normalt licensierad fulltext
+- Identifierad utgåva/referens: IEC 62443-3-3:2013
+- Källkontroll 2026-12-14: Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-3-3
+
+### IEC 62443-4-1 — iec62443-4-1
+
+Säker produktutveckling
+
+- Typ: Standard
+- Område: Cybersäkerhet
+- Berör: Automationssystemet
+- Kravstatus: Frivillig standard / avtalskrav
+- Redaktionell relevans: Fördjupande referenser
+- Huvudområde: IEC 62443
+- Tillämplighet: Vid bedömning av hur en produkt utvecklas och underhålls.
+- Varför: Bedöma hur leverantören arbetar med säkerhet under produktens livscykel.
+- Vad: Krav på utvecklingsprocessen, inklusive säkerhetsprovning, hantering av sårbarheter och uppdateringar.
+- Vem: Produktutvecklare och tillverkare.
+- Praktisk innebörd: Begär en beskrivning av hur tillverkaren informerar kunder om säkerhetsbrister och rättningar.
+- Verifiering: Kontrollera vilken produktfamilj och utvecklingsprocess leverantörens underlag omfattar.
+- Alternativ: Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.
+- Relaterade krav: IEC 62443 (iec62443); IEC 62443-4-2 (iec62443-4-2); IEC TR 62443-2-3 (iec62443-2-3)
+- Alternativa eller kompletterande metoder: Inga angivna
+- Källingång: https://webstore.iec.ch/en/publication/33615
+- Källtyp: IEC:s publikationskatalog
+- Tillgång: Öppen katalog / normalt licensierad fulltext
+- Identifierad utgåva/referens: IEC 62443-4-1:2018
+- Källkontroll 2026-12-14: Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-4-1
+
+### IEC 62443-4-2 — iec62443-4-2
+
+Tekniska säkerhetskrav på komponenter
+
+- Typ: Standard
+- Område: Cybersäkerhet
+- Berör: Automationssystemet
+- Kravstatus: Frivillig standard / avtalskrav
+- Redaktionell relevans: Fördjupande referenser
+- Huvudområde: IEC 62443
+- Tillämplighet: Vid val eller byte av exempelvis en DUC eller PLC.
+- Varför: Bedöma vad en enskild komponent kan bidra med till systemets säkerhet.
+- Vad: Tekniska säkerhetskrav för olika typer av komponenter, exempelvis inbyggda enheter och program.
+- Vem: Produkttillverkare, projektörer och integratörer.
+- Praktisk innebörd: Jämför den aktuella produktversionens stöd för behörigheter med systemets krav.
+- Verifiering: Kontrollera modell, version och konfiguration. Verifiera även det sammansatta systemet separat.
+- Alternativ: Andra metoder kan väljas om de uppfyller avtalade krav och hanterar identifierade risker.
+- Relaterade krav: IEC 62443 (iec62443); IEC 62443-4-1 (iec62443-4-1); IEC 62443-3-3 (iec62443-3-3)
+- Alternativa eller kompletterande metoder: Inga angivna
+- Källingång: https://webstore.iec.ch/en/publication/34421
+- Källtyp: IEC:s publikationskatalog
+- Tillgång: Öppen katalog / normalt licensierad fulltext
+- Identifierad utgåva/referens: IEC 62443-4-2:2019
+- Källkontroll 2026-12-14: Internationell beteckning. Kontrollera avtalad utgåva, nationell fastställelse och rättelser. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/iec62443-4-2
+
+- Relaterad källa: IEC – rättelse COR1:2022 — https://webstore.iec.ch/en/publication/77193
 ## Samband
 
 Enkelpilen (→) visar läsriktning. Dubbelpilen (↔) markerar jämförelse eller gemensam bedömning. Pilarna anger inga formella juridiska beroenden.
 
 - → IEC 62443 kan stödja säkerhetsarbetet enligt NIS2 · Cybersäkerhetslagen. IEC 62443 ger riskbaserade tekniska och organisatoriska OT-kontroller som kan stödja verksamhetens säkerhetsarbete. Det är inte en automatisk garanti för laguppfyllelse.
+- ↔ ISO/IEC 27001 kan kombineras med IEC 62443. ISO/IEC 27001 ger en struktur för organisationens informationssäkerhetsarbete. IEC 62443 fördjupar hur risker i styrsystem hanteras av ägare, integratörer och produktleverantörer.
+- → ISO/IEC 27005 kan ge underlag för val av åtgärder enligt ISO/IEC 27002. Riskbedömningen visar vad som behöver skyddas. ISO/IEC 27002 ger stöd för att välja lämpliga åtgärder.
+- ↔ ISO/IEC 27005 kan kombineras med IEC 62443-3-2. En verksamhetsrisk som utebliven ventilation kan undersökas närmare genom att bedöma vilka anslutningar som kan påverka styrningen.
 - → ISO/IEC 27001 kan stödja ledningsarbetet enligt NIS2 · Cybersäkerhetslagen. Ledningssystemet kan samla riskägare, policyer och uppföljning för att stödja lagkrav.
 - → IEC 62443 kan stödja arbetet med produktkraven i CRA. Produktutveckling och komponentkrav i 62443 kan stödja CRA-arbetet; produktens rättsliga krav bedöms separat.
 - → SS-EN ISO 52120-1 kan konkretisera automationsfunktioner i EPBD. EPBD beskriver vilka förmågor som eftersträvas. ISO 52120-1 hjälper beställaren välja och bedöma automationsfunktioner.
@@ -1209,10 +1475,12 @@ En integratör behöver ändra ett styrprogram på distans, men anläggningen ha
 Samverkande perspektiv: Servicebehov, behörighet, spårbarhet och kontinuitet behöver vägas tillsammans.
 
 1. NIS2 · Cybersäkerhetslagen — Bedöm verksamhetsrisker och leverantörsansvar.
-2. ISO/IEC 27001 — Fastställ behörighetsprocess och spårbarhet.
-3. IEC 62443 — Begränsa anslutning till avsedda system och tider.
-4. CER — Säkerställ återställning och lokal drift vid fel.
-5. AB 04 · ABT 06 — Avtala ändringsrutin, ansvar och provning.
+2. ISO/IEC 27001 — Bestäm vem som får godkänna fjärrservice.
+3. ISO/IEC 27005 — Bedöm följderna om fel anläggning eller funktion påverkas.
+4. ISO/IEC 27002 — Välj åtgärder för behörighet och spårbarhet.
+5. IEC 62443 — Begränsa anslutning till avsedda system och tider.
+6. CER — Säkerställ återställning och lokal drift vid fel.
+7. AB 04 · ABT 06 — Avtala ändringsrutin, ansvar och provning.
 
 **Vägval (flera möjliga alternativ):** Vilket arbetssätt skulle du utreda för leverantörens serviceuppdrag?
 
@@ -1545,7 +1813,7 @@ Anslutningsinitiativ: Exempel: extern tekniker autentiseras via en kontrollerad 
 Tillåten påverkan: Avgränsa identitet, tid, åtkomliga system och uppdrag. Hantera autentisering, godkännande, loggning och återkallande av behörighet.
 Bortfall: Service kan behöva pausa eller utföras på plats; OT ska hantera bortfallet enligt avtalad funktion.
 Verifiering: Prova tillåten respektive nekad åtkomst, loggning, återkallande och avbrott tillsammans med IT/OT-ansvariga.
-Kravområden: IEC 62443 (iec62443); NIS2 · Cybersäkerhetslagen (nis2); ISO/IEC 27001 (iso27001); CER (cer); AB 04 · ABT 06 (contract); Verksamhets- och beställarkrav (bestallarkrav)
+Kravområden: IEC 62443 (iec62443); NIS2 · Cybersäkerhetslagen (nis2); ISO/IEC 27001 (iso27001); ISO/IEC 27005 (iso27005); ISO/IEC 27002 (iso27002); IEC 62443-2-4 (iec62443-2-4); CER (cer); AB 04 · ABT 06 (contract); Verksamhets- och beställarkrav (bestallarkrav)
 
 ### Olika sätt att ansluta
 
@@ -1616,7 +1884,7 @@ Vad kan nås? Åtkomsten avgränsas till de system, funktioner och tider som upp
 Om en enhet tas över: Även en kontrollerad åtkomsttjänst kan bli en angreppspunkt. Skillnaden är att åtkomsten kan avgränsas, övervakas och återkallas centralt.
 Verifiering: Kontrollera säker inloggning med flera steg, godkännande, loggning, behörigheter, möjlighet att stänga åtkomsten och vad som händer vid avbrott.
 
-Exemplen kan kombineras. De visar olika kommunikationsvägar och möjliga konsekvenser, inte en säkerhetsklassning eller färdig projekteringslösning. Bedöm hela lösningen utifrån funktion, risk, tillämpliga krav och avtal.
+Exemplen kan kombineras. ISO/IEC 27005 kan stödja bedömningen av vad ett avbrott eller en felaktig ändring betyder för verksamheten. ISO/IEC 27002 ger stöd för val av skydd. Med IEC 62443-3-2 kan projektet fördjupa bedömningen av berörda styrsystem och kommunikationsvägar.
 
 ### Begrepp
 
@@ -2329,7 +2597,8 @@ Standarderna är stöd för kravställning och förvaltning. Avtalade rättighet
 | Referens | Ansvarsområde |
 | --- | --- |
 | ISO/IEC 27001 | Organisationens informationssäkerhetsledning. |
-| ISO/IEC 27002 och 27005 | Säkerhetsåtgärder och riskhantering. |
+| ISO/IEC 27005 | Vägledning för att bedöma och hantera informationssäkerhetsrisker. |
+| ISO/IEC 27002 | Vägledning för att välja och tillämpa säkerhetsåtgärder. |
 | IEC 62443-serien | Anläggningsägare, integratör, system och produktutveckling inom OT. |
 | NIS2 (EU) 2022/2555 och cybersäkerhetslag (2025:1506) | Verksamhetsutövarens cybersäkerhet; svensk lag gäller från 15 januari 2026. |
 | CRA (EU) 2024/2847 | Tillverkare och andra berörda aktörers ansvar för produkter med digitala element. |
@@ -2341,10 +2610,13 @@ NIS2-ansvaret ligger i första hand hos verksamhetsutövaren. Betydande incident
 
 CRA:s rapporteringskrav för berörda tillverkare gäller från 11 september 2026 och huvuddelen från 11 december 2027. Icke-kommersiell öppen källkod kan vara undantagen; bedöm produktens distributionsform och aktörens roll. En känd sårbarhet är inte i sig lika med en rapporteringspliktig aktivt utnyttjad sårbarhet.
 
+**Exempel på fjärrservice.** Organisationen kan använda ISO/IEC 27001 för att fördela ansvar och följa upp beslut. ISO/IEC 27005 ger stöd för att bedöma hur en felaktig ändring kan påverka verksamheten. Med stöd av ISO/IEC 27002 kan beställaren välja exempelvis tidsbegränsad åtkomst och loggning. IEC 62443-3-2 och 3-3 kan sedan användas för att avgränsa berörda system och formulera provbara krav. Kombinationen är ett exempel. Valet styrs av risker, tillämpliga regler och avtal.
+
 ### 7.2 IEC 62443
 
 | Del | Innehåll |
 | --- | --- |
+| TS 1-1 | Begrepp och modeller. |
 | 2-1 | Anläggningsägarens säkerhetsprogram. |
 | TR 2-3 | Uppdateringshantering i OT. |
 | 2-4 | Säkerhetsprogram för tjänsteleverantörer. |
@@ -2675,6 +2947,8 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 - [OASIS – MQTT 5.0](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html)
 - [ISO 13849-2:2012 – validering](https://www.iso.org/standard/53640.html)
 - [ISA – IEC 62443-seriens struktur](https://www.isa.org/standards/isa-62443-series-of-standards)
+- [SIS – SS-EN ISO/IEC 27002:2022](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270022022/)
+- [SIS – SS-EN ISO/IEC 27005:2024](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/itsakerhet/ss-en-isoiec-270052024/)
 - [ISO – ISO/IEC 27001](https://www.iso.org/standard/27001)
 - [SIS – SS-EN ISO 16484-5:2026](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/)
 - [ISO – ISO 16484-5:2026](https://www.iso.org/standard/92057.html)

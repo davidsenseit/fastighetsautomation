@@ -365,7 +365,8 @@ Standarderna är stöd för kravställning och förvaltning. Avtalade rättighet
 | Referens | Ansvarsområde |
 | --- | --- |
 | ISO/IEC 27001 | Organisationens informationssäkerhetsledning. |
-| ISO/IEC 27002 och 27005 | Säkerhetsåtgärder och riskhantering. |
+| ISO/IEC 27005 | Vägledning för att bedöma och hantera informationssäkerhetsrisker. |
+| ISO/IEC 27002 | Vägledning för att välja och tillämpa säkerhetsåtgärder. |
 | IEC 62443-serien | Anläggningsägare, integratör, system och produktutveckling inom OT. |
 | NIS2 (EU) 2022/2555 och cybersäkerhetslag (2025:1506) | Verksamhetsutövarens cybersäkerhet; svensk lag gäller från 15 januari 2026. |
 | CRA (EU) 2024/2847 | Tillverkare och andra berörda aktörers ansvar för produkter med digitala element. |
@@ -377,10 +378,13 @@ NIS2-ansvaret ligger i första hand hos verksamhetsutövaren. Betydande incident
 
 CRA:s rapporteringskrav för berörda tillverkare gäller från 11 september 2026 och huvuddelen från 11 december 2027. Icke-kommersiell öppen källkod kan vara undantagen; bedöm produktens distributionsform och aktörens roll. En känd sårbarhet är inte i sig lika med en rapporteringspliktig aktivt utnyttjad sårbarhet.
 
+**Exempel på fjärrservice.** Organisationen kan använda ISO/IEC 27001 för att fördela ansvar och följa upp beslut. ISO/IEC 27005 ger stöd för att bedöma hur en felaktig ändring kan påverka verksamheten. Med stöd av ISO/IEC 27002 kan beställaren välja exempelvis tidsbegränsad åtkomst och loggning. IEC 62443-3-2 och 3-3 kan sedan användas för att avgränsa berörda system och formulera provbara krav. Kombinationen är ett exempel. Valet styrs av risker, tillämpliga regler och avtal.
+
 ### 7.2 IEC 62443
 
 | Del | Innehåll |
 | --- | --- |
+| TS 1-1 | Begrepp och modeller. |
 | 2-1 | Anläggningsägarens säkerhetsprogram. |
 | TR 2-3 | Uppdateringshantering i OT. |
 | 2-4 | Säkerhetsprogram för tjänsteleverantörer. |
@@ -711,6 +715,8 @@ Följande offentliga källor har använts för översikten. Fulltext för standa
 - [OASIS – MQTT 5.0](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html)
 - [ISO 13849-2:2012 – validering](https://www.iso.org/standard/53640.html)
 - [ISA – IEC 62443-seriens struktur](https://www.isa.org/standards/isa-62443-series-of-standards)
+- [SIS – SS-EN ISO/IEC 27002:2022](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/allmant/ss-en-isoiec-270022022/)
+- [SIS – SS-EN ISO/IEC 27005:2024](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/itsakerhet/ss-en-isoiec-270052024/)
 - [ISO – ISO/IEC 27001](https://www.iso.org/standard/27001)
 - [SIS – SS-EN ISO 16484-5:2026](https://www.sis.se/produkter/informationsteknik-kontorsutrustning/ittillampningar/ovrigt/ss-en-iso-16484-52026/)
 - [ISO – ISO 16484-5:2026](https://www.iso.org/standard/92057.html)
