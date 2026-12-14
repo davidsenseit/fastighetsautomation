@@ -32,7 +32,7 @@ const fieldConnections=[{"id":"local","name":"Lokal I/O","summary":"Direkt signa
 // Read the rendered base URL, which may differ from location.hash under a requirement panel.
 let view;
 function visualState(hash){
- const [path,query]=/^(#(?:arkitektur|it-ot|granssnitt|samband)(?:[/?]|$))/.test(hash)?hash.split('?'):[hash];
+ const [path,query]=/^(#(?:arkitektur|it-ot|granssnitt|samband|exempel)(?:[/?]|$))/.test(hash)?hash.split('?'):[hash];
  const requested=new URLSearchParams(query),current=new URLSearchParams();
  function bind(key,ids,render,fallback=0){
   const found=ids.indexOf(requested.get(key));
@@ -47,7 +47,7 @@ function visualState(hash){
    render(i);
   };
  }
- return {path,bind};
+ return {path,bind,show:requested.get('visa')};
 }
 function pairId(r){return r.slice(0,2).sort().join('.')}
 
@@ -185,11 +185,12 @@ function dependencies(){
  contextPicker(visuals.dependencies,'Driftsituation',x=>'<h2>'+esc(x[0])+'</h2><div class="viz-flow">'+x[1].map((s,i)=>'<div class="choice-node">'+esc(s)+'</div>'+(i<x[1].length-1?'<div class="viz-arrow" aria-hidden="true">↓</div>':'')).join('')+'</div><p>'+esc(x[2])+'</p><h3>Relevanta kravkällor</h3>'+topicLinks(x[3])+'<p class="muted">Illustrativa konsekvenser; faktiskt beteende beror på anläggningens konstruktion och skydd.</p>');
 }
 
-function operationsExample([title,paragraphs]){
- return '<details class="card section"><summary>'+esc(title)+'</summary>'+paragraphs.map(p=>'<p>'+p+'</p>').join('')+'</details>';
+function operationsExample(key){
+ const [title,paragraphs]=visuals.operations[key];
+ return '<details class="card section" data-example="'+key+'"><summary>'+esc(title)+'</summary>'+paragraphs.map(p=>'<p>'+p+'</p>').join('')+'</details>';
 }
 function architecture(){
- main.innerHTML=subnav([['arkitektur','Systemarkitektur'],['granssnitt','Systemgränser'],['teknik','Teknikalternativ'],['it-ot','IT, OT och systemmiljöer'],['radighet','Livscykel och rådighet']],'arkitektur')+systemIntro('arkitektur','Systemarkitektur och kommunikation','Jämför var styrningen sker och hur systemen utbyter information. Välj ett kravperspektiv för att se vilka funktioner som kan beröras. Exemplen kan kombineras.')+perspectiveControls()+architectureMarkup()+'<section class="card protocol-detail" id="perspective-info" aria-live="polite" hidden></section><p class="muted" id="perspective-hint" hidden>Markeringar visar möjliga beröringspunkter, inte fastställd juridisk tillämplighet.</p>'+operationsExample(visuals.operations.driftbilder)+operationsExample(visuals.operations.energidata)+opennessMarkup(visuals.ownership)+nextStep('granssnitt','Utforska systemgränser');bindArchitecture();bindPerspective();
+ main.innerHTML=subnav([['arkitektur','Systemarkitektur'],['granssnitt','Systemgränser'],['teknik','Teknikalternativ'],['it-ot','IT, OT och systemmiljöer'],['radighet','Livscykel och rådighet']],'arkitektur')+systemIntro('arkitektur','Systemarkitektur och kommunikation','Jämför var styrningen sker och hur systemen utbyter information. Välj ett kravperspektiv för att se vilka funktioner som kan beröras. Exemplen kan kombineras.')+perspectiveControls()+architectureMarkup()+'<section class="card protocol-detail" id="perspective-info" aria-live="polite" hidden></section><p class="muted" id="perspective-hint" hidden>Markeringar visar möjliga beröringspunkter, inte fastställd juridisk tillämplighet.</p>'+operationsExample('driftbilder')+operationsExample('energidata')+opennessMarkup(visuals.ownership)+nextStep('granssnitt','Utforska systemgränser');bindArchitecture();bindPerspective();
 }
 function interfaces(){
  main.innerHTML=subnav([['arkitektur','Systemarkitektur'],['granssnitt','Systemgränser'],['teknik','Teknikalternativ'],['it-ot','IT, OT och systemmiljöer'],['radighet','Livscykel och rådighet']],'granssnitt')+systemIntro('granssnitt','Gränssnitt mot andra teknikdiscipliner','Välj en disciplin för att se hur direkt styrning, integration och samordning kan ingå i fastighetsautomation.');
@@ -227,7 +228,7 @@ function cloudPage(){
  bindPlacement(x);
  contextPicker(x.modes.map(m=>[m.title,m,m.id]),'Kommunikationsbehov',item=>cloudModeMarkup(x,item[1]));
  main.insertAdjacentHTML('beforeend','<section class="card section"><h2>Anslutning och informationsflöde är olika saker</h2><p>'+esc(x.principle)+'</p></section>');
- main.insertAdjacentHTML('beforeend',operationsExample(visuals.operations.behorighet)+cloudArchitectureMarkup(x)+'<section class="card section"><h2>Fördjupning och tillämpning</h2><p>Kontrollera först om lagen gäller för verksamheten. Standarden ger metodstöd.</p>'+x.sources.map(([label,url])=>'<p><a href="'+esc(url)+'">'+esc(label)+'</a></p>').join('')+'<p><a href="#exempel/molnoptimering">Tillämpa perspektiven: anslut en molntjänst →</a></p></section>');
+ main.insertAdjacentHTML('beforeend',operationsExample('behorighet')+cloudArchitectureMarkup(x)+'<section class="card section"><h2>Fördjupning och tillämpning</h2><p>Kontrollera först om lagen gäller för verksamheten. Standarden ger metodstöd.</p>'+x.sources.map(([label,url])=>'<p><a href="'+esc(url)+'">'+esc(label)+'</a></p>').join('')+'<p><a href="#exempel/molnoptimering">Tillämpa perspektiven: anslut en molntjänst →</a></p></section>');
 }
 function placementMarkup(x,p){
  const icons={cloud:'cloud',it:'monitor',server:'server',network:'network',ot:'cpu',edge:'cpu'};
@@ -280,19 +281,87 @@ function homeSystemMarkup(){
  '</div><p class="muted home-system-caption">Förenklad systembild. Placering, kommunikation och funktioner kan variera mellan olika systemlösningar.</p><p>BMS ger driftpersonalen överblick. Ett ventilationsaggregat eller en kylmaskin med egen styrning kan kommunicera <a href="#arkitektur?princip=integrerad">direkt med BMS</a> eller <a href="#arkitektur?princip=kombinerad">via en DUC/PLC</a>. Om systemen är utformade för självständig lokal drift kan värme och ventilation fortsätta fungera även när kontakten med BMS försvinner.</p><p>Olika lagar, regler och standarder kan påverka olika delar av systemet, till exempel byggnadens funktion, kommunikationen, säkerheten och förvaltningen. <a href="#arkitektur">Fördjupa dig i system och teknik →</a></p></section>';
 }
 function overview(){
- main.innerHTML='<div class="hero home-hero"><p class="eyebrow">Från regelverk till verklig funktion</p><h1>Förstå kravbilden inom fastighetsautomation</h1><p>Vilka lagar, regler och standarder kan påverka fastighetsautomation? Här får du en överblick över varför de finns, hur de hänger ihop och vad de betyder när ett system ska byggas, ändras eller förvaltas.</p><p>För dig som beställer, leder, projekterar eller förvaltar byggprojekt och tekniska system. Du kan börja utan förkunskaper i fastighetsautomation och gå vidare till exempel och officiella källor.</p></div>'+principles()+'<section class="section"><h2>Utforska vidare</h2><p>Utgå från din frågeställning och återvänd till relevanta områden när du behöver dem. Du behöver inte läsa allt i ordning.</p><div class="grid">'+[['samband','01','Samband och tillämpning','Förstå hur olika krav samverkar och utforska praktiska exempel.'],['arkitektur','02','System och teknik','Se hur kravbilden påverkar tekniska system och möjliga lösningar.'],['bibliotek','03','Regelverk och standarder','Hitta relevanta regelverk och standarder, förstå deras syfte och gå vidare till officiella källor.']].map(([id,n,h,p])=>'<a class="card topic" href="#'+id+'"><span class="num">'+n+'</span><h3 style="margin-top:12px">'+h+'</h3><p>'+p+'</p></a>').join('')+'</div><p>Vill du fördjupa en fråga eller resonera kring egna handlingar? <a href="#ai">Använd kunskapsunderlaget med din egen AI →</a></p></section>'+homeSystemMarkup()+'<details class="card"><summary>Vad är det som regleras?</summary><div class="grid section">'+[...new Set(topics.map(t=>t.target))].map(x=>'<a class="card topic" href="#bibliotek/'+encodeURIComponent(x)+'"><h3>'+esc(x)+'</h3><p>'+topics.filter(t=>t.target===x&&t.relevance!=='reference').map(t=>esc(t.name)).join(' · ')+'</p></a>').join('')+'</div></details><div class="notice">'+disclaimerNotice()+'<a href="#om">Om innehållet och hur du kan bidra</a></div>';
+ main.innerHTML='<div class="hero home-hero"><p class="eyebrow">Från regelverk till verklig funktion</p><h1>Förstå kravbilden inom fastighetsautomation</h1><p>Vilka lagar, regler och standarder kan påverka fastighetsautomation? Här får du en överblick över varför de finns, hur de hänger ihop och vad de betyder när ett system ska byggas, ändras eller förvaltas.</p><p>För dig som beställer, leder, projekterar eller förvaltar byggprojekt och tekniska system. Du kan börja utan förkunskaper i fastighetsautomation och gå vidare till exempel och officiella källor.</p></div>'+principles()+'<section class="section"><h2>Utforska vidare</h2><p>Utgå från din frågeställning och återvänd till relevanta områden när du behöver dem. Du behöver inte läsa allt i ordning.</p><div class="grid">'+[['samband','01','Samband och tillämpning','Förstå hur olika krav samverkar och utforska praktiska exempel.'],['arkitektur','02','System och teknik','Se hur kravbilden påverkar tekniska system och möjliga lösningar.'],['bibliotek','03','Regelverk och standarder','Sök bland krav, tekniska förklaringar och praktiska exempel. Följ länkarna till officiella källor.']].map(([id,n,h,p])=>'<a class="card topic" href="#'+id+'"><span class="num">'+n+'</span><h3 style="margin-top:12px">'+h+'</h3><p>'+p+'</p></a>').join('')+'</div><p>Vill du fördjupa en fråga eller resonera kring egna handlingar? <a href="#ai">Använd kunskapsunderlaget med din egen AI →</a></p></section>'+homeSystemMarkup()+'<details class="card"><summary>Vad är det som regleras?</summary><div class="grid section">'+[...new Set(topics.map(t=>t.target))].map(x=>'<a class="card topic" href="#bibliotek/'+encodeURIComponent(x)+'"><h3>'+esc(x)+'</h3><p>'+topics.filter(t=>t.target===x&&t.relevance!=='reference').map(t=>esc(t.name)).join(' · ')+'</p></a>').join('')+'</div></details><div class="notice">'+disclaimerNotice()+'<a href="#om">Om innehållet och hur du kan bidra</a></div>';
 }
 function searchText(value){
  if(value && typeof value==='object')return Object.values(value).map(searchText).join(' ');
  return String(value??'').toLocaleLowerCase('sv');
 }
+function learningIndex(){
+ const rows=[];
+ function add(group,title,href,content){
+  const words=searchText([title,content]).replace(/<[^>]*>/g,' ');
+  rows.push({group,title,href,words});
+ }
+ const routes={driftbilder:'arkitektur',energidata:'arkitektur',behorighet:'it-ot',betjaning:'exempel'};
+ for(const [key,route] of Object.entries(routes)){
+  const [title,text]=visuals.operations[key];
+  add('Förklaringar',title,'#'+route+'?visa='+key,text);
+ }
+ for(const c of cases){
+  const alias=c.id==='nytt-luftbehandlingsaggregat'?'ventilationsaggregat':'';
+  add('Praktiska scenarier',c.title,'#exempel/'+c.id+'?visa=fall',[alias,c.intro]);
+ }
+ for(const p of visuals.architecture.principles){
+  add('System och teknik',p.title,'#arkitektur?princip='+p.id+'&visa=system',[p.summary,p.check]);
+ }
+ for(const p of protocols){
+  const id=['knx','mbus','dali'].includes(p.id)?'field-'+p.id:p.id;
+  add('System och teknik',p.name,'#arkitektur?princip=integration&teknik='+id+'&visa=teknik',[p.standard,p.strength,p.limit,p.level]);
+ }
+ for(const c of [...fieldConnections,{id:'api',name:'API – applikationsgränssnitt',desc:visuals.architecture.api}]){
+  add('System och teknik',c.name,'#arkitektur?princip=integration&teknik='+c.id+'&visa=teknik',[c.desc,c.example,c.note]);
+ }
+ return rows;
+}
+function learningMarkup(hits){
+ return [...new Set(hits.map(h=>h.group))].map(group=>{
+  const items=hits.filter(h=>h.group===group);
+  return '<section class="section"><h2>'+esc(group)+' ('+items.length+')</h2><ul class="search-hits">'+
+   items.map(h=>'<li><a href="'+esc(h.href)+'">'+esc(h.title)+'</a></li>').join('')+'</ul></section>';
+ }).join('');
+}
+function showSearchTarget(key){
+ if(!key)return;
+ const example=[...main.querySelectorAll('details[data-example]')].find(el=>el.dataset.example===key);
+ if(example)example.open=true;
+ const targets=new Map([['fall','#case-content'],['teknik','#protocol-detail'],['system','.architecture']]);
+ const el=example?.querySelector('summary') || (targets.has(key)&&main.querySelector(targets.get(key)));
+ if(!el)return;
+ requestAnimationFrame(()=>{
+  if(!el.isConnected||document.querySelector('dialog[open]'))return;
+  if(!example)el.tabIndex=-1;
+  el.focus({preventScroll:true});
+  el.scrollIntoView({block:'start'});
+ });
+}
 function library(target){
- main.innerHTML=intro('01 / Förstå','Kravbibliotek','Sök efter relevanta regelverk, standarder och beställarkrav. Varje post förklarar syfte, tillämplighet och praktisk betydelse samt vägleder till officiella källor. Relevansnivåerna visar närhet till fastighetsautomation, inte rättslig betydelse. För detaljer behöver du originaldokumenten.')+'<div class="toolbar"><label>Sök<input id="search" type="search" placeholder="Exempel: BACnet, energi, NIS2"></label><label>Område<select id="area"><option value="">Alla områden</option>'+[...new Set(topics.map(t=>t.area))].map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></label><label>Reglerar<select id="target"><option value="">Alla nivåer</option>'+[...new Set(topics.map(t=>t.target))].map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></label><label>Kravstatus<select id="status"><option value="">Alla statusar</option>'+[...new Set(topics.map(t=>t.status))].map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></label></div><p id="count" class="muted" aria-live="polite"></p><div id="results"></div>';
+ main.innerHTML=intro('01 / Förstå','Kravbibliotek','Sök bland kravposter, förklaringar, teknik och scenarier. Filtren gäller bara kravposter. Grupperingen visar ämnets relevans för fastighetsautomation. Läs kravstatusen på varje kort.')+'<div class="toolbar"><label>Sök<input id="search" type="search" placeholder="Exempel: HMI, ventilation, NIS2"></label><label>Område<select id="area"><option value="">Alla områden</option>'+[...new Set(topics.map(t=>t.area))].map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></label><label>Reglerar<select id="target"><option value="">Alla nivåer</option>'+[...new Set(topics.map(t=>t.target))].map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></label><label>Kravstatus<select id="status"><option value="">Alla statusar</option>'+[...new Set(topics.map(t=>t.status))].map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></label></div><p id="count" class="muted" aria-live="polite"></p><div id="results"></div>';
  const search=document.querySelector('#search'),area=document.querySelector('#area'),sel=document.querySelector('#target'),status=document.querySelector('#status');
  if([...sel.options].some(o=>o.value===target))sel.value=target;
  const searchIndex=new Map(topics.map(t=>[t,searchText([t,t.name.replace('ISO/IEC ','ISO ').replace(/^IEC (TS|TR) /,'IEC ')])]));
- function filter(){const q=searchText(search.value.trim());const list=topics.filter(t=>(!area.value||t.area===area.value)&&(!sel.value||t.target===sel.value)&&(!status.value||t.status===status.value)&&searchIndex.get(t).includes(q));document.querySelector('#count').textContent=list.length+' av '+topics.length+' kravposter';document.querySelector('#results').innerHTML=window.FA.relevanceLevels.map(([id,title,desc])=>{const entries=list.filter(t=>t.relevance===id);if(!entries.length)return '';const body='<p class="muted">'+esc(desc)+'</p><div class="grid">'+entries.map(card).join('')+'</div>';return id==='reference'?'<details class="card section"'+(q||area.value||sel.value||status.value?' open':'')+'><summary>'+esc(title)+' ('+entries.length+')</summary>'+body+'</details>':'<section class="section"><h2>'+esc(title)+'</h2>'+body+'</section>'}).join('')||'<p>Inga träffar. Prova ett annat sökord.</p>'}
- search.addEventListener('input',filter);area.addEventListener('change',filter);sel.addEventListener('change',filter);status.addEventListener('change',filter);filter();
+ const entries=learningIndex();
+ const saved=history.state?.faSearch;
+ if(saved){
+  search.value=saved.query;
+  for(const control of [area,sel,status]){
+   if([...control.options].some(o=>o.value===saved[control.id]))control.value=saved[control.id];
+  }
+ }
+ function filter(event){
+  const q=searchText(search.value.trim());
+  const hits=q?entries.filter(h=>h.words.includes(q)):[];
+  const list=topics.filter(t=>(!area.value||t.area===area.value)&&(!sel.value||t.target===sel.value)&&(!status.value||t.status===status.value)&&searchIndex.get(t).includes(q));
+  const filtered=area.value||sel.value||status.value;
+  document.querySelector('#count').textContent=list.length+' av '+topics.length+' kravposter'+(q?' · '+hits.length+' övriga träffar':'');
+  const requirements=window.FA.relevanceLevels.map(([id,title,desc])=>{const entries=list.filter(t=>t.relevance===id);if(!entries.length)return '';const body='<p class="muted">'+esc(desc)+'</p><div class="grid">'+entries.map(card).join('')+'</div>';return id==='reference'?'<details class="card section"'+(q||area.value||sel.value||status.value?' open':'')+'><summary>'+esc(title)+' ('+entries.length+')</summary>'+body+'</details>':'<section class="section"><h2>'+esc(title)+'</h2>'+body+'</section>'}).join('');
+  const empty=filtered?'<p>Inga kravposter matchar filtren. Prova att ta bort ett filter.</p>':hits.length?'':'<p>Inga träffar. Prova ett annat sökord.</p>';
+  document.querySelector('#results').innerHTML=learningMarkup(hits)+(requirements||empty);
+  if(event)history.replaceState({...history.state,faSearch:{query:search.value,area:area.value,target:sel.value,status:status.value}},'');
+ }
+ search.addEventListener('input',filter);
+ for(const control of [area,sel,status])control.addEventListener('change',filter);
+ filter();
 }
 function machineGuide(t){
  if(!t.guide)return '';
@@ -373,7 +442,7 @@ function scenarioMarkup(c,state){
  return '<section class="card"><h2>'+esc(c.title)+'</h2><p>'+esc(c.intro)+'</p><h3>Vad behöver vägas samman?</h3><p>'+esc(c.focus)+'</p></section><section class="card section"><p class="eyebrow">'+heading+'</p><h2>'+esc(c.q)+'</h2><p class="muted">'+explanation+'</p>'+state.order.map(n=>'<button class="answer" data-answer="'+n+'" aria-pressed="'+String(state.selected===n)+'">'+esc(c.answers[n][0])+'</button>').join('')+'<div class="feedback" role="status">'+(state.selected===null?'':esc(c.answers[state.selected][1]))+'</div></section><details class="card section" id="scenario-steps"><summary>Utredningsgång och relevanta krav ('+c.steps.length+' steg)</summary><div class="steps section">'+c.steps.map(([id,p,title],n)=>'<div class="step"><span class="num">'+(n+1)+'</span><div><strong>'+(Array.isArray(id)?esc(title):link(byId(id)))+'</strong><p>'+esc(p)+'</p>'+(Array.isArray(id)?'<p class="muted">Exempel för fördjupning: '+id.map(ref=>link(byId(ref))).join(' · ')+'</p>':'')+'</div></div>').join('')+'</div></details>'+scenarioViewsMarkup(c)+(c.id==='molnoptimering'?'<p><a href="#it-ot">Fördjupa dig i IT, OT och systemmiljöer →</a></p>':'');
 }
 function examples(caseId){
- main.innerHTML=subnav([['samband','Samband'],['exempel','Tillämpning']],'exempel')+intro('03 / Tillämpa','Från krav till verklig funktion','Välj en situation och pröva ett resonemang. Utforska sedan utredningsgången och följ relevanta kravlänkar.') +operationsExample(visuals.operations.betjaning)+'<section class="card viz-controls">'+mobilePicker('case-picker','Välj scenario',cases.map((c,i)=>[i,c.title]))+'<div class="viz-choices desktop-choices" aria-label="Scenarier">'+cases.map((c,i)=>'<button data-case="'+i+'" aria-pressed="false">'+esc(c.title)+'</button>').join('')+'</div></section><div id="case-content"></div>';
+ main.innerHTML=subnav([['samband','Samband'],['exempel','Tillämpning']],'exempel')+intro('03 / Tillämpa','Från krav till verklig funktion','Välj en situation och pröva ett resonemang. Utforska sedan utredningsgången och följ relevanta kravlänkar.') +operationsExample('betjaning')+'<section class="card viz-controls">'+mobilePicker('case-picker','Välj scenario',cases.map((c,i)=>[i,c.title]))+'<div class="viz-choices desktop-choices" aria-label="Scenarier">'+cases.map((c,i)=>'<button data-case="'+i+'" aria-pressed="false">'+esc(c.title)+'</button>').join('')+'</div></section><div id="case-content"></div>';
  const picker=document.querySelector('#case-picker');
  function select(i){
   const c=cases[i];if(!c)return;picker.value=String(i);document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.case===i)));
@@ -448,7 +517,7 @@ function aiPage(){
 function about(){
  main.innerHTML=intro('Om projektet','En öppen kunskapsplattform','Ett kunskapsstöd för en första förståelse av kravbilden inom fastighetsautomation.')+'<div class="detail"><section class="card"><h2>Syfte och målgrupp</h2><p>Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln. Plattformen riktar sig främst till offentliga fastighetsägare som kommuner och regioner samt deras samarbetspartner.</p><p>Målet är en gemensam förståelse av kravbilden som stöd för välgrundade beslut, inte att föreskriva en viss teknisk lösning. Använd plattformen när du behöver orientera dig eller förstå hur olika kravområden möts.</p><p>Plattformen förklarar relevanta delar med egna pedagogiska sammanfattningar och länkar till officiella källor. Licensierade standarders fulltext ingår inte. Originalkällor och projektspecifik utredning behövs för detaljer och verifiering.</p><p>Plattformen behandlar krav som påverkar fastighetsautomationens funktion, konstruktion, integration, säkerhet och förvaltning. Angränsande tekniska system beskrivs genom relevanta gränssnitt, ansvar och funktionsberoenden.</p></section><section class="card"><h2>Om innehållet</h2>'+disclaimerNotice()+'</section><section class="card"><h2>Bidra till utvecklingen</h2><p>Ambitionen är att skapa en öppen och leverantörsneutral kunskapsplattform som utvecklas genom gemensam kunskap och erfarenhet.</p><p>Synpunkter, granskningar, rättelser och förbättringsförslag välkomnas och tas tacksamt emot. Du är välkommen att ta kontakt via projektets GitHub-repository, rapportera fel eller föreslå förbättringar genom ett ärende (issue), eller bidra direkt genom en pull request.</p><p><a href="https://github.com/davidsenseit/fastighetsautomation">Besök projektet på GitHub →</a></p><p><a href="https://github.com/davidsenseit/fastighetsautomation/issues">Granska, ställ frågor eller lämna förbättringsförslag →</a></p></section></div>';
 }
-function route(hash=location.hash){view=visualState(hash);const raw=view.path.slice(1)||'oversikt';const [page,param]=raw.split('/');document.body.dataset.page=['oversikt','bibliotek','krav','arkitektur','teknik','it-ot','samband','exempel','om','ai'].includes(page)?page:'oversikt';const active=page==='krav'?'bibliotek':(page==='teknik'||page==='granssnitt'||page==='radighet'||page==='it-ot')?'arkitektur':page==='exempel'?'samband':page;document.querySelectorAll('header nav a').forEach(a=>{if(a.hash==='#'+active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(page==='bibliotek'){let target='';try{target=decodeURIComponent(param||'')}catch{}library(target)}else if(page==='krav')detail(param);else if(page==='samband')connections(param);else if(page==='exempel')examples(param);else if(page==='arkitektur')architecture();else if(page==='granssnitt')interfaces();else if(page==='radighet')ownership();else if(page==='teknik')technology();else if(page==='it-ot')cloudPage();else if(page==='kurs')coursePage();else if(page==='ai')aiPage();else if(page==='om')about();else overview();const next={bibliotek:['samband','Förstå sambanden'],krav:['samband','Förstå sambanden'],teknik:['exempel','Tillämpa kraven'],samband:['teknik','Värdera teknikval'],exempel:['bibliotek','Fördjupa dig i kravbiblioteket']}[page];if(next)main.insertAdjacentHTML('beforeend',nextStep(...next));window.scrollTo(0,0)}
+function route(hash=location.hash){view=visualState(hash);const raw=view.path.slice(1)||'oversikt';const [page,param]=raw.split('/');document.body.dataset.page=['oversikt','bibliotek','krav','arkitektur','teknik','it-ot','samband','exempel','om','ai'].includes(page)?page:'oversikt';const active=page==='krav'?'bibliotek':(page==='teknik'||page==='granssnitt'||page==='radighet'||page==='it-ot')?'arkitektur':page==='exempel'?'samband':page;document.querySelectorAll('header nav a').forEach(a=>{if(a.hash==='#'+active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(page==='bibliotek'){let target='';try{target=decodeURIComponent(param||'')}catch{}library(target)}else if(page==='krav')detail(param);else if(page==='samband')connections(param);else if(page==='exempel')examples(param);else if(page==='arkitektur')architecture();else if(page==='granssnitt')interfaces();else if(page==='radighet')ownership();else if(page==='teknik')technology();else if(page==='it-ot')cloudPage();else if(page==='kurs')coursePage();else if(page==='ai')aiPage();else if(page==='om')about();else overview();const next={bibliotek:['samband','Förstå sambanden'],krav:['samband','Förstå sambanden'],teknik:['exempel','Tillämpa kraven'],samband:['teknik','Värdera teknikval'],exempel:['bibliotek','Fördjupa dig i kravbiblioteket']}[page];if(next)main.insertAdjacentHTML('beforeend',nextStep(...next));window.scrollTo(0,0);showSearchTarget(view.show)}
 const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('#main-nav');
 function setMenu(open){menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('menu-open',open);}
 menu.hidden=false;nav.classList.add('menu-enhanced');menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
