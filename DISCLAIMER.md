@@ -17,5 +17,3 @@ Använd en AI-miljö som är godkänd för handlingarnas informationsklassning. 
 Projektets upphovspersoner och bidragsgivare lämnar ingen garanti för att materialet eller AI-resultat som bygger på det är korrekta, fullständiga, aktuella eller lämpliga för ett visst ändamål. I den utsträckning tillämplig rätt medger det ansvarar de inte för direkta eller indirekta skador till följd av användning av materialet eller sådana AI-resultat, inklusive ekonomiska förluster, merkostnader, driftavbrott och dataförlust. Begränsningen gäller inte där ansvar inte kan begränsas enligt tillämplig rätt.
 
 Denna text ändrar inte [MIT-licensen](LICENSE) eller ansvarsfördelningen i användarens projektavtal.
-
-**Granskningsstatus:** Texten är inte juridiskt granskad. Låt granska den juridiskt före bred professionell användning.

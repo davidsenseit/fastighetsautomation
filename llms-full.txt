@@ -1,6 +1,6 @@
 # Kravbilden inom fastighetsautomation
 
-Underlagets versions-ID: sha256-9eab4daefd95955a
+Underlagets versions-ID: sha256-d00351ee50fde1e1
 
 Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln.
 Främst offentliga fastighetsägare och deras samarbetspartner.
@@ -179,7 +179,7 @@ Båda exemplen utgår från samma fiktiva ventilationsaggregat. Inga verkliga pr
 **Fiktivt exempel:** Användaren har en lokal kopia av kunskapsunderlaget och ett internt kravdokument K-01 rev. 03, avsnitt 2. Originaltexten till en åberopad standard saknas. Förstå och resonera kan förklara vad den namngivna standarden behandlar enligt biblioteket och jämföra kravet i K-01; dokumentgranskningen kan spåra det uttryckliga projektkravet men måste markera standardens konkreta krav och aktualitet som ej verifierade. Modellen ska inte fylla i en saknad utgåva eller hänvisa till en påhittad sida. Om användaren senare tillhandahåller ett tillåtet originalutdrag, uppdateras bara de slutsatser som utdraget belägger.
 
 Källa: https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/DISCLAIMER.md
-SHA-256 för normaliserad källtext: ebf2ffa422667a5c1ac9b3fc80b5e596e549f015aca296c1d125be9c20d527cf
+SHA-256 för normaliserad källtext: eb7f6dbbfa0b7ecf81963289bbbc9566a86450fc2b3dd17612e0ca0975071fcb
 
 ### Ansvarsfriskrivning och användning
 
@@ -200,8 +200,6 @@ Använd en AI-miljö som är godkänd för handlingarnas informationsklassning. 
 Projektets upphovspersoner och bidragsgivare lämnar ingen garanti för att materialet eller AI-resultat som bygger på det är korrekta, fullständiga, aktuella eller lämpliga för ett visst ändamål. I den utsträckning tillämplig rätt medger det ansvarar de inte för direkta eller indirekta skador till följd av användning av materialet eller sådana AI-resultat, inklusive ekonomiska förluster, merkostnader, driftavbrott och dataförlust. Begränsningen gäller inte där ansvar inte kan begränsas enligt tillämplig rätt.
 
 Denna text ändrar inte [MIT-licensen](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/LICENSE) eller ansvarsfördelningen i användarens projektavtal.
-
-**Granskningsstatus:** Texten är inte juridiskt granskad. Låt granska den juridiskt före bred professionell användning.
 
 ## Kravbibliotek
 
