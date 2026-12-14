@@ -2,7 +2,7 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 22 |
+| Revision | 23 |
 | Datum | 2026-12-14 |
 | Status | Aktiv utvecklingsplan; acceptansverifiering och pilot återstår |
 | Omfattning | Sverige och EU |
@@ -55,6 +55,34 @@ Offentligt tillgängliga författningar, licensierade standarder och andra refer
 | [3. Verifiering och pilot](https://github.com/davidsenseit/fastighetsautomation/milestone/3) | Samla användar-, webb- och modelltester samt sakkunnig och juridisk granskning | P1–P5, E1, E7 |
 | [4. Förvaltning](https://github.com/davidsenseit/fastighetsautomation/milestone/4) | Följ upp källor, återkoppling och anläggningens livscykel | P6 |
 | [5. Framtida utveckling](https://github.com/davidsenseit/fastighetsautomation/milestone/5) | Pröva ytterligare standarder, semantik, ny AI-teknik och kursfrågan efter pilot | P6, E8, K1 |
+
+### Samlad plan för svenska källor och enklare orientering
+
+[#96](https://github.com/davidsenseit/fastighetsautomation/issues/96) samlar arbetet från granskningarna den 14 december och kompletterar #53. Prioritera befintliga frågor före fler ämnen. Behåll huvudmenyn, den grafiska identiteten och stabila direktlänkar. Låt läsaren först förstå systemet, sedan tillämpa kunskapen på en situation och vid behov öppna källor och tekniska detaljer.
+
+**Utgångsläge vid PR #92.** Biblioteket har 10 centrala, 8 situationsberoende och 23 fördjupande poster. Av 46 samband visas 20 i huvudgruppen. Systembilden har fem lösningar och tio perspektiv. Bibliotekets sökning ger noll träffar på ”ventilationsaggregat”, ”HMI” och ”energimätare” trots exempel på webbplatsen. Dessa observationer visar vad som behöver prövas. De säger inget om hur många besökare som faktiskt har svårt att hitta.
+
+| Etapp och uppgift | Resultat att verifiera |
+| --- | --- |
+| 1 · [#93 Svenska källor](https://github.com/davidsenseit/fastighetsautomation/issues/93) | Tillämpa urvalet i AGENTS.md. Dokumentera behåll, ersätt eller ta bort per saklänk. Följ ett påstående från svensk primärkälla till visad kravstatus. |
+| 1 · [#94 Sökning](https://github.com/davidsenseit/fastighetsautomation/issues/94) | Sökfallen ovan leder till rätt avsnitt. Testa även standardbeteckningar, filter och tillbaka. |
+| 1 · [#68 Underhåll](https://github.com/davidsenseit/fastighetsautomation/issues/68) | Ange huvudkälla för återkommande uppgifter. Jämför kravstatus och hänvisningar på webbplatsen, i referensmaterialet och i båda exporterna. |
+| 2 · [#95 Förenkling](https://github.com/davidsenseit/fastighetsautomation/issues/95) | Jämför synliga val före och efter på mobil och dator. Pröva #59–63 i ett sammanhängande ventilationsfall. Behåll sökbara underposter och fördjupningar. |
+| 3 · #71–78 och #81 | Genomför befintlig P5 och E7. Redovisa tekniska tester, sakkunnigbedömning och pilot separat. |
+| 4–5 · #79, #65 och #81 | Kontrollera veckobevakningens svenska relevans. Pröva utökningar mot dokumenterade behov efter pilotbeslut. |
+
+#### Kompletterande mätpunkter för pilot #75
+
+Börja med fri orientering. Använd sedan neutrala uppgifter utan ledtrådar om menyval. Föreslagna tider är jämförelsemått inför piloten. Bedöm svarens riktighet separat. Redovisa tid, hjälpbehov, felvägar, avbrutna försök och resultat per målgrupp och enhet. Använd samma startläge vid jämförelser.
+
+| Uppgift | Tecken på förståelse | Föreslagen tid |
+| --- | --- | --- |
+| Förklara fastighetsautomation | Beskriver vad som mäts och styrs i ett eget exempel | 2 min |
+| Skilj lagkrav från standard | Förklarar varför en hänvisning i avtal spelar roll | 3 min |
+| Bedöm ett nytt ventilationsaggregat | Hittar relevant kravkälla och anger vad som behöver utredas | 3 min |
+| Jämför integrerad och extern styrning | Pekar ut var regleringen sker i båda fallen | 3 min |
+| Hitta svensk primärkälla | Öppnar rätt författning och pekar ut relevant bestämmelse | 2 min |
+| Bedöm ett teknikval | Förklarar en följd för drift eller framtida byte och föreslår en kontroll | 5 min |
 
 ### Tidigare leveranser och beroenden
 
@@ -238,3 +266,4 @@ Projektplanen bevarar mål, beroenden, acceptanskriterier och beslut. Varje arbe
 | 2026-12-10 | Huvudmeny och översikt prioriterar samband, teknik och regelbibliotek; AI är kompletterande, grundkurs vilande. | Implementerat i main (PR #41–44); acceptansverifiering återstår. |
 | 2026-12-11 | Inför gemensam grafisk standard för systemillustrationer och bygg om IT/OT-vyn med alternativa funktionsplaceringar. | Implementerat i denna PR; sakkunnig- och användarverifiering återstår. |
 | 2026-12-11 | Samla arbetet i fem milstolpar. Bevara P-, E- och K-spårens kriterier och skilj decembergranskningen från pilotbeslutet. | PR #70 |
+| 2026-12-14 | Samla svensk källrevision och förenkling i #96. Behåll pilotkraven och pröva ny bredd efter utvärdering. | Planerad genomförandeordning |

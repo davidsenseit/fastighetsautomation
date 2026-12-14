@@ -2,7 +2,7 @@
 
 ## Syfte
 
-Projektets huvudsyfte är att skapa en sammanhängande förståelse för relevanta regelverk och standarder inom fastighetsautomation, deras syfte, tillämplighet, inbördes samband och konsekvenser för tekniska system över livscykeln. Plattformen är en öppen, svenskspråkig och leverantörsneutral vägvisare i Sverige och EU, främst för offentliga fastighetsägare och deras samarbetspartner. Beskriv verksamhets- och beställarkrav generellt, utan att lyfta enskilda organisationers anvisningar som generella krav. Prioritera förståelse och verifierbara källor före tekniska rekommendationer. En första orientering i kravbilden – inte en färdig kravspecifikation eller ett heltäckande regelbibliotek. Målet är att stödja välgrundade val, inte föreskriva en viss teknik.
+Projektets huvudsyfte är att skapa en sammanhängande förståelse för relevanta regelverk och standarder inom fastighetsautomation, deras syfte, tillämplighet, inbördes samband och konsekvenser för tekniska system över livscykeln. Plattformen är en öppen, svenskspråkig och leverantörsneutral vägvisare för svenska förhållanden och tillämplig EU-rätt, främst för offentliga fastighetsägare och deras samarbetspartner. Beskriv verksamhets- och beställarkrav generellt, utan att lyfta enskilda organisationers anvisningar som generella krav. Prioritera förståelse och verifierbara källor före tekniska rekommendationer. En första orientering i kravbilden – inte en färdig kravspecifikation eller ett heltäckande regelbibliotek. Målet är att stödja välgrundade val, inte föreskriva en viss teknik.
 
 ## Projektstyrning
 
@@ -10,6 +10,14 @@ Projektets huvudsyfte är att skapa en sammanhängande förståelse för relevan
 - Sök efter befintligt arbete innan du skapar ett ärende. Ange syfte, berört spår, avgränsning, beroenden, acceptanskriterier och verifiering. Sätt milstolpe, ämne och prioritetslabel. Länka återkommande granskningar till berörda ärenden i en egen översikt.
 - Koppla avgränsade PR:er till rätt ärende. Använd automatisk stängning endast när samtliga kriterier uppfylls vid merge. Dokumentera resultat och testluckor i ärendet eller PR:en. För in ändrade mål, beslut och övergripande status i projektplanen. Synkronisera README.md vid ändrad funktion.
 - Bevara P5:s pilotkrav. Utvärdera E8 efter pilotbeslut och håll K1 vilande tills separat beslut fattats.
+
+## Urval för svenska förhållanden
+
+- Börja med frågan som en svensk beställare behöver besvara. Ange vilken byggnad, aktör, funktion eller avtalssituation som gör källan relevant. Använd samma urval för webb, referensmaterial, AI-underlag, veckobevakning och eventuell framtida kurssamordning.
+- Länka direkt till svensk författning eller tillämplig EU-rätt för bindande krav. För direktiv, visa svenskt genomförande, datum och övergångar separat. Redovisa luckor. Skilj föreskrifter från allmänna råd och vägledning.
+- Förklara när en standard, branschregel eller teknisk anvisning får betydelse genom hänvisning eller avtal. En svensk fastställelse räcker inte för att motivera en egen post. Visa protokoll som teknikval.
+- Utelämna andra länders nationella vägledningar som huvudregel. Motivera undantag med ett konkret svenskt behov och ange källans status. Vid borttagning ska kvarvarande sakpåståenden ha stöd eller omformuleras.
+- Pröva först om ett befintligt exempel kan förbättras. Ange vilken ny fråga ett tillägg besvarar, var det ska visas, vilken källa som ska underhållas och vilken dubblering som kan tas bort. Håll grundförklaringen begriplig utan fördjupningar.
 
 ## Arbeta med innehåll
 
@@ -75,7 +83,7 @@ Projektets huvudsyfte är att skapa en sammanhängande förståelse för relevan
 
 ## Utgåvor och källkontroll
 
-- Prioritera direktlänken till aktuell svensk fastställelse hos SIS. Kontrollera beteckning och status på själva produktsidan och följ eventuella ersättare. Behåll utgivarens internationella länk och komplettera med SEK Svensk Elstandard när en verifierad länk finns. Skilj svensk standard, teknisk specifikation och internationell publikation som endast förmedlas av SIS. Ange språk bara när det verifierats.
+- Prioritera direktlänken till aktuell svensk fastställelse hos SIS. Kontrollera beteckning och status på själva produktsidan och följ eventuella ersättare. Använd SIS eller SEK Svensk Elstandard för svensk utgåva. Behåll en separat internationell länk bara när den tillför sakstöd eller behövs för att spåra exempelvis en avvikande utgåva. Skilj svensk standard, teknisk specifikation och internationell publikation som endast förmedlas av SIS. Ange språk bara när det verifierats.
 - Förvalta katalogposterna i data.js. Ange beteckning med publiceringsår, utgåvenummer, datum för fastställelse eller publicering, status, källa och verkligt kontrolldatum per post. Håll internationell beteckning, tillägg, rättelser och utkast isär. En delstandard representerar inte hela serien. Skilj avtalsreferens från aktuell utgåva och behåll rättsakten som huvudkälla för lagkrav.
 - Vid veckokontroll och när en ändring rapporteras granskar förvaltaren katalogstatus, länkar, ändringar och övergångsregler. Prioritera risk för felaktiga krav och stor påverkan på drift. Dokumentera berörda poster, tidigare och ny källa, datum, osäkerheter och beslut i ärende eller PR. Vid otillgänglig källa behåll senaste verifierade datum. Förslag från bevakningen granskas före publicering.
 - Kontrollera även referens.md, protokoll, livscykelvyn, sökning, detaljpanel och båda exporterna. Generera om exporter och kör testerna nedan.
