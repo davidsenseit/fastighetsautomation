@@ -147,7 +147,7 @@ Välj en vy och kopiera adressen från webbläsaren. När en kravpanel är öppe
 | Systemarkitektur | `#arkitektur?princip=distribuerad&perspektiv=cyber&teknik=field-bacnet` |
 | IT, OT och systemmiljöer | `#it-ot?placering=hybrid&val=write` |
 
-Exemplet väljs med `princip` (traditionell, distribuerad, integrerad, integration eller kombinerad). Grundläget kombinerar ventilation och värme. Äldre länkar utan princip behåller val av kravperspektiv och teknik. I kunskapsexporten finns exemplen under `visuals.architecture.principles`. Varje delsystem har en regulator, en anslutning och tillhörande utrustning. Ett eventuellt utbyte mellan regulatorer beskrivs i `exchange`.
+Exemplet väljs med `princip` (traditionell, distribuerad, integrerad, integration eller kombinerad). Grundläget visar direkt styrning via DUC/PLC. Äldre länkar utan princip behåller val av kravperspektiv och teknik. I kunskapsexporten finns exemplen under `visuals.architecture.principles`. Varje delsystem har en regulator, en anslutning och tillhörande utrustning. Ett eventuellt utbyte mellan regulatorer beskrivs i `exchange`.
 
 Scenariernas illustrationslänkar finns i `cases[].illustrations`. Huvudfrågorna och teknikbegreppen finns i `visuals.systemQuestions` och `visuals.communication`. En illustration är ett exempel som kan kombineras med andra lösningar.
 

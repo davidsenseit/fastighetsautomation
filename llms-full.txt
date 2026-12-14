@@ -1,6 +1,6 @@
 # Kravbilden inom fastighetsautomation
 
-Underlagets versions-ID: sha256-b0f7b703a03adf70
+Underlagets versions-ID: sha256-faac1cf53b77caad
 
 Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln.
 Främst offentliga fastighetsägare och deras samarbetspartner.
