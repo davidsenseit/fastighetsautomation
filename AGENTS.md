@@ -42,6 +42,13 @@ Projektets huvudsyfte är att skapa en sammanhängande förståelse för relevan
 - Skilj scenariofrågor med ett bäst underbyggt svar från villkorade vägval med flera rimliga alternativ. Ingen förvald svarsknapp; slumpa ordningen en gång per scenario och session, bevara ordning, val och korrekt återkoppling vid fördjupning. Formulera trovärdiga alternativ och förklara varför, inte bara facit.
 - Samla alternativa tekniker i ett gemensamt utredningsmoment. Namngivna tekniker är exempel; värdera även andra relevanta lösningar och kombinationer mot samma projektspecifika kriterier.
 
+## System och teknik
+
+- Låt de fem undersidorna utgå från huvudfrågorna i visuals.systemQuestions. Systemarkitektur visar uppbyggnad. Systemgränser behandlar uppgift och ansvar. Teknikalternativ förklarar informationsutbyte. IT och OT visar placering och anslutningar. Livscykel och rådighet behandlar möjligheten att förvalta och ändra system.
+- Presentera systemuppbyggnader som kombinerbara exempel. Skilj på direkt styrning via DUC/PLC, utrustning med inbyggd styrning och integration av självständiga delsystem. Bedöm avtalsrättigheter och faktisk åtkomst separat. Skilj distribuerad I/O från distribuerad styrning.
+- Håll fysisk anslutning, protokoll, kommunikationsmönster, informationsmodell och API isär i illustrationer och jämförelser. Kontrollera samma begrepp i referensunderlaget och exporterna.
+- Länka relevanta scenarier till illustrativa exempel med stabila princip- och perspektiv-ID:n. Bevara svar och direktlänkar. Låt grundöversikten vara enkel.
+
 ## Design och navigation
 
 - Låt yttre kort och sektioner följa huvudytans gemensamma vänster- och högerkant. Begränsa hellre läsbredden för löptext och inre diagram än bredden på hela kort. Placera undermenyer före sidrubriken; använd gemensamma valkort och avstånd i jämförbara vyer.

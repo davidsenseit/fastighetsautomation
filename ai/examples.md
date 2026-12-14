@@ -2,11 +2,11 @@
 
 Båda exemplen utgår från samma fiktiva ventilationsaggregat. Inga verkliga projekthandlingar eller produkter bedöms.
 
-## Förstå och jämför: integrerad eller separat styrning?
+## Hur påverkas ett larm av inbyggd eller separat styrning?
 
-**Fråga:** Aggregatet ska larma vid fläktfel i driftövervakningen. Vad ändras om styrningen är integrerad i aggregatet respektive levereras separat?
+**Fråga:** Aggregatet ska larma vid fläktfel i driftövervakningen. Vad ändras om styrningen är inbyggd i aggregatet eller ligger i en separat DUC?
 
-**Så svarar kunskapsdialogen:** Funktionen är densamma: rätt larm ska nå driftövervakningen. Med integrerad styrning behöver man förstå vad aggregatet exponerar och vad beställaren kan ändra inom det erbjudna upplägget. Med separat styrning behöver projektet definiera vad aggregatet lämnar vidare och vad det separata styrsystemet tar hand om. I båda fallen behöver hela larmkedjan provas, och program och dokumentation behöver kunna förvaltas. Jämför ändringsmöjlighet, dokumentåtkomst, gränssnitt och förvaltningsansvar på samma villkor. Anta inte att det ena alternativet alltid är öppnare eller billigare. Fråga först vilken framtida ändring beställaren faktiskt måste kunna göra.
+**Så svarar kunskapsdialogen:** Funktionen är densamma: rätt larm ska nå driftövervakningen. Med inbyggd styrning behöver man förstå vad aggregatet exponerar och vad beställaren kan ändra inom det erbjudna upplägget. Med separat styrning behöver projektet definiera vad aggregatet lämnar vidare och vad det separata styrsystemet tar hand om. I båda fallen behöver hela larmkedjan provas, och program och dokumentation behöver kunna förvaltas. Jämför ändringsmöjlighet, dokumentåtkomst, gränssnitt och förvaltningsansvar på samma villkor. Anta inte att det ena alternativet alltid är öppnare eller billigare. Fråga först vilken framtida ändring beställaren faktiskt måste kunna göra.
 
 ## Granska handlingar: går larmkravet att spåra?
 

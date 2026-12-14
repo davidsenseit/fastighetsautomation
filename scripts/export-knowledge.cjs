@@ -100,10 +100,13 @@ const json = {
       throw new Error('Ogiltigt samband: '+from+' / '+to);
     return {from:topic(from).id,to:topic(to).id,kind,description,direction};
   }),
-  cases: data.cases.map(c => ({id:c.id,url:site+'#exempel/'+c.id,title:c.title,intro:c.intro,steps:c.steps.map(([id,description,title])=>Array.isArray(id)?({title,topicIds:id.map(ref=>topic(ref).id),description}):({topicId:topic(id).id,description})),questionType:c.type,focus:c.focus,question:c.q,answers:c.answers.map(([text,feedback])=>({text,feedback}))})),
+  cases: data.cases.map(c => ({id:c.id,url:site+'#exempel/'+c.id,title:c.title,intro:c.intro,illustrations:c.illustrations.map(v=>({...v,url:site+v.href})),steps:c.steps.map(([id,description,title])=>Array.isArray(id)?({title,topicIds:id.map(ref=>topic(ref).id),description}):({topicId:topic(id).id,description})),questionType:c.type,focus:c.focus,question:c.q,answers:c.answers.map(([text,feedback])=>({text,feedback}))})),
   protocols: data.protocols,
   fieldConnections,
   visuals: {
+    systemQuestions:data.visuals.systemQuestions,
+    communication:data.visuals.communication,
+    architecture: data.visuals.architecture,
     perspectives: data.visuals.perspectives.map(([id,title,levels,refs,note])=>({id,title,levels:{supervisory:levels[0],automation:levels[1],field:levels[2]},topicIds:refs.map(id=>topic(id).id),note})),
     life: data.visuals.life.map(([phase,question,evidence,refs,id])=>({id,phase,question,evidence,topicIds:refs.map(id=>topic(id).id)})),
     roles: data.visuals.roles.map(([role,tasks,collaborates,evidence,refs,id])=>({id,role,tasks,collaborates,evidence,topicIds:refs.map(id=>topic(id).id)})),
@@ -174,6 +177,13 @@ for(const r of json.relations) {
   const marker=r.direction==='directed'?'→':'↔';
   add('- '+marker+' '+topic(r.from).name+' '+r.kind+' '+topic(r.to).name+'. '+r.description);
 }
+add('', '## System och teknik','');
+for(const [id,q] of Object.entries(json.visuals.systemQuestions))add('- '+q+' — '+site+'#'+id);
+const communication=json.visuals.communication;
+add('','### Från givare till energitjänst','',communication.example,'');
+for(const [term,desc] of communication.concepts)add('- '+term+' – '+desc);
+add('','### Andra sätt att integrera system','');
+for(const [term,desc] of communication.alternatives)add('- '+term+' – '+desc);
 add('', '## Kommunikationsprotokoll och fältanslutningar', '');
 for(const p of json.protocols){
  add('### '+p.name,'',p.standard,'','- Typisk roll: '+p.level,'- Styrka: '+p.strength,'- Begränsning: '+p.limit,'- Källa: '+p.source,'');
@@ -186,7 +196,20 @@ for(const c of json.cases) {
   for(const [i,s] of c.steps.entries()) add((i+1)+'. '+(s.topicIds?s.title:topic(s.topicId).name)+' — '+s.description+(s.topicIds?' (Exempel för fördjupning: '+names(s.topicIds)+')':''));
   add('', c.questionType==='tradeoff'?'**Vägval (flera möjliga alternativ):** '+c.question:'**Kunskapsfråga:** '+c.question,'');
   for(const a of c.answers) add('- '+a.text+' — '+a.feedback);
+  for(const v of c.illustrations)add('- Systemexempel – '+v.title+' · '+v.perspective+' — '+v.url);
   add('');
+}
+const architecture=json.visuals.architecture;
+add('## Systemarkitektur och kommunikation','',architecture.note,architecture.communication,architecture.api,architecture.operation,'');
+for(const p of architecture.principles){
+  add('### '+p.title,'',site+'#arkitektur?princip='+p.id,'',p.summary,'Överordnat system – '+p.supervision);
+  for(const path of p.paths){
+    const connection=fieldConnections.find(c=>c.id===path.connection);
+    if(!connection)throw new Error('Okänd fältanslutning i '+p.id);
+    add('- '+path.system+' – '+path.controller+'. '+path.action+'. '+connection.name+(path.example?', exempelvis '+path.example:'')+' – '+path.devices.map(([,device])=>device).join(', ')+'.');
+  }
+  if(p.exchange)add(p.exchange);
+  add('Att utreda i projektet – '+p.check,'');
 }
 add('## Systemperspektiv', '');
 for(const p of json.visuals.perspectives) add('### '+p.title,'','- Överordnat: '+(p.levels.supervisory||'Grundvy'),'- Automation: '+(p.levels.automation||'Grundvy'),'- Fält: '+(p.levels.field||'Grundvy'),'- Kravkällor: '+names(p.topicIds),p.note,'');

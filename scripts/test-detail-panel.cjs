@@ -326,7 +326,7 @@ test('visual choices combine, ignore unknown values and restore without writing 
 test('all visual choices have unique stable ids and relation links ignore direction',()=>{
  const {pairId}=visualHarness();
  const {visuals,relations}=JSON.parse(fs.readFileSync(path.join(__dirname,'../knowledge.json'),'utf8'));
- for(const group of [visuals.map,visuals.life,visuals.roles,visuals.dependencies,visuals.interfaces,visuals.perspectives,visuals.cloud.modes]){
+ for(const group of [visuals.map,visuals.life,visuals.roles,visuals.dependencies,visuals.interfaces,visuals.architecture.principles,visuals.perspectives,visuals.cloud.modes]){
   const ids=group.map(x=>x.id);
   assert(ids.every(id=>typeof id==='string'&&/^[a-z0-9-]+$/.test(id)));
   assert.equal(new Set(ids).size,ids.length);

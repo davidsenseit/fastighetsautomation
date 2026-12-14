@@ -304,3 +304,63 @@ header nav a[aria-current=page]{box-shadow:inset 0 -2px var(--nav-accent)}
 .publications { overflow-wrap: anywhere; }
 .publication { padding-block: .75rem; border-top: 1px solid var(--line); }
 .publication h4, .publication p { margin: .25rem 0; }
+
+/* Samma kolumn följer ett delsystem från regulator till utrustning. */
+.viz-controls .arch-control-title{font-size:16px;margin:0 0 10px}
+.viz-controls .desktop-choices + .arch-control-title{margin-top:16px}
+.arch-summary{text-align:left;margin-bottom:16px}
+.arch-summary h2{font-size:21px;margin:0 0 4px}
+.arch-summary p,.arch-check p{margin:0 0 8px}
+.architecture .arch-layer h2{display:flex;align-items:center;justify-content:center;gap:8px}
+.arch-layer h2 svg{color:var(--zone-ot);flex:none}
+.arch-supervisory [data-slot]{color:var(--muted);font-size:14px}
+.arch-bridge{display:grid;justify-items:center;gap:6px;padding:8px 0}
+.arch-bridge>span,.arch-wires small,.arch-unit small{color:var(--muted);font-size:13px;font-weight:400}
+.arch-bridge>span::before{content:"↕";margin-right:8px}
+.arch-methods{display:flex;gap:12px}
+.arch-methods>div{background:var(--arch-panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.arch-methods strong{display:block;color:var(--ink);font-size:14px;margin-bottom:6px}
+.arch-methods [data-interface]{background:var(--arch-io);width:100%;border-color:var(--line)}
+.arch-methods [data-interface][aria-pressed=true]{border-color:var(--accent);background:var(--arch-btn-active)}
+.system-question{color:var(--ink)}
+.scenario-views ul{padding-left:1.2em;margin-bottom:0}
+.scenario-views li+li{margin-top:8px}
+.arch-bridge button,.arch-options button{padding-inline:16px}
+.arch-columns{display:grid;grid-template-columns:repeat(var(--paths),minmax(0,1fr));gap:12px}
+.arch-unit,.arch-equipment{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-wrap:anywhere;hyphens:auto}
+.arch-unit{display:grid;align-content:start;gap:4px;color:var(--ink)}
+.arch-unit strong,.arch-system{color:var(--zone-ot);font-size:14px}
+.arch-automation .arch-columns{margin-top:10px}
+.arch-exchange{font-size:14px;margin-top:12px;color:var(--ink)}
+.arch-wires{padding:0 17px 10px}
+.arch-wires .arch-path{justify-items:center;grid-template-rows:auto 1fr auto}
+.arch-wires .arch-path button{width:100%;max-width:320px}
+.arch-wires small{margin-top:4px}
+.arch-equipment{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 24px}
+.arch-equipment>div{display:grid;justify-items:center;font-size:14px;gap:4px;min-width:0}
+.arch-equipment .arch-icon{color:var(--zone-ot)}
+.arch-system{width:100%}
+.arch-check{text-align:left;border-left:3px solid var(--zone-ot);padding:4px 14px;margin:16px 0}
+.arch-check h3{margin:0 0 6px;font-size:16px}
+.arch-options{margin:14px 0 0;text-align:left;border-top:1px solid var(--line);padding-top:12px}
+.arch-options .arch-fieldprotocols{justify-content:flex-start}
+@media(max-width:720px){
+ .arch-control-title{display:none}
+ .viz-controls .mobile-picker~.mobile-picker{margin-top:12px}
+ .arch-columns{gap:6px}
+ .architecture .arch-field,.architecture .arch-automation{padding:10px 6px}
+ .arch-wires{padding-inline:7px}
+ .arch-bridge .arch-fieldprotocols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ .arch-unit,.arch-equipment{padding:8px 4px;font-size:14px}
+ .arch-equipment>div{font-size:13px}
+ .arch-wires .arch-path button{hyphens:manual;padding-inline:1px;font-size:12px}
+ .arch-methods{flex-direction:column;align-items:stretch;width:100%}
+ .arch-methods [data-interface]{grid-column:1/-1}
+ .arch-unit small{font-size:12px}
+ .arch-bridge>span{font-size:12px}
+}
+
+@media(min-width:721px){
+ .viz-choices.example-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ .example-choices button{text-align:center;line-height:1.35;overflow-wrap:anywhere;hyphens:auto}
+}

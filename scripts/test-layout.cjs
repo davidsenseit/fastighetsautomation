@@ -46,6 +46,54 @@ const withTabs=new Set(['arkitektur','granssnitt','teknik','it-ot','radighet','s
     if(withTabs.has(route.split('/')[0]))assert.equal(result.tabsBeforeHeading,true,label+' undermeny ska ligga före rubriken');
     assert.deepEqual(pageErrors,[],label+' JavaScript-fel');
    }
+   await page.goto(url+'#arkitektur?perspektiv=cyber&teknik=field-bacnet');
+   await page.reload();
+   const diagram=page.locator('.architecture');
+   assert.equal(await diagram.getAttribute('data-principle'),'kombinerad');
+   const principles=await page.evaluate(()=>window.FA.visuals.architecture.principles);
+   const perspectives=await page.evaluate(()=>window.FA.visuals.perspectives.map(p=>p[0]));
+   const pick=async (name,key,id)=>{
+    if(width<=720)await page.locator('#'+name+'-picker').selectOption(id);
+    else await page.locator('[data-'+key+'="'+id+'"]').click();
+   };
+   for(const model of principles){
+    await pick('principle','architecture',model.id);
+    assert.equal(await diagram.getAttribute('data-principle'),model.id);
+    assert.deepEqual(await diagram.locator('.arch-unit strong').allTextContents(),model.paths.map(x=>x.system));
+    assert.deepEqual(await diagram.locator('.arch-wires button').evaluateAll(bs=>bs.map(b=>b.dataset.connection)),model.paths.map(x=>x.connection));
+    assert.equal(await diagram.locator('.arch-equipment').count(),model.paths.length);
+    for(const id of perspectives){
+     await pick('perspective','perspective',id);
+     assert.equal(await diagram.getAttribute('data-perspective'),id);
+     assert.equal(await diagram.getAttribute('data-principle'),model.id);
+     assert.equal(await diagram.locator('.viz-annotation:visible').count(),id==='system'?0:3);
+     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+     assert.match(page.url(),/teknik=field-bacnet/);
+    }
+   }
+   await pick('principle','architecture','distribuerad');
+   await pick('perspective','perspective','cyber');
+   await diagram.locator('[data-protocol="modbus"]').click();
+   await page.reload();
+   assert.equal(await page.locator('#protocol-detail h2').innerText(),'Modbus');
+   assert.equal(await diagram.getAttribute('data-principle'),'distribuerad');
+   assert.equal(await diagram.getAttribute('data-perspective'),'cyber');
+   await diagram.locator('[data-interface="api"]').click();
+   assert.match(await page.locator('#protocol-detail h2').innerText(),/API/);
+   await diagram.locator('.arch-wires [data-connection="field"]').click();
+   await page.locator('#protocol-detail [data-field="bacnet"]').click();
+   const returnUrl=page.url();
+   await page.locator('#protocol-detail a[href="#krav/bacnet"]').click();
+   await page.locator('#requirement-panel').waitFor();
+   await page.keyboard.press('Escape');
+   await page.waitForURL(returnUrl);
+   assert.equal(await diagram.getAttribute('data-principle'),'distribuerad');
+   assert.equal(await diagram.getAttribute('data-perspective'),'cyber');
+   await page.goBack();
+   await page.locator('#protocol-detail [data-field="bacnet"][aria-pressed=false]').waitFor();
+   await page.goForward();
+   await page.waitForURL(returnUrl);
+   assert.deepEqual(pageErrors,[]);
    await page.goto(url+'#it-ot');
    assert.equal(await page.locator('[data-placement]').first().getAttribute('data-placement'),'local');
    assert.equal(await page.locator('[data-placement="local"]').getAttribute('aria-pressed'),'true');
@@ -129,6 +177,39 @@ const withTabs=new Set(['arkitektur','granssnitt','teknik','it-ot','radighet','s
     assert.ok((await grouped.textContent()).includes('andra tekniker'),title+' ska omfatta övriga möjliga tekniker');
    }
    assert.deepEqual(pageErrors,[],width+' px / grupperade scenarier: JavaScript-fel');
+   const scenarioLinks=await page.evaluate(()=>window.FA.cases.map(c=>[c.id,c.illustrations]));
+   for(const [id,links] of scenarioLinks){
+    assert(links.length>0,id);
+    await page.goto(url+'#exempel/'+id);
+    const selected=page.locator('#case-content [data-answer]').first();
+    await selected.click();
+    const answer=await selected.textContent();
+    for(const [i,link] of links.entries()){
+     await page.locator('.scenario-views a').nth(i).click();
+     await page.waitForURL(url+link.href);
+     const params=new URLSearchParams(link.href.split('?')[1]);
+     await page.locator('.architecture[data-principle="'+params.get('princip')+'"][data-perspective="'+params.get('perspektiv')+'"]').waitFor();
+     assert.equal(await page.locator('.arch-summary h2').innerText(),link.title);
+     await page.goBack();
+     await page.waitForURL(url+'#exempel/'+id);
+     assert.equal(await page.locator('#case-content [data-answer][aria-pressed=true]').textContent(),answer);
+    }
+   }
+   for(const [id,question] of await page.evaluate(()=>Object.entries(window.FA.visuals.systemQuestions))){
+    await page.goto(url+'#'+id);
+    assert.equal(await page.locator('.system-question').innerText(),question);
+   }
+   await page.goto(url+'#teknik');
+   await page.locator('details summary').first().click();
+   assert.equal(await page.locator('main details h3').count(),5);
+   for(const id of ['api','modbus']){
+    await page.locator('main a[href$="teknik='+id+'"]').first().click();
+    await page.locator('.arch-bridge button[aria-pressed=true]').waitFor();
+    assert.match(await page.locator('#protocol-detail h2').innerText(),new RegExp(id,'i'));
+    await page.goBack();
+    await page.waitForURL(url+'#teknik');
+   }
+   assert.deepEqual(pageErrors,[],width+' px / illustrationer och teknikval');
    console.log(width+' px: '+routes.length+' vyer godkända');
   }
  }finally{await browser.close()}
