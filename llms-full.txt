@@ -1,6 +1,6 @@
 # Kravbilden inom fastighetsautomation
 
-Underlagets versions-ID: sha256-0cd37672af58cd11
+Underlagets versions-ID: sha256-eb1561b800d81387
 
 Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln.
 Främst offentliga fastighetsägare och deras samarbetspartner.
@@ -1990,6 +1990,14 @@ Kontrollerad nätverksgräns – brandväggar, avgränsade trafikflöden och vid
 Skilj på vem som initierar nätverksanslutningen, vilken information som går i varje riktning och vilka ändringar som är tillåtna. En utgående anslutning kan bära svar eller kommandon tillbaka. Utgående trafik är därför inte samma sak som enkelriktat informationsflöde eller en garanti för säkerhet.
 Principiellt exempel, inte en nätverksritning. IT och molntjänster är separata möjliga kommunikationsparter; molntrafik behöver inte gå genom verksamhetens IT-system. Ingen direkt internetexponering av OT förutsätts. Placering av gateway, zoner och ansvar bestäms genom riskbedömning, projektering och avtal.
 
+### Fem frågor om skolans ventilation
+
+- Var sker styrningen? I exemplet reglerar en lokal styrenhet luftflödet.
+- Vilka uppgifter skickas? Driftpersonalen ser luftflöden och larm i BMS.
+- Vem får ändra inställningar? Skilj på att läsa ett värde och att ändra det.
+- Vad händer vid avbrott? Prova om ventilationen fungerar när kontakten med BMS bryts.
+- Vilka krav gäller? Utgå från regler som gäller för byggnaden och verksamheten. Kontrollera också vad som avtalats om lokal drift.
+
 ### Systemmiljöns uppbyggnad
 
 Börja med att skilja funktion från placering. IT och OT beskriver vad systemen gör; moln, interna servrar och edge beskriver var beräkning och lagring sker.
@@ -2235,6 +2243,9 @@ Standarderna är stöd för kravställning och förvaltning. Avtalade rättighet
 
 Vilka funktioner, risker och verksamhetsbehov ska styra projektet?
 
+Exempel från skolan – Skolan behöver mer luft när klassrummet fylls. Beställaren beskriver när rummet används och hur många elever som brukar vara där.
+Exempel på medverkande roll – Fastighetsägare / beställare
+
 Underlag: Dokumentera systemgräns, kritikalitet och tillämplighet.
 
 Kravkällor: PBL · PBF · BFS (bfs); EPBD (epbd); NIS2 · Cybersäkerhetslagen (nis2); Maskinsäkerhet och produktansvar (maskinsakerhet); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou); ISO 16484-serien – BACS (bacs)
@@ -2242,6 +2253,9 @@ Kravkällor: PBL · PBF · BFS (bfs); EPBD (epbd); NIS2 · Cybersäkerhetslagen 
 ### Projektering
 
 Hur uppfylls kraven i systemdesignen?
+
+Exempel från skolan – Projektören anger i driftkortet hur luftflödet ska ändras med rummets koldioxidhalt. Givaren får samma beteckning i driftkortet och objektlistan.
+Exempel på medverkande roll – Projektör
 
 Underlag: Funktionsbeskrivning, riskbedömning, gränssnitt och verifieringsplan.
 
@@ -2251,6 +2265,9 @@ Kravkällor: SS-EN ISO 52120-1 (iso52120); SS-EN ISO 16484-5:2026 (bacnet); IEC 
 
 Vad ska avtalas och hur ska leveransen bedömas?
 
+Exempel från skolan – I den tekniska beskrivningen anger beställaren vilka luftflöden som ska uppnås och hur de ska provas. Funktionen kan exempelvis styras i aggregatet eller i en separat styrenhet.
+Exempel på medverkande roll – Fastighetsägare / beställare
+
 Underlag: Kravspecifikation, gränsdragning, acceptanskriterier.
 
 Kravkällor: AB 04 · ABT 06 (contract); CRA (cra); IEC 62443 (iec62443); Verksamhets- och beställarkrav (bestallarkrav); LOU – Offentlig upphandling (lou); AMA · RA · MER (ama); ISO 16484-serien – BACS (bacs)
@@ -2258,6 +2275,9 @@ Kravkällor: AB 04 · ABT 06 (contract); CRA (cra); IEC 62443 (iec62443); Verksa
 ### Installation
 
 Hur genomförs installationen säkert?
+
+Exempel från skolan – Entreprenören jämför givarens märkning i klassrummet med objektlistan och kontrollerar att styrprogrammet läser rätt signal.
+Exempel på medverkande roll – Entreprenör
 
 Underlag: Egenkontroller, produktdokumentation och ändringshantering.
 
@@ -2267,6 +2287,9 @@ Kravkällor: Elsäkerhet · EMC · LVD (electric); Maskinsäkerhet och produktan
 
 Är helheten verifierad före drift?
 
+Exempel från skolan – Vid ett samordnat prov jämför projektgruppen uppmätt luftflöde med driftkortets värden vid låg och hög belastning. Resultat och trendkurvor sparas i provprotokollet.
+Exempel på medverkande roll – Systemintegratör
+
 Underlag: Integrationsprov, funktionsprov och relevant säkerhetsvalidering.
 
 Kravkällor: AB 04 · ABT 06 (contract); LSO · Brandskyddsföreskrifter (brand); Maskinsäkerhet och produktansvar (maskinsakerhet); Verksamhets- och beställarkrav (bestallarkrav); AMA · RA · MER (ama); ISO 16484-serien – BACS (bacs)
@@ -2274,6 +2297,9 @@ Kravkällor: AB 04 · ABT 06 (contract); LSO · Brandskyddsföreskrifter (brand)
 ### Förvaltning
 
 Hur upprätthålls funktion och säkerhet?
+
+Exempel från skolan – Driftpersonalen jämför en skoldag med provprotokollet. Om luftflödet ligger kvar på miniminivå trots hög koldioxidhalt behöver orsaken utredas.
+Exempel på medverkande roll – Drift och förvaltning
 
 Underlag: Energiuppföljning, incidentrutiner, underhåll, återställningsprov och versionshantering av anläggningsinformation.
 
@@ -2283,6 +2309,9 @@ Kravkällor: ISO 50001 (iso50001); Maskinsäkerhet och produktansvar (maskinsake
 
 Vad förändras och vilka risker tillkommer?
 
+Exempel från skolan – När klassrummet delas prövar projektgruppen om båda rummen behöver egen mätning. Ändringar förs in i driftkort, objektlista och program. Efter nytt prov uppdateras relationshandlingarna.
+Exempel på medverkande roll – Projektör
+
 Underlag: Före/efter-bedömning, plan för delutbyte, ansvar, verifiering och synkroniserad program- och dokumentationsversion.
 
 Kravkällor: Maskinsäkerhet och produktansvar (maskinsakerhet); IEC 62443 (iec62443); AB 04 · ABT 06 (contract)
@@ -2290,6 +2319,9 @@ Kravkällor: Maskinsäkerhet och produktansvar (maskinsakerhet); IEC 62443 (iec6
 ### Avveckling
 
 Hur avslutas drift och informationshantering kontrollerat?
+
+Exempel från skolan – Innan en givare tas bort kontrollerar driftpersonalen vilka funktioner som använder signalen. Efter ändringen verifieras kvarvarande funktioner och dokumentationen uppdateras.
+Exempel på medverkande roll – Drift och förvaltning
 
 Underlag: Avvecklingsplan, behörighetsavslut, gallring och säker hantering.
 
