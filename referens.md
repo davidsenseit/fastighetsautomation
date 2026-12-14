@@ -91,7 +91,7 @@ Artikel 13.9–13.10 i omarbetade EPBD anger att medlemsstater ska ställa krav 
 | Över 290 kW | 31 december 2024 |
 | Över 70 kW | 31 december 2029 |
 
-Effekten avser där angivna värme-, kyl- eller kombinerade ventilationssystem, inte byggnadens sammanlagda eleffekt. Artikel 13.10 omfattar kontinuerlig observation och analys av energianvändning, möjlighet till anpassning, jämförelse och identifiering av effektivitetsförluster, kommunikation över fabrikatsgränser samt övervakning av inomhusmiljön (med datum 29 maj 2026 för sistnämnda funktion i direktivet).
+Gränserna avser den nominella effekten för uppvärmningssystem eller luftkonditioneringssystem, även när respektive system kombineras med ventilation. Artikel 13.10 omfattar kontinuerlig observation och analys av energianvändning, möjlighet till anpassning, jämförelse och identifiering av effektivitetsförluster, kommunikation över fabrikatsgränser samt övervakning av inomhusmiljön (med datum 29 maj 2026 för sistnämnda funktion i direktivet).
 
 Artikel 13 innehåller även bestämmelser om vissa bostadsbyggnader och automatisk belysningsstyrning. Kontrollera byggnadstyp, systemeffekt, undantag och svensk genomförandereglering innan konkreta krav tillämpas.
 
