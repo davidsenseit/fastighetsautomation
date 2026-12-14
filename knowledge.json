@@ -2,7 +2,7 @@
   "catalogueNote": "En svensk standard kan vara på engelska. Årtalen i den svenska och internationella beteckningen kan skilja sig. Kontrollera vilken utgåva avtalet hänvisar till och om tillägg eller rättelser ingår. En ny utgåva ändrar inte automatiskt ett befintligt avtal.",
   "metadata": {
     "schemaVersion": 1,
-    "bundleVersion": "sha256-11b7c651a3e1c1d2",
+    "bundleVersion": "sha256-9eab4daefd95955a",
     "title": "Kravbilden inom fastighetsautomation",
     "language": "sv",
     "scope": "Sverige och EU",
@@ -3092,7 +3092,7 @@
       "id": "local",
       "name": "Lokal I/O",
       "summary": "Direkt signal",
-      "desc": "Givare och ställdon ansluts med elektriska signaler till in- och utgångar i eller intill DUC/PLC.",
+      "desc": "Givare och ställdon ansluts med elektriska signaler till in- och utgångar i eller intill en DUC, PLC eller inbyggd regulator.",
       "example": "Pt1000, 0–10 V, 4–20 mA samt digitala in- och utgångar.",
       "note": "Signaltyp, kabel, mätområde och I/O-modul behöver passa utrustningen."
     },
@@ -3114,10 +3114,225 @@
     }
   ],
   "visuals": {
+    "architecture": {
+      "initial": "kombinerad",
+      "api": "Ett API beskriver hur program får utbyta data och anropa funktioner. En energitjänst kan exempelvis läsa mätvärden via ett API i BMS. Vilka protokoll som används, hur värden tolkas och vem som får skriva behöver bestämmas separat.",
+      "note": "Nivåerna beskriver funktioner som kan finnas i samma utrustning. Pilarna visar signalutbyte. Tillåten läsning och styrning bestäms per gränssnitt.",
+      "communication": "Protokollen är exempel och kan förekomma på flera nivåer. MQTT använder normalt en meddelandeförmedlare (broker). Integration kan också ske via ett applikationsgränssnitt (API).",
+      "operation": "En lokal operatörspanel (HMI) kan finnas vid en DUC eller på aggregatet. Kontrollera vem som får ändra program och inställningar och vem som har tillgång till dokumentationen.",
+      "principles": [
+        {
+          "id": "traditionell",
+          "title": "Traditionell styrning",
+          "summary": "En extern DUC styr aggregatet. Givare och ställdon är kopplade direkt till dess in- och utgångar.",
+          "supervision": "Visar temperaturer och larm från DUC",
+          "paths": [
+            {
+              "system": "Ventilation",
+              "controller": "DUC i apparatskåp",
+              "action": "Reglerar tilluftens temperatur",
+              "connection": "local",
+              "devices": [
+                [
+                  "thermometer",
+                  "Temperaturgivare"
+                ],
+                [
+                  "valve",
+                  "Ventilställdon"
+                ],
+                [
+                  "fan",
+                  "Fläkt"
+                ]
+              ]
+            }
+          ],
+          "check": "Kan driftpersonalen följa signalen från temperaturgivaren till ventilen och ändra regleringen i DUC?"
+        },
+        {
+          "id": "distribuerad",
+          "title": "Distribuerad styrning",
+          "summary": "Två styrenheter delar på arbetet. Ventilationens DUC hämtar signaler via en separat I/O-modul nära aggregatet.",
+          "supervision": "Samlar driftvärden från båda styrenheterna",
+          "paths": [
+            {
+              "system": "Ventilation",
+              "controller": "DUC i apparatskåp",
+              "action": "Reglerar tilluftens temperatur",
+              "connection": "distributed",
+              "devices": [
+                [
+                  "thermometer",
+                  "Temperaturgivare"
+                ],
+                [
+                  "valve",
+                  "Ventilställdon"
+                ],
+                [
+                  "fan",
+                  "Fläkt"
+                ]
+              ]
+            },
+            {
+              "system": "Värme",
+              "controller": "DUC i undercentralen",
+              "action": "Reglerar värmen och samordnar pumpar",
+              "connection": "field",
+              "example": "Modbus",
+              "devices": [
+                [
+                  "pump",
+                  "Pump"
+                ],
+                [
+                  "gauge",
+                  "Energimätare"
+                ],
+                [
+                  "drive",
+                  "Frekvensomriktare"
+                ]
+              ]
+            }
+          ],
+          "exchange": "Ventilationens DUC skickar värmebehov till värmens DUC.",
+          "check": "Vilka funktioner finns kvar om kommunikationen mellan styrenheterna bryts? Kontrollera även bortfall av I/O-modulen. En separat I/O-modul innebär i sig ingen egen reglering."
+        },
+        {
+          "id": "integrerad",
+          "title": "Integrerad styrning",
+          "summary": "Aggregatet levereras med egen reglering. I exemplet är den inbyggda regulatorn direkt ansluten till BMS.",
+          "supervision": "Läser larm och kan ändra avtalade börvärden",
+          "paths": [
+            {
+              "system": "Ventilation",
+              "controller": "Regulator i aggregatet",
+              "action": "Sköter fläktar och temperatur lokalt",
+              "connection": "local",
+              "devices": [
+                [
+                  "thermometer",
+                  "Temperaturgivare"
+                ],
+                [
+                  "fan",
+                  "Fläkt"
+                ],
+                [
+                  "valve",
+                  "Spjällställdon"
+                ]
+              ]
+            }
+          ],
+          "check": "Vilka inställningar kan ändras via BMS, vilka kräver lokal åtkomst och vem kan ändra regulatorns program?"
+        },
+        {
+          "id": "integration",
+          "title": "Systemintegration",
+          "summary": "BMS samlar information från två självständiga delsystem. De har egna styrfunktioner och delar ingen gemensam DUC.",
+          "supervision": "Samlar larm och driftbilder från separata system",
+          "paths": [
+            {
+              "system": "Ventilation",
+              "controller": "Regulator i aggregatet",
+              "action": "Sköter fläktar och temperatur lokalt",
+              "connection": "local",
+              "devices": [
+                [
+                  "thermometer",
+                  "Temperaturgivare"
+                ],
+                [
+                  "fan",
+                  "Fläkt"
+                ],
+                [
+                  "valve",
+                  "Spjällställdon"
+                ]
+              ]
+            },
+            {
+              "system": "Belysning",
+              "controller": "Egen styrenhet",
+              "action": "Styr ljuset efter närvaro",
+              "connection": "field",
+              "example": "DALI",
+              "devices": [
+                [
+                  "bulb",
+                  "Armaturer"
+                ],
+                [
+                  "sensor",
+                  "Närvarogivare"
+                ]
+              ]
+            }
+          ],
+          "check": "Vem ansvarar för att larm, enheter och kommandon tolkas rätt i båda systemen? Prova också hur systemen fungerar när BMS är ur drift."
+        },
+        {
+          "id": "kombinerad",
+          "title": "Kombinerad arkitektur",
+          "summary": "Aggregatet reglerar ventilationen självt. En DUC styr värmen och förmedlar även aggregatets driftvärden till BMS.",
+          "supervision": "Visar driftläget för ventilation och värme via DUC",
+          "exchange": "Aggregatets regulator skickar driftvärden till värmens DUC.",
+          "paths": [
+            {
+              "system": "Ventilation",
+              "controller": "Regulator i aggregatet",
+              "action": "Sköter fläktar och temperatur lokalt",
+              "connection": "local",
+              "devices": [
+                [
+                  "thermometer",
+                  "Temperaturgivare"
+                ],
+                [
+                  "fan",
+                  "Fläkt"
+                ],
+                [
+                  "valve",
+                  "Spjällställdon"
+                ]
+              ]
+            },
+            {
+              "system": "Värme",
+              "controller": "DUC i undercentralen",
+              "action": "Reglerar värmen och samordnar pumpar",
+              "connection": "field",
+              "example": "Modbus",
+              "devices": [
+                [
+                  "pump",
+                  "Pump"
+                ],
+                [
+                  "gauge",
+                  "Energimätare"
+                ],
+                [
+                  "drive",
+                  "Frekvensomriktare"
+                ]
+              ]
+            }
+          ],
+          "check": "Vilka delar kan bytas oberoende av varandra? Kontrollera åtkomst till program och hur gränssnitten ska provas efter ett byte."
+        }
+      ]
+    },
     "perspectives": [
       {
         "id": "system",
-        "title": "Systemarkitektur",
+        "title": "Grundvy",
         "levels": {
           "supervisory": "",
           "automation": "",

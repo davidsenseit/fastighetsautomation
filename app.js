@@ -18,6 +18,9 @@ const protocolById=id=>protocols.find(p=>p.id===id);
 const archIcons={"server":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"8\" rx=\"2\"/><rect x=\"3\" y=\"13\" width=\"18\" height=\"8\" rx=\"2\"/><path d=\"M7 7h.01M7 17h.01M11 7h6M11 17h6\"/>","valve":"<path d=\"M3 7l9 5-9 5V7Zm18 0-9 5 9 5V7ZM12 12V3m-4 0h8\"/>","monitor":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 21h8m-4-4v4\"/>","cpu":"<rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3\"/>","thermometer":"<path d=\"M10 14.7V5a2 2 0 0 1 4 0v9.7a4 4 0 1 1-4 0Z\"/><path d=\"M12 9v8\"/>","fan":"<circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M12 10c-5-6 3-10 5-5 1 3-2 5-3 6m0 1c8-2 9 7 3 8-3 0-4-3-4-6m-3 0c-2 8-10 4-8-1 1-3 5-3 8-1\"/>","gauge":"<path d=\"M3 17a9 9 0 0 1 18 0M12 17l4-6\"/><circle cx=\"12\" cy=\"17\" r=\"1.5\"/>","bulb":"<path d=\"M9 18h6m-5 3h4M8 15a7 7 0 1 1 8 0l-1 3H9z\"/>"};
 // Shared technical visual vocabulary: role-labelled zones, component tiles and connectors.
 Object.assign(archIcons,{
+ pump:'<circle cx="11" cy="12" r="8"/><path d="M8 7l8 5-8 5Z M11 4h11v4h-4 M3 12H1"/>',
+ drive:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 21 21 3M6 8h5m2 8q1-3 2 0t2 0"/>',
+ sensor:'<circle cx="12" cy="7" r="3"/><path d="M8 12q4 4 8 0M5 15q7 7 14 0"/>',
  cloud:'<path d="M6 18a5 5 0 1 1 1-10 6 6 0 0 1 11 3 3.5 3.5 0 1 1 0 7Z"/>',
  building:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1m-4 6v-3h2v3"/>',
  network:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/>',
@@ -25,7 +28,7 @@ Object.assign(archIcons,{
  leaf:'<path d="M20 4C10 3 4 8 5 15c7 4 15-1 15-11ZM4 21l10-10"/>'
 });
 function archIcon(name){return '<svg class="arch-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+archIcons[name]+'</svg>'}
-const fieldConnections=[{"id":"local","name":"Lokal I/O","summary":"Direkt signal","desc":"Givare och ställdon ansluts med elektriska signaler till in- och utgångar i eller intill DUC/PLC.","example":"Pt1000, 0–10 V, 4–20 mA samt digitala in- och utgångar.","note":"Signaltyp, kabel, mätområde och I/O-modul behöver passa utrustningen."},{"id":"distributed","name":"Distribuerad I/O","summary":"I/O-buss eller nätverk","desc":"Fältutrustningen ansluts med elektriska signaler till separata I/O-moduler. Modulerna kommunicerar sedan med DUC/PLC via en I/O-buss eller ett nätverk.","example":"Pt1000 → RTD-ingång på distribuerad I/O → exempelvis PROFINET eller EtherCAT → PLC.","note":"Givaren behöver inte ha eget kommunikationsprotokoll. Verifiera kompatibilitet, signaltyp, fördröjning och hantering av kommunikationsbortfall."},{"id":"field","name":"Fältkommunikation","summary":"Kommunicerande enheter","desc":"Fältutrustning med kommunikationsgränssnitt utbyter data direkt eller via en gateway med automationsnivån.","example":"En pump med Modbus, en rumsenhet med KNX eller en energimätare med M-Bus.","note":"Protokoll, datapunktstruktur och tillämpliga läs- och skrivfunktioner behöver verifieras."}];
+const fieldConnections=[{"id":"local","name":"Lokal I/O","summary":"Direkt signal","desc":"Givare och ställdon ansluts med elektriska signaler till in- och utgångar i eller intill en DUC, PLC eller inbyggd regulator.","example":"Pt1000, 0–10 V, 4–20 mA samt digitala in- och utgångar.","note":"Signaltyp, kabel, mätområde och I/O-modul behöver passa utrustningen."},{"id":"distributed","name":"Distribuerad I/O","summary":"I/O-buss eller nätverk","desc":"Fältutrustningen ansluts med elektriska signaler till separata I/O-moduler. Modulerna kommunicerar sedan med DUC/PLC via en I/O-buss eller ett nätverk.","example":"Pt1000 → RTD-ingång på distribuerad I/O → exempelvis PROFINET eller EtherCAT → PLC.","note":"Givaren behöver inte ha eget kommunikationsprotokoll. Verifiera kompatibilitet, signaltyp, fördröjning och hantering av kommunikationsbortfall."},{"id":"field","name":"Fältkommunikation","summary":"Kommunicerande enheter","desc":"Fältutrustning med kommunikationsgränssnitt utbyter data direkt eller via en gateway med automationsnivån.","example":"En pump med Modbus, en rumsenhet med KNX eller en energimätare med M-Bus.","note":"Protokoll, datapunktstruktur och tillämpliga läs- och skrivfunktioner behöver verifieras."}];
 // Read the rendered base URL, which may differ from location.hash under a requirement panel.
 let view;
 function visualState(hash){
@@ -48,28 +51,90 @@ function visualState(hash){
 }
 function pairId(r){return r.slice(0,2).sort().join('.')}
 
-function architectureMarkup(){return '<section class="card architecture"><div class="arch-layer">'+archIcon('monitor')+'<h2>Överordnat system</h2><p>BMS · SCADA · HMI</p></div><div class="arch-protocols">'+['bacnet','opcua','mqtt'].map(id=>'<div class="arch-path"><span aria-hidden="true">↕</span><button data-protocol="'+id+'" aria-pressed="false">'+esc(id==='mqtt'?'MQTT':protocolById(id).name)+'</button><span aria-hidden="true">↕</span></div>').join('')+'</div><div class="arch-layer arch-automation">'+archIcon('cpu')+'<h2>Automationsnivå</h2><p>DUC · PLC · Edge · Lokal reglering</p></div><div class="arch-protocols arch-connections">'+fieldConnections.map(c=>'<div class="arch-path"><span aria-hidden="true">↕</span><button data-connection="'+c.id+'" aria-pressed="false"><strong>'+esc(c.name)+'</strong><small>'+esc(c.summary)+'</small></button><span aria-hidden="true">↕</span></div>').join('')+'</div><div class="arch-field"><h2>Fältnivå</h2><div class="arch-devices">'+[['thermometer','Givare'],['fan','Aggregat'],['gauge','Mätare'],['bulb','Belysning']].map(([i,n])=>'<div>'+archIcon(i)+''+n+'</div>').join('')+'</div></div><p class="muted">Principiell systemarkitektur med exempel på kommunikation. Välj relevanta lösningar utifrån systembehov; även andra tekniker och kombinationer är möjliga. Protokoll är inte strikt begränsade till en nivå. MQTT använder normalt en meddelandebroker.</p></section><section class="card protocol-detail" id="protocol-detail" aria-live="polite"><p class="muted">Välj ett protokoll eller en anslutningsprincip för att läsa om dess funktion.</p></section>';}
+function architectureMarkup(){
+ const model=visuals.architecture;
+ const protocols=['bacnet','opcua','mqtt','modbus'].map(id=>
+  '<button data-protocol="'+id+'" aria-pressed="false">'+esc(id==='mqtt'?'MQTT':protocolById(id).name)+'</button>').join('');
+ const layer=(cls,title,slot)=>'<div class="arch-layer '+cls+'"><h2>'+title+'</h2><div data-slot="'+slot+'"></div></div>';
+ return '<section class="card architecture">'+
+  '<div class="arch-summary" aria-live="polite"></div>'+
+  layer('arch-supervisory',archIcon('monitor')+' Överordnat system · BMS / SCADA','supervision')+
+  '<div class="arch-bridge"><span>Kommunikation och integration · exempel</span><div class="arch-fieldprotocols">'+protocols+'<button data-interface="api" aria-pressed="false">API</button></div></div>'+
+  layer('arch-automation',archIcon('cpu')+' Automationsnivå','controllers')+
+  '<div class="arch-columns arch-wires" data-slot="connections"></div>'+
+  '<div class="arch-field"><h2>Fältnivå</h2><div class="arch-columns" data-slot="devices"></div></div>'+
+  '<div class="arch-check"></div><p class="muted">'+esc(model.note)+'</p>'+
+  '<details class="arch-options"><summary>Fler anslutningar och protokoll</summary>'+
+  '<p>'+esc(model.communication)+'</p><div class="arch-fieldprotocols">'+fieldConnections.map(c=>connectionButton(c.id)).join('')+'</div>'+
+  '<p>Exempel på fältkommunikation</p><div class="arch-fieldprotocols">'+fieldProtocolButtons()+'</div></details>'+
+  '</section><section class="card protocol-detail" id="protocol-detail" aria-live="polite"><p class="muted">Välj ett protokoll eller en anslutning i bilden för att läsa mer.</p></section>';
+}
+const fieldIds=['modbus','knx','mbus','dali','bacnet'];
+function fieldProtocolButtons(selected=''){
+ return fieldIds.map(id=>'<button data-field="'+id+'" aria-pressed="'+(id===selected)+'">'+esc(protocolById(id).name)+'</button>').join('');
+}
+function connectionButton(id){
+ const c=fieldConnections.find(item=>item.id===id);
+ return '<button data-connection="'+id+'" aria-pressed="false">'+esc(c.name).replace('Fältkommunikation','Fält&shy;kommunikation')+'</button>';
+}
+function renderPrinciple(diagram,p){
+ diagram.dataset.principle=p.id;
+ diagram.style.setProperty('--paths',p.paths.length);
+ diagram.querySelector('.arch-summary').innerHTML='<h2>'+esc(p.title)+'</h2><p>'+esc(p.summary)+'</p>';
+ diagram.querySelector('[data-slot=supervision]').textContent=p.supervision;
+ diagram.querySelector('[data-slot=controllers]').innerHTML='<div class="arch-columns">'+p.paths.map(path=>
+  '<div class="arch-unit"><strong>'+esc(path.system)+'</strong><span>'+esc(path.controller)+'</span><small>'+esc(path.action)+'</small></div>').join('')+'</div>'+
+  (p.exchange?'<div class="arch-exchange"><span aria-hidden="true">→</span> '+esc(p.exchange)+'</div>':'');
+ diagram.querySelector('[data-slot=connections]').innerHTML=p.paths.map(path=>
+  '<div class="arch-path"><span aria-hidden="true">↕</span>'+connectionButton(path.connection)+
+  '<small>'+esc(path.example?'Exempelvis '+path.example:fieldConnections.find(c=>c.id===path.connection).summary)+'</small></div>').join('');
+ diagram.querySelector('[data-slot=devices]').innerHTML=p.paths.map(path=>
+  '<div class="arch-equipment"><strong class="arch-system">'+esc(path.system)+'</strong>'+path.devices.map(([icon,name])=>
+   '<div>'+archIcon(icon)+esc(name)+'</div>').join('')+'</div>').join('');
+ diagram.querySelector('.arch-check').innerHTML='<h3>Att utreda i projektet</h3><p>'+esc(p.check)+'</p><p class="muted">'+esc(visuals.architecture.operation)+'</p>';
+}
 function bindArchitecture(){
  const diagram=document.querySelector('.architecture'),detail=document.querySelector('#protocol-detail');
- const fieldIds=['modbus','knx','mbus','dali','bacnet'];
- const fieldProtocolLinks=(selected='')=>'<div class="arch-fieldprotocols">'+fieldIds.map(id=>'<button data-protocol="'+id+'" aria-pressed="'+String(id===selected)+'">'+esc(protocolById(id).name)+'</button>').join('')+'</div>';
- function markSelection(kind,id){diagram.querySelectorAll('[data-protocol],[data-connection]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[kind]===id)))}
- function select(id,fromField=false){const p=protocolById(id);if(!p)return;markSelection(fromField?'connection':'protocol',fromField?'field':id);document.querySelector('#protocol-detail').innerHTML='<span class="tag status-tech">Teknikval</span><h2>'+esc(p.name)+'</h2><p class="muted">'+esc(p.standard)+'</p><h3>Typisk roll</h3><p>'+esc(p.level)+'</p><h3>Styrkor</h3><p>'+esc(p.strength)+'</p><h3>Begränsningar</h3><p>'+esc(p.limit)+'</p><p><a href="'+esc(p.source)+'">Officiell källa →</a>'+ (byId(id)?' · '+link(byId(id)):'')+'</p>'+publicationMarkup(p)+(fromField?'<p class="muted">Utforska fältkommunikation:</p>'+fieldProtocolLinks(id):'')}
- function selectConnection(id){const c=fieldConnections.find(x=>x.id===id);if(!c)return;markSelection('connection',id);detail.innerHTML='<span class="tag status-tech">Teknikval</span><h2>'+esc(c.name)+'</h2><p>'+esc(c.desc)+'</p><h3>Exempel</h3><p>'+esc(c.example)+'</p><p>'+esc(c.note)+'</p><p>Valet är projektspecifikt och kan bli ett avtalskrav.</p>'+(id==='field'?fieldProtocolLinks():'')}
- const techIds=[...Array.from(diagram.querySelectorAll('[data-protocol]'),b=>b.dataset.protocol),
+ let active='';
+ function markSelection(){
+  diagram.querySelectorAll('[data-protocol],[data-connection],[data-field],[data-interface]').forEach(b=>b.setAttribute('aria-pressed',String(techId(b)===active)));
+  if(active && !diagram.querySelector('.arch-bridge [aria-pressed=true],.arch-wires [aria-pressed=true]'))diagram.querySelector('.arch-options').open=true;
+ }
+ function techId(b){return b.dataset.interface||b.dataset.connection||b.dataset.protocol||'field-'+b.dataset.field}
+ const model=visuals.architecture,ids=model.principles.map(p=>p.id);
+ const picker=document.querySelector('#principle-picker'),buttons=document.querySelectorAll('[data-architecture]');
+ const choosePrinciple=view.bind('princip',ids,i=>{
+  picker.value=ids[i];
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.architecture===ids[i])));
+  renderPrinciple(diagram,model.principles[i]);
+  markSelection();
+ },ids.indexOf(model.initial));
+ picker.addEventListener('change',()=>choosePrinciple(ids.indexOf(picker.value)));
+ buttons.forEach(b=>b.addEventListener('click',()=>choosePrinciple(ids.indexOf(b.dataset.architecture))));
+ const fieldProtocolLinks=(selected='')=>'<div class="arch-fieldprotocols">'+fieldProtocolButtons(selected)+'</div>';
+ function select(id,fromField=false){const p=protocolById(id);if(!p)return;document.querySelector('#protocol-detail').innerHTML='<span class="tag status-tech">Teknikval</span><h2>'+esc(p.name)+'</h2><p class="muted">'+esc(p.standard)+'</p><h3>Typisk roll</h3><p>'+esc(p.level)+'</p><h3>Styrkor</h3><p>'+esc(p.strength)+'</p><h3>Begränsningar</h3><p>'+esc(p.limit)+'</p><p><a href="'+esc(p.source)+'">Officiell källa →</a>'+ (byId(id)?' · '+link(byId(id)):'')+'</p>'+publicationMarkup(p)+(fromField?'<p class="muted">Utforska fältkommunikation:</p>'+fieldProtocolLinks(id):'')}
+ function selectConnection(id){const c=fieldConnections.find(x=>x.id===id);if(!c)return;detail.innerHTML='<span class="tag status-tech">Teknikval</span><h2>'+esc(c.name)+'</h2><p>'+esc(c.desc)+'</p><h3>Exempel</h3><p>'+esc(c.example)+'</p><p>'+esc(c.note)+'</p><p>Valet är projektspecifikt och kan bli ett avtalskrav.</p>'+(id==='field'?fieldProtocolLinks():'')}
+ const techIds=['api',...Array.from(diagram.querySelectorAll('[data-protocol]'),b=>b.dataset.protocol),
   ...fieldConnections.map(c=>c.id),...fieldIds.map(id=>'field-'+id)];
  const choose=view.bind('teknik',techIds,i=>{
   const id=techIds[i];
-  if(id.startsWith('field-'))select(id.slice(6),true);
+  active=id;markSelection();
+  if(id==='api')detail.innerHTML='<span class="tag status-tech">Gränssnitt</span><h2>API – applikationsgränssnitt</h2><p>'+esc(model.api)+'</p>';
+  else if(id.startsWith('field-'))select(id.slice(6),true);
   else if(fieldConnections.some(c=>c.id===id))selectConnection(id);
   else select(id);
  },-1);
  function handle(e){
-  const b=e.target.closest('button[data-protocol],button[data-connection]');
+  const b=e.target.closest('button[data-protocol],button[data-connection],button[data-field],button[data-interface]');
   if(!b)return;
-  const id=b.dataset.connection||(e.currentTarget===detail?'field-':'')+b.dataset.protocol;
+  const id=techId(b);
   choose(techIds.indexOf(id));
-  if(e.currentTarget===diagram&&e.detail>0&&window.matchMedia('(max-width: 720px)').matches&&detail.getBoundingClientRect().top>window.innerHeight-80)detail.scrollIntoView({block:'start'});}
+  if(e.currentTarget===detail)detail.querySelector('[data-field="'+b.dataset.field+'"]')?.focus({preventScroll:true});
+  if(e.currentTarget===diagram && detail.getBoundingClientRect().top>window.innerHeight-80){
+   detail.scrollIntoView({block:'start'});
+   if(!e.detail){detail.tabIndex=-1;detail.focus({preventScroll:true})}
+  }
+ }
  diagram.addEventListener('click',handle);detail.addEventListener('click',handle);
 }
 function mobilePicker(id,label,items){return '<label class="mobile-picker" for="'+esc(id)+'">'+esc(label)+'<select id="'+esc(id)+'">'+items.map(([value,name])=>'<option value="'+esc(value)+'">'+esc(name)+'</option>').join('')+'</select></label>'}
@@ -87,7 +152,7 @@ function bindPerspective(){
  buttons.forEach(b=>b.addEventListener('click',()=>choose(ids.indexOf(b.dataset.perspective))));
  picker.addEventListener('change',()=>choose(ids.indexOf(picker.value)));
 }
-function perspectiveControls(){return '<section class="card viz-controls"><h2>Kravperspektiv</h2><p class="muted">Välj hur du vill betrakta samma system.</p>'+mobilePicker('perspective-picker','Kravperspektiv',visuals.perspectives.map(p=>[p[0],p[1]]))+'<div class="viz-choices desktop-choices">'+visuals.perspectives.map(p=>'<button data-perspective="'+p[0]+'" aria-pressed="false">'+esc(p[1])+'</button>').join('')+'</div></section>'}
+function perspectiveControls(){return '<section class="card viz-controls"><h2 class="arch-control-title">Arkitekturprincip</h2>'+mobilePicker('principle-picker','Arkitekturprincip',visuals.architecture.principles.map(p=>[p.id,p.title]))+'<div class="viz-choices desktop-choices">'+visuals.architecture.principles.map(p=>'<button data-architecture="'+p.id+'" aria-pressed="false">'+esc(p.title)+'</button>').join('')+'</div><h2 class="arch-control-title">Kravperspektiv</h2>'+mobilePicker('perspective-picker','Kravperspektiv',visuals.perspectives.map(p=>[p[0],p[1]]))+'<div class="viz-choices desktop-choices">'+visuals.perspectives.map(p=>'<button data-perspective="'+p[0]+'" aria-pressed="false">'+esc(p[1])+'</button>').join('')+'</div></section>'}
 function contextTabs(current){return '<nav class="subnav viz-subnav" aria-label="Visualiseringar">'+[['karta','Kravkarta'],['par','Enskilda samband'],['livscykel','Livscykel'],['roller','Ansvar'],['beroenden','Funktionella beroenden']].map(([id,label])=>'<a href="#samband/'+id+'"'+(id===current?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</nav>'}
 function contextHeader(current,title,desc){return subnav([['samband','Samband'],['exempel','Tillämpning']],'samband')+contextTabs(current)+intro('02 / Sammanhang',title,desc)}
 function contextPicker(items,label,render,ordered=false){
@@ -118,7 +183,7 @@ function dependencies(){
 }
 
 function architecture(){
- main.innerHTML=subnav([['arkitektur','Systemarkitektur'],['granssnitt','Systemgränser'],['teknik','Teknikalternativ'],['it-ot','IT, OT och systemmiljöer'],['radighet','Livscykel och rådighet']],'arkitektur')+intro('System och teknik','Kommunikation på olika systemnivåer','Se vilka systemnivåer olika krav kan beröra. Välj ett kravperspektiv, protokoll eller en anslutningsprincip för att utforska betydelsen för tekniska lösningar.')+perspectiveControls()+architectureMarkup()+'<section class="card protocol-detail" id="perspective-info" aria-live="polite" hidden></section><p class="muted" id="perspective-hint" hidden>Markeringar visar möjliga beröringspunkter, inte fastställd juridisk tillämplighet.</p>'+opennessMarkup(visuals.ownership)+nextStep('teknik','Jämför teknikval');bindArchitecture();bindPerspective();
+ main.innerHTML=subnav([['arkitektur','Systemarkitektur'],['granssnitt','Systemgränser'],['teknik','Teknikalternativ'],['it-ot','IT, OT och systemmiljöer'],['radighet','Livscykel och rådighet']],'arkitektur')+intro('System och teknik','Systemarkitektur och kommunikation','Jämför var styrningen sker och hur systemen utbyter information. Välj ett kravperspektiv för att se vilka funktioner som kan beröras. Exemplen kan kombineras.')+perspectiveControls()+architectureMarkup()+'<section class="card protocol-detail" id="perspective-info" aria-live="polite" hidden></section><p class="muted" id="perspective-hint" hidden>Markeringar visar möjliga beröringspunkter, inte fastställd juridisk tillämplighet.</p>'+opennessMarkup(visuals.ownership)+nextStep('teknik','Jämför teknikval');bindArchitecture();bindPerspective();
 }
 function interfaces(){
  main.innerHTML=subnav([['arkitektur','Systemarkitektur'],['granssnitt','Systemgränser'],['teknik','Teknikalternativ'],['it-ot','IT, OT och systemmiljöer'],['radighet','Livscykel och rådighet']],'granssnitt')+intro('System och teknik','Gränssnitt mot andra teknikdiscipliner','Välj en disciplin för att se hur direkt styrning, integration och samordning kan ingå i fastighetsautomation.');

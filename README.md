@@ -16,7 +16,7 @@ Huvudmenyn och fördjupningskorten på översikten följer den pedagogiska ordni
 
 - [Översikt](https://davidsenseit.github.io/fastighetsautomation/#oversikt): enkel introduktion, tre samverkande kravperspektiv inför teknikval och en förenklad systembild med BMS, DUC/PLC, fältutrustning och kommunikation mellan nivåerna.
 - [Samband och tillämpning](https://davidsenseit.github.io/fastighetsautomation/#samband): kravkarta, enskilda samband, livscykel, ansvar, funktionella beroenden och praktiska scenarier. Kunskapsfrågor skiljs från villkorade vägval; svarsalternativen slumpas utan förval och utredningsgången öppnas vid behov.
-- [System och teknik](https://davidsenseit.github.io/fastighetsautomation/#arkitektur): interaktiv systemarkitektur med valbara kravperspektiv, systemgränser, livscykel och teknisk rådighet, lokal/distribuerad I/O, kommunikationsalternativ samt IT, OT och systemmiljöer med fyra valbara placeringar för analysfunktioner, tre valbara kommunikationsbehov och sex jämförbara anslutningsprinciper, inklusive fjärrservice via mobilnät.
+- [System och teknik](https://davidsenseit.github.io/fastighetsautomation/#arkitektur): fem jämförbara arkitekturprinciper med valbara kravperspektiv, systemgränser, livscykel och teknisk rådighet, lokal/distribuerad I/O, kommunikationsalternativ samt IT, OT och systemmiljöer med fyra valbara placeringar för analysfunktioner, tre valbara kommunikationsbehov och sex jämförbara anslutningsprinciper, inklusive fjärrservice via mobilnät.
 - [Regelverk och standarder](https://davidsenseit.github.io/fastighetsautomation/#bibliotek): sökbart kravbibliotek med syfte, tillämplighet, kravstatus, samband, officiella källor och uppgifter om åtkomst och utgåva. Praktisk tillämpning, ansvar och verifiering öppnas vid behov.
 - [Använd med AI](https://davidsenseit.github.io/fastighetsautomation/#ai): kompletterande funktion utanför huvudmenyn; nås från översikten eller direktlänken. Två arbetslägen med startpromptar för online- respektive offlineanvändning.
 - Om projektet: syfte, avgränsning, friskrivning och öppen granskning (via sidfoten).
@@ -144,8 +144,10 @@ Välj en vy och kopiera adressen från webbläsaren. När en kravpanel är öppe
 | Ansvar | `#samband/roller?val=systemintegrator` |
 | Funktionella beroenden | `#samband/beroenden?val=kommunikationsbortfall` |
 | Systemgränser | `#granssnitt?val=ventilation` |
-| Systemarkitektur | `#arkitektur?perspektiv=cyber&teknik=field-bacnet` |
+| Systemarkitektur | `#arkitektur?princip=distribuerad&perspektiv=cyber&teknik=field-bacnet` |
 | IT, OT och systemmiljöer | `#it-ot?placering=hybrid&val=write` |
+
+Arkitekturprincipen väljs med `princip` (traditionell, distribuerad, integrerad, integration eller kombinerad). Grundläget kombinerar ventilation och värme. Äldre länkar utan princip behåller val av kravperspektiv och teknik. I kunskapsexporten finns exemplen under `visuals.architecture.principles`. Varje delsystem har en regulator, en anslutning och tillhörande utrustning. Ett eventuellt utbyte mellan regulatorer beskrivs i `exchange`.
 
 Varje okänt val får sin standardvy. Övriga giltiga val behålls. För enskilda samband sorteras de två posternas id alfabetiskt i adressen, oberoende av sambandets läsriktning. Prefixet `field-` skiljer fältprotokoll från överordnad kommunikation. Bevara publicerade id vid omsortering och namnbyte.
 

@@ -1,6 +1,6 @@
 # Kravbilden inom fastighetsautomation
 
-Underlagets versions-ID: sha256-11b7c651a3e1c1d2
+Underlagets versions-ID: sha256-9eab4daefd95955a
 
 Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln.
 Främst offentliga fastighetsägare och deras samarbetspartner.
@@ -1554,7 +1554,7 @@ IEC 62386
   - Internationell publikation — IEC 62386-101:2022 — https://webstore.iec.ch/en/publication/67777
 ### Lokal I/O
 
-Givare och ställdon ansluts med elektriska signaler till in- och utgångar i eller intill DUC/PLC.
+Givare och ställdon ansluts med elektriska signaler till in- och utgångar i eller intill en DUC, PLC eller inbyggd regulator.
 
 Exempel: Pt1000, 0–10 V, 4–20 mA samt digitala in- och utgångar.
 
@@ -1744,9 +1744,66 @@ Samverkande perspektiv: Energinytta, informationssäkerhet, lokal rådighet och 
 - Börvärdesförslag från molnet; en lokal funktion eller operatör godkänner ändringar. — Kan förena automatiserad analys med lokal kontroll. Utred gränser, giltighet, åtkomst, ansvar och hur bortfall hanteras.
 - Avgränsad automatiserad skrivning genom ett kontrollerat integrationsgränssnitt. — Kan minska manuell hantering men ger tjänsten större påverkan. Utred behov, behörigheter, lokala förreglingar, reservstrategi och verifiering av tillåten respektive otillåten påverkan.
 
+## Systemarkitektur och kommunikation
+
+Nivåerna beskriver funktioner som kan finnas i samma utrustning. Pilarna visar signalutbyte. Tillåten läsning och styrning bestäms per gränssnitt.
+Protokollen är exempel och kan förekomma på flera nivåer. MQTT använder normalt en meddelandeförmedlare (broker). Integration kan också ske via ett applikationsgränssnitt (API).
+Ett API beskriver hur program får utbyta data och anropa funktioner. En energitjänst kan exempelvis läsa mätvärden via ett API i BMS. Vilka protokoll som används, hur värden tolkas och vem som får skriva behöver bestämmas separat.
+En lokal operatörspanel (HMI) kan finnas vid en DUC eller på aggregatet. Kontrollera vem som får ändra program och inställningar och vem som har tillgång till dokumentationen.
+
+### Traditionell styrning
+
+https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=traditionell
+
+En extern DUC styr aggregatet. Givare och ställdon är kopplade direkt till dess in- och utgångar.
+Överordnat system – Visar temperaturer och larm från DUC
+- Ventilation – DUC i apparatskåp. Reglerar tilluftens temperatur. Lokal I/O – Temperaturgivare, Ventilställdon, Fläkt.
+Att utreda i projektet – Kan driftpersonalen följa signalen från temperaturgivaren till ventilen och ändra regleringen i DUC?
+
+### Distribuerad styrning
+
+https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=distribuerad
+
+Två styrenheter delar på arbetet. Ventilationens DUC hämtar signaler via en separat I/O-modul nära aggregatet.
+Överordnat system – Samlar driftvärden från båda styrenheterna
+- Ventilation – DUC i apparatskåp. Reglerar tilluftens temperatur. Distribuerad I/O – Temperaturgivare, Ventilställdon, Fläkt.
+- Värme – DUC i undercentralen. Reglerar värmen och samordnar pumpar. Fältkommunikation, exempelvis Modbus – Pump, Energimätare, Frekvensomriktare.
+Ventilationens DUC skickar värmebehov till värmens DUC.
+Att utreda i projektet – Vilka funktioner finns kvar om kommunikationen mellan styrenheterna bryts? Kontrollera även bortfall av I/O-modulen. En separat I/O-modul innebär i sig ingen egen reglering.
+
+### Integrerad styrning
+
+https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=integrerad
+
+Aggregatet levereras med egen reglering. I exemplet är den inbyggda regulatorn direkt ansluten till BMS.
+Överordnat system – Läser larm och kan ändra avtalade börvärden
+- Ventilation – Regulator i aggregatet. Sköter fläktar och temperatur lokalt. Lokal I/O – Temperaturgivare, Fläkt, Spjällställdon.
+Att utreda i projektet – Vilka inställningar kan ändras via BMS, vilka kräver lokal åtkomst och vem kan ändra regulatorns program?
+
+### Systemintegration
+
+https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=integration
+
+BMS samlar information från två självständiga delsystem. De har egna styrfunktioner och delar ingen gemensam DUC.
+Överordnat system – Samlar larm och driftbilder från separata system
+- Ventilation – Regulator i aggregatet. Sköter fläktar och temperatur lokalt. Lokal I/O – Temperaturgivare, Fläkt, Spjällställdon.
+- Belysning – Egen styrenhet. Styr ljuset efter närvaro. Fältkommunikation, exempelvis DALI – Armaturer, Närvarogivare.
+Att utreda i projektet – Vem ansvarar för att larm, enheter och kommandon tolkas rätt i båda systemen? Prova också hur systemen fungerar när BMS är ur drift.
+
+### Kombinerad arkitektur
+
+https://davidsenseit.github.io/fastighetsautomation/#arkitektur?princip=kombinerad
+
+Aggregatet reglerar ventilationen självt. En DUC styr värmen och förmedlar även aggregatets driftvärden till BMS.
+Överordnat system – Visar driftläget för ventilation och värme via DUC
+- Ventilation – Regulator i aggregatet. Sköter fläktar och temperatur lokalt. Lokal I/O – Temperaturgivare, Fläkt, Spjällställdon.
+- Värme – DUC i undercentralen. Reglerar värmen och samordnar pumpar. Fältkommunikation, exempelvis Modbus – Pump, Energimätare, Frekvensomriktare.
+Aggregatets regulator skickar driftvärden till värmens DUC.
+Att utreda i projektet – Vilka delar kan bytas oberoende av varandra? Kontrollera åtkomst till program och hur gränssnitten ska provas efter ett byte.
+
 ## Systemperspektiv
 
-### Systemarkitektur
+### Grundvy
 
 - Överordnat: Grundvy
 - Automation: Grundvy
@@ -2390,7 +2447,7 @@ Kravkällor: IEC 62443 (iec62443); Maskinsäkerhet och produktansvar (maskinsake
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 21 |
+| Revision | 22 |
 | Datum | 2026-12-14 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -2608,6 +2665,18 @@ Källor:
 ## 6. Systemdesign, kommunikation och informationsmodeller
 
 Översiktens förenklade systembild visar typiska roller: BMS (överordnad övervakning och manövrering, ofta på server), DUC/PLC (lokal styrning och reglering, ofta i apparatskåp) och fältutrustning (givare och styrd utrustning i byggnaden). Nätverket och elektriska signaler eller digital kommunikation förbinder nivåerna; de är inte separata funktionsnivåer. System som utformats för självständig lokal drift kan fortsätta med tilldelade lokala funktioner även när kommunikationen med BMS försvinner. Placering, funktion och ansvar varierar med faktisk systemdesign. Den interaktiva systemarkitekturen på webbplatsen finns under System och teknik.
+
+**Fem exempel på hur styrningen kan fördelas**
+
+| Arkitekturprincip | Exempel | Fråga för beställaren |
+| --- | --- | --- |
+| Traditionell styrning | En DUC reglerar ventilationen via lokal I/O. | Vem kan ändra regleringen? |
+| Distribuerad styrning | Ventilation och värme har egna styrenheter som utbyter värmebehov. | Vad fungerar om förbindelsen bryts? |
+| Integrerad styrning | Aggregatets regulator sköter driften och kommunicerar med BMS. | Vilka inställningar är åtkomliga lokalt och via BMS? |
+| Systemintegration | Ventilation och belysning har egna styrsystem som ansluts till gemensam övervakning. | Vem verifierar gränssnitten? |
+| Kombinerad arkitektur | Värmens DUC förmedlar även värden från aggregatets regulator till BMS. | Vad berörs om DUC byts? |
+
+Exemplen kan kombineras. Distribuerad I/O beskriver var signaler ansluts. Distribuerad styrning beskriver hur styrfunktioner fördelas mellan flera styrenheter. En lokal operatörspanel kan finnas på aggregatet eller vid ett apparatskåp. Separera fysisk placering, funktionsansvar, kommunikation och rätt att ändra lösningen.
 
 ISO 16484-serien behandlar BACS ur flera perspektiv. Del 1–3 är centrala referenser för projekt, utrustning och funktion, medan del 5–6 behandlar en specifik kommunikationsteknik och dess provning. Välj relevanta delar och utgåvor; det är inte en generell föreskrift om en viss arkitektur eller ett visst protokoll.
 
@@ -3141,3 +3210,4 @@ Scenarierna på webbplatsen skiljer kunskapsfrågor från villkorade vägval: fl
 | 16 | 2026-12-10 | Samordnad förenklad systembild med översikten och hänvisning till teknisk fördjupning. |
 | 17 | 2026-12-10 | IT, OT, molntjänster och kommunikationsperspektiv. |
 | 21 | 2026-12-14 | Svenska katalogposter, internationella referenser och separata ändringar. |
+| 22 | 2026-12-14 | Fem exempel på fördelning av styrning och kommunikation. |

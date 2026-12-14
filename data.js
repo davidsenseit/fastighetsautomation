@@ -686,7 +686,7 @@ window.FA.visuals = {
   "perspectives": [
     [
       "system",
-      "Systemarkitektur",
+      "Grundvy",
       [
         "",
         "",
@@ -3362,3 +3362,66 @@ for(const [id,entries] of Object.entries(catalogue)){
   if(id==='bacs')info.note='Del 5 behandlas under BACnet. Utkastet till reviderad del 3 är inget fastställt krav.';
   if(id==='iso13849')info.note='Kontrollera status för revisionen av del 2 inför kravställning.';
 }
+
+// Funktionsvägar i samma byggnad. Delade exempel håller jämförelsen konsekvent.
+const ventilationDuc={
+  system:'Ventilation', controller:'DUC i apparatskåp',
+  action:'Reglerar tilluftens temperatur', connection:'local',
+  devices:[['thermometer','Temperaturgivare'],['valve','Ventilställdon'],['fan','Fläkt']]
+};
+const ventilationUnit={
+  system:'Ventilation', controller:'Regulator i aggregatet',
+  action:'Sköter fläktar och temperatur lokalt', connection:'local',
+  devices:[['thermometer','Temperaturgivare'],['fan','Fläkt'],['valve','Spjällställdon']]
+};
+const heatingDuc={
+  system:'Värme', controller:'DUC i undercentralen',
+  action:'Reglerar värmen och samordnar pumpar', connection:'field',example:'Modbus',
+  devices:[['pump','Pump'],['gauge','Energimätare'],['drive','Frekvensomriktare']]
+};
+window.FA.visuals.architecture={
+  initial:'kombinerad',
+  api:'Ett API beskriver hur program får utbyta data och anropa funktioner. En energitjänst kan exempelvis läsa mätvärden via ett API i BMS. Vilka protokoll som används, hur värden tolkas och vem som får skriva behöver bestämmas separat.',
+  note:'Nivåerna beskriver funktioner som kan finnas i samma utrustning. Pilarna visar signalutbyte. Tillåten läsning och styrning bestäms per gränssnitt.',
+  communication:'Protokollen är exempel och kan förekomma på flera nivåer. MQTT använder normalt en meddelandeförmedlare (broker). Integration kan också ske via ett applikationsgränssnitt (API).',
+  operation:'En lokal operatörspanel (HMI) kan finnas vid en DUC eller på aggregatet. Kontrollera vem som får ändra program och inställningar och vem som har tillgång till dokumentationen.',
+  principles:[
+    {
+      id:'traditionell',title:'Traditionell styrning',
+      summary:'En extern DUC styr aggregatet. Givare och ställdon är kopplade direkt till dess in- och utgångar.',
+      supervision:'Visar temperaturer och larm från DUC',
+      paths:[ventilationDuc],
+      check:'Kan driftpersonalen följa signalen från temperaturgivaren till ventilen och ändra regleringen i DUC?'
+    },
+    {
+      id:'distribuerad',title:'Distribuerad styrning',
+      summary:'Två styrenheter delar på arbetet. Ventilationens DUC hämtar signaler via en separat I/O-modul nära aggregatet.',
+      supervision:'Samlar driftvärden från båda styrenheterna',
+      paths:[{...ventilationDuc,connection:'distributed'},heatingDuc],
+      exchange:'Ventilationens DUC skickar värmebehov till värmens DUC.',
+      check:'Vilka funktioner finns kvar om kommunikationen mellan styrenheterna bryts? Kontrollera även bortfall av I/O-modulen. En separat I/O-modul innebär i sig ingen egen reglering.'
+    },
+    {
+      id:'integrerad',title:'Integrerad styrning',
+      summary:'Aggregatet levereras med egen reglering. I exemplet är den inbyggda regulatorn direkt ansluten till BMS.',
+      supervision:'Läser larm och kan ändra avtalade börvärden',
+      paths:[ventilationUnit],
+      check:'Vilka inställningar kan ändras via BMS, vilka kräver lokal åtkomst och vem kan ändra regulatorns program?'
+    },
+    {
+      id:'integration',title:'Systemintegration',
+      summary:'BMS samlar information från två självständiga delsystem. De har egna styrfunktioner och delar ingen gemensam DUC.',
+      supervision:'Samlar larm och driftbilder från separata system',
+      paths:[ventilationUnit,{system:'Belysning',controller:'Egen styrenhet',action:'Styr ljuset efter närvaro',connection:'field',example:'DALI',devices:[['bulb','Armaturer'],['sensor','Närvarogivare']]}],
+      check:'Vem ansvarar för att larm, enheter och kommandon tolkas rätt i båda systemen? Prova också hur systemen fungerar när BMS är ur drift.'
+    },
+    {
+      id:'kombinerad',title:'Kombinerad arkitektur',
+      summary:'Aggregatet reglerar ventilationen självt. En DUC styr värmen och förmedlar även aggregatets driftvärden till BMS.',
+      supervision:'Visar driftläget för ventilation och värme via DUC',
+      exchange:'Aggregatets regulator skickar driftvärden till värmens DUC.',
+      paths:[ventilationUnit,heatingDuc],
+      check:'Vilka delar kan bytas oberoende av varandra? Kontrollera åtkomst till program och hur gränssnitten ska provas efter ett byte.'
+    }
+  ]
+};

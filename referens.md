@@ -3,7 +3,7 @@
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 21 |
+| Revision | 22 |
 | Datum | 2026-12-14 |
 | Geografisk tillämpning | Sverige och EU |
 | Status | Vägledande underlag för kravställning |
@@ -221,6 +221,18 @@ Källor:
 ## 6. Systemdesign, kommunikation och informationsmodeller
 
 Översiktens förenklade systembild visar typiska roller: BMS (överordnad övervakning och manövrering, ofta på server), DUC/PLC (lokal styrning och reglering, ofta i apparatskåp) och fältutrustning (givare och styrd utrustning i byggnaden). Nätverket och elektriska signaler eller digital kommunikation förbinder nivåerna; de är inte separata funktionsnivåer. System som utformats för självständig lokal drift kan fortsätta med tilldelade lokala funktioner även när kommunikationen med BMS försvinner. Placering, funktion och ansvar varierar med faktisk systemdesign. Den interaktiva systemarkitekturen på webbplatsen finns under System och teknik.
+
+**Fem exempel på hur styrningen kan fördelas**
+
+| Arkitekturprincip | Exempel | Fråga för beställaren |
+| --- | --- | --- |
+| Traditionell styrning | En DUC reglerar ventilationen via lokal I/O. | Vem kan ändra regleringen? |
+| Distribuerad styrning | Ventilation och värme har egna styrenheter som utbyter värmebehov. | Vad fungerar om förbindelsen bryts? |
+| Integrerad styrning | Aggregatets regulator sköter driften och kommunicerar med BMS. | Vilka inställningar är åtkomliga lokalt och via BMS? |
+| Systemintegration | Ventilation och belysning har egna styrsystem som ansluts till gemensam övervakning. | Vem verifierar gränssnitten? |
+| Kombinerad arkitektur | Värmens DUC förmedlar även värden från aggregatets regulator till BMS. | Vad berörs om DUC byts? |
+
+Exemplen kan kombineras. Distribuerad I/O beskriver var signaler ansluts. Distribuerad styrning beskriver hur styrfunktioner fördelas mellan flera styrenheter. En lokal operatörspanel kan finnas på aggregatet eller vid ett apparatskåp. Separera fysisk placering, funktionsansvar, kommunikation och rätt att ändra lösningen.
 
 ISO 16484-serien behandlar BACS ur flera perspektiv. Del 1–3 är centrala referenser för projekt, utrustning och funktion, medan del 5–6 behandlar en specifik kommunikationsteknik och dess provning. Välj relevanta delar och utgåvor; det är inte en generell föreskrift om en viss arkitektur eller ett visst protokoll.
 
@@ -754,3 +766,4 @@ Scenarierna på webbplatsen skiljer kunskapsfrågor från villkorade vägval: fl
 | 16 | 2026-12-10 | Samordnad förenklad systembild med översikten och hänvisning till teknisk fördjupning. |
 | 17 | 2026-12-10 | IT, OT, molntjänster och kommunikationsperspektiv. |
 | 21 | 2026-12-14 | Svenska katalogposter, internationella referenser och separata ändringar. |
+| 22 | 2026-12-14 | Fem exempel på fördelning av styrning och kommunikation. |
