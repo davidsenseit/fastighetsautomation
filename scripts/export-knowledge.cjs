@@ -105,6 +105,8 @@ const json = {
   fieldConnections,
   visuals: {
     systemQuestions:data.visuals.systemQuestions,
+    ventilationQuestions:data.visuals.ventilationQuestions,
+    ventilationPhases:data.visuals.ventilationPhases,
     communication:data.visuals.communication,
     architecture: data.visuals.architecture,
     perspectives: data.visuals.perspectives.map(([id,title,levels,refs,note])=>({id,title,levels:{supervisory:levels[0],automation:levels[1],field:levels[2]},topicIds:refs.map(id=>topic(id).id),note})),
@@ -217,6 +219,7 @@ add('## Systemgränser och gränssnitt','');
 for(const p of json.visuals.interfaces) add('### '+p.discipline,'','- FA-funktion: '+p.functionality,'- Gränssnitt: '+p.signals,'- Systemgräns och ansvar: '+p.boundary,'- Verifiering: '+p.verification,'- Kravkällor: '+names(p.topicIds),'');
 const cloud=json.visuals.cloud;
 add('## IT, OT och systemmiljöer','',cloud.intro,'',cloud.it.title+': '+cloud.it.description,cloud.ot.title+': '+cloud.ot.description,'',cloud.boundary,cloud.principle,cloud.note,'');
+add('### Fem frågor om skolans ventilation','',...json.visuals.ventilationQuestions.map(([q,a])=>'- '+q+' '+a),'');
 add('### Systemmiljöns uppbyggnad','',cloud.environmentIntro,'');
 for(const [id,title,description,components] of cloud.environments)add('- '+title+': '+description+(components?' Exempel: '+components.join(', ')+'.':''));
 add('','### Alternativa placeringar','');
@@ -253,7 +256,12 @@ exportPublications(own);
 for(const [title,desc,url] of own.sources) add('- '+title+': '+desc+' — '+url);
 add('',own.note,'');
 add('## Livscykel','');
-for(const p of json.visuals.life) add('### '+p.phase,'',p.question,'','Underlag: '+p.evidence,'','Kravkällor: '+names(p.topicIds),'');
+for(const p of json.visuals.life){
+ const [roleId,example]=json.visuals.ventilationPhases[p.id];
+ const role=json.visuals.roles.find(r=>r.id===roleId);
+ if(!role||!example)throw new Error('Kontrollera ventilationsexemplet för '+p.id);
+ add('### '+p.phase,'',p.question,'','Exempel från skolan – '+example,'Exempel på medverkande roll – '+role.role,'','Underlag: '+p.evidence,'','Kravkällor: '+names(p.topicIds),'');
+}
 add('## Roller och ansvar','');
 for(const p of json.visuals.roles) add('### '+p.role,'',p.tasks,'','Samverkan: '+p.collaborates,'','Underlag: '+p.evidence,'','Kravkällor: '+names(p.topicIds),'');
 add('## Kravkarta','');

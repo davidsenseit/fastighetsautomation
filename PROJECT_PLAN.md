@@ -2,7 +2,7 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 25 |
+| Revision | 26 |
 | Datum | 2026-12-14 |
 | Status | Aktiv utvecklingsplan; acceptansverifiering och pilot återstår |
 | Omfattning | Sverige och EU |
@@ -75,6 +75,19 @@ Offentligt tillgängliga författningar, licensierade standarder och andra refer
 | 3 · #71–78 och #81 | Genomför befintlig P5 och E7. Redovisa tekniska tester, sakkunnigbedömning och pilot separat. |
 | 4–5 · #79, #65 och #81 | Kontrollera veckobevakningens svenska relevans. Pröva utökningar mot dokumenterade behov efter pilotbeslut. |
 
+#### Jämförelse inför pilot · #95
+
+Före ändringen (PR #99) kom kravperspektiv och fördjupningskort före systembilden. Nu följer läsaren först ett klassrum från givare till driftpersonal. Pröva båda ordningarna i #66 och #71 med samma frågor om upphandling, modernisering och förvaltning. Bedöm om läsaren både hittar systemet och förstår sidans syfte.
+
+| Vy och avgränsning | Tidigare | Ny grundvy |
+| --- | --- | --- |
+| Kravkartans två menyrader, dator och mobil | 7 länkar | 3 länkar och 1 utfällbar fördjupning |
+| Systemval och perspektiv på dator | 5 + 10 knappar | 5 knappar och 1 utfällbar fördjupning |
+| Samma val på mobil | 2 listor | 1 lista och 1 utfällbar fördjupning |
+| Bibliotekets öppnade fördjupning utan filter | 23 kort | 5 grupper med totalt 23 kort, träffgrupper öppnas automatiskt |
+
+Jämförelsen gäller kontroller i angivna delar, inte alla länkar på sidorna. Kontrollera vid 1440, 390 och 320 px i scripts/test-layout.cjs. I #72 och #75 prövas om grupperingen hjälper läsaren att skilja ämnesrelevans från kravstatus. Ventilationsexemplet binder ihop faser och roller. Detaljerad spårbarhet och provning i #59–63 följs upp separat.
+
 #### Kompletterande mätpunkter för pilot #75
 
 Börja med fri orientering. Använd sedan neutrala uppgifter utan ledtrådar om menyval. Föreslagna tider är jämförelsemått inför piloten. Bedöm svarens riktighet separat. Redovisa tid, hjälpbehov, felvägar, avbrutna försök och resultat per målgrupp och enhet. Använd samma startläge vid jämförelser.
@@ -106,7 +119,7 @@ Tabellen visar utgångsläget vid revision 17. Aktuell uppgiftsstatus finns i Gi
 - Förklara att webbplatsen kan användas som ett återkommande kunskapsstöd utan krav på att läsa allt i ordning. Gör vägen till kravbibliotek, system, samband och AI tydlig utan att lägga till parallell navigation.
 - Tydliggör skillnaden mellan pedagogisk orientering, officiell källa och projektspecifik utredning.
 - [#71](https://github.com/davidsenseit/fastighetsautomation/issues/71) Verifiera nya användares förståelse och faktiskt webbgränssnitt på dator och mobil; dokumentera resultat.
-- Översikten har en kort introduktion och ett diagram som visar hur lagar/regler, standarder och beställarens krav tillsammans påverkar teknikval. Fördjupningsvägar visas före den förenklade systembilden med tre nivåer, typisk fysisk placering och kommunikation som förbindelser. Interaktiv arkitektur finns under System och teknik. Utvärdera begriplighet i P5.
+- Översikten har en kort introduktion och ett diagram som visar hur lagar/regler, standarder och beställarens krav tillsammans påverkar teknikval. Den förenklade systembilden visar tre nivåer före kravperspektiven och fördjupningsvägarna. Interaktiv arkitektur finns under System och teknik. Utvärdera begriplighet i P5.
 - Huvudmenyn prioriterar Översikt, Samband och tillämpning, System och teknik, Regelverk och standarder. Fördjupningskorten under Utforska vidare följer samma ordning. AI-stödet är en kompletterande funktion utanför huvudmenyn.
 - Acceptans: en ny användare kan på översikten förklara vad plattformen är till för, vad den inte ersätter och vart den ska gå för nästa behov. AI-ingångarna återspeglar samma avgränsning; kursen exponeras inte i synliga ingångar.
 

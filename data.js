@@ -3405,3 +3405,22 @@ window.FA.visuals.operations = {
   'Vid ett planerat funktionsprov kan driftpersonalen följa ett provlarm från aggregatet till rätt mottagare och jämföra lokalerna i driftbilden med ritningen. <a href="#krav/bestallarkrav">Se hur behov blir beställarkrav →</a>'
  ]]
 };
+
+// Ett sammanhängande exempel. Rollerna illustrerar medverkan i respektive fas.
+window.FA.visuals.ventilationPhases={
+ behov:['bestallare','Skolan behöver mer luft när klassrummet fylls. Beställaren beskriver när rummet används och hur många elever som brukar vara där.'],
+ projektering:['projektor','Projektören anger i driftkortet hur luftflödet ska ändras med rummets koldioxidhalt. Givaren får samma beteckning i driftkortet och objektlistan.'],
+ upphandling:['bestallare','I den tekniska beskrivningen anger beställaren vilka luftflöden som ska uppnås och hur de ska provas. Funktionen kan exempelvis styras i aggregatet eller i en separat styrenhet.'],
+ installation:['entreprenor','Entreprenören jämför givarens märkning i klassrummet med objektlistan och kontrollerar att styrprogrammet läser rätt signal.'],
+ driftsattning:['systemintegrator','Vid ett samordnat prov jämför projektgruppen uppmätt luftflöde med driftkortets värden vid låg och hög belastning. Resultat och trendkurvor sparas i provprotokollet.'],
+ forvaltning:['drift','Driftpersonalen jämför en skoldag med provprotokollet. Om luftflödet ligger kvar på miniminivå trots hög koldioxidhalt behöver orsaken utredas.'],
+ ombyggnad:['projektor','När klassrummet delas prövar projektgruppen om båda rummen behöver egen mätning. Ändringar förs in i driftkort, objektlista och program. Efter nytt prov uppdateras relationshandlingarna.'],
+ avveckling:['drift','Innan en givare tas bort kontrollerar driftpersonalen vilka funktioner som använder signalen. Efter ändringen verifieras kvarvarande funktioner och dokumentationen uppdateras.']
+};
+window.FA.visuals.ventilationQuestions=[
+ ['Var sker styrningen?', 'I exemplet reglerar en lokal styrenhet luftflödet.'],
+ ['Vilka uppgifter skickas?', 'Driftpersonalen ser luftflöden och larm i BMS.'],
+ ['Vem får ändra inställningar?', 'Skilj på att läsa ett värde och att ändra det.'],
+ ['Vad händer vid avbrott?', 'Prova om ventilationen fungerar när kontakten med BMS bryts.'],
+ ['Vilka krav gäller?', 'Utgå från regler som gäller för byggnaden och verksamheten. Kontrollera också vad som avtalats om lokal drift.']
+];
