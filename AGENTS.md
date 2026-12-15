@@ -6,6 +6,13 @@ Projektets huvudsyfte är att skapa en sammanhängande förståelse för relevan
 
 ## Projektstyrning
 
+### Export på begäran
+
+Vid ”Skapa skill från repot fastighetsautomation” eller motsvarande, använd davidsenseit/fastighetsautomation på angiven revision, annars senaste main. Läs en ren kopia av samma revision. Kör `python3 scripts/export-skill.py` från roten. Leverera fastighetsautomation.zip med källrevision, underlagets versions-ID och ZIP-filens SHA-256. Ändra inte repot vid export. Vid fel, redovisa hindret utan att leverera ett äldre paket.
+
+Byggskriptets fasta fillista styr innehållet. Hämta aldrig lokala verksamhetshandlingar, licensmaterial eller externa länkmål för exporten. Interna källor ansluts separat hos mottagaren. Testa två identiska byggen och exakt filurval när exporten ändras.
+
+
 - Läs PROJECT_PLAN.md och det aktuella ärendet. Följ ett uttryckligt uppdrag först. Vid fritt val av nästa uppgift, läs den aktuella arbetslistan i #96 och öppna GitHub Issues. Välj den lägsta numrerade milstolpen med en genomförbar aktiv uppgift. Ärenden med rubriken Vilande kräver uttryckligt återupptagande. Hoppa över översikter, pågående PR:er och uppgifter som väntar på beslut eller underlag. Välj hög, medel och sedan låg prioritet. Vid lika prioritet väljs lägsta ärendenummer. Redovisa blockerande beroenden.
 - Sök efter befintligt arbete innan du skapar ett ärende. Ange syfte, berört spår, avgränsning, beroenden, acceptanskriterier och verifiering. Sätt milstolpe, ämne och prioritetslabel. Länka återkommande granskningar till berörda ärenden i en egen översikt.
 - Koppla avgränsade PR:er till rätt ärende. Använd automatisk stängning endast när samtliga kriterier uppfylls vid merge. Dokumentera resultat och testluckor i ärendet eller PR:en. För in ändrade mål, beslut och övergripande status i projektplanen. Synkronisera README.md vid ändrad funktion.
