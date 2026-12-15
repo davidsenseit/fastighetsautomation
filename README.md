@@ -25,6 +25,19 @@ Huvudmenyn och fördjupningskorten på översikten följer den pedagogiska ordni
 
 ## Använd projektet med en språkmodell
 
+### Skapa en skill för en isolerad agent
+
+Ge en AI med tillgång till repot och en byggmiljö följande uppdrag.
+
+> Skapa skill från repot https://github.com/davidsenseit/fastighetsautomation och leverera fastighetsautomation.zip enligt AGENTS.md.
+
+För att bygga själv, hämta en ren kopia av samma revision och kör `python3 scripts/export-skill.py` från roten med Python 3.9+ och Node.js 20+. Inga externa paket behövs. Bygget kontrollerar kunskapsexporten och skriver ZIP, versions-ID och kontrollsumma. ZIP innehåller en mapp med SKILL.md, LICENSE och references med läsindex och llms-full.txt.
+
+För över ZIP enligt organisationens rutiner. Importera om agenten stöder formatet eller packa upp mappen i dess skillkatalog så att den hittar fastighetsautomation/SKILL.md. Agenten behöver kunna läsa eller söka i lokala textfiler. Paketet installerar ingen söktjänst och ger inga behörigheter. Konfigurera nätisolering och åtkomst separat. Anvisa endast godkända källor utanför paketet och kontrollera att licenserna medger avsedd AI-bearbetning.
+
+Prova med ett fiktivt driftkort som kräver larmöverföring inom 60 sekunder och en lösning som anger 90 sekunder. Be om källor för konflikten. Ta sedan bort kravhandlingen i en ny session. Agenten ska nu ange att tidskravet inte kan verifieras. Vid uppdatering ersätts bara skillmappen. Kontrollera versions-ID och ZIP-kontrollsumma på nytt.
+
+
 Materialet och AI-svar som bygger på det är vägledning. Kontrollera gällande källor och projektets handlingar före beslut. Dokumentgranskning ersätter inte sakkunnig bedömning, besiktning eller funktionsprov. [Läs hela ansvarsfriskrivningen](DISCLAIMER.md).
 
 Kombinera plattformens öppna underlag med egna relevanta referensdokument och verksamhetshandlingar i en lokal eller annan godkänd AI-miljö, förutsatt att licensvillkor, informationsklassning och organisationens regler medger det.
