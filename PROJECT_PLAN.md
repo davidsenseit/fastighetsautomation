@@ -2,10 +2,12 @@
 
 | Uppgift | Värde |
 | --- | --- |
-| Revision | 27 |
-| Datum | 2026-12-14 |
+| Revision | 28 |
+| Datum | 2026-12-15 |
 | Status | Kvalitetssäkring och förvaltning. Användarpilot återstår |
 | Omfattning | Sverige och EU |
+
+På uttrycklig begäran provas en avgränsad offlinepaketering av befintligt AI-underlag inför #80. Verifiera reproducerbar ZIP, att lokala handlingar hålls utanför och att källhänvisningar fungerar i mottagarens agent. Modellprov och pilotbeslut i #81 kvarstår. Ingen ny faktabas, söktjänst eller integration ingår.
 
 ## 1. Målbild
 
