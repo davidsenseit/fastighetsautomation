@@ -314,6 +314,11 @@ header nav a[aria-current=page]{box-shadow:inset 0 -2px var(--nav-accent)}
 .architecture .arch-layer h2{display:flex;align-items:center;justify-content:center;gap:8px}
 .arch-layer h2 svg{color:var(--zone-ot);flex:none}
 .arch-supervisory [data-slot]{color:var(--muted);font-size:14px}
+.architecture .arch-component{display:flex;align-items:center;justify-content:center;gap:6px;max-width:100%;min-width:0;min-height:44px;padding:7px 10px;background:var(--arch-btn);border:1px solid var(--zone-ot);border-radius:10px;color:var(--ink);font:inherit;line-height:1.35;overflow-wrap:anywhere;hyphens:auto;cursor:pointer}
+.arch-supervisory .arch-component{flex-wrap:wrap}
+.arch-equipment .arch-component{flex-direction:column;font-size:14px}
+.architecture .arch-component:hover,.architecture .arch-component[aria-pressed=true]{background:var(--arch-btn-active);box-shadow:inset 0 0 0 1px var(--zone-ot)}
+.architecture .arch-component:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .arch-bridge{display:grid;justify-items:center;gap:6px;padding:8px 0}
 .arch-bridge>span,.arch-wires small,.arch-unit small{color:var(--muted);font-size:13px;font-weight:400}
 .arch-bridge>span::before{content:"↕";margin-right:8px}
@@ -352,7 +357,7 @@ header nav a[aria-current=page]{box-shadow:inset 0 -2px var(--nav-accent)}
  .arch-wires{padding-inline:7px}
  .arch-bridge .arch-fieldprotocols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
  .arch-unit,.arch-equipment{padding:8px 4px;font-size:14px}
- .arch-equipment>div{font-size:13px}
+ .arch-equipment>div,.arch-equipment .arch-component{font-size:13px;padding-inline:2px}
  .arch-wires .arch-path button{hyphens:manual;padding-inline:1px;font-size:12px}
  .arch-methods{flex-direction:column;align-items:stretch;width:100%}
  .arch-methods [data-interface]{grid-column:1/-1}
@@ -373,10 +378,18 @@ header nav a[aria-current=page]{box-shadow:inset 0 -2px var(--nav-accent)}
 
 /* Färre val i grundvyn, med fördjupningar i sitt sammanhang. */
 .perspective-options,.ref-group{border-top:1px solid var(--line);margin-top:14px}
-.perspective-options>summary,.ref-group>summary,.context-more>summary{padding:12px 0;min-height:44px;color:var(--ink);overflow-wrap:anywhere}
+.perspective-options>summary,.ref-group>summary{padding:12px 0;min-height:44px;color:var(--ink);overflow-wrap:anywhere}
 .perspective-options>summary span,.phase-example a{color:var(--accent)}
-.context-more{margin-bottom:18px;padding-block:5px}
-.context-more .subnav{margin:0 0 12px;box-shadow:none}
+.context-more h3{margin-top:12px}
+.relation-question{overflow-wrap:anywhere}
+.relation-question+.relation-question,.relation-question li+li{border-top:1px solid var(--line)}
+.relation-question summary{padding:12px 0;min-height:44px}
+.relation-question>summary{color:var(--ink);font-size:1.05rem}
+.relation-question p{max-width:72ch;margin:0 0 12px}
+.relation-question ul{list-style:none;padding:0;margin:0 0 16px}
+.relation-question li{padding:12px}
+.relation-question li p{margin:6px 0 0}
+.relation-question .linked-pair{border-left:3px solid var(--accent);background:var(--soft)}
 .phase-example{margin:18px 0;padding:2px 16px 14px;border-left:3px solid var(--accent)}
 .phase-example h3{margin-top:10px}
 .ot-guide{margin-bottom:18px}

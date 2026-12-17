@@ -285,7 +285,10 @@ test('relations read from source to target in both exports and use known topics'
  const {topics,relations}=JSON.parse(read('knowledge.json'));
  const names=new Map(topics.map(t=>[t.id,t.name]));
  const text=read('llms-full.txt');
- assert.equal(relations.length,sandbox.window.FA.relations.length);
+  assert.equal(relations.length,sandbox.window.FA.relations.length);
+  const grouped=Array.from(sandbox.window.FA.relationQuestions).flatMap(([, ,ids])=>ids);
+  assert.deepEqual(grouped.sort(),relations.map(r=>[r.from,r.to].sort().join('.')).sort(),
+   'Varje samband ska kunna hittas under exakt en fråga');
  for(const [i,r] of relations.entries()){
   const {from,to,kind,description,direction}=r;
   assert(names.has(from)&&names.has(to)&&from!==to);
