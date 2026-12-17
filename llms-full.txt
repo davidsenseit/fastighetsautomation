@@ -1,6 +1,6 @@
 # Kravbilden inom fastighetsautomation
 
-Underlagets versions-ID: sha256-eb1561b800d81387
+Underlagets versions-ID: sha256-bc0d92301614a99f
 
 Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln.
 Främst offentliga fastighetsägare och deras samarbetspartner.
@@ -2459,35 +2459,35 @@ Beskriv funktion, systemgräns, utrustning och verifiering utifrån projektets b
 
 ## Funktionella beroenden
 
-### Normal funktion
+### Allt fungerar som det ska
 
-Givare mäter temperatur → DUC tolkar mätvärdet → Reglering påverkar ventil eller fläkt → Klimat och energi påverkas
+Givaren mäter 19 °C i rummet → Styrningen jämför med målet på 21 °C → Värmeventilen öppnar mer → Temperaturen stiger mot 21 °C
 
-BMS kan visa mätvärden och trender; lokal styrning använder mätvärdet.
+När rummet närmar sig 21 °C minskar styrningen värmetillförseln.
 
 Kravkällor: AFS 2023:12 · Miljöbalken (afs); SS-EN ISO 52120-1 (iso52120)
 
-### Mätfel
+### Givaren visar fel temperatur
 
-Givaren visar avvikande värde → Regleringen får missvisande underlag → Styrsignalen kan bli felaktig → Klimat och energi kan försämras
+Det är 19 °C i rummet, men givaren visar 23 °C → Styrningen tolkar det som att rummet är för varmt → Värmeventilen stänger → Rummet kan bli ännu kallare
 
-Verifiera mätkvalitet och projekterad hantering av ogiltiga värden.
+Jämför givarens värde med en oberoende mätning innan du ändrar inställningarna.
 
 Kravkällor: AFS 2023:12 · Miljöbalken (afs); SS-EN ISO 52120-1 (iso52120); Maskinsäkerhet och produktansvar (maskinsakerhet)
 
-### Kommunikationsbortfall
+### Kontakten bryts
 
-Mätdata eller status uteblir → BMS kan förlora aktuell information → Lokal reglering beror på systemdesign → Drift och uppföljning kan påverkas
+Kontakten med det överordnade systemet (BMS) bryts → Driftpersonalen ser inga nya mätvärden i BMS → Den lokala styrningen får fortfarande värden från givaren → I det här exemplet kan rummet ändå hållas vid 21 °C
 
-Prova relevanta bortfallsfall och verifiera reservfunktion enligt projekterade krav.
+Det förutsätter att värmen kan styras lokalt. Kontrollera vilka funktioner som behöver kontakt med BMS.
 
 Kravkällor: CER (cer); IEC 62443 (iec62443); AB 04 · ABT 06 (contract)
 
-### Felaktigt styrbeslut
+### Styrningen reagerar fel
 
-Styrparameter eller kommando avviker → Reglering påverkas → Utrustningen kan hamna i fel driftläge → Klimat, energi eller säkerhet kan påverkas
+Givaren mäter rätt: det är 19 °C i rummet → Ett fel i styrprogrammet gör att värmen minskar i stället för att öka → Värmeventilen stänger → Rummet kan bli ännu kallare
 
-Bedöm riskerna och verifiera behörigheter, lokala skydd och avsedda begränsningar.
+Resultatet liknar ett givarfel, men här är mätvärdet rätt. Kontrollera hur styrningen reagerar på värden över och under 21 °C.
 
 Kravkällor: IEC 62443 (iec62443); Maskinsäkerhet och produktansvar (maskinsakerhet); AI Act (ai)
 

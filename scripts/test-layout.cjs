@@ -48,13 +48,24 @@ const withTabs=new Set(['arkitektur','granssnitt','teknik','it-ot','radighet','s
    }
    await page.goto(url+'#oversikt');
    assert(await page.locator('.home-system ~ .home-purpose').count());
-   await page.goto(url+'#samband');
+   await page.goto(url+'#samband?val=cyber');
    assert.equal(await page.locator('main > nav.subnav a:visible').count(),3);
-   const more=page.locator('.context-more summary');
-   await more.press('Enter');
-   await page.locator('.context-more a[href="#samband/par"]').click();
+   assert.equal(await page.locator('#viz-result + .context-more a.topic:visible').count(),2);
+   assert.equal(await page.locator('.context-more + .next-step').count(),1);
+   await page.locator('.context-more a[href="#samband/par"]').press('Enter');
    await page.locator('#relation-detail').waitFor();
-   assert.equal(await page.locator('.context-more[open]').count(),1);
+   await page.locator('.breadcrumb a').click();
+   await page.waitForURL(url+'#samband?val=cyber');
+   assert.equal(await page.locator('#viz-result h2').innerText(),'Cybersäkerhet');
+   await page.locator('.context-more a[href="#samband/beroenden"]').click();
+   await page.locator('#viz-result .viz-flow').waitFor();
+   await page.locator('.next-step a').click();
+   await page.waitForURL(url+'#samband?val=cyber');
+   assert.equal(await page.locator('#viz-result h2').innerText(),'Cybersäkerhet');
+   for(const route of ['samband/livscykel','exempel','arkitektur','granssnitt','teknik','it-ot','radighet','bibliotek']){
+    await page.locator('.next-step a').click();
+    await page.waitForURL(url+'#'+route);
+   }
    await page.goto(url+'#samband/livscykel?val=driftsattning');
    await page.locator('.phase-example a').click();
    await page.waitForURL(url+'#samband/roller?val=systemintegrator');
@@ -97,7 +108,9 @@ const withTabs=new Set(['arkitektur','granssnitt','teknik','it-ot','radighet','s
     assert.equal(await diagram.getAttribute('data-principle'),model.id);
     assert.deepEqual(await diagram.locator('.arch-unit strong').allTextContents(),model.paths.map(x=>x.system));
     assert.deepEqual(await diagram.locator('.arch-wires button').evaluateAll(bs=>bs.map(b=>b.dataset.connection)),model.paths.map(x=>x.connection));
-    assert.equal(await diagram.locator('.arch-equipment').count(),model.paths.length);
+     assert.equal(await diagram.locator('.arch-equipment').count(),model.paths.length);
+     assert.equal(await diagram.locator('[data-component="driftbilder"]').count(),1);
+     assert.equal(await diagram.locator('[data-component="energidata"]').count(),['distribuerad','kombinerad'].includes(model.id)?1:0);
     for(const id of perspectives){
      await pick('perspective','perspective',id);
      assert.equal(await diagram.getAttribute('data-perspective'),id);
@@ -161,7 +174,8 @@ const withTabs=new Set(['arkitektur','granssnitt','teknik','it-ot','radighet','s
     ['luftbehandlingsaggregat','#exempel/nytt-luftbehandlingsaggregat?visa=fall','#case-content'],
     ['HMI','#it-ot?visa=behorighet','details[open][data-example=behorighet] summary'],
     ['skola','#it-ot?visa=behorighet','details[open][data-example=behorighet] summary'],
-    ['energimätare','#arkitektur?visa=energidata','details[open][data-example=energidata] summary'],
+    ['energimätare','#arkitektur?visa=energidata','#protocol-detail'],
+    ['driftbilder','#arkitektur?visa=driftbilder','#protocol-detail'],
     ['BACnet','#arkitektur?princip=integration&teknik=bacnet&visa=teknik','#protocol-detail']
    ]){
     await search.fill(query);
@@ -170,7 +184,7 @@ const withTabs=new Set(['arkitektur','granssnitt','teknik','it-ot','radighet','s
     await page.locator(target).waitFor();
     await page.waitForFunction(sel=>document.activeElement===document.querySelector(sel),target);
     if(target==='#case-content')assert.equal(await page.locator('#case-picker').inputValue(),'0');
-    if(target==='#protocol-detail')assert.match(await page.locator(target).innerText(),/BACnet/);
+    if(target==='#protocol-detail')assert.match(await page.locator(target+' h2').innerText(),new RegExp(query,'i'));
     await page.goBack();
     await library.waitFor();
     assert.equal(await search.inputValue(),query);
@@ -297,7 +311,16 @@ const withTabs=new Set(['arkitektur','granssnitt','teknik','it-ot','radighet','s
     await page.locator('main a[href="#arkitektur?princip='+id+'"]').click();
     await page.locator('.architecture[data-principle="'+id+'"]').waitFor();
    }
-   for(const [route,keys] of [['exempel',['betjaning']],['arkitektur',['driftbilder','energidata']],['it-ot',['behorighet']]]){
+   await page.goto(url+'#arkitektur?princip=kombinerad');
+   await diagram.locator('[data-component="energidata"]').press('Enter');
+   assert.match(await page.locator('#protocol-detail').innerText(),/Energimätare → DUC → BMS/);
+   assert.equal(await diagram.locator('.arch-options[open]').count(),0);
+   await pick('principle','architecture','traditionell');
+   assert.doesNotMatch(page.url(),/energidata/);
+   assert.equal(await page.locator('#protocol-detail h2').count(),0);
+   await diagram.locator('[data-component="driftbilder"]').click();
+   assert.match(await page.locator('#protocol-detail h2').innerText(),/Driftbilder/);
+   for(const [route,keys] of [['exempel',['betjaning']],['it-ot',['behorighet']]]){
     await page.goto(url+'#'+route);
     for(const key of keys){
      const title=await page.evaluate(k=>window.FA.visuals.operations[k][0],key);

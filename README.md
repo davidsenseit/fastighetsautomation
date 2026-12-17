@@ -12,12 +12,14 @@ Plattformen behandlar krav som påverkar fastighetsautomationens funktion, konst
 
 ## Kunskapsplattformen
 
-Ett exempel från en skola visar hur ett ventilationslarm kan kopplas till berörda lokaler, driftbilder och behörigheter. Öppna fördjupningarna under Tillämpning, Systemarkitektur och IT/OT.
+Ett exempel från en skola visar hur ett ventilationslarm kan kopplas till berörda lokaler, driftbilder och behörigheter. Välj **BMS / SCADA** i systembilden för att läsa om driftbilder. I distribuerad och kombinerad systemuppbyggnad kan du även välja **Energimätare** för att följa mätvärdena till BMS.
 
 Huvudmenyn och fördjupningskorten på översikten följer den pedagogiska ordningen nedan. Användaren kan gå direkt till det område som behövs.
 
-- [Översikt](https://davidsenseit.github.io/fastighetsautomation/#oversikt): följ ventilationen i ett klassrum från givare till övervakning och se sedan hur tre kravperspektiv samverkar.
-- [Samband och tillämpning](https://davidsenseit.github.io/fastighetsautomation/#samband): kravkarta, livscykel med ansvar och praktiska exempel. Enskilda samband och funktionella beroenden finns som fördjupning i kravkartan. Kunskapsfrågor skiljs från villkorade vägval; svarsalternativen slumpas utan förval och utredningsgången öppnas vid behov.
+- [Översikt](https://davidsenseit.github.io/fastighetsautomation/#oversikt): se fastighetsautomationens tre nivåer och hur tre kravperspektiv samverkar.
+- [Samband och tillämpning](https://davidsenseit.github.io/fastighetsautomation/#samband): kravkarta, livscykel med ansvar och praktiska exempel. Under kravkartan finns två kort för fördjupning: Enskilda samband och Funktionella beroenden. I Enskilda samband öppnar du en fråga för att läsa ett kort svar, följa källänkar eller visa sambanden i detalj. Kunskapsfrågor skiljs från villkorade vägval; svarsalternativen slumpas utan förval och utredningsgången öppnas vid behov.
+  - Funktionella beroenden visar hur värmen i ett rum påverkas av mätfel, avbrott och fel i styrningen. Båda fördjupningarna länkar tillbaka till kravkartan. Fliken minns valt kravområde, men en direktlänk med eget val har företräde.
+  - Följ **Nästa steg** från kravkartan via livscykel och praktiska exempel till de fem avsnitten i System och teknik och vidare till kravbiblioteket.
 - [System och teknik](https://davidsenseit.github.io/fastighetsautomation/#arkitektur): direkt styrning som utgångspunkt, fem exempel på systemuppbyggnad med utfällbara kravperspektiv, systemgränser, livscykel och teknisk rådighet, lokal/distribuerad I/O, kommunikationsalternativ samt IT, OT och systemmiljöer med fyra valbara placeringar för analysfunktioner, tre valbara kommunikationsbehov och sex jämförbara anslutningsprinciper, inklusive fjärrservice via mobilnät.
 - [Regelverk och standarder](https://davidsenseit.github.io/fastighetsautomation/#bibliotek): sökbart kravbibliotek med syfte, tillämplighet, kravstatus, samband, officiella källor och uppgifter om åtkomst och utgåva. Sök även efter förklaringar, systemlösningar, protokoll och scenarier med exempelvis HMI eller ventilationsaggregat. Filtren avgränsar kravposterna. Fördjupningar grupperas efter ämne och öppnas vid sökning. Bakåt återställer sökord och filter.
 - [Använd med AI](https://davidsenseit.github.io/fastighetsautomation/#ai): kompletterande funktion utanför huvudmenyn; nås från översikten eller direktlänken. Två arbetslägen med startpromptar för online- respektive offlineanvändning.
@@ -160,6 +162,8 @@ Välj en vy och kopiera adressen från webbläsaren. När en kravpanel är öppe
 | Funktionella beroenden | `#samband/beroenden?val=kommunikationsbortfall` |
 | Systemgränser | `#granssnitt?val=ventilation` |
 | Systemarkitektur | `#arkitektur?princip=distribuerad&perspektiv=cyber&teknik=field-bacnet` |
+| Driftbilder i BMS / SCADA | `#arkitektur?visa=driftbilder` |
+| Energimätare | `#arkitektur?visa=energidata` |
 | IT, OT och systemmiljöer | `#it-ot?placering=hybrid&val=write` |
 
 Exemplet väljs med `princip` (traditionell, distribuerad, integrerad, integration eller kombinerad). Grundläget visar direkt styrning via DUC/PLC. Äldre länkar utan princip behåller val av kravperspektiv och teknik. I kunskapsexporten finns exemplen under `visuals.architecture.principles`. Varje delsystem har en regulator, en anslutning och tillhörande utrustning. Ett eventuellt utbyte mellan regulatorer beskrivs i `exchange`.

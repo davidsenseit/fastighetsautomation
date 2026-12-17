@@ -1081,14 +1081,14 @@ window.FA.visuals = {
   ],
   "dependencies": [
     [
-      "Normal funktion",
+      "Allt fungerar som det ska",
       [
-        "Givare mäter temperatur",
-        "DUC tolkar mätvärdet",
-        "Reglering påverkar ventil eller fläkt",
-        "Klimat och energi påverkas"
+        "Givaren mäter 19 °C i rummet",
+        "Styrningen jämför med målet på 21 °C",
+        "Värmeventilen öppnar mer",
+        "Temperaturen stiger mot 21 °C"
       ],
-      "BMS kan visa mätvärden och trender; lokal styrning använder mätvärdet.",
+      "När rummet närmar sig 21 °C minskar styrningen värmetillförseln.",
       [
         "afs",
         "iso52120"
@@ -1096,14 +1096,14 @@ window.FA.visuals = {
       "normal"
     ],
     [
-      "Mätfel",
+      "Givaren visar fel temperatur",
       [
-        "Givaren visar avvikande värde",
-        "Regleringen får missvisande underlag",
-        "Styrsignalen kan bli felaktig",
-        "Klimat och energi kan försämras"
+        "Det är 19 °C i rummet, men givaren visar 23 °C",
+        "Styrningen tolkar det som att rummet är för varmt",
+        "Värmeventilen stänger",
+        "Rummet kan bli ännu kallare"
       ],
-      "Verifiera mätkvalitet och projekterad hantering av ogiltiga värden.",
+      "Jämför givarens värde med en oberoende mätning innan du ändrar inställningarna.",
       [
         "afs",
         "iso52120",
@@ -1112,14 +1112,14 @@ window.FA.visuals = {
       "matfel"
     ],
     [
-      "Kommunikationsbortfall",
+      "Kontakten bryts",
       [
-        "Mätdata eller status uteblir",
-        "BMS kan förlora aktuell information",
-        "Lokal reglering beror på systemdesign",
-        "Drift och uppföljning kan påverkas"
+        "Kontakten med det överordnade systemet (BMS) bryts",
+        "Driftpersonalen ser inga nya mätvärden i BMS",
+        "Den lokala styrningen får fortfarande värden från givaren",
+        "I det här exemplet kan rummet ändå hållas vid 21 °C"
       ],
-      "Prova relevanta bortfallsfall och verifiera reservfunktion enligt projekterade krav.",
+      "Det förutsätter att värmen kan styras lokalt. Kontrollera vilka funktioner som behöver kontakt med BMS.",
       [
         "cer",
         "iec62443",
@@ -1128,14 +1128,14 @@ window.FA.visuals = {
       "kommunikationsbortfall"
     ],
     [
-      "Felaktigt styrbeslut",
+      "Styrningen reagerar fel",
       [
-        "Styrparameter eller kommando avviker",
-        "Reglering påverkas",
-        "Utrustningen kan hamna i fel driftläge",
-        "Klimat, energi eller säkerhet kan påverkas"
+        "Givaren mäter rätt: det är 19 °C i rummet",
+        "Ett fel i styrprogrammet gör att värmen minskar i stället för att öka",
+        "Värmeventilen stänger",
+        "Rummet kan bli ännu kallare"
       ],
-      "Bedöm riskerna och verifiera behörigheter, lokala skydd och avsedda begränsningar.",
+      "Resultatet liknar ett givarfel, men här är mätvärdet rätt. Kontrollera hur styrningen reagerar på värden över och under 21 °C.",
       [
         "iec62443",
         "maskinforordning",
@@ -1449,6 +1449,33 @@ references:[["Boverket – BFS 2024:7","https://rinfo.boverket.se/BFS2024-7/pdf/
 });
 window.FA.topics.find(t=>t.id==='brand').links.push('afs');
 window.FA.relations.push(['afs','brand','behöver samordnas med','Arbetsplatsens krav på utrymning och larm samordnas med projekterade brandskyddsfunktioner och tilldelade gränssnitt.', 'symmetric']);
+// Första paret ger frågans huvudexempel. Övriga par visas på begäran.
+window.FA.relationQuestions=[
+ ['Hur sparar vi energi utan att försämra luften?',
+  'Att minska ventilationen kan spara energi. Kontrollera samtidigt att luftkvaliteten är tillräcklig när lokalerna används.',
+  ['afs.iso52120','epbd.iso52120','iso50001.iso52120','bacs.iso52120']],
+ ['Hur blir verksamhetens behov en del av avtalet?',
+  'Beskriv vad systemet ska göra, vem som ansvarar för leveransen och hur ni ska kontrollera att resultatet motsvarar det ni beställt.',
+  ['bestallarkrav.contract','bestallarkrav.bfs','ama.bestallarkrav','ama.contract','bacs.contract','bacnet.contract','ama.bacnet']],
+ ['Hur ställer vi krav på teknik i en offentlig upphandling?',
+  'Utgå från verksamhetens behov. Beskriv till exempel vilka larm som ska överföras och hur ni ska bedöma om en lösning uppfyller kraven.',
+  ['bestallarkrav.lou','contract.lou','bacnet.lou','lou.opcua','lou.mqtt']],
+ ['Hur vet vi om två system kan samarbeta?',
+  'Jämför vad systemen kan göra med informationen de utbyter. Kan driftpersonalen till exempel både se och kvittera larm i det överordnade systemet?',
+  ['bacnet.opcua','bacnet.mqtt','bacnet.bestallarkrav','bacnet.epbd','epbd.opcua','epbd.mqtt']],
+ ['Räcker det att följa en standard för cybersäkerhet?',
+  'Nej. En standard kan hjälpa er att välja skyddsåtgärder. Ni behöver också bedöma vilka lagkrav som gäller för verksamheten och kontrollera hur ni uppfyller dem.',
+  ['iec62443.nis2','iec62443.iso27001','iso27002.iso27005','iec62443-3-2.iso27005','iso27001.nis2','cra.iec62443','bacnet.iec62443','bestallarkrav.iec62443']],
+ ['Vad behöver fungera även vid ett avbrott?',
+  'Bedöm hur länge verksamheten klarar sig utan exempelvis ventilation. Det hjälper er att avgöra vad som behöver fungera lokalt och hur snabbt driften måste kunna återställas.',
+  ['bestallarkrav.cer','ai.cer','cer.nis2']],
+ ['Vad ska ventilationen göra vid brand?',
+  'Det beror på hur byggnadens brandskydd är utformat. Kontrollera vilka signaler styrsystemet ska ta emot och hur fläktar och spjäll ska reagera.',
+  ['bfs.brand','afs.brand']],
+ ['Hur kan en ändring i styrsystemet påverka maskinsäkerheten?',
+  'Ett ändrat styrkommando kan påverka hur en maskin startar eller stannar. Bedöm därför både vem som kan ändra styrningen och hur ändringen påverkar säkerheten.',
+  ['iec62443.maskinsakerhet','electric.maskinsakerhet','electric.iec60204','maskindirektiv.maskinforordning','iso12100.maskinforordning','iec62061.iso13849','iec62443.maskinforordning','cra.maskinforordning','maskinforordning.nis2','afs311.maskinforordning','ai.maskinforordning']]
+];
 const brandView=window.FA.visuals.perspectives.find(p=>p[0]==='brand');
 brandView[2]=['Presentation av tilldelade larm och status från angränsande system.','Projekterade styrsignaler, prioritering och återkoppling enligt brandfunktionsmatris.','Berörda aggregat, spjäll och signalgränssnitt.'];
 brandView[3].push('afs');brandView[4]='Brandlarm och sprinkler kan ha egna system. FA:s gränssnitt och säkerhetsfunktioner fastställs i brandskyddsprojekteringen.';
@@ -3288,7 +3315,7 @@ const ventilationUnit={
 const heatingDuc={
   system:'Värme', controller:'DUC i undercentralen',
   action:'Reglerar värmen och samordnar pumpar', connection:'field',example:'Modbus',
-  devices:[['pump','Pump'],['gauge','Energimätare'],['drive','Frekvensomriktare']]
+  devices:[['pump','Pump'],['gauge','Energimätare','energidata'],['drive','Frekvensomriktare']]
 };
 window.FA.visuals.architecture={
   initial:'traditionell',
@@ -3383,14 +3410,15 @@ for(const scenario of window.FA.cases){
 }
 
 window.FA.visuals.operations = {
-  driftbilder: ['Hur känner driftpersonalen igen sig i olika driftbilder?',[
-  'En skola har tre ventilationsaggregat från olika år och leverantörer. När ett larm kommer behöver driftpersonalen snabbt hitta rätt lokaler, se om fläkten går och jämföra önskad och uppmätt temperatur.',
-  'Beställaren kan ange gemensamma symboler, namn, enheter och placeringar i driftbilderna. Samma kommunikationsprotokoll ger inte automatiskt samma utseende. Visa också om en funktion saknas eller bara går att läsa.',
-  'Prova samma uppgift för alla tre aggregaten. Kan driftpersonalen hitta rätt klassrum och följa temperaturen före larmet? <a href="#krav/bestallarkrav">Läs om beställarens anvisningar →</a>'
+  driftbilder: ['Driftbilder i BMS / SCADA',[
+  'En driftbild visar hur en del av byggnaden fungerar. Vid ett ventilationslarm i en skola behöver driftpersonalen hitta rätt klassrum, se om fläkten går och jämföra önskad och uppmätt temperatur.',
+  '<strong>Som beställare</strong> kan du ange gemensamma symboler, namn, enheter och placeringar. Samma kommunikationsprotokoll ger inte automatiskt enhetliga driftbilder. Det bör framgå vad som går att ändra, vad som bara kan läsas och vilka funktioner som saknas.',
+  '<strong>Prova i drift:</strong> Kan personalen följa temperaturen före ett larm lika enkelt för tre aggregat från olika år och leverantörer? <a href="#krav/bestallarkrav">Läs om beställarens anvisningar →</a>'
  ]],
-  energidata: ['Hur når energimätarens värden BMS?',[
-  'En gateway kan samla in mätvärden och översätta mellan olika sätt att kommunicera. I en skola kan den skicka värden direkt till BMS för uppföljning. I en annan går de via en DUC som också använder dem i den lokala styrningen.',
-  'Jämför mätarens värde och enhet med driftbilden. Går det att se när värdet senast uppdaterades om kontakten bryts?'
+  energidata: ['Energimätare',[
+  '<strong>I bilden: Energimätare → DUC → BMS.</strong> Värmens DUC tar emot mätvärden och skickar dem vidare till BMS för energiuppföljning. DUC kan också använda värdena i den lokala styrningen.',
+  '<strong>En annan lösning:</strong> En gateway kan samla in mätvärden, översätta mellan protokoll och skicka värdena direkt till BMS utan att gå via en DUC.',
+  '<strong>Kontrollera i drift:</strong> Stämmer värde och enhet i driftbilden med mätaren? Hur ofta uppdateras värdet och syns tidpunkten för den senaste uppdateringen om kontakten bryts?'
  ]],
   behorighet: ['Vem får ändra temperaturen i skolan?',[
   'Inloggningen identifierar användaren. Behörigheten avgör vad personen får göra. I det här exemplet får en vaktmästare läsa temperaturen, driftpersonal ändra börvärdet inom avtalade gränser och en tekniker justera regleringen under ett serviceuppdrag.',
