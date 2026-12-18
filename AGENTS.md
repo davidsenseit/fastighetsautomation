@@ -8,7 +8,7 @@ Projektets huvudsyfte är att skapa en sammanhängande förståelse för relevan
 
 ### Export på begäran
 
-Vid ”Skapa skill från repot fastighetsautomation” eller motsvarande, använd davidsenseit/fastighetsautomation på angiven revision, annars senaste main. Läs en ren kopia av samma revision. Kör `python3 scripts/export-skill.py` från roten. Leverera fastighetsautomation.zip med källrevision, underlagets versions-ID och ZIP-filens SHA-256. Ändra inte repot vid export. Vid fel, redovisa hindret utan att leverera ett äldre paket.
+Vid ”Skapa skill från repot fastighetsautomation” eller motsvarande, använd davidsenseit/fastighetsautomation på angiven revision, annars senaste main. Hämta först https://github.com/davidsenseit/fastighetsautomation/releases/latest/download/manifest.json. Om revision matchar, hämta fastighetsautomation.zip från samma repos releases/download/skill-<revision>/ och kontrollera SHA-256 mot manifestet. Vid avvikande kontrollsumma, avbryt och rapportera felet. Om publicerat paket saknas, är otillgängligt eller gäller annan revision, bygg från en ren kopia av önskad revision. Kör då `python3 scripts/export-skill.py` från roten. Leverera fastighetsautomation.zip med källrevision, underlagets versions-ID och ZIP-filens SHA-256. Ändra inte repot vid export. Vid fel, redovisa hindret utan att leverera ett äldre paket.
 
 Byggskriptets fasta fillista styr innehållet. Hämta aldrig lokala verksamhetshandlingar, licensmaterial eller externa länkmål för exporten. Interna källor ansluts separat hos mottagaren. Testa två identiska byggen och exakt filurval när exporten ändras.
 

@@ -27,11 +27,13 @@ Huvudmenyn och fördjupningskorten på översikten följer den pedagogiska ordni
 
 ## Använd projektet med en språkmodell
 
-### Skapa en skill för en isolerad agent
+### Hämta en skill för en isolerad agent
 
-Ge en AI med tillgång till repot och en byggmiljö följande uppdrag.
+[Ladda ned fastighetsautomation.zip](https://github.com/davidsenseit/fastighetsautomation/releases/latest/download/fastighetsautomation.zip) · [SHA-256](https://github.com/davidsenseit/fastighetsautomation/releases/latest/download/fastighetsautomation.zip.sha256) · [Manifest](https://github.com/davidsenseit/fastighetsautomation/releases/latest/download/manifest.json)
 
-> Skapa skill från repot https://github.com/davidsenseit/fastighetsautomation och leverera fastighetsautomation.zip enligt AGENTS.md.
+GitHub Actions testar två identiska byggen och exakt filurval i varje PR till main. Vid push till main publiceras ett godkänt paket som senaste GitHub Release. Reservera senaste utgåvan för skillen. Vid fel ligger den tidigare utgåvan kvar. Kör arbetsflödet manuellt på main för att försöka igen.
+
+Kontrollera hämtad ZIP med `sha256sum -c fastighetsautomation.zip.sha256`. En ansluten agent kan jämföra manifestets `sha256` med sin lokala ZIP för att upptäcka alla paketändringar. `version` avser kunskapsunderlaget. `revision` anger källans commit. För en bestämd utgåva, använd `releases/download/<tag>/<file>` från samma manifest och kontrollera SHA-256 före import.
 
 För att bygga själv, hämta en ren kopia av samma revision och kör `python3 scripts/export-skill.py` från roten med Python 3.9+ och Node.js 20+. Inga externa paket behövs. Bygget kontrollerar kunskapsexporten och skriver ZIP, versions-ID och kontrollsumma. ZIP innehåller en mapp med SKILL.md, LICENSE och references med läsindex och llms-full.txt.
 
