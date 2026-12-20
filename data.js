@@ -1107,13 +1107,15 @@ window.FA.visuals = {
       [
         "ai",
         "cer",
-        "nis2"
+        "nis2",
+        "maskinsakerhet"
       ],
       [
         "iec62443",
-        "iso27001"
+        "iso27001",
+        "en50742"
       ],
-      "Avsedd användning, säkerhetspåverkan och kontinuitetsbehov styr bedömningen.",
+      "Bedöm AI-systemets avsedda användning, åtkomst till styrfunktioner och påverkan på verksamhetens kontinuitet. Om AI kan påverka en maskins säkra drift, bedöm även vilka säkerhetsfunktioner som berörs och hur maskinens gränssnitt skyddas mot förvanskning.",
       "ai"
     ]
   ],

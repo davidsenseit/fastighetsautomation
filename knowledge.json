@@ -2,7 +2,7 @@
   "catalogueNote": "En svensk standard kan vara på engelska. Årtalen i den svenska och internationella beteckningen kan skilja sig. Kontrollera vilken utgåva avtalet hänvisar till och om tillägg eller rättelser ingår. En ny utgåva ändrar inte automatiskt ett befintligt avtal.",
   "metadata": {
     "schemaVersion": 1,
-    "bundleVersion": "sha256-fe59a3f6f387207e",
+    "bundleVersion": "sha256-ae7cc1ffbe03dfd3",
     "title": "Kravbilden inom fastighetsautomation",
     "language": "sv",
     "scope": "Sverige och EU",
@@ -3959,13 +3959,15 @@
         "requirementIds": [
           "ai",
           "cer",
-          "nis2"
+          "nis2",
+          "maskinsakerhet"
         ],
         "methodIds": [
           "iec62443",
-          "iso27001"
+          "iso27001",
+          "en50742"
         ],
-        "note": "Avsedd användning, säkerhetspåverkan och kontinuitetsbehov styr bedömningen."
+        "note": "Bedöm AI-systemets avsedda användning, åtkomst till styrfunktioner och påverkan på verksamhetens kontinuitet. Om AI kan påverka en maskins säkra drift, bedöm även vilka säkerhetsfunktioner som berörs och hur maskinens gränssnitt skyddas mot förvanskning."
       },
       {
         "id": "bestallarkrav",
