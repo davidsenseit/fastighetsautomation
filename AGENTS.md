@@ -59,7 +59,7 @@ Byggskriptets fasta fillista styr innehållet. Hämta aldrig lokala verksamhetsh
 - Integrera nya insikter i befintlig struktur och formulera den generella principen i första hand. Nämn en viss standard, teknik eller produkt när det tillför saklig förståelse, inte för att bemöta en tidigare invändning.
 - Skriv koncentrerat och neutralt. Undvik defensiva negationer, upprepade friskrivningar, överflödiga förtydliganden och spår av rättelsehistorik i det pedagogiska innehållet.
 - Förklara hellre vad som avgör tillämplighet, teknikval och verifiering än vad som inte krävs. Bevara uttryckliga rättsliga eller tekniska begränsningar när de behövs för korrekt förståelse, kravstatus, säkerhet eller en relevant jämförelse. Behåll AI-friskrivningen och tydliga avgränsningar.
-- Granska berörda kravposter, samband, scenarier, visualiseringar och referenstext tillsammans så att uppdateringen känns som en naturlig del av helheten.
+- Granska berörda kravposter, samband, scenarier, visualiseringar och referenstext tillsammans. Vid en ny standard, bedöm var den hjälper läsaren i kravkartan, enskilda samband, systemperspektiv och tillämpningsexempel. Kontrollera att relevanta länkar går att följa från respektive vy.
 - Skilj scenariofrågor med ett bäst underbyggt svar från villkorade vägval med flera rimliga alternativ. Ingen förvald svarsknapp; slumpa ordningen en gång per scenario och session, bevara ordning, val och korrekt återkoppling vid fördjupning. Formulera trovärdiga alternativ och förklara varför, inte bara facit.
 - Samla alternativa tekniker i ett gemensamt utredningsmoment. Namngivna tekniker är exempel; värdera även andra relevanta lösningar och kombinationer mot samma projektspecifika kriterier.
 

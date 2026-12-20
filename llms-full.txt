@@ -1,6 +1,6 @@
 # Kravbilden inom fastighetsautomation
 
-Underlagets versions-ID: sha256-8deb30281728bd31
+Underlagets versions-ID: sha256-fe59a3f6f387207e
 
 Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln.
 Främst offentliga fastighetsägare och deras samarbetspartner.
@@ -1468,10 +1468,12 @@ Enkelpilen (→) visar läsriktning. Dubbelpilen (↔) markerar jämförelse ell
 - → MQTT / Sparkplug B kan stödja målet om interoperabilitet i EPBD. MQTT med Sparkplug och kompletterande applikationsfunktioner kan stödja interoperabilitet; transporten ensam räcker inte.
 - ↔ SS-EN ISO 16484-5:2026 kan jämföras med IEC 62541 – OPC UA. Båda kan användas mot BMS. Jämför profiler, semantik och krav på larm, historik och styrning.
 - ↔ SS-EN ISO 16484-5:2026 kan jämföras med MQTT / Sparkplug B. MQTT ger en brokerbaserad arkitektur; funktionslikvärdighet behöver verifieras.
-- → Maskindirektivet (2006/42/EG) ersätts enligt övergångsreglerna av Maskinförordningen (EU) 2023/1230. Den huvudsakliga tillämpningen av förordningen börjar 20 januari 2027. Bedöm datum och övergångsbestämmelser; befintlig maskin måste inte automatiskt CE-märkas om.
+- → Maskindirektivet (2006/42/EG) ersätts enligt övergångsreglerna av Maskinförordningen (EU) 2023/1230. Den 20 januari 2027 börjar förordningen tillämpas fullt ut. I Sverige upphäver AFS 2026:1 då AFS 2023:4. Kontrollera när produkten släpptes ut på marknaden eller togs i drift för att bedöma om AFS 2023:4 fortfarande gäller.
 - → SS-EN ISO 12100 kan stödja riskbedömning enligt Maskinförordningen (EU) 2023/1230. Riskbedömning är central; ISO 12100 kan stödja metodiken.
 - ↔ SS-EN ISO 13849-1 och -2 kan jämföras med IEC 62061. Båda behandlar säkerhetsrelaterade styrsystem inom respektive omfattning. Riskbedömningen ligger till grund för val av metod och erforderlig säkerhetsnivå.
-- → IEC 62443 kan stödja bedömningen av cyberrisker vid tillämpning av Maskinförordningen (EU) 2023/1230. IEC 62443 stödjer skyddet av automationssystemet. SS-EN 50742 behandlar hur förvanskning av exempelvis styrsignaler kan äventyra maskinens säkerhet.
+- → SS-EN 50742 kan stödja arbetet med skydd mot förvanskning enligt Maskinförordningen (EU) 2023/1230. Om ett ändrat startkommando kan utsätta någon för fara, bedöm hur maskinen hanterar kommandot vid sitt gränssnitt mot BMS. Se bilaga III, särskilt punkterna 1.1.9 och 1.2.1.
+- → IEC 62443 kan komplettera skyddet mot förvanskning enligt SS-EN 50742. IEC 62443 kan stödja arbetet med att begränsa vem som får skicka kommandon från BMS. SS-EN 50742 omfattar maskinens gränssnitt mot ett externt BMS. Själva det externa systemet ligger utanför standardens omfattning.
+- → IEC 62443 kan stödja bedömningen av cyberrisker vid tillämpning av Maskinförordningen (EU) 2023/1230. Bedöm vilka kommunikationsvägar som kan påverka maskinens styrning och vilka fysiska risker som kan uppstå om någon ändrar styrsignaler.
 - ↔ Maskinförordningen (EU) 2023/1230 kan behöva bedömas tillsammans med CRA. Maskinreglerna och CRA har olika syften och tillämpningsområden. Kontrollera båda när en nätansluten produkt omfattas.
 - ↔ Maskinförordningen (EU) 2023/1230 kan behöva bedömas tillsammans med NIS2 · Cybersäkerhetslagen. Maskinens säkerhet och verksamhetens cybersäkerhet är olika ansvar; de kan beröra samma styrsystem.
 - ↔ Maskinförordningen (EU) 2023/1230 behöver bedömas tillsammans med AFS 2023:11. Produktansvar skiljer sig från arbetsgivarens ansvar för säker användning. Även en befintlig maskin behöver användas säkert.
@@ -2444,9 +2446,9 @@ Energifunktioner ska samordnas med inomhusmiljön.
 
 Kravkällor: Maskinsäkerhet och produktansvar (maskinsakerhet); LSO · Brandskyddsföreskrifter (brand)
 
-Möjliga metoder: SS-EN ISO 12100 (iso12100); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061); SS-EN 60204-1 (iec60204); SS-EN ISO 14118 (iso14118)
+Möjliga metoder: SS-EN ISO 12100 (iso12100); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061); SS-EN 60204-1 (iec60204); SS-EN ISO 14118 (iso14118); SS-EN 50742 (en50742)
 
-Bedöm vilka säkerhetsfunktioner FA påverkar, vem som ansvarar och om en specialiserad metod behövs.
+Bedöm hur styrning, kommunikation och digital åtkomst kan påverka maskinens säkerhet. Klarlägg vilka skydd som behövs, vem som ansvarar och hur funktionerna ska verifieras.
 
 ### Cybersäkerhet
 

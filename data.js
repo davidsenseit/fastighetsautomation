@@ -593,7 +593,7 @@ window.FA.relations.push(...[
     "maskindirektiv",
     "maskinforordning",
     "ersätts enligt övergångsreglerna av",
-    "Den huvudsakliga tillämpningen av förordningen börjar 20 januari 2027. Bedöm datum och övergångsbestämmelser; befintlig maskin måste inte automatiskt CE-märkas om.",
+    "Den 20 januari 2027 börjar förordningen tillämpas fullt ut. I Sverige upphäver AFS 2026:1 då AFS 2023:4. Kontrollera när produkten släpptes ut på marknaden eller togs i drift för att bedöma om AFS 2023:4 fortfarande gäller.",
     "directed"
   ],
   [
@@ -611,10 +611,24 @@ window.FA.relations.push(...[
     "symmetric"
   ],
   [
+    "en50742",
+    "maskinforordning",
+    "kan stödja arbetet med skydd mot förvanskning enligt",
+    "Om ett ändrat startkommando kan utsätta någon för fara, bedöm hur maskinen hanterar kommandot vid sitt gränssnitt mot BMS. Se bilaga III, särskilt punkterna 1.1.9 och 1.2.1.",
+    "directed"
+  ],
+  [
+    "iec62443",
+    "en50742",
+    "kan komplettera skyddet mot förvanskning enligt",
+    "IEC 62443 kan stödja arbetet med att begränsa vem som får skicka kommandon från BMS. SS-EN 50742 omfattar maskinens gränssnitt mot ett externt BMS. Själva det externa systemet ligger utanför standardens omfattning.",
+    "directed"
+  ],
+  [
     "iec62443",
     "maskinforordning",
     "kan stödja bedömningen av cyberrisker vid tillämpning av",
-    "IEC 62443 stödjer skyddet av automationssystemet. SS-EN 50742 behandlar hur förvanskning av exempelvis styrsignaler kan äventyra maskinens säkerhet.",
+    "Bedöm vilka kommunikationsvägar som kan påverka maskinens styrning och vilka fysiska risker som kan uppstå om någon ändrar styrsignaler.",
     "directed"
   ],
   [
@@ -1055,7 +1069,8 @@ window.FA.visuals = {
         "iso13849",
         "iec62061",
         "iec60204",
-        "iso14118"
+        "iso14118",
+        "en50742"
       ],
       "Riskbedömning avgör behovet av säkerhetsfunktioner och verifiering.",
       "maskin"
@@ -1497,7 +1512,7 @@ window.FA.relationQuestions=[
   ['bfs.brand','afs.brand']],
  ['Hur kan en ändring i styrsystemet påverka maskinsäkerheten?',
   'Ett ändrat styrkommando kan påverka hur en maskin startar eller stannar. Bedöm därför både vem som kan ändra styrningen och hur ändringen påverkar säkerheten.',
-  ['iec62443.maskinsakerhet','electric.maskinsakerhet','electric.iec60204','maskindirektiv.maskinforordning','iso12100.maskinforordning','iec62061.iso13849','iec62443.maskinforordning','cra.maskinforordning','maskinforordning.nis2','afs311.maskinforordning','ai.maskinforordning']]
+  ['iec62443.maskinsakerhet','electric.maskinsakerhet','electric.iec60204','maskindirektiv.maskinforordning','iso12100.maskinforordning','iec62061.iso13849','en50742.maskinforordning','en50742.iec62443','iec62443.maskinforordning','cra.maskinforordning','maskinforordning.nis2','afs311.maskinforordning','ai.maskinforordning']]
 ];
 const brandView=window.FA.visuals.perspectives.find(p=>p[0]==='brand');
 brandView[2]=['Presentation av tilldelade larm och status från angränsande system.','Projekterade styrsignaler, prioritering och återkoppling enligt brandfunktionsmatris.','Berörda aggregat, spjäll och signalgränssnitt.'];
@@ -1836,7 +1851,7 @@ for(const p of window.FA.visuals.dependencies)p[3]=compactMachine(p[3]);
 window.FA.visuals.ownership.topicIds=compactMachine(window.FA.visuals.ownership.topicIds);
 const machineMap=window.FA.visuals.map.find(p=>p[0]==='Maskin- och personsäkerhet');
 machineMap[1]=['maskinsakerhet','brand'];
-machineMap[3]='Bedöm vilka säkerhetsfunktioner FA påverkar, vem som ansvarar och om en specialiserad metod behövs.';
+machineMap[3]='Bedöm hur styrning, kommunikation och digital åtkomst kan påverka maskinens säkerhet. Klarlägg vilka skydd som behövs, vem som ansvarar och hur funktionerna ska verifieras.';
 window.FA.visuals.map.push(['Systemdesign och genomförande',['bestallarkrav','contract','ama'],['bacs','iso52120','iec62443'],'Beskriv funktion, systemgräns, utrustning och verifiering utifrån projektets behov.',"systemdesign"]);
 for(const phase of ['Behovsanalys','Projektering','Upphandling','Driftsättning'])window.FA.visuals.life.find(p=>p[0]===phase)[3].push('bacs');
 window.FA.visuals.ownership.topicIds.push('bacs');

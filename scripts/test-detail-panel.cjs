@@ -278,6 +278,18 @@ test('scenario links are unique, exported and retain published addresses',()=>{
  }
 });
 
+test('machine safety map and question link to SS-EN 50742',()=>{
+ const read=name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8');
+ const sandbox={window:{}};
+ vm.runInNewContext(read('data.js'),sandbox);
+ const {visuals,relationQuestions}=sandbox.window.FA;
+ const methods=visuals.map.find(row=>row.at(-1)==='maskin')[2];
+ assert(methods.includes('en50742'));
+ assert.deepEqual(JSON.parse(read('knowledge.json')).visuals.map.find(row=>row.id==='maskin').methodIds,[...methods]);
+ const pairs=relationQuestions.find(([, ,ids])=>ids.includes('maskindirektiv.maskinforordning'))[2];
+ for(const pair of ['en50742.maskinforordning','en50742.iec62443'])assert(pairs.includes(pair));
+});
+
 test('relations read from source to target in both exports and use known topics',()=>{
  const read=name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8');
  const sandbox={window:{}};
@@ -296,7 +308,7 @@ test('relations read from source to target in both exports and use known topics'
   assert.deepEqual(Array.from(sandbox.window.FA.relations[i]),[from,to,kind,description,direction]);
   assert(text.includes((direction==='directed'?'→':'↔')+' '+names.get(from)+' '+kind+' '+names.get(to)+'. '+description));
  }
- for(const [from,to] of [['iec62443','nis2'],['iso27001','nis2'],['iso52120','epbd'],['bacnet','epbd'],['opcua','epbd'],['mqtt','epbd']]){
+ for(const [from,to] of [['iec62443','nis2'],['iso27001','nis2'],['iso52120','epbd'],['bacnet','epbd'],['opcua','epbd'],['mqtt','epbd'],['en50742','maskinforordning'],['iec62443','en50742']]){
   assert(relations.some(r=>r.from===from&&r.to===to&&r.direction==='directed'),from+' → '+to);
   assert(!relations.some(r=>r.from===to&&r.to===from));
  }
