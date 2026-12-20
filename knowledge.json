@@ -2,7 +2,7 @@
   "catalogueNote": "En svensk standard kan vara på engelska. Årtalen i den svenska och internationella beteckningen kan skilja sig. Kontrollera vilken utgåva avtalet hänvisar till och om tillägg eller rättelser ingår. En ny utgåva ändrar inte automatiskt ett befintligt avtal.",
   "metadata": {
     "schemaVersion": 1,
-    "bundleVersion": "sha256-8deb30281728bd31",
+    "bundleVersion": "sha256-fe59a3f6f387207e",
     "title": "Kravbilden inom fastighetsautomation",
     "language": "sv",
     "scope": "Sverige och EU",
@@ -2381,7 +2381,7 @@
       "from": "maskindirektiv",
       "to": "maskinforordning",
       "kind": "ersätts enligt övergångsreglerna av",
-      "description": "Den huvudsakliga tillämpningen av förordningen börjar 20 januari 2027. Bedöm datum och övergångsbestämmelser; befintlig maskin måste inte automatiskt CE-märkas om.",
+      "description": "Den 20 januari 2027 börjar förordningen tillämpas fullt ut. I Sverige upphäver AFS 2026:1 då AFS 2023:4. Kontrollera när produkten släpptes ut på marknaden eller togs i drift för att bedöma om AFS 2023:4 fortfarande gäller.",
       "direction": "directed"
     },
     {
@@ -2399,10 +2399,24 @@
       "direction": "symmetric"
     },
     {
+      "from": "en50742",
+      "to": "maskinforordning",
+      "kind": "kan stödja arbetet med skydd mot förvanskning enligt",
+      "description": "Om ett ändrat startkommando kan utsätta någon för fara, bedöm hur maskinen hanterar kommandot vid sitt gränssnitt mot BMS. Se bilaga III, särskilt punkterna 1.1.9 och 1.2.1.",
+      "direction": "directed"
+    },
+    {
+      "from": "iec62443",
+      "to": "en50742",
+      "kind": "kan komplettera skyddet mot förvanskning enligt",
+      "description": "IEC 62443 kan stödja arbetet med att begränsa vem som får skicka kommandon från BMS. SS-EN 50742 omfattar maskinens gränssnitt mot ett externt BMS. Själva det externa systemet ligger utanför standardens omfattning.",
+      "direction": "directed"
+    },
+    {
       "from": "iec62443",
       "to": "maskinforordning",
       "kind": "kan stödja bedömningen av cyberrisker vid tillämpning av",
-      "description": "IEC 62443 stödjer skyddet av automationssystemet. SS-EN 50742 behandlar hur förvanskning av exempelvis styrsignaler kan äventyra maskinens säkerhet.",
+      "description": "Bedöm vilka kommunikationsvägar som kan påverka maskinens styrning och vilka fysiska risker som kan uppstå om någon ändrar styrsignaler.",
       "direction": "directed"
     },
     {
@@ -3907,9 +3921,10 @@
           "iso13849",
           "iec62061",
           "iec60204",
-          "iso14118"
+          "iso14118",
+          "en50742"
         ],
-        "note": "Bedöm vilka säkerhetsfunktioner FA påverkar, vem som ansvarar och om en specialiserad metod behövs."
+        "note": "Bedöm hur styrning, kommunikation och digital åtkomst kan påverka maskinens säkerhet. Klarlägg vilka skydd som behövs, vem som ansvarar och hur funktionerna ska verifieras."
       },
       {
         "id": "cyber",
