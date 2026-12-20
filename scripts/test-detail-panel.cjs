@@ -278,6 +278,19 @@ test('scenario links are unique, exported and retain published addresses',()=>{
  }
 });
 
+test('AI map links to machine safety and lists SS-EN 50742 as a supporting method',()=>{
+ const read=name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8');
+ const sandbox={window:{}};
+ vm.runInNewContext(read('data.js'),sandbox);
+ const [,requirements,methods]=sandbox.window.FA.visuals.map.find(row=>row.at(-1)==='ai');
+ assert(requirements.includes('maskinsakerhet'));
+ assert(methods.includes('en50742'));
+ assert(!requirements.includes('en50742'));
+ const ai=JSON.parse(read('knowledge.json')).visuals.map.find(row=>row.id==='ai');
+ assert.deepEqual(ai.requirementIds,[...requirements]);
+ assert.deepEqual(ai.methodIds,[...methods]);
+});
+
 test('machine safety map and question link to SS-EN 50742',()=>{
  const read=name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8');
  const sandbox={window:{}};

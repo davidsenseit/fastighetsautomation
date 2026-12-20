@@ -1,6 +1,6 @@
 # Kravbilden inom fastighetsautomation
 
-Underlagets versions-ID: sha256-fe59a3f6f387207e
+Underlagets versions-ID: sha256-ae7cc1ffbe03dfd3
 
 Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln.
 Främst offentliga fastighetsägare och deras samarbetspartner.
@@ -2468,11 +2468,11 @@ Protokollen är möjliga teknikval; jämför funktionskrav.
 
 ### AI och kontinuitet
 
-Kravkällor: AI Act (ai); CER (cer); NIS2 · Cybersäkerhetslagen (nis2)
+Kravkällor: AI Act (ai); CER (cer); NIS2 · Cybersäkerhetslagen (nis2); Maskinsäkerhet och produktansvar (maskinsakerhet)
 
-Möjliga metoder: IEC 62443 (iec62443); ISO/IEC 27001 (iso27001)
+Möjliga metoder: IEC 62443 (iec62443); ISO/IEC 27001 (iso27001); SS-EN 50742 (en50742)
 
-Avsedd användning, säkerhetspåverkan och kontinuitetsbehov styr bedömningen.
+Bedöm AI-systemets avsedda användning, åtkomst till styrfunktioner och påverkan på verksamhetens kontinuitet. Om AI kan påverka en maskins säkra drift, bedöm även vilka säkerhetsfunktioner som berörs och hur maskinens gränssnitt skyddas mot förvanskning.
 
 ### Verksamhets- och beställarkrav
 
