@@ -1,6 +1,6 @@
 # Kravbilden inom fastighetsautomation
 
-Underlagets versions-ID: sha256-9f4e4a6e69bbaf5f
+Underlagets versions-ID: sha256-8deb30281728bd31
 
 Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomation, varför de finns, hur de samverkar och vad de innebär för tekniska system över hela livscykeln.
 Främst offentliga fastighetsägare och deras samarbetspartner.
@@ -701,7 +701,7 @@ Gränssnitt, säkerhetsfunktioner och förändringar
 - Praktisk innebörd: Klargör vilka funktioner FA utför, vilka maskinen själv ansvarar för och om ändringen kan påverka skydd, återstart eller produktansvar. Involvera sakkunnig där säkerhetsfunktioner berörs.
 - Verifiering: Granska systemgräns, riskbedömning, ansvar och dokumenterade verifieringar av berörda funktioner.
 - Alternativ: ISO 12100, ISO 13849 och IEC 62061 kan stödja olika delar av säkerhetsarbetet där relevanta. Val av metod och omfattning avgörs i riskbedömningen.
-- Relaterade krav: Maskindirektivet (2006/42/EG) (maskindirektiv); Maskinförordningen (EU) 2023/1230 (maskinforordning); AFS 2023:11 (afs311); SS-EN ISO 12100 (iso12100); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061); SS-EN 60204-1 (iec60204); SS-EN ISO 14118 (iso14118); LSO · Brandskyddsföreskrifter (brand); Elsäkerhet · EMC · LVD (electric); IEC 62443 (iec62443); AB 04 · ABT 06 (contract)
+- Relaterade krav: Maskindirektivet (2006/42/EG) (maskindirektiv); Maskinförordningen (EU) 2023/1230 (maskinforordning); AFS 2023:11 (afs311); SS-EN ISO 12100 (iso12100); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061); SS-EN 50742 (en50742); SS-EN 60204-1 (iec60204); SS-EN ISO 14118 (iso14118); LSO · Brandskyddsföreskrifter (brand); Elsäkerhet · EMC · LVD (electric); IEC 62443 (iec62443); AB 04 · ABT 06 (contract)
 - Alternativa eller kompletterande metoder: Inga angivna
 - Källingång: https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/
 - Källtyp: Myndighetsföreskrift och vägledning; kompletterande standarder
@@ -868,7 +868,7 @@ Maskinsäkerhet före övergången
 - Kravstatus: Bindande när tillämpligt
 - Redaktionell relevans: Fördjupande referenser
 - Huvudområde: Maskinsäkerhet och produktansvar
-- Tillämplighet: För berörda maskiner som släpps ut på marknaden eller tas i drift under det tillämpliga direktivregelverket före 20 januari 2027; även äldre regler och övergångsbestämmelser kan gälla.
+- Tillämplighet: AFS 2026:1 upphäver AFS 2023:4 den 20 januari 2027. AFS 2023:4 gäller fortsatt för produkter som släppts ut på marknaden eller tagits i drift från den 1 januari 2025 till och med den 19 januari 2027. För tidigare produkter, kontrollera äldre regler.
 - Varför: Förebygga risker för personer vid användning av maskiner.
 - Vad: I Sverige genomförs direktivet genom AFS 2023:4. Bilaga 1 avsnitt 1.2 behandlar styrsystemens säkerhet, exempelvis oväntad start och säkra stopp.
 - Vem: Tillverkare och andra berörda aktörer; den som färdigställer en delvis fullbordad maskin eller bygger en sammansatt maskin kan bli tillverkare.
@@ -880,10 +880,11 @@ Maskinsäkerhet före övergången
 - Källingång: https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/
 - Källtyp: Svensk myndighetsföreskrift
 - Tillgång: Offentlig författning
-- Identifierad utgåva/referens: 2006/42/EG; AFS 2023:4
-- Källkontroll 2026-12-10: Kontrollera tillämpligt regelverk och övergång till maskinförordningen. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Identifierad utgåva/referens: 2006/42/EG, AFS 2023:4 och AFS 2026:1
+- Källkontroll 2026-12-20: Övergången kontrollerad i Arbetsmiljöverkets författningshistorik. Kontrollera när produkten släpptes ut på marknaden eller togs i drift. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/maskindirektiv
 
+- Relaterad källa: Arbetsmiljöverket – AFS 2026:1 och övergångsbestämmelser — https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/forfattningshistorik-afs-20234/
 **Tre frågor före en maskinändring**
 
 1. Vilken maskin berörs? — Är det en komplett maskin, delvis fullbordad maskin eller sammansatt maskin? Gemensamt BMS räcker inte i sig.
@@ -908,9 +909,9 @@ Maskinsäkerhet, digital påverkan och produktansvar
 - Vem: Tillverkare och andra berörda ekonomiska aktörer samt den som genomför en väsentlig ändring enligt förordningen.
 - Praktisk innebörd: Vid DUC/PLC-byte eller AI-integration: utred om ändringen inte förutsetts av tillverkaren och skapar ny eller ökad risk som kräver nya skydd eller skyddsanordningar som innebär ändring av befintlig säkerhetsstyrning, eller ytterligare skydd för stabilitet eller mekanisk hållfasthet (artikel 3.16). Alla programändringar är inte väsentliga ändringar.
 - Verifiering: Dokumentera före/efter, riskbedömning, tillämplighet och ansvar. Om artikel 18 gäller, följ relevant överensstämmelsebedömning för berörd maskin eller produkt. Validera ändrade säkerhetsfunktioner.
-- Alternativ: ISO 12100, ISO 13849 och IEC 62061 kan stödja riskbedömning och säkerhetsfunktioner; IEC 62443 kan stödja cybersäkerhet.
-- Relaterade krav: Maskinsäkerhet och produktansvar (maskinsakerhet); Maskindirektivet (2006/42/EG) (maskindirektiv); SS-EN ISO 12100 (iso12100); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061); IEC 62443 (iec62443); CRA (cra); NIS2 · Cybersäkerhetslagen (nis2); AFS 2023:11 (afs311); AI Act (ai)
-- Alternativa eller kompletterande metoder: SS-EN ISO 12100 (iso12100); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061); IEC 62443 (iec62443)
+- Alternativ: ISO 12100 stödjer riskbedömning, ISO 13849 och IEC 62061 säkerhetsfunktioner och SS-EN 50742 skydd mot förvanskning. IEC 62443 ger bredare stöd för cybersäkerhet i automationssystem.
+- Relaterade krav: Maskinsäkerhet och produktansvar (maskinsakerhet); Maskindirektivet (2006/42/EG) (maskindirektiv); SS-EN ISO 12100 (iso12100); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061); SS-EN 50742 (en50742); IEC 62443 (iec62443); CRA (cra); NIS2 · Cybersäkerhetslagen (nis2); AFS 2023:11 (afs311); AI Act (ai)
+- Alternativa eller kompletterande metoder: SS-EN ISO 12100 (iso12100); SS-EN ISO 13849-1 och -2 (iso13849); IEC 62061 (iec62061); SS-EN 50742 (en50742); IEC 62443 (iec62443)
 - Källingång: https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX%3A02023R1230-20260727
 - Källtyp: EU-förordning och myndighetsvägledning
 - Tillgång: Offentlig författning
@@ -918,6 +919,7 @@ Maskinsäkerhet, digital påverkan och produktansvar
 - Källkontroll 2026-12-10: EUR-Lex direktlänk blockerad; konsolidering identifierad via officiellt sökresultat och ikraftträdande via Arbetsmiljöverket. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
 - Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/maskinforordning
 
+- Relaterad källa: Arbetsmiljöverket – AFS 2026:1 och övergångsbestämmelser — https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/forfattningshistorik-afs-20234/
 **Tre frågor före en maskinändring**
 
 1. Vilken maskin berörs? — Är det en komplett maskin, delvis fullbordad maskin eller sammansatt maskin? Gemensamt BMS räcker inte i sig.
@@ -987,6 +989,35 @@ Säkerhetsrelaterade delar av styrsystem
 - Svensk utgåva — SS-EN ISO 13849-2:2012 (SIS) — https://www.sis.se/produkter/maskinsakerhet-3f1691ec/sakerhetsaspekter-skyddsanordningar/ss-en-iso-13849-22012/
   - Utgåva 3 · fastställd 2012-10-25 · Gällande vid kontroll 2026-12-14
   - Internationell publikation — ISO 13849-2:2012
+### SS-EN 50742 — en50742
+
+Maskinsäkerhet – Skydd mot förvanskning
+
+- Typ: Standard
+- Område: Maskinsäkerhet
+- Berör: Produkten
+- Kravstatus: Frivillig standard / avtalskrav
+- Redaktionell relevans: Fördjupande referenser
+- Huvudområde: Maskinsäkerhet och produktansvar
+- Tillämplighet: Maskinens gränssnitt mot externa system ingår. Externa system och tjänster ligger utanför. Standarden omfattar inte maskiner tillverkade före dess publicering.
+- Varför: Ett ändrat styrkommando eller gränsvärde kan göra att en maskin startar eller rör sig på ett farligt sätt.
+- Vad: Standarden ger stöd för att skydda maskinens utrustning, program och data mot oavsiktlig eller avsiktlig påverkan som kan leda till fara.
+- Vem: Främst maskintillverkaren. Beställare och integratör behöver klargöra vilka kommandon maskinen kan ta emot.
+- Praktisk innebörd: Kan ett startkommando från BMS få fläkten att starta trots att ett lokalt skydd är aktivt?
+- Verifiering: Granska riskbedömningen och dokumenterade prov av hur maskinen hanterar felaktiga kommandon och ändrade parametrar.
+- Alternativ: IEC 62443 kan stödja skyddet av automationssystemet. Bedöm också hur digital påverkan kan leda till personskada enligt maskinförordningens bilaga III, särskilt 1.1.9 och 1.2.1.
+- Relaterade krav: Maskinsäkerhet och produktansvar (maskinsakerhet); Maskinförordningen (EU) 2023/1230 (maskinforordning); SS-EN ISO 12100 (iso12100); IEC 62443 (iec62443)
+- Alternativa eller kompletterande metoder: Inga angivna
+- Källingång: https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/maskinsakerhet/ss-en-507422026/
+- Källtyp: SIS standardkatalog
+- Tillgång: Öppen katalog / licensierad fulltext
+- Identifierad utgåva/referens: SS-EN 50742:2026
+- Källkontroll 2026-12-20: Datum enligt SIS. Bedömningen bygger på öppna kataloguppgifter och standardens omfattningsbeskrivning. Fulltext och harmoniseringsstatus har inte verifierats. Källidentifiering är inte granskning av fulltext eller verifiering av tillämplighet.
+- Fördjupning: https://davidsenseit.github.io/fastighetsautomation/#krav/en50742
+
+- Svensk utgåva — SS-EN 50742:2026 (SIS) — https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/maskinsakerhet/ss-en-507422026/
+  - Utgåva 1 · fastställd 2026-12-15 · Gällande vid kontroll 2026-12-20
+  - Internationell publikation — EN 50742:2026
 ### IEC 62061 — iec62061
 
 Funktionell säkerhet i maskinstyrning
@@ -1440,7 +1471,7 @@ Enkelpilen (→) visar läsriktning. Dubbelpilen (↔) markerar jämförelse ell
 - → Maskindirektivet (2006/42/EG) ersätts enligt övergångsreglerna av Maskinförordningen (EU) 2023/1230. Den huvudsakliga tillämpningen av förordningen börjar 20 januari 2027. Bedöm datum och övergångsbestämmelser; befintlig maskin måste inte automatiskt CE-märkas om.
 - → SS-EN ISO 12100 kan stödja riskbedömning enligt Maskinförordningen (EU) 2023/1230. Riskbedömning är central; ISO 12100 kan stödja metodiken.
 - ↔ SS-EN ISO 13849-1 och -2 kan jämföras med IEC 62061. Båda behandlar säkerhetsrelaterade styrsystem inom respektive omfattning. Riskbedömningen ligger till grund för val av metod och erforderlig säkerhetsnivå.
-- → IEC 62443 kan stödja bedömningen av cyberrisker vid tillämpning av Maskinförordningen (EU) 2023/1230. Manipulation av säkerhetsrelevant styrning kan ge fysiska risker. IEC 62443 kan stödja cybersäkerhet men ersätter inte maskinsäkerhetskraven.
+- → IEC 62443 kan stödja bedömningen av cyberrisker vid tillämpning av Maskinförordningen (EU) 2023/1230. IEC 62443 stödjer skyddet av automationssystemet. SS-EN 50742 behandlar hur förvanskning av exempelvis styrsignaler kan äventyra maskinens säkerhet.
 - ↔ Maskinförordningen (EU) 2023/1230 kan behöva bedömas tillsammans med CRA. Maskinreglerna och CRA har olika syften och tillämpningsområden. Kontrollera båda när en nätansluten produkt omfattas.
 - ↔ Maskinförordningen (EU) 2023/1230 kan behöva bedömas tillsammans med NIS2 · Cybersäkerhetslagen. Maskinens säkerhet och verksamhetens cybersäkerhet är olika ansvar; de kan beröra samma styrsystem.
 - ↔ Maskinförordningen (EU) 2023/1230 behöver bedömas tillsammans med AFS 2023:11. Produktansvar skiljer sig från arbetsgivarens ansvar för säker användning. Även en befintlig maskin behöver användas säkert.
@@ -1843,8 +1874,8 @@ Grundvy utan kravmarkeringar.
 
 ### Maskinsäkerhet
 
-- Överordnat: Styrkommandon och parameterändringar kan påverka säkerheten.
-- Automation: Riskbedömda säkerhetsfunktioner, förreglingar och skydd.
+- Överordnat: Kan ett fjärrkommando orsaka oväntad start?
+- Automation: Kontrollera hur styrningen hanterar kommandon när en förregling är aktiv.
 - Fält: Fysiska risker, skyddsanordningar och säkerhetskomponenter.
 - Kravkällor: Maskinsäkerhet och produktansvar (maskinsakerhet)
 Maskinens systemgräns och säkerhetspåverkan avgör vilka delar som omfattas.
@@ -1919,7 +1950,7 @@ Exempel på projektspecifika krav; omfattningen styrs av behov, risker och kontr
 
 - FA-funktion: Reglering av luftflöde, tryck, temperatur och återvinning.
 - Gränssnitt: Börvärden och driftkommandon där funktionerna ingår i FA; mätvärden, driftstatus och fel.
-- Systemgräns och ansvar: Ventilationsprojekteringen anger funktion och flöden. Styrningen kan byggas direkt i FA:s DUC/PLC eller integreras från separat styrsystem. Ansvar, säkerhetsfunktioner och ändringsrätt fastställs i projektet.
+- Systemgräns och ansvar: Ventilationsprojekteringen anger funktion och flöden. En DUC/PLC kan ingå i maskinens styrning. För ett aggregat med egen styrning behöver projektet klargöra vilka kommandon BMS får ge, vilka skydd de kan påverka och vem som verifierar funktionen.
 - Verifiering: Prova reglering, mätvärden, driftlägen och avvikande förhållanden mot projekterade värden.
 - Kravkällor: AFS 2023:12 · Miljöbalken (afs); PBL · PBF · BFS (bfs); SS-EN ISO 52120-1 (iso52120); EPBD (epbd)
 
@@ -2500,8 +2531,8 @@ Kravkällor: IEC 62443 (iec62443); Maskinsäkerhet och produktansvar (maskinsake
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 24 |
-| Datum | 2026-12-14 |
+| Revision | 25 |
+| Datum | 2026-12-20 |
 | Geografisk tillämpning | Sverige och tillämplig EU-rätt |
 | Status | Vägledande underlag för kravställning |
 
@@ -2666,6 +2697,7 @@ Illustrativt exempel på separata system. Brandskyddsprojekteringen avgör signa
 | ELSÄK-FS 2017:3 | Elinstallationsföretagens egenkontroll. |
 | [SS 436 40 00:2023](https://www.sis.se/produkter/elektroteknik-24c2329a/elinstallatorer-el/ss-436-40-00-utg-42023/) med [R1:2024](https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/bygginstallationer/elinstallationer/ss-436-40-00-utg-42023r12024/) / IEC 60364-serien | Lågspänningsinstallationer. |
 | SS-EN IEC 61439-serien, exempelvis [del 1:2021](https://www.sis.se/produkter/elektroteknik-24c2329a/kopplingsapparater-och-kopplingsutrustning/kopplingsutrustningar-och-elkopplare-for-lagspanning/ss-en-iec-61439-1-utg-32021/) med [AC1:2022](https://www.sis.se/produkter/elektroteknik-24c2329a/kopplingsapparater-och-kopplingsutrustning/kopplingsutrustningar-och-elkopplare-for-lagspanning/ss-en-iec-61439-1-utg-32021ac12022/) | Kopplingsutrustning för lågspänning, där aktuell skåptyp omfattas. |
+| [SS-EN 50742:2026](https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/maskinsakerhet/ss-en-507422026/) | Frivilligt stöd för skydd mot förvanskning som kan äventyra maskinens säkerhet. Omfattar inte maskiner tillverkade före standardens publicering. |
 | SS-EN 60204-1 | Maskiners elutrustning, när tillämpligt. |
 | [SS-EN 60529](https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/skydd-mot-elchock/ssen605292/) med [AC 1](https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/skydd-mot-elchock/ssen60529ac1/) och [AC 2](https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/skydd-mot-elchock/ss-en-60529-ac-2/) | Kapslingsklasser (IP). |
 | EMC-direktivet 2014/30/EU | Elektromagnetisk kompatibilitet. |
@@ -2685,7 +2717,7 @@ Maskinreglerna avser maskinens säkerhet. De kan beröra både fältutrustning (
 
 | Regelverk | Status och tillämpning |
 | --- | --- |
-| Maskindirektivet 2006/42/EG / AFS 2023:4 | Bindande inom tillämpningsområdet före övergången 20 januari 2027. |
+| Maskindirektivet 2006/42/EG / AFS 2023:4 | [AFS 2026:1](https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/forfattningshistorik-afs-20234/) upphäver AFS 2023:4 den 20 januari 2027. AFS 2023:4 gäller fortsatt för produkter som släppts ut på marknaden eller tagits i drift från den 1 januari 2025 till och med den 19 januari 2027. |
 | Maskinförordningen (EU) 2023/1230 | Huvudsaklig tillämpning från 20 januari 2027. Kontrollera övergångsbestämmelser och datum. |
 | AFS 2023:11 | Säker användning av arbetsutrustning; arbetsgivaransvar som skiljer sig från tillverkaransvar. |
 | SS-EN ISO 12100 | Frivillig standard för riskbedömning och riskreducering, om inte åberopad. |
@@ -2709,7 +2741,9 @@ flowchart TD
 
 Flödet är en pedagogisk förenkling för ändringar där maskinförordningen är tillämplig. Vid en förändring som inte förutsetts av tillverkaren måste de exakta kriterierna i artikel 3.16 bedömas, inklusive nya eller ökade risker som kräver tillkommande skydd med ändring av befintligt säkerhetsstyrsystem, eller extra skyddsåtgärder för stabilitet eller mekanisk hållfasthet. Ett styrbyte, en digital ändring eller ett nytt BMS innebär inte automatiskt en väsentlig ändring. Utred ansvar, risker och verifiering även när artikel 18 inte är tillämplig. 
 
-Maskinförordningens bilaga III 1.1.9 och 1.2.1 behandlar skydd mot otillåten påverkan och säkra styrsystem. IEC 62443 kan stödja hantering av digitala hot; CRA reglerar berörda digitala produkter och NIS2 verksamhetens cybersäkerhet. Dessa ersätter inte maskinens säkerhetsbedömning.
+Maskinförordningens bilaga III 1.1.9 och 1.2.1 behandlar skydd mot otillåten påverkan och säkra styrsystem. Vid fjärrstart av ett aggregat behöver projektet klargöra hur ett felaktigt startkommando hanteras när ett skydd är aktivt. SS-EN 50742 omfattar maskinens gränssnitt mot ett externt BMS. Själva det externa systemet ligger utanför standardens omfattning. En DUC/PLC som utför maskinens styrfunktioner kan däremot ingå i maskinen.
+
+IEC 62443 kan stödja skyddet av automationssystemet. CRA reglerar berörda digitala produkter och NIS2 verksamhetens cybersäkerhet. Bedöm maskinens säkerhet separat.
 
 Källor:
 - [Arbetsmiljöverket – AFS 2023:4](https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/)
@@ -3258,3 +3292,4 @@ Scenarierna på webbplatsen skiljer kunskapsfrågor från villkorade vägval: fl
 | 22 | 2026-12-14 | Fem exempel på fördelning av styrning och kommunikation. |
 | 23 | 2026-12-14 | Gemensamma begrepp för systemuppbyggnad, informationsutbyte och rådighet. |
 | 24 | 2026-12-14 | Svenska primärkällor, beslutade ändringar och färre dubbla kataloghänvisningar. |
+| 25 | 2026-12-20 | Övergången enligt AFS 2026:1 och skydd mot förvanskning vid maskinens gränssnitt. |
