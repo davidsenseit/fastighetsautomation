@@ -2,7 +2,7 @@
   "catalogueNote": "En svensk standard kan vara på engelska. Årtalen i den svenska och internationella beteckningen kan skilja sig. Kontrollera vilken utgåva avtalet hänvisar till och om tillägg eller rättelser ingår. En ny utgåva ändrar inte automatiskt ett befintligt avtal.",
   "metadata": {
     "schemaVersion": 1,
-    "bundleVersion": "sha256-9f4e4a6e69bbaf5f",
+    "bundleVersion": "sha256-8deb30281728bd31",
     "title": "Kravbilden inom fastighetsautomation",
     "language": "sv",
     "scope": "Sverige och EU",
@@ -1023,7 +1023,7 @@
       "why": "Förebygga risker för personer vid användning av maskiner.",
       "what": "I Sverige genomförs direktivet genom AFS 2023:4. Bilaga 1 avsnitt 1.2 behandlar styrsystemens säkerhet, exempelvis oväntad start och säkra stopp.",
       "who": "Tillverkare och andra berörda aktörer; den som färdigställer en delvis fullbordad maskin eller bygger en sammansatt maskin kan bli tillverkare.",
-      "applies": "För berörda maskiner som släpps ut på marknaden eller tas i drift under det tillämpliga direktivregelverket före 20 januari 2027; även äldre regler och övergångsbestämmelser kan gälla.",
+      "applies": "AFS 2026:1 upphäver AFS 2023:4 den 20 januari 2027. AFS 2023:4 gäller fortsatt för produkter som släppts ut på marknaden eller tagits i drift från den 1 januari 2025 till och med den 19 januari 2027. För tidigare produkter, kontrollera äldre regler.",
       "alternatives": "Standarder kan stödja riskbedömning och verifiering av tillämpliga maskinkrav.",
       "practice": "Vid leverans av ett aggregat utan komplett styrning: klarlägg leveransgräns, risker, ansvar för säkerhetsfunktioner och vem som färdigställer maskinen. Ett gemensamt BMS innebär inte automatiskt en sammansatt maskin.",
       "verify": "Bedöm maskinens gräns, riskbedömning, teknisk dokumentation, försäkran och behov av CE-märkning. Validera säkerhetsfunktioner.",
@@ -1042,6 +1042,12 @@
         "iec62061"
       ],
       "source": "https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/",
+      "references": [
+        [
+          "Arbetsmiljöverket – AFS 2026:1 och övergångsbestämmelser",
+          "https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/forfattningshistorik-afs-20234/"
+        ]
+      ],
       "guide": {
         "title": "Tre frågor före en maskinändring",
         "steps": [
@@ -1068,9 +1074,9 @@
       "sourceInfo": {
         "kind": "Svensk myndighetsföreskrift",
         "access": "Offentlig författning",
-        "edition": "2006/42/EG; AFS 2023:4",
-        "checked": "2026-12-10",
-        "note": "Kontrollera tillämpligt regelverk och övergång till maskinförordningen."
+        "edition": "2006/42/EG, AFS 2023:4 och AFS 2026:1",
+        "checked": "2026-12-20",
+        "note": "Övergången kontrollerad i Arbetsmiljöverkets författningshistorik. Kontrollera när produkten släpptes ut på marknaden eller togs i drift."
       },
       "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/maskindirektiv"
     },
@@ -1086,7 +1092,7 @@
       "what": "Huvudsaklig tillämpning från 20 januari 2027. Bilaga III 1.1.9 och 1.2.1 behandlar bland annat skydd mot otillåten påverkan och säkra styrsystem. Artikel 3.16 definierar väsentlig ändring; artikel 18 reglerar tillverkaransvar vid sådan ändring.",
       "who": "Tillverkare och andra berörda ekonomiska aktörer samt den som genomför en väsentlig ändring enligt förordningen.",
       "applies": "Berörda maskiner och relaterade produkter enligt förordningen. Kontrollera datum för utsläppande på marknaden, idrifttagning och ändringar. Övergången medför inte automatisk ny CE-märkning av befintliga maskiner.",
-      "alternatives": "ISO 12100, ISO 13849 och IEC 62061 kan stödja riskbedömning och säkerhetsfunktioner; IEC 62443 kan stödja cybersäkerhet.",
+      "alternatives": "ISO 12100 stödjer riskbedömning, ISO 13849 och IEC 62061 säkerhetsfunktioner och SS-EN 50742 skydd mot förvanskning. IEC 62443 ger bredare stöd för cybersäkerhet i automationssystem.",
       "practice": "Vid DUC/PLC-byte eller AI-integration: utred om ändringen inte förutsetts av tillverkaren och skapar ny eller ökad risk som kräver nya skydd eller skyddsanordningar som innebär ändring av befintlig säkerhetsstyrning, eller ytterligare skydd för stabilitet eller mekanisk hållfasthet (artikel 3.16). Alla programändringar är inte väsentliga ändringar.",
       "verify": "Dokumentera före/efter, riskbedömning, tillämplighet och ansvar. Om artikel 18 gäller, följ relevant överensstämmelsebedömning för berörd maskin eller produkt. Validera ändrade säkerhetsfunktioner.",
       "links": [
@@ -1095,6 +1101,7 @@
         "iso12100",
         "iso13849",
         "iec62061",
+        "en50742",
         "iec62443",
         "cra",
         "nis2",
@@ -1105,9 +1112,16 @@
         "iso12100",
         "iso13849",
         "iec62061",
+        "en50742",
         "iec62443"
       ],
       "source": "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX%3A02023R1230-20260727",
+      "references": [
+        [
+          "Arbetsmiljöverket – AFS 2026:1 och övergångsbestämmelser",
+          "https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/forfattningshistorik-afs-20234/"
+        ]
+      ],
       "guide": {
         "title": "Tre frågor före en maskinändring",
         "steps": [
@@ -1246,6 +1260,51 @@
         }
       ],
       "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/iso13849"
+    },
+    {
+      "area": "Maskinsäkerhet",
+      "target": "Produkten",
+      "type": "Standard",
+      "status": "Frivillig standard / avtalskrav",
+      "id": "en50742",
+      "name": "SS-EN 50742",
+      "title": "Maskinsäkerhet – Skydd mot förvanskning",
+      "why": "Ett ändrat styrkommando eller gränsvärde kan göra att en maskin startar eller rör sig på ett farligt sätt.",
+      "what": "Standarden ger stöd för att skydda maskinens utrustning, program och data mot oavsiktlig eller avsiktlig påverkan som kan leda till fara.",
+      "who": "Främst maskintillverkaren. Beställare och integratör behöver klargöra vilka kommandon maskinen kan ta emot.",
+      "applies": "Maskinens gränssnitt mot externa system ingår. Externa system och tjänster ligger utanför. Standarden omfattar inte maskiner tillverkade före dess publicering.",
+      "practice": "Kan ett startkommando från BMS få fläkten att starta trots att ett lokalt skydd är aktivt?",
+      "verify": "Granska riskbedömningen och dokumenterade prov av hur maskinen hanterar felaktiga kommandon och ändrade parametrar.",
+      "alternatives": "IEC 62443 kan stödja skyddet av automationssystemet. Bedöm också hur digital påverkan kan leda till personskada enligt maskinförordningens bilaga III, särskilt 1.1.9 och 1.2.1.",
+      "links": [
+        "maskinsakerhet",
+        "maskinforordning",
+        "iso12100",
+        "iec62443"
+      ],
+      "alternativeIds": [],
+      "relevance": "reference",
+      "parentId": "maskinsakerhet",
+      "sourceInfo": {
+        "kind": "SIS standardkatalog",
+        "access": "Öppen katalog / licensierad fulltext",
+        "edition": "SS-EN 50742:2026",
+        "checked": "2026-12-20",
+        "note": "Datum enligt SIS. Bedömningen bygger på öppna kataloguppgifter och standardens omfattningsbeskrivning. Fulltext och harmoniseringsstatus har inte verifierats."
+      },
+      "publications": [
+        {
+          "status": "Gällande",
+          "checked": "2026-12-20",
+          "designation": "SS-EN 50742:2026",
+          "edition": 1,
+          "approved": "2026-12-15",
+          "sis": "https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/maskinsakerhet/ss-en-507422026/",
+          "original": "EN 50742:2026"
+        }
+      ],
+      "source": "https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/maskinsakerhet/ss-en-507422026/",
+      "url": "https://davidsenseit.github.io/fastighetsautomation/#krav/en50742"
     },
     {
       "area": "Maskinsäkerhet",
@@ -1691,6 +1750,7 @@
         "iso12100",
         "iso13849",
         "iec62061",
+        "en50742",
         "iec60204",
         "iso14118",
         "brand",
@@ -2342,7 +2402,7 @@
       "from": "iec62443",
       "to": "maskinforordning",
       "kind": "kan stödja bedömningen av cyberrisker vid tillämpning av",
-      "description": "Manipulation av säkerhetsrelevant styrning kan ge fysiska risker. IEC 62443 kan stödja cybersäkerhet men ersätter inte maskinsäkerhetskraven.",
+      "description": "IEC 62443 stödjer skyddet av automationssystemet. SS-EN 50742 behandlar hur förvanskning av exempelvis styrsignaler kan äventyra maskinens säkerhet.",
       "direction": "directed"
     },
     {
@@ -3486,8 +3546,8 @@
         "id": "maskin",
         "title": "Maskinsäkerhet",
         "levels": {
-          "supervisory": "Styrkommandon och parameterändringar kan påverka säkerheten.",
-          "automation": "Riskbedömda säkerhetsfunktioner, förreglingar och skydd.",
+          "supervisory": "Kan ett fjärrkommando orsaka oväntad start?",
+          "automation": "Kontrollera hur styrningen hanterar kommandon när en förregling är aktiv.",
           "field": "Fysiska risker, skyddsanordningar och säkerhetskomponenter."
         },
         "topicIds": [
@@ -4199,7 +4259,7 @@
         "discipline": "Ventilation",
         "functionality": "Reglering av luftflöde, tryck, temperatur och återvinning.",
         "signals": "Börvärden och driftkommandon där funktionerna ingår i FA; mätvärden, driftstatus och fel.",
-        "boundary": "Ventilationsprojekteringen anger funktion och flöden. Styrningen kan byggas direkt i FA:s DUC/PLC eller integreras från separat styrsystem. Ansvar, säkerhetsfunktioner och ändringsrätt fastställs i projektet.",
+        "boundary": "Ventilationsprojekteringen anger funktion och flöden. En DUC/PLC kan ingå i maskinens styrning. För ett aggregat med egen styrning behöver projektet klargöra vilka kommandon BMS får ge, vilka skydd de kan påverka och vem som verifierar funktionen.",
         "verification": "Prova reglering, mätvärden, driftlägen och avvikande förhållanden mot projekterade värden.",
         "topicIds": [
           "afs",

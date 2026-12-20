@@ -3,8 +3,8 @@
 | Dokumentuppgift | Värde |
 | --- | --- |
 | Dokumenttyp | Beskrivning och referensunderlag |
-| Revision | 24 |
-| Datum | 2026-12-14 |
+| Revision | 25 |
+| Datum | 2026-12-20 |
 | Geografisk tillämpning | Sverige och tillämplig EU-rätt |
 | Status | Vägledande underlag för kravställning |
 
@@ -169,6 +169,7 @@ Illustrativt exempel på separata system. Brandskyddsprojekteringen avgör signa
 | ELSÄK-FS 2017:3 | Elinstallationsföretagens egenkontroll. |
 | [SS 436 40 00:2023](https://www.sis.se/produkter/elektroteknik-24c2329a/elinstallatorer-el/ss-436-40-00-utg-42023/) med [R1:2024](https://www.sis.se/produkter/byggnadsmaterial-och-byggnader/bygginstallationer/elinstallationer/ss-436-40-00-utg-42023r12024/) / IEC 60364-serien | Lågspänningsinstallationer. |
 | SS-EN IEC 61439-serien, exempelvis [del 1:2021](https://www.sis.se/produkter/elektroteknik-24c2329a/kopplingsapparater-och-kopplingsutrustning/kopplingsutrustningar-och-elkopplare-for-lagspanning/ss-en-iec-61439-1-utg-32021/) med [AC1:2022](https://www.sis.se/produkter/elektroteknik-24c2329a/kopplingsapparater-och-kopplingsutrustning/kopplingsutrustningar-och-elkopplare-for-lagspanning/ss-en-iec-61439-1-utg-32021ac12022/) | Kopplingsutrustning för lågspänning, där aktuell skåptyp omfattas. |
+| [SS-EN 50742:2026](https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/maskinsakerhet/ss-en-507422026/) | Frivilligt stöd för skydd mot förvanskning som kan äventyra maskinens säkerhet. Omfattar inte maskiner tillverkade före standardens publicering. |
 | SS-EN 60204-1 | Maskiners elutrustning, när tillämpligt. |
 | [SS-EN 60529](https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/skydd-mot-elchock/ssen605292/) med [AC 1](https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/skydd-mot-elchock/ssen60529ac1/) och [AC 2](https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/skydd-mot-elchock/ss-en-60529-ac-2/) | Kapslingsklasser (IP). |
 | EMC-direktivet 2014/30/EU | Elektromagnetisk kompatibilitet. |
@@ -188,7 +189,7 @@ Maskinreglerna avser maskinens säkerhet. De kan beröra både fältutrustning (
 
 | Regelverk | Status och tillämpning |
 | --- | --- |
-| Maskindirektivet 2006/42/EG / AFS 2023:4 | Bindande inom tillämpningsområdet före övergången 20 januari 2027. |
+| Maskindirektivet 2006/42/EG / AFS 2023:4 | [AFS 2026:1](https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/forfattningshistorik-afs-20234/) upphäver AFS 2023:4 den 20 januari 2027. AFS 2023:4 gäller fortsatt för produkter som släppts ut på marknaden eller tagits i drift från den 1 januari 2025 till och med den 19 januari 2027. |
 | Maskinförordningen (EU) 2023/1230 | Huvudsaklig tillämpning från 20 januari 2027. Kontrollera övergångsbestämmelser och datum. |
 | AFS 2023:11 | Säker användning av arbetsutrustning; arbetsgivaransvar som skiljer sig från tillverkaransvar. |
 | SS-EN ISO 12100 | Frivillig standard för riskbedömning och riskreducering, om inte åberopad. |
@@ -212,7 +213,9 @@ flowchart TD
 
 Flödet är en pedagogisk förenkling för ändringar där maskinförordningen är tillämplig. Vid en förändring som inte förutsetts av tillverkaren måste de exakta kriterierna i artikel 3.16 bedömas, inklusive nya eller ökade risker som kräver tillkommande skydd med ändring av befintligt säkerhetsstyrsystem, eller extra skyddsåtgärder för stabilitet eller mekanisk hållfasthet. Ett styrbyte, en digital ändring eller ett nytt BMS innebär inte automatiskt en väsentlig ändring. Utred ansvar, risker och verifiering även när artikel 18 inte är tillämplig. 
 
-Maskinförordningens bilaga III 1.1.9 och 1.2.1 behandlar skydd mot otillåten påverkan och säkra styrsystem. IEC 62443 kan stödja hantering av digitala hot; CRA reglerar berörda digitala produkter och NIS2 verksamhetens cybersäkerhet. Dessa ersätter inte maskinens säkerhetsbedömning.
+Maskinförordningens bilaga III 1.1.9 och 1.2.1 behandlar skydd mot otillåten påverkan och säkra styrsystem. Vid fjärrstart av ett aggregat behöver projektet klargöra hur ett felaktigt startkommando hanteras när ett skydd är aktivt. SS-EN 50742 omfattar maskinens gränssnitt mot ett externt BMS. Själva det externa systemet ligger utanför standardens omfattning. En DUC/PLC som utför maskinens styrfunktioner kan däremot ingå i maskinen.
+
+IEC 62443 kan stödja skyddet av automationssystemet. CRA reglerar berörda digitala produkter och NIS2 verksamhetens cybersäkerhet. Bedöm maskinens säkerhet separat.
 
 Källor:
 - [Arbetsmiljöverket – AFS 2023:4](https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/)
@@ -761,3 +764,4 @@ Scenarierna på webbplatsen skiljer kunskapsfrågor från villkorade vägval: fl
 | 22 | 2026-12-14 | Fem exempel på fördelning av styrning och kommunikation. |
 | 23 | 2026-12-14 | Gemensamma begrepp för systemuppbyggnad, informationsutbyte och rådighet. |
 | 24 | 2026-12-14 | Svenska primärkällor, beslutade ändringar och färre dubbla kataloghänvisningar. |
+| 25 | 2026-12-20 | Övergången enligt AFS 2026:1 och skydd mot förvanskning vid maskinens gränssnitt. |

@@ -303,6 +303,7 @@ window.FA.cases[0].steps[4]=[['bacnet','opcua','mqtt'],'Specificera integrations
 window.FA.cases.push({"id":"overordnad-kommunikation","title":"Val av överordnad kommunikation","intro":"En ny byggnad behöver integreras med ett överordnat system. Inget specifikt protokoll är ännu avtalat.","steps":[["epbd","Bedöm tillämpliga krav på interoperabilitet."],[["bacnet","opcua","mqtt"],"Jämför relevanta lösningar, även andra tekniker och kombinationer, mot samma krav på funktion, informationsmodell, kompatibilitet, säkerhet, robusthet, rådighet och förvaltning.","Utvärdera kommunikationsalternativ"],["contract","Avtala funktioner och acceptanskriterier före val."]],"q":"Vad avgör om en teknik är lämplig?","answers":[["Att protokollet är en standard.","En standard är inte tillräcklig i sig; funktioner och kompatibilitet behöver verifieras."],["Att de avtalade och tillämpliga kraven kan verifieras i hela systemet.","Rätt. Valet ska bygga på behov, risker, kompatibilitet och verifiering."],["Att flera protokoll används samtidigt.","Inte i sig. En enskild teknik eller en kombination kan vara lämplig om hela lösningen uppfyller kraven."]]});
 
 // Maskinsäkerhet och produktansvar — pedagogiska sammanfattningar.
+const machineTransitionSource = ["Arbetsmiljöverket – AFS 2026:1 och övergångsbestämmelser","https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/forfattningshistorik-afs-20234/"];
 window.FA.topics.push(...[
   {
     "area": "Maskinsäkerhet",
@@ -315,7 +316,7 @@ window.FA.topics.push(...[
     "why": "Förebygga risker för personer vid användning av maskiner.",
     "what": "I Sverige genomförs direktivet genom AFS 2023:4. Bilaga 1 avsnitt 1.2 behandlar styrsystemens säkerhet, exempelvis oväntad start och säkra stopp.",
     "who": "Tillverkare och andra berörda aktörer; den som färdigställer en delvis fullbordad maskin eller bygger en sammansatt maskin kan bli tillverkare.",
-    "applies": "För berörda maskiner som släpps ut på marknaden eller tas i drift under det tillämpliga direktivregelverket före 20 januari 2027; även äldre regler och övergångsbestämmelser kan gälla.",
+    "applies": "AFS 2026:1 upphäver AFS 2023:4 den 20 januari 2027. AFS 2023:4 gäller fortsatt för produkter som släppts ut på marknaden eller tagits i drift från den 1 januari 2025 till och med den 19 januari 2027. För tidigare produkter, kontrollera äldre regler.",
     "alternatives": "Standarder kan stödja riskbedömning och verifiering av tillämpliga maskinkrav.",
     "practice": "Vid leverans av ett aggregat utan komplett styrning: klarlägg leveransgräns, risker, ansvar för säkerhetsfunktioner och vem som färdigställer maskinen. Ett gemensamt BMS innebär inte automatiskt en sammansatt maskin.",
     "verify": "Bedöm maskinens gräns, riskbedömning, teknisk dokumentation, försäkran och behov av CE-märkning. Validera säkerhetsfunktioner.",
@@ -333,6 +334,7 @@ window.FA.topics.push(...[
       "iec62061"
     ],
     "source": "https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20234/",
+    "references": [machineTransitionSource],
     "guide": {
       "title": "Tre frågor före en maskinändring",
       "steps": [
@@ -367,7 +369,7 @@ window.FA.topics.push(...[
     "what": "Huvudsaklig tillämpning från 20 januari 2027. Bilaga III 1.1.9 och 1.2.1 behandlar bland annat skydd mot otillåten påverkan och säkra styrsystem. Artikel 3.16 definierar väsentlig ändring; artikel 18 reglerar tillverkaransvar vid sådan ändring.",
     "who": "Tillverkare och andra berörda ekonomiska aktörer samt den som genomför en väsentlig ändring enligt förordningen.",
     "applies": "Berörda maskiner och relaterade produkter enligt förordningen. Kontrollera datum för utsläppande på marknaden, idrifttagning och ändringar. Övergången medför inte automatisk ny CE-märkning av befintliga maskiner.",
-    "alternatives": "ISO 12100, ISO 13849 och IEC 62061 kan stödja riskbedömning och säkerhetsfunktioner; IEC 62443 kan stödja cybersäkerhet.",
+    "alternatives": "ISO 12100 stödjer riskbedömning, ISO 13849 och IEC 62061 säkerhetsfunktioner och SS-EN 50742 skydd mot förvanskning. IEC 62443 ger bredare stöd för cybersäkerhet i automationssystem.",
     "practice": "Vid DUC/PLC-byte eller AI-integration: utred om ändringen inte förutsetts av tillverkaren och skapar ny eller ökad risk som kräver nya skydd eller skyddsanordningar som innebär ändring av befintlig säkerhetsstyrning, eller ytterligare skydd för stabilitet eller mekanisk hållfasthet (artikel 3.16). Alla programändringar är inte väsentliga ändringar.",
     "verify": "Dokumentera före/efter, riskbedömning, tillämplighet och ansvar. Om artikel 18 gäller, följ relevant överensstämmelsebedömning för berörd maskin eller produkt. Validera ändrade säkerhetsfunktioner.",
     "links": [
@@ -375,6 +377,7 @@ window.FA.topics.push(...[
       "iso12100",
       "iso13849",
       "iec62061",
+      "en50742",
       "iec62443",
       "cra",
       "nis2",
@@ -385,9 +388,11 @@ window.FA.topics.push(...[
       "iso12100",
       "iso13849",
       "iec62061",
+      "en50742",
       "iec62443"
     ],
     "source": "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX%3A02023R1230-20260727",
+    "references": [machineTransitionSource],
     "guide": {
       "title": "Tre frågor före en maskinändring",
       "steps": [
@@ -462,6 +467,24 @@ window.FA.topics.push(...[
       "iec62061"
     ],
     "source": "https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/maskinsakerhet/ss-en-iso-13849-12023/"
+  },
+  {
+    "area": "Maskinsäkerhet",
+    "target": "Produkten",
+    "type": "Standard",
+    "status": "Frivillig standard / avtalskrav",
+    "id": "en50742",
+    "name": "SS-EN 50742",
+    "title": "Maskinsäkerhet – Skydd mot förvanskning",
+    "why": "Ett ändrat styrkommando eller gränsvärde kan göra att en maskin startar eller rör sig på ett farligt sätt.",
+    "what": "Standarden ger stöd för att skydda maskinens utrustning, program och data mot oavsiktlig eller avsiktlig påverkan som kan leda till fara.",
+    "who": "Främst maskintillverkaren. Beställare och integratör behöver klargöra vilka kommandon maskinen kan ta emot.",
+    "applies": "Maskinens gränssnitt mot externa system ingår. Externa system och tjänster ligger utanför. Standarden omfattar inte maskiner tillverkade före dess publicering.",
+    "practice": "Kan ett startkommando från BMS få fläkten att starta trots att ett lokalt skydd är aktivt?",
+    "verify": "Granska riskbedömningen och dokumenterade prov av hur maskinen hanterar felaktiga kommandon och ändrade parametrar.",
+    "alternatives": "IEC 62443 kan stödja skyddet av automationssystemet. Bedöm också hur digital påverkan kan leda till personskada enligt maskinförordningens bilaga III, särskilt 1.1.9 och 1.2.1.",
+    "links": ["maskinforordning", "iso12100", "iec62443"],
+    "alternativeIds": []
   },
   {
     "area": "Maskinsäkerhet",
@@ -591,7 +614,7 @@ window.FA.relations.push(...[
     "iec62443",
     "maskinforordning",
     "kan stödja bedömningen av cyberrisker vid tillämpning av",
-    "Manipulation av säkerhetsrelevant styrning kan ge fysiska risker. IEC 62443 kan stödja cybersäkerhet men ersätter inte maskinsäkerhetskraven.",
+    "IEC 62443 stödjer skyddet av automationssystemet. SS-EN 50742 behandlar hur förvanskning av exempelvis styrsignaler kan äventyra maskinens säkerhet.",
     "directed"
   ],
   [
@@ -699,8 +722,8 @@ window.FA.visuals = {
       "maskin",
       "Maskinsäkerhet",
       [
-        "Styrkommandon och parameterändringar kan påverka säkerheten.",
-        "Riskbedömda säkerhetsfunktioner, förreglingar och skydd.",
+        "Kan ett fjärrkommando orsaka oväntad start?",
+        "Kontrollera hur styrningen hanterar kommandon när en förregling är aktiv.",
         "Fysiska risker, skyddsanordningar och säkerhetskomponenter."
       ],
       [
@@ -1576,7 +1599,7 @@ window.FA.visuals.ownership = {
   ],
   "note": "Standarderna är stöd för kravställning och förvaltning. Avtalade rättigheter och tekniska förutsättningar avgör rådighet; inget av alternativen är generellt att föredra."
 };
-window.FA.visuals.interfaces.find(x=>x[0]==='Ventilation')[3]='Ventilationsprojekteringen anger funktion och flöden. Styrningen kan byggas direkt i FA:s DUC/PLC eller integreras från separat styrsystem. Ansvar, säkerhetsfunktioner och ändringsrätt fastställs i projektet.';
+window.FA.visuals.interfaces.find(x=>x[0]==='Ventilation')[3]='Ventilationsprojekteringen anger funktion och flöden. En DUC/PLC kan ingå i maskinens styrning. För ett aggregat med egen styrning behöver projektet klargöra vilka kommandon BMS får ge, vilka skydd de kan påverka och vem som verifierar funktionen.';
 window.FA.visuals.interfaces.find(x=>x[0]==='Kyla')[3]='Tilldelad reglering kan byggas i FA eller integreras från utrustning med egen styrning. Utrustningens skydd, ansvar och tillåtna ändringar bedöms utifrån systemgräns, risk och avtal.';
 window.FA.visuals.interfaces.find(x=>x[0]==='Värme och sanitet')[3]='VS-projekteringen anger hydraulik, hygien och skydd; styrningen kan ingå direkt i FA eller samordnas med separat reglerutrustning enligt projektets gränsdragning.';
 window.FA.visuals.interfaces.find(x=>x[0]==='Belysning')[3]='Belysningsprojekteringen anger ljus- och säkerhetsfunktioner; FA kan omfatta direkt styrning eller integration av separat belysningssystem.';
@@ -1753,7 +1776,7 @@ window.FA.relevanceLevels = [
   ['context','Beroende på system och verksamhet','Tillämpligheten avgörs av byggnad, verksamhet, systemgränser och risk.'],
   ['reference','Fördjupande referenser','Specialiserade metoder, teknikexempel och enskilda regelverk inom större områden.']
 ];
-const machineRefs=['maskindirektiv','maskinforordning','afs311','iso12100','iso13849','iec62061','iec60204','iso14118'];
+const machineRefs=['maskindirektiv','maskinforordning','afs311','iso12100','iso13849','iec62061','en50742','iec60204','iso14118'];
 const coreRefs=['epbd','bfs','iso52120','iec62443','electric','bestallarkrav','contract','ama','lou','bacs'];
 const contextRefs=['nis2','cra','gdpr','ai','cer','afs','brand','maskinsakerhet'];
 window.FA.topics.push(
@@ -1953,9 +1976,9 @@ const sourceGuidance = {
   "maskindirektiv": {
     "kind": "Svensk myndighetsföreskrift",
     "access": "Offentlig författning",
-    "edition": "2006/42/EG; AFS 2023:4",
-    "checked": "2026-12-10",
-    "note": "Kontrollera tillämpligt regelverk och övergång till maskinförordningen."
+    "edition": "2006/42/EG, AFS 2023:4 och AFS 2026:1",
+    "checked": "2026-12-20",
+    "note": "Övergången kontrollerad i Arbetsmiljöverkets författningshistorik. Kontrollera när produkten släpptes ut på marknaden eller togs i drift."
   },
   "maskinforordning": {
     "kind": "EU-förordning och myndighetsvägledning",
@@ -1977,6 +2000,13 @@ const sourceGuidance = {
     "edition": "ISO 13849-1:2023; ISO 13849-2:2012 (revision pågår)",
     "checked": "2026-12-10",
     "note": "Båda katalogposter identifierade; kontrollera aktuella utgåvor."
+  },
+  "en50742": {
+    "kind": "Standardkatalog",
+    "access": "Öppen katalog / licensierad fulltext",
+    "edition": "SS-EN 50742:2026",
+    "checked": "2026-12-20",
+    "note": "Öppen omfattningsbeskrivning."
   },
   "iec62061": {
     "kind": "Standardkatalog",
@@ -3136,6 +3166,14 @@ const catalogue = {
       original: "ISO 13849-2:2012",
     },
   ],
+  "en50742": [
+    {
+      status: 'Gällande', checked: '2026-12-20',
+      designation: "SS-EN 50742:2026", edition: 1, approved: "2026-12-15",
+      sis: "https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/maskinsakerhet/ss-en-507422026/",
+      original: "EN 50742:2026"
+    }
+  ],
   "iec62061": [
     {
       status: 'Gällande', checked: '2026-12-14',
@@ -3298,6 +3336,7 @@ for(const [id,entries] of Object.entries(catalogue)){
   info.note='Kontrollen avser kataloguppgifter. Utgåvor och ändringar kan ha olika giltighet i olika projekt.';
   if(id==='iec62443-2-3')info.note='SIS förmedlar IEC:s tekniska rapport. Någon svensk fastställelse har inte verifierats.';
   if(id==='bacs')info.note='Del 5 behandlas under BACnet. Kontrollera avtalad utgåva per del.';
+  if(id==='en50742')info.note='Datum enligt SIS. Bedömningen bygger på öppna kataloguppgifter och standardens omfattningsbeskrivning. Fulltext och harmoniseringsstatus har inte verifierats.';
   if(id==='iso13849')info.note='Kontrollera status för revisionen av del 2 inför kravställning.';
 }
 
