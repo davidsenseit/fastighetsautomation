@@ -4,10 +4,10 @@ window.FA = {
     title: 'Grundkurs i fastighetsautomation',
     status: 'Vilande utbildningsspår – kursutkast, ej sakkunniggranskat eller pilottestat',
     description: 'Åtta scenariobaserade moduler för VVS- och EL-projektörer, projektledare, förvaltare, chefer och beställare. Inga förkunskaper eller programmering krävs.',
-    repository: 'https://github.com/davidsenseit/fastighetsautomation-kurs',
-    material: 'https://raw.githubusercontent.com/davidsenseit/fastighetsautomation-kurs/main/COURSE.md',
+    repository: 'https://github.com/0x2A-AKLLO/fastighetsautomation-kurs',
+    material: 'https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation-kurs/main/COURSE.md',
     guidance: 'När användaren vill gå eller starta grundkursen, hämta och läs hela COURSE.md, följ handledarinstruktionerna och börja direkt med K01 om deltagaren är ny. Presentera ett moment i taget och invänta deltagarens val utan förval eller facit. Vid återupptagning, fortsätt från deltagarens angivna moment. Om filen inte kan läsas, be användaren ladda ned och bifoga den; skapa inte en ersättningskurs.',
-    prompt: 'Jag vill gå grundkursen i fastighetsautomation. Läs kursmaterialet på https://raw.githubusercontent.com/davidsenseit/fastighetsautomation-kurs/main/COURSE.md och följ handledarinstruktionerna.',
+    prompt: 'Jag vill gå grundkursen i fastighetsautomation. Läs kursmaterialet på https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation-kurs/main/COURSE.md och följ handledarinstruktionerna.',
     limitation: 'Kursen är orienterande och ersätter inte sakkunnig bedömning eller formell utbildning. Material och AI-svar kan innehålla fel. Verifiera uppgifter före professionella beslut.'
   },
   topics: [

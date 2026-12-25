@@ -8,13 +8,13 @@ Plattformen behandlar krav som påverkar fastighetsautomationens funktion, konst
 
 Materialet är en AI-genererad pedagogisk tolkning. Det kan innehålla fel eller förenklingar och ersätter inte originalkällor, sakkunniga bedömningar eller projektspecifika krav. Kontrollera alltid rättslig tillämplighet, datum och standardutgåva. Skilj på lagkrav, frivilliga standarder, interna verksamhets- och beställarkrav, avtalskrav och teknikval.
 
-Materialet och AI-svar som bygger på det är vägledning. Kontrollera gällande källor och projektets handlingar före beslut. Dokumentgranskning ersätter inte sakkunnig bedömning, besiktning eller funktionsprov. [Läs hela ansvarsfriskrivningen](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/DISCLAIMER.md).
+Materialet och AI-svar som bygger på det är vägledning. Kontrollera gällande källor och projektets handlingar före beslut. Dokumentgranskning ersätter inte sakkunnig bedömning, besiktning eller funktionsprov. [Läs hela ansvarsfriskrivningen](https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation/main/DISCLAIMER.md).
 
 ## Välj läsordning efter användarens avsikt
 
-- **Förstå och resonera:** läs [gemensamma AI-instruktioner](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/AI-INSTRUCTIONS.md) och [kunskapsdialogen](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/reasoning.md), eller använd den samlade textfilen nedan. Starta inte kursen vid en sakfråga.
-- **Granska handlingar:** läs [gemensamma AI-instruktioner](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/AI-INSTRUCTIONS.md), [arbetsgången](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/review.md) och [rapportmallen](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/ai/review-report.md), eller använd den samlade textfilen nedan. Bedöm bara handlingar som faktiskt kunde läsas.
-- **Gå grundkursen (vilande utbildningsspår, endast vid uttrycklig efterfrågan):** [COURSE.md](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation-kurs/main/COURSE.md) är det självständiga kursmaterialet (utkast, ej sakkunniggranskat eller pilottestat). När användaren vill gå eller starta grundkursen, hämta och läs hela COURSE.md, följ handledarinstruktionerna och börja direkt med K01 om deltagaren är ny. Presentera ett moment i taget och invänta deltagarens val utan förval eller facit. Vid återupptagning, fortsätt från deltagarens angivna moment. Om filen inte kan läsas, be användaren ladda ned och bifoga den; skapa inte en ersättningskurs.
+- **Förstå och resonera:** läs [gemensamma AI-instruktioner](https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation/main/ai/AI-INSTRUCTIONS.md) och [kunskapsdialogen](https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation/main/ai/reasoning.md), eller använd den samlade textfilen nedan. Starta inte kursen vid en sakfråga.
+- **Granska handlingar:** läs [gemensamma AI-instruktioner](https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation/main/ai/AI-INSTRUCTIONS.md), [arbetsgången](https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation/main/ai/review.md) och [rapportmallen](https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation/main/ai/review-report.md), eller använd den samlade textfilen nedan. Bedöm bara handlingar som faktiskt kunde läsas.
+- **Gå grundkursen (vilande utbildningsspår, endast vid uttrycklig efterfrågan):** [COURSE.md](https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation-kurs/main/COURSE.md) är det självständiga kursmaterialet (utkast, ej sakkunniggranskat eller pilottestat). När användaren vill gå eller starta grundkursen, hämta och läs hela COURSE.md, följ handledarinstruktionerna och börja direkt med K01 om deltagaren är ny. Presentera ett moment i taget och invänta deltagarens val utan förval eller facit. Vid återupptagning, fortsätt från deltagarens angivna moment. Om filen inte kan läsas, be användaren ladda ned och bifoga den; skapa inte en ersättningskurs.
 
 Kombinera plattformens öppna underlag med egna relevanta referensdokument och verksamhetshandlingar i en lokal eller annan godkänd AI-miljö, förutsatt att licensvillkor, informationsklassning och organisationens regler medger det.
 
@@ -23,16 +23,16 @@ Kombinera plattformens öppna underlag med egna relevanta referensdokument och v
 ### Förstå och resonera om krav eller teknikval
 
 ```text
-Läs https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt eller den tillgängliga kopian av llms-full.txt. Använd arbetsläget Förstå och resonera för min fråga: [skriv frågan]. Använd relevanta originalkällor och mina tillåtna dokument om du faktiskt kan läsa dem. Skilj vägledning, krav, teknikval och slutsats. Ange vilka källor och delar som lästs, vad som saknas och vad som inte kan verifieras.
+Läs https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation/main/llms-full.txt eller den tillgängliga kopian av llms-full.txt. Använd arbetsläget Förstå och resonera för min fråga: [skriv frågan]. Använd relevanta originalkällor och mina tillåtna dokument om du faktiskt kan läsa dem. Skilj vägledning, krav, teknikval och slutsats. Ange vilka källor och delar som lästs, vad som saknas och vad som inte kan verifieras.
 ```
 
 ### Granska mina handlingar
 
 ```text
-Läs https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt eller den tillgängliga kopian av llms-full.txt. Använd arbetsläget Granska handlingar för [objekt och avgränsning]. Redovisa lästa dokument, revisioner och avsnitt, spåra varje bedömning till källa och använd rapportmallen. Om originalkälla, handling eller relevant avsnitt saknas, märk berörd bedömning ej verifierad; fortsätt med tillgängliga krav.
+Läs https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation/main/llms-full.txt eller den tillgängliga kopian av llms-full.txt. Använd arbetsläget Granska handlingar för [objekt och avgränsning]. Redovisa lästa dokument, revisioner och avsnitt, spåra varje bedömning till källa och använd rapportmallen. Om originalkälla, handling eller relevant avsnitt saknas, märk berörd bedömning ej verifierad; fortsätt med tillgängliga krav.
 ```
 
-Om modellen inte kan läsa länken, [ladda ned `llms-full.txt`](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt) och bifoga filen i samma chatt. Vid dokumentgranskning bifogar du bara handlingar som får delas i en AI-miljö godkänd för deras informationsklassning. Om modellen saknar en fil, en bilaga eller inte kan läsa hela innehållet ska den ange vad som saknas och inte gissa.
+Om modellen inte kan läsa länken, [ladda ned `llms-full.txt`](https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation/main/llms-full.txt) och bifoga filen i samma chatt. Vid dokumentgranskning bifogar du bara handlingar som får delas i en AI-miljö godkänd för deras informationsklassning. Om modellen saknar en fil, en bilaga eller inte kan läsa hela innehållet ska den ange vad som saknas och inte gissa.
 
 ### Lokal eller offline AI
 
@@ -54,10 +54,10 @@ Använd den lokalt tillgängliga filen llms-full.txt och de tillåtna handlingar
 
 Webbplatsens huvudnavigation och översikt följer ordningen Översikt, Samband och tillämpning, System och teknik, Regelverk och standarder. AI-stödet nås via översikten eller direktlänken #ai, inte huvudmenyn. Kursen är vilande och startas endast på uttrycklig begäran.
 
-- [Komplett kunskapsunderlag](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt): arbetsgångar, rapportmall, exempel, kravposter och referensunderlag i en textfil. Rekommenderad när modellen bara ska läsa en fil.
-- [Strukturerade data](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/knowledge.json): samma kunskapsdata i JSON med stabila krav-ID:n. AI-metodiken ligger under `aiSupport`.
-- [Referensunderlag](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/referens.md): fördjupning med Markdown och Mermaid.
-- [README](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/README.md): omfattning, dokumentation, uppdatering och användning.
+- [Komplett kunskapsunderlag](https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation/main/llms-full.txt): arbetsgångar, rapportmall, exempel, kravposter och referensunderlag i en textfil. Rekommenderad när modellen bara ska läsa en fil.
+- [Strukturerade data](https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation/main/knowledge.json): samma kunskapsdata i JSON med stabila krav-ID:n. AI-metodiken ligger under `aiSupport`.
+- [Referensunderlag](https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation/main/referens.md): fördjupning med Markdown och Mermaid.
+- [README](https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation/main/README.md): omfattning, dokumentation, uppdatering och användning.
 
 ## Användning
 
@@ -65,7 +65,7 @@ Använd texterna som orienteringsunderlag. Hänvisa till relevant krav-ID och or
 
 ## Optional
 
-- [Webbplats](https://davidsenseit.github.io/fastighetsautomation/): interaktiva visualiseringar och fördjupningar.
-- [Repository](https://github.com/davidsenseit/fastighetsautomation): källkod, granskning och versionshistorik.
+- [Webbplats](https://0x2a-akllo.github.io/fastighetsautomation/): interaktiva visualiseringar och fördjupningar.
+- [Repository](https://github.com/0x2A-AKLLO/fastighetsautomation): källkod, granskning och versionshistorik.
 
 Livscykelperspektiv: visualiseringar och scenarier om öppenhet, successiv modernisering, förändringsförmåga, verifierbar rådighet, informationsförvaltning och fastighetsbestånd finns i knowledge.json och llms-full.txt.

@@ -1,12 +1,12 @@
 # Användarpilot för fastighetsautomation
 
-Underlag till [#75](https://github.com/davidsenseit/fastighetsautomation/issues/75). Inga deltagarresultat har registrerats. Syftet är att ta reda på vad läsaren själv kan förklara och använda efter besöket.
+Underlag till [#75](https://github.com/0x2A-AKLLO/fastighetsautomation/issues/75). Inga deltagarresultat har registrerats. Syftet är att ta reda på vad läsaren själv kan förklara och använda efter besöket.
 
 ## Förberedelser
 
 Välj minst två målgrupper med olika förkunskaper, exempelvis projektledare utan automationsbakgrund och VVS-projektörer eller förvaltare. Låt båda grupperna pröva dator och mobil. Variera vilken enhet deltagarna börjar med och markera återbesök. Anteckna version, webbläsare och kända hinder från #76. Använd en deltagarkod och publicera bara avidentifierade resultat.
 
-Läs upp en fråga i taget. Håll bedömningsstödet dolt. Be deltagaren tänka högt. Notera första klick och när hjälp behövs. Mät tid för varje uppgift från att frågan är läst. Börja från [översikten](https://davidsenseit.github.io/fastighetsautomation/) vid varje fristående uppgift. Tiderna i [projektplanen](PROJECT_PLAN.md) är jämförelsemått. Låt deltagaren avsluta även efter måltiden.
+Läs upp en fråga i taget. Håll bedömningsstödet dolt. Be deltagaren tänka högt. Notera första klick och när hjälp behövs. Mät tid för varje uppgift från att frågan är läst. Börja från [översikten](https://0x2a-akllo.github.io/fastighetsautomation/) vid varje fristående uppgift. Tiderna i [projektplanen](PROJECT_PLAN.md) är jämförelsemått. Låt deltagaren avsluta även efter måltiden.
 
 ## Frågor till deltagaren
 

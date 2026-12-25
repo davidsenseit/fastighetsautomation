@@ -6,7 +6,7 @@ Förstå vilka regelverk och standarder som är relevanta inom fastighetsautomat
 
 Plattformen ger en första orientering och vägleder till officiella källor. Den ersätter inte originaldokument eller projektspecifik utredning. Biblioteket innehåller egna pedagogiska sammanfattningar, inte licensierade standarders fulltext. Använd det för återkommande uppslag och fördjupning utifrån din aktuella frågeställning.
 
-[Öppna webbplatsen](https://davidsenseit.github.io/fastighetsautomation/)
+[Öppna webbplatsen](https://0x2a-akllo.github.io/fastighetsautomation/)
 
 Plattformen behandlar krav som påverkar fastighetsautomationens funktion, konstruktion, integration, säkerhet och förvaltning. Angränsande tekniska system beskrivs genom relevanta gränssnitt, ansvar och funktionsberoenden.
 
@@ -16,20 +16,20 @@ Ett exempel från en skola visar hur ett ventilationslarm kan kopplas till berö
 
 Huvudmenyn och fördjupningskorten på översikten följer den pedagogiska ordningen nedan. Användaren kan gå direkt till det område som behövs.
 
-- [Översikt](https://davidsenseit.github.io/fastighetsautomation/#oversikt): se fastighetsautomationens tre nivåer och hur tre kravperspektiv samverkar.
-- [Samband och tillämpning](https://davidsenseit.github.io/fastighetsautomation/#samband): kravkarta, livscykel med ansvar och praktiska exempel. Under kravkartan finns två kort för fördjupning: Enskilda samband och Funktionella beroenden. I Enskilda samband öppnar du en fråga för att läsa ett kort svar, följa källänkar eller visa sambanden i detalj. Kunskapsfrågor skiljs från villkorade vägval; svarsalternativen slumpas utan förval och utredningsgången öppnas vid behov.
+- [Översikt](https://0x2a-akllo.github.io/fastighetsautomation/#oversikt): se fastighetsautomationens tre nivåer och hur tre kravperspektiv samverkar.
+- [Samband och tillämpning](https://0x2a-akllo.github.io/fastighetsautomation/#samband): kravkarta, livscykel med ansvar och praktiska exempel. Under kravkartan finns två kort för fördjupning: Enskilda samband och Funktionella beroenden. I Enskilda samband öppnar du en fråga för att läsa ett kort svar, följa källänkar eller visa sambanden i detalj. Kunskapsfrågor skiljs från villkorade vägval; svarsalternativen slumpas utan förval och utredningsgången öppnas vid behov.
   - Funktionella beroenden visar hur värmen i ett rum påverkas av mätfel, avbrott och fel i styrningen. Båda fördjupningarna länkar tillbaka till kravkartan. Fliken minns valt kravområde, men en direktlänk med eget val har företräde.
   - Följ **Nästa steg** från kravkartan via livscykel och praktiska exempel till de fem avsnitten i System och teknik och vidare till kravbiblioteket.
-- [System och teknik](https://davidsenseit.github.io/fastighetsautomation/#arkitektur): direkt styrning som utgångspunkt, fem exempel på systemuppbyggnad med utfällbara kravperspektiv, systemgränser, livscykel och teknisk rådighet, lokal/distribuerad I/O, kommunikationsalternativ samt IT, OT och systemmiljöer med fyra valbara placeringar för analysfunktioner, tre valbara kommunikationsbehov och sex jämförbara anslutningsprinciper, inklusive fjärrservice via mobilnät.
-- [Regelverk och standarder](https://davidsenseit.github.io/fastighetsautomation/#bibliotek): sökbart kravbibliotek med syfte, tillämplighet, kravstatus, samband, officiella källor och uppgifter om åtkomst och utgåva. Sök även efter förklaringar, systemlösningar, protokoll och scenarier med exempelvis HMI eller ventilationsaggregat. Filtren avgränsar kravposterna. Fördjupningar grupperas efter ämne och öppnas vid sökning. Bakåt återställer sökord och filter.
-- [Använd med AI](https://davidsenseit.github.io/fastighetsautomation/#ai): kompletterande funktion utanför huvudmenyn; nås från översikten eller direktlänken. Två arbetslägen med startpromptar för online- respektive offlineanvändning.
+- [System och teknik](https://0x2a-akllo.github.io/fastighetsautomation/#arkitektur): direkt styrning som utgångspunkt, fem exempel på systemuppbyggnad med utfällbara kravperspektiv, systemgränser, livscykel och teknisk rådighet, lokal/distribuerad I/O, kommunikationsalternativ samt IT, OT och systemmiljöer med fyra valbara placeringar för analysfunktioner, tre valbara kommunikationsbehov och sex jämförbara anslutningsprinciper, inklusive fjärrservice via mobilnät.
+- [Regelverk och standarder](https://0x2a-akllo.github.io/fastighetsautomation/#bibliotek): sökbart kravbibliotek med syfte, tillämplighet, kravstatus, samband, officiella källor och uppgifter om åtkomst och utgåva. Sök även efter förklaringar, systemlösningar, protokoll och scenarier med exempelvis HMI eller ventilationsaggregat. Filtren avgränsar kravposterna. Fördjupningar grupperas efter ämne och öppnas vid sökning. Bakåt återställer sökord och filter.
+- [Använd med AI](https://0x2a-akllo.github.io/fastighetsautomation/#ai): kompletterande funktion utanför huvudmenyn; nås från översikten eller direktlänken. Två arbetslägen med startpromptar för online- respektive offlineanvändning.
 - Om projektet: syfte, avgränsning, friskrivning och öppen granskning (via sidfoten).
 
 ## Använd projektet med en språkmodell
 
 ### Hämta en skill för en isolerad agent
 
-[Ladda ned fastighetsautomation.zip](https://github.com/davidsenseit/fastighetsautomation/releases/latest/download/fastighetsautomation.zip) · [SHA-256](https://github.com/davidsenseit/fastighetsautomation/releases/latest/download/fastighetsautomation.zip.sha256) · [Manifest](https://github.com/davidsenseit/fastighetsautomation/releases/latest/download/manifest.json)
+[Ladda ned fastighetsautomation.zip](https://github.com/0x2A-AKLLO/fastighetsautomation/releases/latest/download/fastighetsautomation.zip) · [SHA-256](https://github.com/0x2A-AKLLO/fastighetsautomation/releases/latest/download/fastighetsautomation.zip.sha256) · [Manifest](https://github.com/0x2A-AKLLO/fastighetsautomation/releases/latest/download/manifest.json)
 
 GitHub Actions testar två identiska byggen och exakt filurval i varje PR till main. Vid push till main publiceras ett godkänt paket som senaste GitHub Release. Reservera senaste utgåvan för skillen. Vid fel ligger den tidigare utgåvan kvar. Kör arbetsflödet manuellt på main för att försöka igen.
 
@@ -50,26 +50,26 @@ För att använda projektet som kunskapskälla, ge modellen en direktlänk till 
 
 | Fil | Användning |
 | --- | --- |
-| [llms.txt](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms.txt) | Kort ingång och läsordning. |
-| [llms-full.txt](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt) | Samlat AI-stöd, rapportmall, exempel, kravbibliotek och referensdokument i en textfil. |
-| [knowledge.json](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/knowledge.json) | Samma kunskapsdata och AI-metodik i maskinläsbar form. |
-| [referens.md](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/referens.md) | Fördjupande Markdown med Mermaid, källor och revisionshistorik. |
+| [llms.txt](https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation/main/llms.txt) | Kort ingång och läsordning. |
+| [llms-full.txt](https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation/main/llms-full.txt) | Samlat AI-stöd, rapportmall, exempel, kravbibliotek och referensdokument i en textfil. |
+| [knowledge.json](https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation/main/knowledge.json) | Samma kunskapsdata och AI-metodik i maskinläsbar form. |
+| [referens.md](https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation/main/referens.md) | Fördjupande Markdown med Mermaid, källor och revisionshistorik. |
 
-Filerna finns även via GitHub Pages: [llms.txt](https://davidsenseit.github.io/fastighetsautomation/llms.txt), [llms-full.txt](https://davidsenseit.github.io/fastighetsautomation/llms-full.txt), [knowledge.json](https://davidsenseit.github.io/fastighetsautomation/knowledge.json).
+Filerna finns även via GitHub Pages: [llms.txt](https://0x2a-akllo.github.io/fastighetsautomation/llms.txt), [llms-full.txt](https://0x2a-akllo.github.io/fastighetsautomation/llms-full.txt), [knowledge.json](https://0x2a-akllo.github.io/fastighetsautomation/knowledge.json).
 
 ### Förstå och resonera om krav eller teknikval
 
 ```text
-Läs https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt eller den tillgängliga kopian av llms-full.txt. Använd arbetsläget Förstå och resonera för min fråga: [skriv frågan]. Använd relevanta originalkällor och mina tillåtna dokument om du faktiskt kan läsa dem. Skilj vägledning, krav, teknikval och slutsats. Ange vilka källor och delar som lästs, vad som saknas och vad som inte kan verifieras.
+Läs https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation/main/llms-full.txt eller den tillgängliga kopian av llms-full.txt. Använd arbetsläget Förstå och resonera för min fråga: [skriv frågan]. Använd relevanta originalkällor och mina tillåtna dokument om du faktiskt kan läsa dem. Skilj vägledning, krav, teknikval och slutsats. Ange vilka källor och delar som lästs, vad som saknas och vad som inte kan verifieras.
 ```
 
 ### Granska mina handlingar
 
 ```text
-Läs https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt eller den tillgängliga kopian av llms-full.txt. Använd arbetsläget Granska handlingar för [objekt och avgränsning]. Redovisa lästa dokument, revisioner och avsnitt, spåra varje bedömning till källa och använd rapportmallen. Om originalkälla, handling eller relevant avsnitt saknas, märk berörd bedömning ej verifierad; fortsätt med tillgängliga krav.
+Läs https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation/main/llms-full.txt eller den tillgängliga kopian av llms-full.txt. Använd arbetsläget Granska handlingar för [objekt och avgränsning]. Redovisa lästa dokument, revisioner och avsnitt, spåra varje bedömning till källa och använd rapportmallen. Om originalkälla, handling eller relevant avsnitt saknas, märk berörd bedömning ej verifierad; fortsätt med tillgängliga krav.
 ```
 
-Om modellen inte kan läsa länken, [ladda ned `llms-full.txt`](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/llms-full.txt) och bifoga filen i samma chatt. Vid dokumentgranskning bifogar du bara handlingar som får delas i en AI-miljö godkänd för deras informationsklassning. Om modellen saknar en fil, en bilaga eller inte kan läsa hela innehållet ska den ange vad som saknas och inte gissa.
+Om modellen inte kan läsa länken, [ladda ned `llms-full.txt`](https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation/main/llms-full.txt) och bifoga filen i samma chatt. Vid dokumentgranskning bifogar du bara handlingar som får delas i en AI-miljö godkänd för deras informationsklassning. Om modellen saknar en fil, en bilaga eller inte kan läsa hela innehållet ska den ange vad som saknas och inte gissa.
 
 ### Lokal eller offline AI
 
@@ -91,13 +91,13 @@ Använd den lokalt tillgängliga filen llms-full.txt och de tillåtna handlingar
 
 Kursen visas tills vidare inte i webbplatsens navigation eller översikt. Materialet och AI-ingången bevaras för uttrycklig efterfrågan.
 
-Kursen förvaltas i ett [separat kursrepo](https://github.com/davidsenseit/fastighetsautomation-kurs) och är ett första utkast, ännu inte sakkunniggranskat eller pilottestat. Börja med följande prompt i en språkmodell som kan läsa GitHub:
+Kursen förvaltas i ett [separat kursrepo](https://github.com/0x2A-AKLLO/fastighetsautomation-kurs) och är ett första utkast, ännu inte sakkunniggranskat eller pilottestat. Börja med följande prompt i en språkmodell som kan läsa GitHub:
 
 ```text
-Jag vill gå grundkursen i fastighetsautomation från https://github.com/davidsenseit/fastighetsautomation
+Jag vill gå grundkursen i fastighetsautomation från https://github.com/0x2A-AKLLO/fastighetsautomation
 ```
 
-När användaren vill gå kursen ska språkmodellen hämta hela [COURSE.md](https://raw.githubusercontent.com/davidsenseit/fastighetsautomation-kurs/main/COURSE.md), följa dess handledarinstruktioner och starta med K01 för nya deltagare. Visa ett moment i taget och invänta deltagarens egna val utan förval eller facit. Vid återupptagning, fortsätt från angivet moment. Om länken inte kan läsas, be användaren bifoga COURSE.md; skapa inte en egen ersättningskurs. Kursmaterialet behöver inte dupliceras här.
+När användaren vill gå kursen ska språkmodellen hämta hela [COURSE.md](https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation-kurs/main/COURSE.md), följa dess handledarinstruktioner och starta med K01 för nya deltagare. Visa ett moment i taget och invänta deltagarens egna val utan förval eller facit. Vid återupptagning, fortsätt från angivet moment. Om länken inte kan läsas, be användaren bifoga COURSE.md; skapa inte en egen ersättningskurs. Kursmaterialet behöver inte dupliceras här.
 
 Om modellen inte hittar kursen via repolänken, ge den direktlänken till COURSE.md och be den följa handledarinstruktionerna. Kursen är orienterande och ger ingen yrkesbehörighet.
 
@@ -145,11 +145,11 @@ Innehållet bearbetas enligt den redaktionella principen i AGENTS.md: utgå frå
 
 ## Projektplan
 
-[Projektplan – Fastighetsautomation](PROJECT_PLAN.md) beskriver mål och acceptanskriterier för P1–P6, E1–E8 och K1. Se [fem milstolpar](https://github.com/davidsenseit/fastighetsautomation/milestones) för arbetsordning och [GitHub Issues](https://github.com/davidsenseit/fastighetsautomation/issues) för aktuell status. P1–P4 är implementerade i main; acceptansverifiering, faktiska modellkörningar, sakkunnig/juridisk granskning och användarpilot kvarstår enligt P5. K1 är ett vilande utbildningsspår. Implementerad funktion är inte detsamma som verifierad acceptans.
+[Projektplan – Fastighetsautomation](PROJECT_PLAN.md) beskriver mål och acceptanskriterier för P1–P6, E1–E8 och K1. Se [fem milstolpar](https://github.com/0x2A-AKLLO/fastighetsautomation/milestones) för arbetsordning och [GitHub Issues](https://github.com/0x2A-AKLLO/fastighetsautomation/issues) för aktuell status. P1–P4 är implementerade i main; acceptansverifiering, faktiska modellkörningar, sakkunnig/juridisk granskning och användarpilot kvarstår enligt P5. K1 är ett vilande utbildningsspår. Implementerad funktion är inte detsamma som verifierad acceptans.
 
 ## Utveckling och publicering
 
-Öppna index.html direkt eller servera katalogen statiskt. Ingen byggprocess, backend eller externa JavaScript-beroenden behövs för webbplatsen. Webbplatsen använder ett fast mörkt tema. Interna kravlänkar öppnar en detaljpanel utan att nollställa den aktuella vyn. Befintliga direktlänkar (`#krav/<id>`) fungerar fortfarande som helsidor. Panelens helsideslänk öppnas i en ny flik så att utgångsvyn bevaras. När du väljer ett scenario kan du dela adressen `#exempel/<id>`, exempelvis [Fjärråtkomst för leverantör](https://davidsenseit.github.io/fastighetsautomation/#exempel/fjarratkomst). Länken öppnar scenariot utan att dela ditt svar. `#exempel` och okända scenario-id visar första scenariot. Behåll publicerade id vid namnbyten och omsortering.
+Öppna index.html direkt eller servera katalogen statiskt. Ingen byggprocess, backend eller externa JavaScript-beroenden behövs för webbplatsen. Webbplatsen använder ett fast mörkt tema. Interna kravlänkar öppnar en detaljpanel utan att nollställa den aktuella vyn. Befintliga direktlänkar (`#krav/<id>`) fungerar fortfarande som helsidor. Panelens helsideslänk öppnas i en ny flik så att utgångsvyn bevaras. När du väljer ett scenario kan du dela adressen `#exempel/<id>`, exempelvis [Fjärråtkomst för leverantör](https://0x2a-akllo.github.io/fastighetsautomation/#exempel/fjarratkomst). Länken öppnar scenariot utan att dela ditt svar. `#exempel` och okända scenario-id visar första scenariot. Behåll publicerade id vid namnbyten och omsortering.
 
 ### Dela en visualisering
 
@@ -197,7 +197,7 @@ Materialet är en AI-genererad pedagogisk tolkning som syftar till att skapa fö
 
 Kontrollera aktuell regeltext, utgåva och tillämplighet före projektspecifik kravställning. En standard är inte automatiskt bindande; en hänvisning i lag, avtal eller annan rättslig grund kan påverka status. Standardernas fulltext återges inte.
 
-Synpunkter, granskningar, rättelser och förbättringsförslag välkomnas och tas tacksamt emot. Kontakta projektet via [GitHub](https://github.com/davidsenseit/fastighetsautomation), skapa ett [ärende](https://github.com/davidsenseit/fastighetsautomation/issues) eller bidra med en pull request.
+Synpunkter, granskningar, rättelser och förbättringsförslag välkomnas och tas tacksamt emot. Kontakta projektet via [GitHub](https://github.com/0x2A-AKLLO/fastighetsautomation), skapa ett [ärende](https://github.com/0x2A-AKLLO/fastighetsautomation/issues) eller bidra med en pull request.
 
 ## Licens
 

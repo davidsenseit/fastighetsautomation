@@ -30,9 +30,9 @@ function topic(id) {
   return ids.get(id);
 }
 for(const t of data.topics){const s=t.sourceInfo;if(!s||!['kind','access','edition','checked','note'].every(key=>typeof s[key]==='string'&&s[key].trim()))throw new Error('Ofullständig källvägledning: '+t.id);if(!data.relevanceLevels.some(l=>l[0]===t.relevance))throw new Error('Saknad relevans: '+t.id);if(t.parentId)topic(t.parentId);for(const ref of [...t.links,...t.alternativeIds])topic(ref);}
-const project = 'https://github.com/davidsenseit/fastighetsautomation';
-const site = 'https://davidsenseit.github.io/fastighetsautomation/';
-const raw = 'https://raw.githubusercontent.com/davidsenseit/fastighetsautomation/main/';
+const project = 'https://github.com/0x2A-AKLLO/fastighetsautomation';
+const site = 'https://0x2a-akllo.github.io/fastighetsautomation/';
+const raw = 'https://raw.githubusercontent.com/0x2A-AKLLO/fastighetsautomation/main/';
 const disclaimerText = read('DISCLAIMER.md').replace(/\r\n/g, '\n');
 const disclaimerMatch = disclaimerText.match(/^## Kortversion\n\n([^\n]+)\n(?:\n|$)/m);
 if (!disclaimerMatch) throw new Error('DISCLAIMER.md saknar en kortversion på en rad.');

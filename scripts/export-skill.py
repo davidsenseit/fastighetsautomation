@@ -16,7 +16,7 @@ for title in ("Gemensamma AI-instruktioner", "Ansvarsfriskrivning och användnin
               "Kunskapsdialog", "Granska dokumentation", "Rapportmall", "Kravbibliotek"):
     if not any(h.startswith(title) for _, h in headings):
         raise ValueError(title)
-index = ["# Lokal läsordning", version, "Källa https://github.com/davidsenseit/fastighetsautomation",
+index = ["# Lokal läsordning", version, "Källa https://github.com/0x2A-AKLLO/fastighetsautomation",
          "SHA-256 för llms-full.txt " + hashlib.sha256(data).hexdigest(),
          "", "Startrad i llms-full.txt, räknad från 1. Läs till nästa rubrik på samma eller högre nivå.", ""]
 index.extend(f"- {i} {lines[i-1]}" for i, _ in headings)

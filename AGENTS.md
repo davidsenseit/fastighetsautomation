@@ -8,7 +8,7 @@ Projektets huvudsyfte är att skapa en sammanhängande förståelse för relevan
 
 ### Export på begäran
 
-Vid ”Skapa skill från repot fastighetsautomation” eller motsvarande, använd davidsenseit/fastighetsautomation på angiven revision, annars senaste main. Hämta först https://github.com/davidsenseit/fastighetsautomation/releases/latest/download/manifest.json. Om revision matchar, hämta fastighetsautomation.zip från samma repos releases/download/skill-<revision>/ och kontrollera SHA-256 mot manifestet. Vid avvikande kontrollsumma, avbryt och rapportera felet. Om publicerat paket saknas, är otillgängligt eller gäller annan revision, bygg från en ren kopia av önskad revision. Kör då `python3 scripts/export-skill.py` från roten. Leverera fastighetsautomation.zip med källrevision, underlagets versions-ID och ZIP-filens SHA-256. Ändra inte repot vid export. Vid fel, redovisa hindret utan att leverera ett äldre paket.
+Vid ”Skapa skill från repot fastighetsautomation” eller motsvarande, använd 0x2A-AKLLO/fastighetsautomation på angiven revision, annars senaste main. Hämta först https://github.com/0x2A-AKLLO/fastighetsautomation/releases/latest/download/manifest.json. Om revision matchar, hämta fastighetsautomation.zip från samma repos releases/download/skill-<revision>/ och kontrollera SHA-256 mot manifestet. Vid avvikande kontrollsumma, avbryt och rapportera felet. Om publicerat paket saknas, är otillgängligt eller gäller annan revision, bygg från en ren kopia av önskad revision. Kör då `python3 scripts/export-skill.py` från roten. Leverera fastighetsautomation.zip med källrevision, underlagets versions-ID och ZIP-filens SHA-256. Ändra inte repot vid export. Vid fel, redovisa hindret utan att leverera ett äldre paket.
 
 Byggskriptets fasta fillista styr innehållet. Hämta aldrig lokala verksamhetshandlingar, licensmaterial eller externa länkmål för exporten. Interna källor ansluts separat hos mottagaren. Testa två identiska byggen och exakt filurval när exporten ändras.
 
@@ -111,7 +111,7 @@ Byggskriptets fasta fillista styr innehållet. Hämta aldrig lokala verksamhetsh
 
 ## Utbildningsspår
 
-- Utbildningsspåret är tills vidare vilande i webbplatsens presentation. Visa inga kursingångar i huvudnavigationen, på översikten eller i reservtexten; behåll befintlig direktlänk och AI-ingång vid uttrycklig efterfrågan. Kursen förvaltas självständigt i https://github.com/davidsenseit/fastighetsautomation-kurs; kopiera inte kursinnehållet till huvudrepot.
+- Utbildningsspåret är tills vidare vilande i webbplatsens presentation. Visa inga kursingångar i huvudnavigationen, på översikten eller i reservtexten; behåll befintlig direktlänk och AI-ingång vid uttrycklig efterfrågan. Kursen förvaltas självständigt i https://github.com/0x2A-AKLLO/fastighetsautomation-kurs; kopiera inte kursinnehållet till huvudrepot.
 - Vid uttrycklig önskan att gå kursen, hämta och läs hela COURSE.md, följ dess handledarinstruktioner och börja med K01 eller återuppta angivet moment. Visa ett moment i taget, utan förval eller facit före deltagarens val. Vid utebliven åtkomst, be deltagaren bifoga kursfilen i stället för att skapa ersättningsinnehåll.
 - Håll kurshänvisning och status synkroniserade i README.md, llms.txt, data.js, webbplatsen och genererade exporter. Sakkunniggranskning och pilot krävs innan kursen kan beskrivas som verifierad.
 
